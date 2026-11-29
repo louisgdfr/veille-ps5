@@ -1,0 +1,21 @@
+{
+  "max_price": 650,
+  "max_deal_age_hours": 48,
+  "email": {
+    "to": "louisgaudefroy51@gmail.com",
+    "from": "louisgaudefroy51@gmail.com",
+    "password": "(secret GitHub SMTP_PASSWORD)",
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 465
+  },
+  "sms": {},
+  "product_pages": [],
+  "mac_alert": false,
+  "dealabs_feeds": [
+    "https://www.dealabs.com/rss/groupe/ps5-slim",
+    "https://www.dealabs.com/rss/groupe/playstation-5",
+    "https://www.dealabs.com/rss/groupe/playstation",
+    "https://www.dealabs.com/rss/groupe/consoles",
+    "https://www.dealabs.com/rss/tous"
+  ]
+}
