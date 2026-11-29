@@ -2,7 +2,12 @@ name: Veille PS5
 on:
   schedule:
     - cron: "*/5 * * * *"   # GitHub lance en pratique toutes les 5 à 15 min
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: "Envoyer un e-mail de test"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: veille
@@ -17,7 +22,7 @@ jobs:
       - name: Vérification
         env:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-        run: python3 ps5_watcher.py
+        run: python3 ps5_watcher.py ${{ inputs.test_email && '--test-sms' || '' }}
       - name: Mémoriser les offres déjà envoyées
         run: |
           git config user.name "veille-ps5"
