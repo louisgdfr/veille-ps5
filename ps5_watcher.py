@@ -332,6 +332,54 @@ def direct_link(o: dict) -> str:
             o["url_direct"] = final
     return o["url_direct"]
 
+def live_price(url: str) -> tuple[float | None, bool | None]:
+    """Prix et stock affichés en ce moment sur la page du marchand (données schema.org).
+    (None, None) si la page est illisible (beaucoup de sites bloquent les robots)."""
+    try:
+        html = fetch(url)
+    except Exception:
+        return None, None
+    prices, in_stock = [], None
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+        try:
+            data = json.loads(block.strip())
+        except Exception:
+            continue
+        for node in _iter_ld(data):
+            if "Offer" not in str(node.get("@type", "")):
+                continue
+            pr = parse_price(node.get("price") or node.get("lowPrice"))
+            avail = str(node.get("availability", ""))
+            if pr:
+                prices.append(pr)
+            if avail:
+                ok = "InStock" in avail or "LimitedAvailability" in avail
+                in_stock = ok or bool(in_stock)
+    return (min(prices) if prices else None), in_stock
+
+def still_valid(o: dict, max_price: float) -> bool:
+    """Écarte les offres expirées : Dealabs les garde dans ses flux RSS après la fin du deal."""
+    if o.get("source") == "Dealabs":
+        try:
+            page = fetch(o["url"])
+            if re.search(r'"isExpired":true', page):
+                return False
+            end = re.search(r'"endDate":\{"timestamp":(\d+)', page)
+            if end and int(end.group(1)) < time.time():
+                return False
+        except Exception as e:
+            log(f"Statut Dealabs illisible ({e!r}) : offre gardée")
+    link = direct_link(o)
+    if link != o["url"] or o.get("source") != "Dealabs":
+        price, stock = live_price(link)
+        if stock is False:
+            return False
+        if price is not None:
+            if price > max_price:
+                return False
+            o["price"] = price          # prix réel du moment
+    return True
+
 def format_sms(o: dict) -> str:
     link = direct_link(o)
     lines = [f"🎮 PS5 Slim Digitale NEUVE dispo !", f"💶 {o['price']:.2f} € chez {o['merchant']}",
@@ -370,7 +418,11 @@ def collect_offers(cfg: dict) -> list:
         except Exception as e:
             log(f"{entry.get('merchant')} : erreur {e!r}")
     # une même offre peut apparaître dans plusieurs flux
-    return list({o["id"]: o for o in found}.values())
+    found = list({o["id"]: o for o in found}.values())
+    valid = [o for o in found if still_valid(o, max_price)]
+    if len(valid) < len(found):
+        log(f"{len(found) - len(valid)} offre(s) expirée(s) ou plus au bon prix écartée(s).")
+    return valid
 
 def load_seen() -> dict:
     seen = load_json(STATE_PATH, {})
