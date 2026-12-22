@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       test_email:
-        description: "Envoyer un e-mail de test"
+        description: "Envoyer une alerte de test (Telegram + e-mail)"
         type: boolean
         default: false
 permissions:
@@ -22,6 +22,8 @@ jobs:
       - name: Vérification
         env:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         # GitHub ne lance ce workflow qu'environ toutes les heures :
         # chaque lancement vérifie donc toutes les 3 minutes pendant ~60 minutes.
         run: |

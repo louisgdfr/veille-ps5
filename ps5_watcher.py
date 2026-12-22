@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Agent de veille : PS5 Slim Édition Digitale NEUVE, < 650 €, vendeur fiable.
-Envoie un SMS dès qu'une offre correspondante apparaît.
+Envoie une alerte (Telegram / e-mail / SMS) dès qu'une offre correspondante apparaît.
 
 Sources :
   1. Flux RSS Dealabs (groupe "ps5-slim") : bons plans signalés par la communauté,
@@ -14,6 +14,7 @@ Usage :
   python3 ps5_watcher.py            # une passe de vérification
   python3 ps5_watcher.py --test-sms # envoie un SMS de test
   python3 ps5_watcher.py --dry-run  # affiche les offres sans envoyer de SMS
+  python3 ps5_watcher.py --telegram-setup  # connecte le bot Telegram
 """
 import base64
 import json
@@ -223,6 +224,35 @@ def send_sms(cfg: dict, text: str):
     else:
         raise ValueError(f"Fournisseur SMS inconnu : {provider}")
 
+def _telegram(token: str, method: str, data: dict | None = None) -> dict:
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}",
+                                 data=urllib.parse.urlencode(data).encode() if data else None)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Telegram {e.code} : {e.read().decode('utf-8', 'replace')[:200]}") from None
+
+def send_telegram(cfg: dict, text: str):
+    """Message dans la discussion avec ton bot Telegram (gratuit, API officielle)."""
+    t = cfg["telegram"]
+    _telegram(t["token"], "sendMessage", {"chat_id": t["chat_id"], "text": text})
+
+def telegram_setup():
+    """Demande le token du bot, trouve ta discussion et enregistre tout en secrets GitHub."""
+    import getpass
+    token = getpass.getpass("Token donné par @BotFather (rien ne s'affiche, c'est normal) : ").strip()
+    me = _telegram(token, "getMe")["result"]
+    input(f"Ouvre Telegram, va sur @{me['username']}, appuie sur Démarrer (/start), puis Entrée ici...")
+    chats = [u["message"]["chat"] for u in _telegram(token, "getUpdates")["result"] if "message" in u]
+    if not chats:
+        sys.exit("Aucun message reçu par le bot : envoie-lui /start puis relance.")
+    chat_id = str(chats[-1]["id"])
+    for name, val in (("TELEGRAM_TOKEN", token), ("TELEGRAM_CHAT_ID", chat_id)):
+        subprocess.run(["gh", "secret", "set", name], input=val, text=True, check=True, cwd=BASE)
+    _telegram(token, "sendMessage", {"chat_id": chat_id, "text": "✅ Agent PS5 connecté. Je t'écris dès qu'une PS5 Digitale passe sous le prix."})
+    print("C'est bon : secrets enregistrés et message de bienvenue envoyé.")
+
 def send_email(cfg: dict, subject: str, body: str):
     e = dict(cfg["email"])
     msg = EmailMessage()
@@ -250,6 +280,10 @@ def notify(cfg: dict, o: dict | None, text: str):
         if o and o["url"].startswith("https://"):
             subprocess.run(["open", o["url"]], check=False)
         sent.append("notification Mac")
+    tg = cfg.get("telegram") or {}
+    if tg.get("token") and tg.get("chat_id"):
+        send_telegram(cfg, text)
+        sent.append("Telegram")
     if _configured(cfg.get("email")):
         subj = (f"PS5 Slim Digitale à {o['price']:.0f} € chez {o['merchant']}" if o
                 else "Test agent PS5")
@@ -259,11 +293,11 @@ def notify(cfg: dict, o: dict | None, text: str):
         send_sms(cfg, text)
         sent.append("SMS")
     if not sent:
-        raise RuntimeError("Ni e-mail ni SMS configuré dans config.json")
+        raise RuntimeError("Aucun canal d'alerte (Telegram, e-mail, SMS) configuré dans config.json")
     return sent
 
 def format_sms(o: dict) -> str:
-    return (f"PS5 Slim Digitale NEUVE dispo !\n{o['price']:.2f} EUR chez {o['merchant']}\n"
+    return (f"🎮 PS5 Slim Digitale NEUVE dispo !\n💶 {o['price']:.2f} € chez {o['merchant']}\n"
             f"{o['title'][:80]}\n{o['url']}")
 
 # --- Main --------------------------------------------------------------------
@@ -276,7 +310,13 @@ def main():
     import os
     if os.environ.get("SMTP_PASSWORD"):
         cfg.setdefault("email", {})["password"] = os.environ["SMTP_PASSWORD"]
+    for var, key in (("TELEGRAM_TOKEN", "token"), ("TELEGRAM_CHAT_ID", "chat_id")):
+        if os.environ.get(var):
+            cfg.setdefault("telegram", {})[key] = os.environ[var]
     dry = "--dry-run" in sys.argv
+    if "--telegram-setup" in sys.argv:
+        telegram_setup()
+        return
 
     if "--test-sms" in sys.argv:
         sent = notify(cfg, None, "Test agent PS5 : les alertes fonctionnent.")
