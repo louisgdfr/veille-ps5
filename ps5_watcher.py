@@ -298,53 +298,93 @@ def notify(cfg: dict, o: dict | None, text: str):
         raise RuntimeError("Aucun canal d'alerte (Telegram, e-mail, SMS) configuré dans config.json")
     return sent
 
+# Sites officiels des marchands fiables : le lien direct n'est donné que s'il pointe ici.
+OFFICIAL_DOMAINS = (
+    "amazon.fr", "fnac.com", "darty.com", "boulanger.com", "cdiscount.com", "e.leclerc",
+    "carrefour.fr", "auchan.fr", "micromania.fr", "playstation.com", "ldlc.com", "cultura.com",
+    "intermarche.com", "coursesu.com", "magasins-u.com", "rueducommerce.fr", "grosbill.com",
+    "materiel.net", "but.fr", "conforama.fr", "electrodepot.fr",
+)
+
+def is_official(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return url.startswith("https://") and any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
+
+def direct_link(o: dict) -> str:
+    """Suit le bouton « Voir le deal » de Dealabs jusqu'au site du marchand.
+    Garde le lien Dealabs si la destination n'est pas un site officiel connu."""
+    if "url_direct" in o:
+        return o["url_direct"]
+    o["url_direct"] = o["url"]
+    m = re.search(r"-(\d+)$", o["url"]) if "dealabs.com" in o["url"] else None
+    if m:
+        req = urllib.request.Request(f"https://www.dealabs.com/visit/thread/{m.group(1)}",
+                                     headers={"User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                final = r.geturl()
+        except urllib.error.HTTPError as e:   # le marchand bloque souvent les robots, mais l'URL est la bonne
+            final = e.geturl() or ""
+        except Exception:
+            final = ""
+        final = final.split("?", 1)[0]          # retire le pistage publicitaire
+        if is_official(final):
+            o["url_direct"] = final
+    return o["url_direct"]
+
 def format_sms(o: dict) -> str:
-    return (f"🎮 PS5 Slim Digitale NEUVE dispo !\n💶 {o['price']:.2f} € chez {o['merchant']}\n"
-            f"{o['title'][:80]}\n{o['url']}")
+    link = direct_link(o)
+    lines = [f"🎮 PS5 Slim Digitale NEUVE dispo !", f"💶 {o['price']:.2f} € chez {o['merchant']}",
+             o["title"][:80], f"🛒 Acheter : {link}"]
+    if link != o["url"]:
+        lines.append(f"ℹ️ Avis Dealabs : {o['url']}")
+    return "\n".join(lines)
 
 # --- Main --------------------------------------------------------------------
 
-def main():
+def load_config():
+    import os
     cfg = load_json(CONFIG_PATH, None)
     if cfg is None:
         sys.exit("config.json introuvable ou invalide.")
-    # En ligne (GitHub Actions), le mot de passe vient d'un secret, jamais du fichier.
-    import os
+    # En ligne (GitHub Actions), les secrets viennent de l'environnement, jamais du fichier.
     if os.environ.get("SMTP_PASSWORD"):
         cfg.setdefault("email", {})["password"] = os.environ["SMTP_PASSWORD"]
     for var, key in (("TELEGRAM_TOKEN", "token"), ("TELEGRAM_CHAT_ID", "chat_id")):
         if os.environ.get(var):
             cfg.setdefault("telegram", {})[key] = os.environ[var]
-    dry = "--dry-run" in sys.argv
-    if "--telegram-setup" in sys.argv:
-        telegram_setup()
-        return
+    return cfg
 
-    if "--test-sms" in sys.argv:
-        sent = notify(cfg, None, "Test agent PS5 : les alertes fonctionnent.")
-        log(f"Test envoyé par {', '.join(sent)}.")
-        return
-
+def collect_offers(cfg: dict) -> list:
     max_price = float(cfg.get("max_price", 650))
-    seen = load_json(STATE_PATH, {})
-    seen = {(k.split("?", 1)[0] if "dealabs.com" in k else k): v for k, v in seen.items()}
     found = []
-
     feeds = cfg.get("dealabs_feeds") or [cfg.get("dealabs_feed", "https://www.dealabs.com/rss/groupe/ps5-slim")]
     for feed in feeds:
         try:
             found += check_dealabs(feed, max_price, float(cfg.get("max_deal_age_hours", 48)))
         except Exception as e:
             log(f"Dealabs ({feed.rsplit('/', 1)[-1]}) : erreur {e!r}")
-    # une même offre peut apparaître dans plusieurs flux
-    found = list({o["id"]: o for o in found}.values())
-
     for entry in cfg.get("product_pages", []):
         try:
             found += check_product_page(entry, max_price)
         except Exception as e:
             log(f"{entry.get('merchant')} : erreur {e!r}")
+    # une même offre peut apparaître dans plusieurs flux
+    return list({o["id"]: o for o in found}.values())
 
+def load_seen() -> dict:
+    seen = load_json(STATE_PATH, {})
+    return {(k.split("?", 1)[0] if "dealabs.com" in k else k): v for k, v in seen.items()}
+
+def save_seen(seen: dict):
+    # On oublie les offres de plus de 7 jours (une remise en stock sera re-signalée).
+    cutoff = time.time() - 7 * 86400
+    STATE_PATH.write_text(json.dumps({k: v for k, v in seen.items() if v > cutoff}, indent=1),
+                          encoding="utf-8")
+
+def run_check(cfg: dict, dry: bool = False):
+    seen = load_seen()
+    found = collect_offers(cfg)
     new = [o for o in found if o["id"] not in seen]
     if not new:
         log(f"Rien de nouveau ({len(found)} offre(s) déjà signalée(s)).")
@@ -359,12 +399,84 @@ def main():
             log(f"ALERTE ({', '.join(sent)}) : " + msg.replace("\n", " | "))
         except Exception as e:
             log(f"ALERTE NON ENVOYÉE : {e!r} :: " + msg.replace("\n", " | "))
-
-    # On oublie les offres de plus de 7 jours (une remise en stock sera re-signalée).
-    cutoff = time.time() - 7 * 86400
-    seen = {k: v for k, v in seen.items() if v > cutoff}
     if not dry:
-        STATE_PATH.write_text(json.dumps(seen, indent=1), encoding="utf-8")
+        save_seen(seen)
+
+# --- Réponses aux questions sur Telegram ------------------------------------
+
+HELP = ("👋 Je suis l'agent PS5. Je surveille Dealabs toutes les 3 minutes et je t'écris dès qu'une "
+        "PS5 Slim Digitale NEUVE passe sous {prix:.0f} € chez un vendeur fiable.\n\n"
+        "Pose-moi n'importe quelle question (« du nouveau ? », « y a quoi ? »…) : je vérifie à "
+        "l'instant et je te réponds.")
+
+def answer(cfg: dict) -> str:
+    offers = sorted(collect_offers(cfg), key=lambda o: o["price"])
+    heure = time.strftime("%H:%M")
+    if not offers:
+        return (f"Non, rien pour l'instant 🙁\nAucune PS5 Slim Digitale neuve sous "
+                f"{float(cfg.get('max_price', 650)):.0f} € chez un vendeur fiable (vérifié à {heure}).\n"
+                "Je te préviens dès que ça bouge.")
+    seen = load_seen()
+    parts = [f"Oui ! {len(offers)} offre(s) en ce moment (vérifié à {heure}) :"]
+    for o in offers[:5]:
+        parts.append(f"\n💶 {o['price']:.2f} € chez {o['merchant']}\n{o['title'][:70]}\n🛒 {direct_link(o)}")
+        seen.setdefault(o["id"], time.time())   # pas de double alerte juste après
+    save_seen(seen)
+    return "\n".join(parts)
+
+def listen(cfg: dict, seconds: float):
+    """Pendant `seconds`, répond tout de suite aux messages envoyés au bot."""
+    tg = cfg.get("telegram") or {}
+    token, owner = tg.get("token"), str(tg.get("chat_id", ""))
+    if not (token and owner):
+        time.sleep(seconds)
+        return
+    end = time.time() + seconds
+    offset = None
+    while (left := end - time.time()) > 1:
+        try:
+            params = {"timeout": int(min(25, left)), "allowed_updates": '["message"]'}
+            if offset:
+                params["offset"] = offset
+            ups = _telegram(token, "getUpdates", params)["result"]
+        except Exception as e:
+            log(f"Telegram : erreur {e!r}")
+            time.sleep(min(10, max(left - 1, 0)))
+            continue
+        for u in ups:
+            offset = u["update_id"] + 1
+            m = u.get("message") or {}
+            chat = str(m.get("chat", {}).get("id", ""))
+            if chat != owner:            # le bot ne répond qu'à toi
+                continue
+            text = (m.get("text") or "").strip().lower()
+            try:
+                reply = (HELP.format(prix=float(cfg.get("max_price", 650))) if text in ("/start", "/aide", "aide", "/help")
+                         else answer(cfg))
+                _telegram(token, "sendMessage", {"chat_id": owner, "text": reply,
+                                                 "disable_web_page_preview": "true"})
+                log(f"Réponse Telegram à « {text[:40]} »")
+            except Exception as e:
+                log(f"Réponse Telegram impossible : {e!r}")
+    if offset:   # confirme les messages traités
+        try:
+            _telegram(token, "getUpdates", {"offset": offset, "timeout": 0})
+        except Exception:
+            pass
+
+def main():
+    if "--telegram-setup" in sys.argv:
+        telegram_setup()
+        return
+    cfg = load_config()
+    if "--test-sms" in sys.argv:
+        sent = notify(cfg, None, "Test agent PS5 : les alertes fonctionnent.")
+        log(f"Test envoyé par {', '.join(sent)}.")
+        return
+    if "--listen" in sys.argv:
+        listen(cfg, float(sys.argv[sys.argv.index("--listen") + 1]))
+        return
+    run_check(cfg, dry="--dry-run" in sys.argv)
 
 if __name__ == "__main__":
     main()

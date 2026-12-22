@@ -24,6 +24,7 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TZ: Europe/Paris
         # GitHub ne lance ce workflow qu'environ toutes les heures :
         # chaque lancement vérifie donc toutes les 3 minutes pendant ~60 minutes.
         run: |
@@ -31,7 +32,8 @@ jobs:
           fin=$(( $(date +%s) + 60*60 ))
           while [ $(date +%s) -lt $fin ]; do
             python3 ps5_watcher.py || true
-            sleep 180
+            # entre deux vérifications, le bot répond aussitôt à tes questions
+            python3 ps5_watcher.py --listen 180 || sleep 180
           done
       - name: Mémoriser les offres déjà envoyées
         run: |
