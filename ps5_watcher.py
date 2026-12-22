@@ -153,8 +153,10 @@ def check_dealabs(feed_url: str, max_price: float, max_age_h: float):
             continue
         if price is None or price > max_price or price < 150:  # <150 € = suspect
             continue
-        offers.append({"id": link, "title": title, "merchant": merchant,
-                       "price": price, "url": link, "source": "Dealabs"})
+        # le lien varie selon le flux (utm_...) : on l'identifie sans ses paramètres
+        clean = link.split("?", 1)[0]
+        offers.append({"id": clean, "title": title, "merchant": merchant,
+                       "price": price, "url": clean, "source": "Dealabs"})
     return offers
 
 # --- Source 2 : pages produit (JSON-LD schema.org) ---------------------------
@@ -325,6 +327,7 @@ def main():
 
     max_price = float(cfg.get("max_price", 650))
     seen = load_json(STATE_PATH, {})
+    seen = {(k.split("?", 1)[0] if "dealabs.com" in k else k): v for k, v in seen.items()}
     found = []
 
     feeds = cfg.get("dealabs_feeds") or [cfg.get("dealabs_feed", "https://www.dealabs.com/rss/groupe/ps5-slim")]
