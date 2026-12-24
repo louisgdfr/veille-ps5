@@ -83,21 +83,36 @@ def parse_vinted(html_body: str, sujet: str) -> tuple[str, list[dict]]:
     rech = re.sub(r"(?i)^.*?(recherche|search)\s*[:«\"]?\s*", "", sujet).strip(" »\"") or sujet
     return "Vinted · " + rech[:60], ads
 
+LIBELLE = "Alertes revente"
+
+def ranger(M, num):
+    """Sort l'alerte de la boîte de réception et la range dans le libellé « Alertes revente »
+    (rien n'est supprimé ; l'e-mail reste lisible dans Gmail et par l'agent)."""
+    try:
+        M.store(num, "+X-GM-LABELS", f'"{LIBELLE}"')
+        M.store(num, "-X-GM-LABELS", "\\Inbox")
+    except Exception as e:
+        base.log(f"Alertes : rangement impossible : {e!r}")
+
 def lire_alertes(cfg: dict) -> list[tuple[str, list[dict]]]:
     e = cfg["email"]
     M = imaplib.IMAP4_SSL("imap.gmail.com", ssl_context=base.SSL_CTX)
     M.login(e["from"], e["password"])
     try:
+        M.create(f'"{LIBELLE}"')          # crée le libellé s'il n'existe pas (sinon : erreur ignorée)
+    except Exception:
+        pass
+    try:
         # « Tous les messages » : les alertes peuvent être rangées dans un onglet ou un libellé
         for box in ('"[Gmail]/Tous les messages"', '"[Gmail]/All Mail"', "INBOX"):
-            if M.select(box, readonly=True)[0] == "OK":
+            if M.select(box, readonly=False)[0] == "OK":
                 break
         out = []
         for source, requete in (("lbc", f'"from:no.reply@leboncoin.fr newer_than:{JOURS}d"'),
                                 ("vinted", f'"from:vinted newer_than:{JOURS}d"')):
             typ, data = M.search(None, "X-GM-RAW", requete)
             for num in data[0].split():
-                typ, msg_data = M.fetch(num, "(BODY.PEEK[])")
+                typ, msg_data = M.fetch(num, "(BODY.PEEK[])")   # PEEK : l'e-mail reste non lu
                 msg = email.message_from_bytes(msg_data[0][1])
                 sujet = decode(msg["Subject"])
                 if source == "lbc" and "nouve" not in sujet.lower():   # seulement les alertes de recherche
@@ -110,6 +125,7 @@ def lire_alertes(cfg: dict) -> list[tuple[str, list[dict]]]:
                         rech, ads = parse_alert(corps) if source == "lbc" else parse_vinted(corps, sujet)
                         if ads:
                             out.append((rech, ads))
+                            ranger(M, num)
                         break
         return out
     finally:

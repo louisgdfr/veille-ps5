@@ -28,7 +28,7 @@ jobs:
           REVENTE_CHAT_ID: ${{ secrets.REVENTE_CHAT_ID }}
           TZ: Europe/Paris
         # GitHub ne lance ce workflow qu'environ toutes les heures :
-        # chaque lancement vérifie donc toutes les 3 minutes pendant ~60 minutes.
+        # chaque lancement vérifie donc toutes les minutes pendant ~60 minutes.
         run: |
           if [ "${{ inputs.test_email }}" = "true" ]; then python3 ps5_watcher.py --test-sms; exit 0; fi
           fin=$(( $(date +%s) + 60*60 ))
@@ -37,7 +37,7 @@ jobs:
             python3 arbitrage.py || true         # promos du neuf revendables
             python3 leboncoin_agent.py || true   # tes alertes Leboncoin sous la cote
             # entre deux vérifications, le bot répond aussitôt à tes questions
-            python3 ps5_watcher.py --listen 180 || sleep 180
+            python3 ps5_watcher.py --listen 60 || sleep 60
           done
       - name: Mémoriser les offres déjà envoyées
         run: |
