@@ -32,6 +32,8 @@ jobs:
           fin=$(( $(date +%s) + 60*60 ))
           while [ $(date +%s) -lt $fin ]; do
             python3 ps5_watcher.py || true
+            python3 arbitrage.py || true         # promos du neuf revendables
+            python3 leboncoin_agent.py || true   # tes alertes Leboncoin sous la cote
             # entre deux vérifications, le bot répond aussitôt à tes questions
             python3 ps5_watcher.py --listen 180 || sleep 180
           done
@@ -39,5 +41,5 @@ jobs:
         run: |
           git config user.name "veille-ps5"
           git config user.email "actions@users.noreply.github.com"
-          git add seen.json
-          git diff --cached --quiet || (git commit -m "maj offres vues" && git push)
+          git add seen.json arbitrage_seen.json leboncoin_stats.json
+          git diff --cached --quiet || (git commit -m "maj offres vues" && git pull --rebase -X theirs && git push)

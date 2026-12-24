@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""
+Agent Leboncoin : lit dans ton Gmail les alertes de tes recherches sauvegardées
+Leboncoin, apprend le prix habituel de chaque recherche (médiane des annonces vues),
+et t'envoie sur Telegram les annonces nettement sous ce prix.
+
+- N'aspire pas Leboncoin : il lit uniquement les e-mails que Leboncoin t'envoie.
+- N'achète rien, ne contacte personne : il signale, tu décides.
+- Ne modifie pas ta boîte mail (lecture seule, les e-mails restent non lus).
+- Le dépôt GitHub étant public, l'historique est enregistré sous forme anonymisée
+  (empreintes) : ni le nom de tes recherches ni les annonces n'y apparaissent en clair.
+
+Usage :
+  python3 leboncoin_agent.py            # une passe
+  python3 leboncoin_agent.py --dry-run  # affiche sans envoyer ni enregistrer
+"""
+import email
+import hashlib
+import html
+import imaplib
+import json
+import re
+import statistics
+import sys
+import time
+from email.header import decode_header
+
+import ps5_watcher as base
+
+STATE = base.BASE / "leboncoin_stats.json"
+SEUIL = 0.75          # alerte si prix <= 75 % du prix habituel de la recherche
+MIN_HISTO = 8         # nombre d'annonces nécessaires avant de juger un prix
+MARGE_MIN = 20        # € d'écart minimum avec le prix habituel
+JOURS = 3             # e-mails des 3 derniers jours
+
+def h(s: str) -> str:
+    return hashlib.sha256(s.encode()).hexdigest()[:16]
+
+def decode(s: str) -> str:
+    return "".join(x.decode(c or "utf-8", "replace") if isinstance(x, bytes) else x
+                   for x, c in decode_header(s or ""))
+
+def parse_alert(html_body: str) -> tuple[str, list[dict]]:
+    """Renvoie (nom de la recherche, annonces [{id, titre, prix, lieu}])."""
+    b = html_body[html_body.find("<body"):]
+    b = re.sub(r"<(style|head)[^>]*>.*?</\1>", "", b, flags=re.S)
+    t = re.sub(r'<a[^>]+href="[^"]*?/vi/(\d+)[^"]*"[^>]*>', r" [[AD \1]] ", b)
+    t = html.unescape(re.sub(r"<[^>]+>", "|", t))
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"(\s*\|\s*)+", " | ", t)
+    m = re.search(r'Voir les? r[ée]sultats? : "([^"]+)"', t)
+    recherche = m.group(1) if m else "?"
+    ads = []
+    for ad_id, bloc in re.findall(r"\[\[AD (\d+)\]\](.*?)(?=\[\[AD |\Z)", t, re.S):
+        champs = [c.strip() for c in bloc.split("|") if c.strip()]
+        if len(champs) < 2:
+            continue
+        prix = next((base.parse_price(c) for c in champs if re.fullmatch(r"[\d\s  .,]+€", c)), None)
+        if prix is None:
+            continue
+        lieu = next((c for c in champs if re.search(r"\b\d{5}\b", c)), "")
+        ads.append({"id": ad_id, "titre": champs[0], "prix": prix, "lieu": lieu})
+    return recherche, ads
+
+def lire_alertes(cfg: dict) -> list[tuple[str, list[dict]]]:
+    e = cfg["email"]
+    M = imaplib.IMAP4_SSL("imap.gmail.com", ssl_context=base.SSL_CTX)
+    M.login(e["from"], e["password"])
+    try:
+        # « Tous les messages » : les alertes peuvent être rangées dans un onglet ou un libellé
+        for box in ('"[Gmail]/Tous les messages"', '"[Gmail]/All Mail"', "INBOX"):
+            if M.select(box, readonly=True)[0] == "OK":
+                break
+        typ, data = M.search(None, "X-GM-RAW", f'"from:no.reply@leboncoin.fr newer_than:{JOURS}d"')
+        out = []
+        for num in data[0].split():
+            typ, msg_data = M.fetch(num, "(BODY.PEEK[])")
+            msg = email.message_from_bytes(msg_data[0][1])
+            sujet = decode(msg["Subject"])
+            if "nouve" not in sujet.lower():          # seulement les alertes de recherche
+                continue
+            for part in msg.walk():
+                if part.get_content_type() == "text/html":
+                    corps = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")
+                    out.append(parse_alert(corps))
+                    break
+        return out
+    finally:
+        M.logout()
+
+def message(rech: str, ad: dict, mediane: float, n: int) -> str:
+    ecart = mediane - ad["prix"]
+    return "\n".join([
+        f"🟠 Leboncoin · bonne affaire sur « {rech} »",
+        f"{ad['titre']}",
+        f"💶 {ad['prix']:.0f} € au lieu de ~{mediane:.0f} € habituellement "
+        f"(−{ecart / mediane * 100:.0f} %, soit {ecart:.0f} € d'écart)",
+        f"📍 {ad['lieu']}" if ad["lieu"] else "",
+        f"🔗 https://www.leboncoin.fr/vi/{ad['id']}.htm",
+        f"ℹ️ Prix habituel = médiane de {n} annonces vues pour cette recherche. "
+        "Vérifie l'état, la facture et le vendeur avant d'acheter.",
+    ]).replace("\n\n", "\n")
+
+def main():
+    dry = "--dry-run" in sys.argv
+    cfg = base.load_config()
+    if not (cfg.get("email") or {}).get("password"):
+        base.log("Leboncoin : pas d'accès Gmail configuré.")
+        return
+    tg = cfg.get("telegram") or {}
+    stats = base.load_json(STATE, {"vus": {}, "prix": {}})
+    try:
+        alertes = lire_alertes(cfg)
+    except Exception as e:
+        base.log(f"Leboncoin : lecture Gmail impossible : {e!r}")
+        return
+    nouvelles = 0
+    for rech, ads in alertes:
+        cle = h(rech.lower())
+        historique = stats["prix"].setdefault(cle, [])
+        for ad in ads:
+            if h(ad["id"]) in stats["vus"]:
+                continue
+            stats["vus"][h(ad["id"])] = time.time()
+            nouvelles += 1
+            n = len(historique)
+            mediane = statistics.median(historique) if historique else None
+            historique.append(ad["prix"])
+            del historique[:-200]                      # garde les 200 derniers prix
+            if n < MIN_HISTO or mediane is None:
+                continue
+            if ad["prix"] <= SEUIL * mediane and mediane - ad["prix"] >= MARGE_MIN and ad["prix"] > 0.2 * mediane:
+                msg = message(rech, ad, mediane, n)   # < 20 % de la médiane : souvent une arnaque ou une pièce
+                if dry or not (tg.get("token") and tg.get("chat_id")):
+                    print(msg, "\n")
+                    continue
+                try:
+                    base._telegram(tg["token"], "sendMessage", {"chat_id": tg["chat_id"], "text": msg,
+                                                                "disable_web_page_preview": "true"})
+                    base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{mediane:.0f} €)")
+                except Exception as e:
+                    base.log(f"Leboncoin : alerte non envoyée : {e!r}")
+    base.log(f"Leboncoin : {len(alertes)} alerte(s) lue(s), {nouvelles} nouvelle(s) annonce(s).")
+    if not dry:
+        cutoff = time.time() - 30 * 86400
+        stats["vus"] = {k: v for k, v in stats["vus"].items() if v > cutoff}
+        STATE.write_text(json.dumps(stats, indent=1), encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
