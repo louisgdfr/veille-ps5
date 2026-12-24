@@ -131,11 +131,11 @@ def main():
                 continue
             if ad["prix"] <= SEUIL * mediane and mediane - ad["prix"] >= MARGE_MIN and ad["prix"] > 0.2 * mediane:
                 msg = message(rech, ad, mediane, n)   # < 20 % de la médiane : souvent une arnaque ou une pièce
-                if dry or not (tg.get("token") and tg.get("chat_id")):
+                if dry or not base.telegram_ok(cfg, "revente"):
                     print(msg, "\n")
                     continue
                 try:
-                    base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", f"https://www.leboncoin.fr/vi/{ad['id']}.htm")])
+                    base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", f"https://www.leboncoin.fr/vi/{ad['id']}.htm")], canal="revente")
                     base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{mediane:.0f} €)")
                 except Exception as e:
                     base.log(f"Leboncoin : alerte non envoyée : {e!r}")

@@ -31,7 +31,26 @@ PAGES = [
     ("https://www.dealabs.com/nouveaux?page=2", "https://www.dealabs.com", None),
     # mydealz (Allemagne) : uniquement Amazon.de, qui livre en France
     ("https://www.mydealz.de/new", "https://www.mydealz.de", ("amazon.de",)),
+    # pages thématiques : les produits qui se revendent au-dessus du prix neuf
+    ("https://www.dealabs.com/groupe/pokemon", "https://www.dealabs.com", None),
+    ("https://www.dealabs.com/groupe/lego", "https://www.dealabs.com", None),
 ]
+
+# Produits spéculatifs : souvent revendus AU-DESSUS du prix neuf (sources dans le rapport).
+# Alerte dès qu'ils sont disponibles chez un marchand fiable, même sans grosse remise.
+SPECULATIFS = [
+    ("Pokémon scellé", r"pokemon", r"\b(etb|coffret|display|booster|bundle|tripack|blister|"
+     r"elite trainer|dresseur d.elite|collection premium|mini.tin|pokebox)", 300, 0,
+     "Le scellé Pokémon se revend souvent bien au-dessus du prix neuf (30 ans de la licence). "
+     "Garde-le scellé."),
+    ("One Piece scellé", r"one piece", r"\b(display|booster|carte|tcg|card game|starter deck)", 250, 0,
+     "Les boosters One Piece TCG partent souvent au-dessus du prix neuf."),
+    ("LEGO à prix cassé", r"\blego\b", r"\b(icons|ideas|ucs|ultimate collector|technic|star wars|"
+     r"harry potter|botanicals|art)\b", 300, 0.30,
+     "LEGO de collection à −30 % ou plus : revendable vite, ou à garder scellé "
+     "(+22 % en médiane un an après le retrait d'un set)."),
+]
+EXCLU_SPECULATIF = r"\b(jeu|switch|ps5|xbox|t-shirt|peluche|coloriage|pyjama|sweat|mug|figurine|chaussettes|livre)\b"
 
 # Règles (modifiables) ---------------------------------------------------------
 PRIX_MIN, PRIX_MAX = 15, 300          # budget par article
@@ -87,16 +106,42 @@ def fiable(t: dict) -> bool:
     m = base.norm((t.get("merchant") or {}).get("merchantName") or t.get("linkHost") or "")
     return base.is_trusted(m) or any(x in m for x in MARCHANDS_EN_PLUS)
 
+def speculatif(t: dict, tn: str) -> tuple | None:
+    if re.search(EXCLU_SPECULATIF, tn):
+        return None
+    prix, ref = t.get("price") or 0, t.get("nextBestPrice") or 0
+    remise = 1 - prix / ref if ref > prix > 0 else 0
+    if re.search(r"precommande|pre-commande", tn):
+        return None
+    for nom, marque, produit, prix_max, min_remise, note in SPECULATIFS:
+        if re.search(marque, tn) and re.search(produit, tn) and prix <= prix_max and remise >= min_remise:
+            return nom, note
+    return None
+
 def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None = None) -> dict | None:
     """Renvoie l'opportunité chiffrée, ou None si le deal ne vaut pas une alerte."""
     if t.get("type") != "Deal" or t.get("isExpired") or t.get("isGone"):
         return None
     prix, ref = t.get("price"), t.get("nextBestPrice")
-    if not prix or not ref or not (PRIX_MIN <= prix <= PRIX_MAX) or ref <= prix:
-        return None
     groupe = (t.get("mainGroup") or {}).get("threadGroupUrlName", "")
     titre = t.get("title", "")
     tn = base.norm(titre)
+    if t.get("isLocal") and not re.search(r"\((75|77|78|91|92|93|94|95)\)|paris|ile-de-france|idf", tn):
+        return None                               # offre en magasin loin de Paris
+    spec = speculatif(t, tn) if prix and prix >= 5 and fiable(t) and not re.search(
+        r"\b(occasion|reconditionn|vendeur tiers|dematerialise)", tn) else None
+    if spec:
+        return {
+            "id": ("md-" if "mydealz" in site else "") + str(t["threadId"]), "titre": titre,
+            "prix": prix, "ref": ref or prix, "port": 0, "revente": 0, "marge": 0, "roi": 0,
+            "remise": (1 - prix / ref) if ref and ref > prix else 0, "temp": t.get("temperature") or 0,
+            "marchand": (t.get("merchant") or {}).get("merchantName") or t.get("linkHost") or "",
+            "local": bool(t.get("isLocal")), "groupe": groupe, "spec": spec,
+            "url": f"{site}/{'bons-plans' if 'dealabs' in site else 'deals'}/{t.get('titleSlug', 'deal')}-{t['threadId']}",
+            "site": "mydealz 🇩🇪" if "mydealz" in site else "Dealabs",
+        }
+    if not prix or not ref or not (PRIX_MIN <= prix <= PRIX_MAX) or ref <= prix:
+        return None
     hote = (t.get("linkHost") or "").lower()
     if hotes and not any(hote == h or hote.endswith("." + h) for h in hotes):
         return None
@@ -131,6 +176,17 @@ def recherche(titre: str) -> str:
     return " ".join(t.split()[:6])
 
 def message(o: dict) -> str:
+    if o.get("spec"):
+        nom, note = o["spec"]
+        return "\n".join([
+            f"🎯 {nom} disponible !",
+            o["titre"][:110],
+            f"🏷️ {o['prix']:.2f} € chez {o['marchand']}"
+            + (f" (habituel {o['ref']:.0f} €)" if o["ref"] > o["prix"] else ""),
+            f"📈 {note}",
+            f"🔥 Popularité {o['site']} : {o['temp']:.0f}°" + (" · offre en magasin" if o["local"] else ""),
+            "⚡ Ces produits partent en quelques minutes.",
+        ])
     q = urllib.parse.quote(recherche(o["titre"]))
     alerte = "🚨 ERREUR DE PRIX probable ! " if o["remise"] >= 0.70 else ""
     lignes = [
@@ -166,13 +222,13 @@ def main():
             base.log(f"Arbitrage : lecture {url} impossible : {e!r}")
         time.sleep(2)
     new = [o for o in found.values() if o["id"] not in seen]
-    for o in sorted(new, key=lambda o: -o["marge"]):
+    for o in sorted(new, key=lambda o: (not o.get("spec"), -o["marge"])):
         msg = message(o)
-        if dry or not (tg.get("token") and tg.get("chat_id")):
+        if dry or not base.telegram_ok(cfg, "revente"):
             print(msg, "\n")
             continue
         try:
-            base.send_telegram(cfg, msg, boutons(o))
+            base.send_telegram(cfg, msg, boutons(o), canal="revente")
             seen[o["id"]] = time.time()
             base.log(f"Arbitrage signalé : +{o['marge']:.0f} € · {o['titre'][:60]}")
         except Exception as e:

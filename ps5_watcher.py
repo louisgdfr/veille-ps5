@@ -235,10 +235,16 @@ def _telegram(token: str, method: str, data: dict | None = None) -> dict:
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"Telegram {e.code} : {e.read().decode('utf-8', 'replace')[:200]}") from None
 
-def send_telegram(cfg: dict, text: str, buttons: list | None = None):
+def telegram_ok(cfg: dict, canal: str = "ps5") -> bool:
+    t = (cfg.get("telegram_revente") if canal == "revente" else None) or cfg.get("telegram") or {}
+    return bool(t.get("token") and t.get("chat_id"))
+
+def send_telegram(cfg: dict, text: str, buttons: list | None = None, canal: str = "ps5"):
     """Message dans la discussion avec ton bot Telegram (gratuit, API officielle).
+    canal « revente » : bot Agent Revente s'il est configuré, sinon le bot PS5.
     buttons : [(libellé, url), ...] affichés sous le message, un appui ouvre le lien."""
-    t = cfg["telegram"]
+    rv = cfg.get("telegram_revente") or {}
+    t = rv if canal == "revente" and rv.get("token") and rv.get("chat_id") else cfg["telegram"]
     data = {"chat_id": t["chat_id"], "text": text, "disable_web_page_preview": "true"}
     rows = [[{"text": label, "url": url}] for label, url in (buttons or []) if url.startswith("https://")]
     if rows:
@@ -402,9 +408,11 @@ def load_config():
     # En ligne (GitHub Actions), les secrets viennent de l'environnement, jamais du fichier.
     if os.environ.get("SMTP_PASSWORD"):
         cfg.setdefault("email", {})["password"] = os.environ["SMTP_PASSWORD"]
-    for var, key in (("TELEGRAM_TOKEN", "token"), ("TELEGRAM_CHAT_ID", "chat_id")):
+    for var, sect, key in (("TELEGRAM_TOKEN", "telegram", "token"), ("TELEGRAM_CHAT_ID", "telegram", "chat_id"),
+                           ("REVENTE_TOKEN", "telegram_revente", "token"),
+                           ("REVENTE_CHAT_ID", "telegram_revente", "chat_id")):
         if os.environ.get(var):
-            cfg.setdefault("telegram", {})[key] = os.environ[var]
+            cfg.setdefault(sect, {})[key] = os.environ[var]
     return cfg
 
 def collect_offers(cfg: dict) -> list:

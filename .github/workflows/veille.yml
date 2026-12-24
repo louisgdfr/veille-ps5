@@ -24,6 +24,8 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REVENTE_TOKEN: ${{ secrets.REVENTE_TOKEN }}
+          REVENTE_CHAT_ID: ${{ secrets.REVENTE_CHAT_ID }}
           TZ: Europe/Paris
         # GitHub ne lance ce workflow qu'environ toutes les heures :
         # chaque lancement vérifie donc toutes les 3 minutes pendant ~60 minutes.
