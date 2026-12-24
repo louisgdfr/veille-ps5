@@ -25,7 +25,13 @@ from pathlib import Path
 import ps5_watcher as base   # fetch, log, Telegram, config, marchands fiables
 
 STATE = base.BASE / "arbitrage_seen.json"
-PAGES = ["https://www.dealabs.com/nouveaux", "https://www.dealabs.com/nouveaux?page=2"]
+# (adresse, site, hôtes marchands acceptés : None = tous)
+PAGES = [
+    ("https://www.dealabs.com/nouveaux", "https://www.dealabs.com", None),
+    ("https://www.dealabs.com/nouveaux?page=2", "https://www.dealabs.com", None),
+    # mydealz (Allemagne) : uniquement Amazon.de, qui livre en France
+    ("https://www.mydealz.de/new", "https://www.mydealz.de", ("amazon.de",)),
+]
 
 # Règles (modifiables) ---------------------------------------------------------
 PRIX_MIN, PRIX_MAX = 15, 300          # budget par article
@@ -55,6 +61,9 @@ MOTS_EXCLUS = [  # impossible ou risqué à revendre, ou trop encombrant sans vo
     "table", "canape", "armoire", "abri", "lave-linge", "lave-vaisselle", "refrigerateur",
     "congelateur", "matelas", "sapin", "tondeuse", "barbecue", "meuble", "lit ", "cuisiniere",
     "tailles", "taille ",
+    # mydealz (allemand)
+    "download", "gutschein", "abo ", "abonnement", "kindle", "prime video", "gebraucht",
+    "refurbished", "generalüberholt", "marketplace", "größe",
 ]
 MARCHANDS_EN_PLUS = {"decathlon", "ikea", "lidl", "apple", "nike", "adidas", "foot locker",
                      "zalando", "king jouet", "joueclub", "la grande recre", "fixami",
@@ -78,7 +87,7 @@ def fiable(t: dict) -> bool:
     m = base.norm((t.get("merchant") or {}).get("merchantName") or t.get("linkHost") or "")
     return base.is_trusted(m) or any(x in m for x in MARCHANDS_EN_PLUS)
 
-def evaluer(t: dict) -> dict | None:
+def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None = None) -> dict | None:
     """Renvoie l'opportunité chiffrée, ou None si le deal ne vaut pas une alerte."""
     if t.get("type") != "Deal" or t.get("isExpired") or t.get("isGone"):
         return None
@@ -89,10 +98,12 @@ def evaluer(t: dict) -> dict | None:
     titre = t.get("title", "")
     tn = base.norm(titre)
     hote = (t.get("linkHost") or "").lower()
+    if hotes and not any(hote == h or hote.endswith("." + h) for h in hotes):
+        return None
     if groupe in GROUPES_EXCLUS or any(h in hote for h in HOTES_DEMAT):
         return None
     # \b : « table » ne doit pas exclure « portable »
-    if any(re.search(r"\b" + re.escape(m), tn) for m in MOTS_EXCLUS) or not fiable(t):
+    if any(re.search(r"\b" + re.escape(base.norm(m)), tn) for m in MOTS_EXCLUS) or not fiable(t):
         return None
     coef = COEF.get(groupe, COEF_DEFAUT)
     for marque, c in BONUS_MARQUES.items():
@@ -104,12 +115,13 @@ def evaluer(t: dict) -> dict | None:
     if marge < MARGE_MIN_EUR or marge / (prix + port) < MARGE_MIN_PCT:
         return None
     return {
-        "id": str(t["threadId"]), "titre": titre, "prix": prix, "ref": ref, "port": port,
+        "id": ("md-" if "mydealz" in site else "") + str(t["threadId"]), "titre": titre, "prix": prix, "ref": ref, "port": port,
         "revente": revente, "marge": marge, "roi": marge / (prix + port),
         "remise": 1 - prix / ref, "temp": t.get("temperature") or 0,
         "marchand": (t.get("merchant") or {}).get("merchantName") or hote,
         "local": bool(t.get("isLocal")), "groupe": groupe,
-        "url": f"https://www.dealabs.com/bons-plans/{t.get('titleSlug', 'deal')}-{t['threadId']}",
+        "url": f"{site}/{'bons-plans' if 'dealabs' in site else 'deals'}/{t.get('titleSlug', 'deal')}-{t['threadId']}",
+        "site": "mydealz 🇩🇪" if "mydealz" in site else "Dealabs",
     }
 
 def recherche(titre: str) -> str:
@@ -128,12 +140,15 @@ def message(o: dict) -> str:
         + (f" + {o['port']:.2f} € de port" if o["port"] else "")
         + f" (habituel {o['ref']:.0f} €, −{o['remise'] * 100:.0f} %)",
         f"📈 Revente estimée neuf : ~{o['revente']:.0f} € sur Leboncoin / Vinted",
-        f"🔥 Popularité Dealabs : {o['temp']:.0f}°" + (" · offre en magasin" if o["local"] else ""),
-        f"🛒 Deal : {o['url']}",
-        f"🔎 Vérifier la revente : https://www.leboncoin.fr/recherche?text={q} · "
-        f"https://www.vinted.fr/catalog?search_text={q}",
+        f"🔥 Popularité {o['site']} : {o['temp']:.0f}°" + (" · offre en magasin" if o["local"] else ""),
     ]
     return "\n".join(lignes)
+
+def boutons(o: dict) -> list:
+    q = urllib.parse.quote(recherche(o["titre"]))
+    return [(f"🛒 Voir le deal ({o['marchand']})", o["url"]),
+            ("🔎 Prix sur Leboncoin", f"https://www.leboncoin.fr/recherche?text={q}"),
+            ("🔎 Prix sur Vinted", f"https://www.vinted.fr/catalog?search_text={q}")]
 
 def main():
     dry = "--dry-run" in sys.argv
@@ -141,10 +156,10 @@ def main():
     tg = cfg.get("telegram") or {}
     seen = base.load_json(STATE, {})
     found = {}
-    for url in PAGES:
+    for url, site, hotes in PAGES:
         try:
             for t in cards(base.fetch(url)):
-                o = evaluer(t)
+                o = evaluer(t, site, hotes)
                 if o:
                     found[o["id"]] = o
         except Exception as e:
@@ -157,8 +172,7 @@ def main():
             print(msg, "\n")
             continue
         try:
-            base._telegram(tg["token"], "sendMessage", {"chat_id": tg["chat_id"], "text": msg,
-                                                        "disable_web_page_preview": "true"})
+            base.send_telegram(cfg, msg, boutons(o))
             seen[o["id"]] = time.time()
             base.log(f"Arbitrage signalé : +{o['marge']:.0f} € · {o['titre'][:60]}")
         except Exception as e:

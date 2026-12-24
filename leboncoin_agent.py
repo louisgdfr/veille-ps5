@@ -135,8 +135,7 @@ def main():
                     print(msg, "\n")
                     continue
                 try:
-                    base._telegram(tg["token"], "sendMessage", {"chat_id": tg["chat_id"], "text": msg,
-                                                                "disable_web_page_preview": "true"})
+                    base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", f"https://www.leboncoin.fr/vi/{ad['id']}.htm")])
                     base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{mediane:.0f} €)")
                 except Exception as e:
                     base.log(f"Leboncoin : alerte non envoyée : {e!r}")

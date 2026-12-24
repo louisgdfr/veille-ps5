@@ -235,10 +235,15 @@ def _telegram(token: str, method: str, data: dict | None = None) -> dict:
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"Telegram {e.code} : {e.read().decode('utf-8', 'replace')[:200]}") from None
 
-def send_telegram(cfg: dict, text: str):
-    """Message dans la discussion avec ton bot Telegram (gratuit, API officielle)."""
+def send_telegram(cfg: dict, text: str, buttons: list | None = None):
+    """Message dans la discussion avec ton bot Telegram (gratuit, API officielle).
+    buttons : [(libellé, url), ...] affichés sous le message, un appui ouvre le lien."""
     t = cfg["telegram"]
-    _telegram(t["token"], "sendMessage", {"chat_id": t["chat_id"], "text": text})
+    data = {"chat_id": t["chat_id"], "text": text, "disable_web_page_preview": "true"}
+    rows = [[{"text": label, "url": url}] for label, url in (buttons or []) if url.startswith("https://")]
+    if rows:
+        data["reply_markup"] = json.dumps({"inline_keyboard": rows})
+    _telegram(t["token"], "sendMessage", data)
 
 def telegram_setup():
     """Demande le token du bot, trouve ta discussion et enregistre tout en secrets GitHub."""
@@ -284,7 +289,12 @@ def notify(cfg: dict, o: dict | None, text: str):
         sent.append("notification Mac")
     tg = cfg.get("telegram") or {}
     if tg.get("token") and tg.get("chat_id"):
-        send_telegram(cfg, text)
+        buttons = [("🛒 Exemple de bouton : ouvrir Dealabs", "https://www.dealabs.com")]
+        if o:
+            buttons = [(f"🛒 Acheter chez {o['merchant']}", direct_link(o))]
+            if direct_link(o) != o["url"]:
+                buttons.append(("ℹ️ Avis Dealabs", o["url"]))
+        send_telegram(cfg, text, buttons)
         sent.append("Telegram")
     if _configured(cfg.get("email")):
         subj = (f"PS5 Slim Digitale à {o['price']:.0f} € chez {o['merchant']}" if o
