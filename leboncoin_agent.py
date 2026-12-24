@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Agent Leboncoin : lit dans ton Gmail les alertes de tes recherches sauvegardées
-Leboncoin, apprend le prix habituel de chaque recherche (médiane des annonces vues),
+Agent Leboncoin + Vinted : lit dans ton Gmail les alertes de tes recherches sauvegardées
+Leboncoin et Vinted, apprend le prix habituel de chaque recherche (médiane des annonces vues),
 et t'envoie sur Telegram les annonces nettement sous ce prix.
 
 - N'aspire pas Leboncoin : il lit uniquement les e-mails que Leboncoin t'envoie.
@@ -62,6 +62,27 @@ def parse_alert(html_body: str) -> tuple[str, list[dict]]:
         ads.append({"id": ad_id, "titre": champs[0], "prix": prix, "lieu": lieu})
     return recherche, ads
 
+def parse_vinted(html_body: str, sujet: str) -> tuple[str, list[dict]]:
+    """Alerte de recherche Vinted : liens /items/<id>-<titre>, prix le plus proche après le lien.
+    Format déduit des liens Vinted : à confirmer sur la première vraie alerte reçue."""
+    b = re.sub(r"<(style|head)[^>]*>.*?</\1>", "", html_body, flags=re.S)
+    t = re.sub(r'<a[^>]+href="[^"]*?vinted\.[a-z.]+/items/(\d+)(?:-([a-z0-9-]+))?[^"]*"[^>]*>', r" [[VT \1 \2]] ", b)
+    t = html.unescape(re.sub(r"<[^>]+>", "|", t))
+    t = re.sub(r"\s+", " ", t)
+    ads, vus = [], set()
+    for ad_id, slug, bloc in re.findall(r"\[\[VT (\d+) ([a-z0-9-]*)\]\](.*?)(?=\[\[VT |\Z)", t, re.S):
+        if ad_id in vus:
+            continue
+        m = re.search(r"(\d[\d\s  ]*(?:[,.]\d{1,2})?)\s?€", bloc)
+        if not m:
+            continue
+        vus.add(ad_id)
+        titre = slug.replace("-", " ").strip() or next((c.strip() for c in bloc.split("|") if c.strip()), "")
+        ads.append({"id": "vt" + ad_id, "titre": titre[:90], "prix": base.parse_price(m.group(1)), "lieu": "",
+                    "url": f"https://www.vinted.fr/items/{ad_id}"})
+    rech = re.sub(r"(?i)^.*?(recherche|search)\s*[:«\"]?\s*", "", sujet).strip(" »\"") or sujet
+    return "Vinted · " + rech[:60], ads
+
 def lire_alertes(cfg: dict) -> list[tuple[str, list[dict]]]:
     e = cfg["email"]
     M = imaplib.IMAP4_SSL("imap.gmail.com", ssl_context=base.SSL_CTX)
@@ -71,32 +92,41 @@ def lire_alertes(cfg: dict) -> list[tuple[str, list[dict]]]:
         for box in ('"[Gmail]/Tous les messages"', '"[Gmail]/All Mail"', "INBOX"):
             if M.select(box, readonly=True)[0] == "OK":
                 break
-        typ, data = M.search(None, "X-GM-RAW", f'"from:no.reply@leboncoin.fr newer_than:{JOURS}d"')
         out = []
-        for num in data[0].split():
-            typ, msg_data = M.fetch(num, "(BODY.PEEK[])")
-            msg = email.message_from_bytes(msg_data[0][1])
-            sujet = decode(msg["Subject"])
-            if "nouve" not in sujet.lower():          # seulement les alertes de recherche
-                continue
-            for part in msg.walk():
-                if part.get_content_type() == "text/html":
-                    corps = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")
-                    out.append(parse_alert(corps))
-                    break
+        for source, requete in (("lbc", f'"from:no.reply@leboncoin.fr newer_than:{JOURS}d"'),
+                                ("vinted", f'"from:vinted newer_than:{JOURS}d"')):
+            typ, data = M.search(None, "X-GM-RAW", requete)
+            for num in data[0].split():
+                typ, msg_data = M.fetch(num, "(BODY.PEEK[])")
+                msg = email.message_from_bytes(msg_data[0][1])
+                sujet = decode(msg["Subject"])
+                if source == "lbc" and "nouve" not in sujet.lower():   # seulement les alertes de recherche
+                    continue
+                if source == "vinted" and re.search(r"(?i)offre|commande|colis|paiement|vérifi|conditions|message", sujet):
+                    continue                                            # pas les e-mails de compte
+                for part in msg.walk():
+                    if part.get_content_type() == "text/html":
+                        corps = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")
+                        rech, ads = parse_alert(corps) if source == "lbc" else parse_vinted(corps, sujet)
+                        if ads:
+                            out.append((rech, ads))
+                        break
         return out
     finally:
         M.logout()
 
+def lien(ad: dict) -> str:
+    return ad.get("url") or f"https://www.leboncoin.fr/vi/{ad['id']}.htm"
+
 def message(rech: str, ad: dict, mediane: float, n: int) -> str:
     ecart = mediane - ad["prix"]
     return "\n".join([
-        f"🟠 Leboncoin · bonne affaire sur « {rech} »",
+        ("🟢" if rech.startswith("Vinted") else "🟠 Leboncoin ·") + f" bonne affaire sur « {rech} »",
         f"{ad['titre']}",
         f"💶 {ad['prix']:.0f} € au lieu de ~{mediane:.0f} € habituellement "
         f"(−{ecart / mediane * 100:.0f} %, soit {ecart:.0f} € d'écart)",
         f"📍 {ad['lieu']}" if ad["lieu"] else "",
-        f"🔗 https://www.leboncoin.fr/vi/{ad['id']}.htm",
+        f"🔗 {lien(ad)}",
         f"ℹ️ Prix habituel = médiane de {n} annonces vues pour cette recherche. "
         "Vérifie l'état, la facture et le vendeur avant d'acheter.",
     ]).replace("\n\n", "\n")
@@ -135,7 +165,7 @@ def main():
                     print(msg, "\n")
                     continue
                 try:
-                    base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", f"https://www.leboncoin.fr/vi/{ad['id']}.htm")], canal="revente")
+                    base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", lien(ad))], canal="revente")
                     base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{mediane:.0f} €)")
                 except Exception as e:
                     base.log(f"Leboncoin : alerte non envoyée : {e!r}")
