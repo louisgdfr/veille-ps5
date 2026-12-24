@@ -310,27 +310,21 @@ def is_official(url: str) -> bool:
     host = (urllib.parse.urlsplit(url).hostname or "").lower()
     return url.startswith("https://") and any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
 
+# Pages produit officielles de la PS5 Slim Digitale, vérifiées à la main.
+# (Dealabs interdit aux robots sa redirection /visit/ : on ne la suit plus.)
+PS5_PAGES = {
+    "fnac": "https://www.fnac.com/Console-Sony-PS5-Slim-Edition-Digital-Blanc/a21985466",
+    "cdiscount": "https://www.cdiscount.com/jeux-pc-video-console/ps5/console-playstation-5-edition-digitale-modele-s/f-1035001-ps5digchassise.html",
+}
+
 def direct_link(o: dict) -> str:
-    """Suit le bouton « Voir le deal » de Dealabs jusqu'au site du marchand.
-    Garde le lien Dealabs si la destination n'est pas un site officiel connu."""
-    if "url_direct" in o:
-        return o["url_direct"]
-    o["url_direct"] = o["url"]
-    m = re.search(r"-(\d+)$", o["url"]) if "dealabs.com" in o["url"] else None
-    if m:
-        req = urllib.request.Request(f"https://www.dealabs.com/visit/thread/{m.group(1)}",
-                                     headers={"User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9"})
-        try:
-            with urllib.request.urlopen(req, timeout=20) as r:
-                final = r.geturl()
-        except urllib.error.HTTPError as e:   # le marchand bloque souvent les robots, mais l'URL est la bonne
-            final = e.geturl() or ""
-        except Exception:
-            final = ""
-        final = final.split("?", 1)[0]          # retire le pistage publicitaire
-        if is_official(final):
-            o["url_direct"] = final
-    return o["url_direct"]
+    """Lien vers la page produit du marchand si on la connaît, sinon le lien Dealabs
+    (son bouton « Voir le deal » mène au marchand en un clic)."""
+    m = norm(o.get("merchant", ""))
+    for nom, url in PS5_PAGES.items():
+        if nom in m and is_official(url):
+            return url
+    return o["url"]
 
 def live_price(url: str) -> tuple[float | None, bool | None]:
     """Prix et stock affichés en ce moment sur la page du marchand (données schema.org).
