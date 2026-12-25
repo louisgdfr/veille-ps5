@@ -302,7 +302,7 @@ def notify(cfg: dict, o: dict | None, text: str):
                 buttons.append(("ℹ️ Avis Dealabs", o["url"]))
         send_telegram(cfg, text, buttons)
         sent.append("Telegram")
-    if _configured(cfg.get("email")):
+    if _configured(cfg.get("email")) and "Telegram" not in sent:   # e-mail seulement en secours de Telegram
         subj = (f"PS5 Slim Digitale à {o['price']:.0f} € chez {o['merchant']}" if o
                 else "Test agent PS5")
         send_email(cfg, subj, text)

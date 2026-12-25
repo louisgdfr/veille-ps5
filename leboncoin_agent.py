@@ -48,7 +48,7 @@ def parse_alert(html_body: str) -> tuple[str, list[dict]]:
     """Renvoie (nom de la recherche, annonces [{id, titre, prix, lieu}])."""
     b = html_body[html_body.find("<body"):]
     b = re.sub(r"<(style|head)[^>]*>.*?</\1>", "", b, flags=re.S)
-    t = re.sub(r'<a[^>]+href="[^"]*?/vi/(\d+)[^"]*"[^>]*>', r" [[AD \1]] ", b)
+    t = re.sub(r'<a[^>]+href="[^"]*?/(?:vi|ad/[a-z_]+)/(\d+)[^"]*"[^>]*>', r" [[AD \1]] ", b)
     t = html.unescape(re.sub(r"<[^>]+>", "|", t))
     t = re.sub(r"\s+", " ", t)
     t = re.sub(r"(\s*\|\s*)+", " | ", t)
@@ -90,15 +90,19 @@ def parse_vinted(html_body: str, sujet: str) -> tuple[str, list[dict]]:
 LIBELLE = "Alertes revente"
 
 def ranger(M, num):
-    """Sort l'alerte de la boîte de réception et la range dans le libellé « Alertes revente »
-    (rien n'est supprimé ; l'e-mail reste lisible dans Gmail et par l'agent)."""
+    """Sort l'alerte de la boîte de réception, la marque comme lue et la range dans le libellé
+    « Alertes revente » (rien n'est supprimé ; l'e-mail reste lisible par l'agent)."""
     try:
         M.store(num, "+X-GM-LABELS", f'"{LIBELLE}"')
         M.store(num, "-X-GM-LABELS", "\\Inbox")
+        M.store(num, "+FLAGS", "\\Seen")   # marqué comme lu : aucune pastille, aucune notification
     except Exception as e:
         base.log(f"Alertes : rangement impossible : {e!r}")
 
-def lire_alertes(cfg: dict) -> list[tuple[str, list[dict]]]:
+def lire_alertes(cfg: dict, tout: bool = False) -> list[tuple[str, list[dict]]]:
+    """Par défaut, seulement les alertes pas encore traitées (pas encore rangées) : appelé chaque minute,
+    l'agent ne retélécharge pas des centaines d'e-mails (Gmail limite le volume IMAP par jour).
+    tout=True : toutes les alertes des derniers jours (point d'étape horaire, pour les noms des recherches)."""
     e = cfg["email"]
     M = imaplib.IMAP4_SSL("imap.gmail.com", ssl_context=base.SSL_CTX)
     M.login(e["from"], e["password"])
@@ -114,6 +118,8 @@ def lire_alertes(cfg: dict) -> list[tuple[str, list[dict]]]:
         out = []
         for source, requete in (("lbc", f'"from:no.reply@leboncoin.fr newer_than:{JOURS}d"'),
                                 ("vinted", f'"from:vinted newer_than:{JOURS}d"')):
+            if not tout:
+                requete = requete[:-1] + f' -label:{LIBELLE.lower().replace(" ", "-")}"'
             typ, data = M.search(None, "X-GM-RAW", requete)
             for num in data[0].split():
                 typ, msg_data = M.fetch(num, "(BODY.PEEK[])")   # PEEK : l'e-mail reste non lu
@@ -133,8 +139,9 @@ def lire_alertes(cfg: dict) -> list[tuple[str, list[dict]]]:
                             base.log(f"Alertes : e-mail {source} sans annonce lisible ({len(corps)} caractères)")
                         if ads:
                             out.append((rech, ads))
-                            ranger(M, num)
                         break
+                if not tout:
+                    ranger(M, num)   # toute alerte, lisible ou non, quitte la boîte de réception
         return out
     finally:
         M.logout()
@@ -259,6 +266,13 @@ def main():
                 except Exception as e:
                     base.log(f"Leboncoin : alerte non envoyée : {e!r}")
     base.log(f"Leboncoin : {len(alertes)} alerte(s) lue(s), {nouvelles} nouvelle(s) annonce(s).")
+    etat = stats.get("apprentissage") or {"dernier": 0, "fini": False}
+    tout_fini = etat["fini"] and all(len(v) >= MIN_HISTO for v in stats["prix"].values())
+    if force or (not tout_fini and time.time() - etat["dernier"] >= RAPPORT_TOUTES):
+        try:
+            alertes = lire_alertes(cfg, tout=True) + alertes   # noms des recherches pour le point d'étape
+        except Exception as e:
+            base.log(f"Leboncoin : relecture pour le point d'étape impossible : {e!r}")
     rapport_apprentissage(cfg, stats, alertes, dry, force)
     if not dry:
         cutoff = time.time() - 30 * 86400
