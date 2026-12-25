@@ -3,28 +3,18 @@ socket.setdefaulttimeout(15)
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 Q = "ps5 digital"
 SITES = {
- "boulanger": "https://www.boulanger.com/resultats?tr={q}",
- "fnac": "https://www.fnac.com/SearchResult/ResultList.aspx?Search={q}",
- "darty": "https://www.darty.com/nav/recherche?text={q}",
- "cdiscount": "https://www.cdiscount.com/search/10/{q}.html",
- "amazon": "https://www.amazon.fr/s?k={q}",
- "carrefour": "https://www.carrefour.fr/s?q={q}",
- "leclerc": "https://www.e.leclerc/recherche?q={q}",
- "auchan": "https://www.auchan.fr/recherche?text={q}",
- "micromania": "https://www.micromania.fr/recherche?q={q}",
- "ldlc": "https://www.ldlc.com/recherche/{q}/",
- "rueducommerce": "https://www.rueducommerce.fr/r/{q}.html",
- "cultura": "https://www.cultura.com/search/results?search_query={q}",
- "electrodepot": "https://www.electrodepot.fr/catalogsearch/result/?q={q}",
- "idealo": "https://www.idealo.fr/prechcat.html?q={q}",
- "ledenicheur": "https://ledenicheur.fr/search?search={q}",
- "google_shopping": "https://www.google.com/search?tbm=shop&q={q}",
- "rakuten": "https://fr.shopping.rakuten.com/search/{q}",
- "backmarket": "https://www.backmarket.fr/fr-fr/search?q={q}",
+ "fnac": "https://www.fnac.com/Console-Sony-PS5-Slim-Edition-Digital-Blanc/a21985466/w-4",
+ "cdiscount_d": "https://www.cdiscount.com/jeux-pc-video-console/ps5/console-playstation-5-edition-digitale-modele-s/f-1035001-ps5digchassisd.html",
+ "cdiscount_e": "https://www.cdiscount.com/jeux-pc-video-console/ps5/console-playstation-5-edition-digitale-modele-s/f-1035001-ps5digchassise.html",
+ "boulanger": "https://www.boulanger.com/ref/1228868",
+ "darty": "https://www.darty.com/nav/achat/console_jeux/univers_ps5/console_ps5/sony_ps5_digital_e.html",
+ "carrefour": "https://www.carrefour.fr/p/console-ps5-slim-edition-digital-sony-0711719020837",
+ "leclerc": "https://www.e.leclerc/fp/console-playstation-5-edition-numerique-modele-slim-ps5-0711719020837",
+ "ldlc": "https://www.ldlc.com/fiche/PB00583327.html",
+ "rakuten": "https://fr.shopping.rakuten.com/mfp/9799998/console-sony-playstation-5-slim",
  "playstation_direct": "https://direct.playstation.com/fr-fr/buy-consoles/playstation5-digital-edition-console-slim",
- "joueclub": "https://www.joueclub.fr/recherche?q={q}",
- "king_jouet": "https://www.king-jouet.com/recherche.htm?q={q}",
- "smyths": "https://www.smythstoys.com/fr/fr-fr/search/?text={q}",
+ "auchan_rech": "https://www.auchan.fr/recherche?text=ps5%20digital",
+ "micromania": "https://www.micromania.fr/p/playstation-5-modele-slim-edition-numerique-occasion-143077.html",
 }
 for nom, modele in SITES.items():
     url = modele.format(q=urllib.parse.quote(Q))
@@ -41,5 +31,11 @@ for nom, modele in SITES.items():
     bot = bool(re.search(r"captcha|datadome|px-captcha|cf-chl|access denied|robot", h, re.I))
     ld = h.count("application/ld+json")
     print(flush=True, end="")
+    import json as _j
+    offres=[]
+    for blk in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', h, re.S|re.I):
+        for m in re.finditer(r'"price"\s*:\s*"?([\d.]+)"?[^}]*?"availability"\s*:\s*"([^"]+)"|"availability"\s*:\s*"([^"]+)"[^}]*?"price"\s*:\s*"?([\d.]+)', blk):
+            offres.append((m.group(1) or m.group(4), (m.group(2) or m.group(3)).rsplit("/",1)[-1]))
+    print(nom, "OFFRES", offres[:4], "meta_price", re.findall(r'(?:itemprop="price"|product:price:amount)[^>]*content="([\d.,]+)"', h)[:3], flush=True)
     print(f"{nom:20} code={code} robots={ok_robots} taille={len(h)} prix={prix} jsonld={ld} antibot={bot} ps5={h.lower().count('ps5')}")
     time.sleep(2)
