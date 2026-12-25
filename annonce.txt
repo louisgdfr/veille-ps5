@@ -1,0 +1,27 @@
+📊 Étude de marché terminée : 100 produits, prix Leboncoin + Vinted (25/12)
+
+Top 10 des écarts de prix (achat → revente estimée, marge) :
+1. xbox series x : ~306 € sur Vinted → ~630 € sur Leboncoin (+324 €)
+   🔗 https://www.vinted.fr/items/5172079186
+2. ps5 slim : ~368 € sur Vinted → ~621 € sur Leboncoin (+253 €)
+   🔗 https://www.vinted.fr/items/11288091657
+3. ps5 digital : ~379 € sur Vinted → ~585 € sur Leboncoin (+206 €)
+   🔗 https://www.vinted.fr/items/5728423246
+4. ipad pro 11 : ~263 € sur Vinted → ~405 € sur Leboncoin (+142 €)
+   🔗 https://www.vinted.fr/items/11226793505
+5. meta quest 3 : ~263 € sur Vinted → ~405 € sur Leboncoin (+142 €)
+   🔗 https://www.vinted.fr/items/7526515628
+6. xbox series s : ~211 € sur Vinted → ~315 € sur Leboncoin (+104 €)
+   🔗 https://www.vinted.fr/items/11297595978
+7. surface pro : ~115 € sur Leboncoin → ~225 € sur Vinted (+110 €)
+   🔗 https://www.leboncoin.fr/ad/ordinateurs/3331449358
+8. steam deck : ~264 € sur Vinted → ~360 € sur Leboncoin (+96 €)
+   🔗 https://www.vinted.fr/items/10816051066
+9. galaxy flip 5 : ~158 € sur Vinted → ~252 € sur Leboncoin (+94 €)
+   🔗 https://www.vinted.fr/items/10268860621
+10. kitchenaid artisan : ~173 € sur Vinted → ~252 € sur Leboncoin (+79 €)
+   🔗 https://www.vinted.fr/items/9946360419
+
+À retenir : les consoles et tablettes d'occasion s'affichent bien plus cher sur Leboncoin que sur Vinted. Ce sont des prix affichés, pas des ventes : vérifie l'état et le vendeur.
+Les 24 recherches Leboncoin ont maintenant un prix de départ : les alertes bonnes affaires peuvent arriver dès aujourd'hui.
+📄 Tableau complet (privé) : https://claude.ai/artifact/41MnMAjdZchmaJRd6wgBWJ

@@ -212,7 +212,10 @@ def rapport_apprentissage(cfg, stats, alertes, dry, force=False):
         else:
             lignes.append(f"⏳ {nom} : {n}/{MIN_HISTO} annonces")
     total = len(stats["prix"])
-    fini = total > 0 and appris == total
+    amorcees = stats.get("amorcees", {})
+    reelles = sum(1 for k in amorcees if len(stats["prix"].get(k, [])) > 9)   # au moins une vraie annonce
+    # fini : tout est appris ET au moins la moitié des recherches amorcées ont reçu de vraies annonces
+    fini = total > 0 and appris == total and reelles * 2 >= len(amorcees)
     if not force and fini and etat["fini"]:
         return
     if not force and not fini and time.time() - etat["dernier"] < RAPPORT_TOUTES:
@@ -225,7 +228,9 @@ def rapport_apprentissage(cfg, stats, alertes, dry, force=False):
                 if fini and etat["fini"] else
                 "🎓 Apprentissage terminé : je connais le prix habituel de toutes tes recherches. "
                 "Désormais je ne t'écris plus que pour les vraies bonnes affaires, vérifiées chaque minute."
-                if fini else f"📚 Apprentissage du marché : {appris}/{total} recherches maîtrisées")
+                if fini else f"📚 Apprentissage du marché : {appris}/{total} recherches ont un prix de référence, "
+                f"{reelles}/{len(amorcees)} recherches amorcées ont déjà reçu de vraies annonces parisiennes."
+                " Les alertes bonnes affaires sont déjà actives.")
         if sans_nom:
             lignes.append(f"➕ {sans_nom} autre(s) recherche(s) : prix de départ issus de l'étude de marché, "
                           "en attente de leurs premières annonces")
@@ -241,6 +246,24 @@ def rapport_apprentissage(cfg, stats, alertes, dry, force=False):
             base.log(f"Leboncoin : point d'étape non envoyé : {e!r}")
             return
     etat["dernier"], etat["fini"] = time.time(), fini
+
+def annonce_unique(cfg, stats, dry):
+    """annonce.txt : message ponctuel (ex. résultats d'une étude de marché) envoyé une seule fois au bot Revente."""
+    f = base.BASE / "annonce.txt"
+    if not f.exists():
+        return
+    texte = f.read_text(encoding="utf-8").strip()
+    cle = h(texte)
+    if not texte or cle in stats.setdefault("annonces", {}):
+        return
+    if dry or not base.telegram_ok(cfg, "revente"):
+        print(texte)
+        return
+    try:
+        base.send_telegram(cfg, texte, canal="revente")
+        stats["annonces"][cle] = time.time()
+    except Exception as e:
+        base.log(f"Revente : annonce non envoyée : {e!r}")
 
 def main():
     dry = "--dry-run" in sys.argv
@@ -297,6 +320,7 @@ def main():
         except Exception as e:
             base.log(f"Leboncoin : relecture pour le point d'étape impossible : {e!r}")
     rapport_apprentissage(cfg, stats, alertes, dry, force)
+    annonce_unique(cfg, stats, dry)
     if not dry:
         cutoff = time.time() - 30 * 86400
         stats["vus"] = {k: v for k, v in stats["vus"].items() if v > cutoff}
