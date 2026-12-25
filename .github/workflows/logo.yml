@@ -1,0 +1,12 @@
+name: Envoyer logo
+on: workflow_dispatch
+jobs:
+  logo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -s -F chat_id="$CHAT" -F document=@test_reel/b.jpg -F caption="Logo Pépites Drop : enregistre-le pour la photo de profil TikTok" "https://api.telegram.org/bot$TOKEN/sendDocument" | head -c 80
+        env:
+          TOKEN: ${{ secrets.PEPITES_TOKEN }}
+          CHAT: ${{ secrets.PEPITES_CHAT_ID }}
