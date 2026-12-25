@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Agent Pépites : te soumet 3 fois par jour (10 h, 13 h, 19 h) un objet qui peut devenir viral,
+Agent Pépites : te soumet 5 fois par jour (9 h, 12 h, 15 h, 18 h, 21 h) un objet qui peut devenir viral,
 sur le bot Telegram Revente, avec deux boutons ✅ / ❌.
 
   ✅  → il te demande 1 à 3 captures du produit (Amazon), puis fabrique le Reel dès que tu
@@ -31,7 +31,7 @@ import ps5_watcher as base
 
 CANDIDATS = base.BASE / "pepites_candidats.json"
 ETAT = base.BASE / "pepites_etat.json"
-CRENEAUX = (10, 13, 19)
+CRENEAUX = (9, 12, 15, 18, 21)
 DELAI_PHOTOS = 3 * 3600
 HASHTAGS = {
     "deco": "#decochambre #roomdecor #pepite #trouvaille #tiktokmademebuyit",
@@ -40,6 +40,69 @@ HASHTAGS = {
     "beaute": "#beaute #skincare #pepite #trouvaille #tiktokmademebuyit",
     "": "#pepite #trouvaille #bonplan #tiktokmademebuyit #idéecadeau",
 }
+
+
+# Découverte continue : objets pas chers qui chauffent sur Dealabs (toutes les 2 h)
+PAGES_DECOUVERTE = ["https://www.dealabs.com/groupe/decoration", "https://www.dealabs.com/groupe/luminaires",
+                    "https://www.dealabs.com/groupe/maison-habitat", "https://www.dealabs.com/groupe/objets-connectes",
+                    "https://www.dealabs.com/groupe/jeux-jouets", "https://www.dealabs.com/groupe/high-tech",
+                    "https://www.dealabs.com/hot", "https://www.dealabs.com/nouveaux"]
+PRIX_MAX_DECOUVERTE, TEMP_MIN_DECOUVERTE = 35, 60
+GADGET = re.compile(r"\b(lampe|veilleuse|projecteur|led|neon|book nook|puzzle 3d|maquette bois|peluche|mini|gadget|"
+                    r"humidificateur|diffuseur|fidget|magnetique|aimant|levitation|lumineu\w*|galaxie|aurore|"
+                    r"lave|cristal|sablier|horloge|reveil lumiere|enceinte|karaoke|polaroid|instantane|"
+                    r"imprimante photo|thermique|jeu d.ambiance|jeu de soiree|anti.?stress|squishy|"
+                    r"porte.?cles?|bijou de sac|terrarium|plante artificielle|bougie|tapis|coussin|"
+                    r"insolite|original|rigolo|kawaii|capybara|chat|canard|couple|personnalis\w*)\b")
+MARQUES = re.compile(r"\b(ikea|belkin|samsung|legrand|wahl|lego|pokemon|nintendo|sony|apple|xiaomi|philips|"
+                     r"livarno|parkside|silvercrest|decathlon|kalenji|paladone|disney|marvel|mario|majorette|"
+                     r"playmobil|hasbro|mattel|barbie|bosch|tefal|moulinex|seb|dyson|lidl)\b")
+PAS_PEPITE = re.compile(r"\b(abonnement|forfait|carte|code|offert|gratuit|lot de \d+|pack de \d+|recharge|cartouche|"
+                        r"cable|chargeur|adaptateur|pile|ampoule|lessive|couches|cafe|capsules|the |chocolat|biere|vin |"
+                        r"livre|jeu video|ps[45]|xbox|switch|steam|film|dvd|blu.?ray|vetement|t ?shirt|chaussettes|"
+                        r"outil|perceuse|vis|pneu|huile|creme|serum|shampo|parfum|medic|complement|bebe|"
+                        r"enfant|siege|poussette|disque|ssd|cle usb|carte sd|memoire|ecran \d+|tv |television|"
+                        r"smartphone|telephone|tablette|pc |ordinateur|forfait|assurance|voyage)\b")
+
+
+def decouvrir(etat: dict):
+    """Ajoute à etat["decouvertes"] les objets à moins de 35 € qui chauffent sur Dealabs."""
+    if time.time() - etat.get("decouverte_t", 0) < 2 * 3600:
+        return
+    etat["decouverte_t"] = time.time()
+    from arbitrage import cards
+    connus = {d["q"] for d in etat.setdefault("decouvertes", [])}
+    n = 0
+    for url in PAGES_DECOUVERTE:
+        try:
+            page = base.fetch(url)
+        except Exception as e:
+            base.log(f"Pépites : {url} illisible : {e!r}")
+            continue
+        for t in cards(page):
+            prix, temp = t.get("price") or 0, t.get("temperature") or 0
+            titre = (t.get("title") or "").strip()
+            tn = base.norm(titre)
+            if (t.get("isExpired") or t.get("type") != "Deal" or not 3 <= prix <= PRIX_MAX_DECOUVERTE
+                    or temp < TEMP_MIN_DECOUVERTE or PAS_PEPITE.search(tn) or re.match(r"\d", tn)
+                    or not GADGET.search(tn) or MARQUES.search(tn) or re.search(r"selection|precommande", tn)):
+                continue
+            q = " ".join(re.sub(r"[^a-z0-9 ]", " ", tn).split()[:6])
+            if q in connus or _id(q) in etat["produits"]:
+                continue
+            connus.add(q)
+            n += 1
+            etat["decouvertes"].append({
+                "q": q, "nom": titre[:60], "categorie": url.rsplit("/", 1)[-1], "prix_achat": float(prix),
+                "prix_revente": max(14.9, prix * 3), "score": round(min(8.0, 6.5 + temp / 500), 1),
+                "pourquoi": f"{round(temp)}° sur Dealabs : les gens se l'arrachent à {prix:.2f} €.",
+                "accroche": "Le gadget que tout le monde s'arrache", "atouts": [titre[:55]],
+                "recherche_amazon": q, "url": f"https://www.dealabs.com/bons-plans/{t.get('titleSlug', 'deal')}-{t.get('threadId')}",
+                "t": time.time()})
+        time.sleep(3)
+    etat["decouvertes"] = [d for d in etat["decouvertes"] if time.time() - d["t"] < 10 * 86400][-300:]
+    if n:
+        base.log(f"Pépites : {n} objet(s) découvert(s) sur Dealabs.")
 
 
 def _id(q: str) -> str:
@@ -117,7 +180,8 @@ def soumettre(cfg, etat, cands, dry):
         ] if x)
         envoyer(cfg, texte, [[{"text": "✅ Oui", "callback_data": f"pp:oui:{pid}"},
                               {"text": "❌ Non", "callback_data": f"pp:non:{pid}"}],
-                             [{"text": "🔎 Voir sur Amazon", "url": amazon}]], dry)
+                             [{"text": "🔎 Voir sur Amazon", "url": amazon}]] +
+                     ([[{"text": "🔥 Le deal Dealabs", "url": c["url"]}]] if c.get("url") else []), dry)
         return pid
     return None
 
@@ -206,6 +270,12 @@ def main():
     etat = base.load_json(ETAT, {"produits": {}, "jour": "", "creneaux": []})
     cands = sorted(base.load_json(CANDIDATS, []), key=lambda c: -(c.get("score") or 0))
     traiter_boite(cfg, etat, dry)
+    try:
+        decouvrir(etat)
+    except Exception as e:
+        base.log(f"Pépites : découverte impossible : {e!r}")
+    # les découvertes fraîches passent devant la liste de recherche si elles sont aussi bien notées
+    cands = sorted(etat.get("decouvertes", []) + cands, key=lambda c: -(c.get("score") or 0))
     jour, heure = datetime.now().strftime("%Y-%m-%d"), datetime.now().hour
     if etat["jour"] != jour:
         etat.update(jour=jour, creneaux=[])
