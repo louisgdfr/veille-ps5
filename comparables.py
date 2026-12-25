@@ -84,6 +84,25 @@ def decrire(sig: str) -> str:
 # Une recherche « iphone 13 » ramène aussi des iPhone 12, une recherche « lego star wars » mélange
 # des centaines de boîtes. On identifie donc le modèle dans le titre et on compare modèle par modèle.
 MODELES = [
+    (r"\b(?:nike )?air force 1\b", "air force 1"),
+    (r"\b(?:nike )?air max (1|90|95|97|plus|tn|270|dn)\b", "air max {0}"),
+    (r"\btn\b.*\bnike\b|\bnike\b.*\btn\b", "air max tn"),
+    (r"\b(?:nike )?(?:air )?jordan (\d{1,2}) ?(low|mid|high)?\b", "jordan {0} {1}"),
+    (r"\b(?:nike )?tech fleece\b", "nike tech fleece"),
+    (r"\badidas (samba|gazelle|campus|spezial|forum|superstar|stan smith|sl 72|handball)\b|\b(samba|gazelle|campus 00s?|spezial)\b", "adidas {0}{1}"),
+    (r"\b(?:asics )?gel.?(1130|nyc|lyte iii|kayano 14|ds trainer)\b", "asics gel {0}"),
+    (r"\bonitsuka (?:tiger )?(mexico 66)?\b", "onitsuka {0}"),
+    (r"\b(?:converse )?chuck (?:taylor )?70\b", "converse chuck 70"),
+    (r"\bvans (old skool|knu skool|sk8 hi)\b", "vans {0}"),
+    (r"\bdr\.? ?martens? (1460|1461|2976|jadon|adrian)\b", "dr martens {0}"),
+    (r"\bbirkenstock (boston|arizona|london)\b", "birkenstock {0}"),
+    (r"\bugg (tasman|tazz|classic mini|ultra mini|classic)\b", "ugg {0}"),
+    (r"\btimberland (6 ?inch|premium|euro hiker)\b|\btimberland\b", "timberland {0}"),
+    (r"\bhoka (clifton|bondi|speedgoat|mach) ?(\d)?\b", "hoka {0} {1}"),
+    (r"\b(?:thermomix )?(tm[567])\b", "thermomix {0}"),
+    (r"\binsta ?360 (x\d|one x\d|go \d)\b", "insta360 {0}"),
+    (r"\bfuji(?:film)? (x100[a-z]{0,2}|x.?t\d{1,2}|x.?s\d{1,2}|x.?e\d|instax mini \d{1,2})\b", "fujifilm {0}"),
+    (r"\bnespresso (vertuo [a-z]+|essenza|citiz)\b", "nespresso {0}"),
     (r"\bdualsense edge\b", "dualsense edge"),
     (r"\bsurface (pro|laptop|go) ?(\d{1,2})?\b", "surface {0} {1}"),
     (r"\bgalaxy (?:z )?(flip|fold) ?(\d)\b", "galaxy z {0} {1}"),
@@ -133,6 +152,37 @@ MODELES = [
     (r"\b(?:nike )?(dunk|air jordan|jordan) ?(low|high|mid|\d)?\b", "{0} {1}"),
     (r"\bnew balance (\d{3,4}r?)\b", "new balance {0}"),
 ]
+MARQUES_VET = ["ralph lauren", "lacoste", "tommy hilfiger", "carhartt", "the north face", "patagonia",
+    "arcteryx", "arc teryx", "stone island", "cp company", "c p company", "moncler", "canada goose", "barbour",
+    "levis", "levi s", "stussy", "supreme", "burberry", "hugo boss", "calvin klein", "sandro", "maje",
+    "ba sh", "sezane", "acne studios", "ami paris", "maison kitsune", "apc", "a p c", "fusalp", "napapijri",
+    "columbia", "lululemon", "gant", "schott", "alpha industries", "dickies", "champion", "kenzo", "diesel",
+    "pyrenex", "k way", "armor lux", "petit bateau", "jacquemus", "isabel marant", "longchamp", "michael kors",
+    "coach", "nike", "adidas", "the kooples", "zadig voltaire", "reebok", "new balance", "salomon",
+    "timberland", "fila", "kappa", "ellesse", "berghaus", "rab", "mammut", "helly hansen", "woolrich",
+    "parajumpers", "peuterey", "save the duck", "uniqlo", "rouje", "sessun"]
+TYPES_VET = {"pull": "pull", "pullover": "pull", "gilet": "pull", "cardigan": "pull", "sweat": "sweat",
+    "sweatshirt": "sweat", "hoodie": "sweat", "veste": "veste", "jacket": "veste", "blouson": "veste",
+    "doudoune": "doudoune", "puffer": "doudoune", "nuptse": "doudoune", "manteau": "manteau",
+    "parka": "manteau", "trench": "manteau", "jean": "jean", "jeans": "jean", "chemise": "chemise",
+    "polo": "polo", "t shirt": "t-shirt", "tee shirt": "t-shirt", "tshirt": "t-shirt", "robe": "robe",
+    "jupe": "jupe", "pantalon": "pantalon", "jogging": "pantalon", "short": "short", "sac": "sac",
+    "pliage": "sac", "polaire": "polaire", "fleece": "polaire", "softshell": "veste", "coupe vent": "veste",
+    "gore tex": "veste", "chaussures": "chaussures", "baskets": "chaussures", "sneakers": "chaussures",
+    "bonnet": "bonnet", "casquette": "casquette", "echarpe": "echarpe", "ensemble": "ensemble",
+    "survetement": "ensemble", "maillot": "maillot", "bottes": "chaussures", "boots": "chaussures"}
+_RX_MARQUE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, MARQUES_VET), key=len, reverse=True)) + r")\b")
+_RX_TYPE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, TYPES_VET), key=len, reverse=True)) + r")\b")
+_ALIAS = {"arc teryx": "arcteryx", "c p company": "cp company", "levi s": "levis", "a p c": "apc"}
+
+
+def modele_vetement(t: str) -> str | None:
+    m, ty = _RX_MARQUE.search(t), _RX_TYPE.search(t)
+    if m and ty:
+        return f"{_ALIAS.get(m.group(1), m.group(1))} {TYPES_VET[ty.group(1)]}"
+    return None
+
+
 _MODELES = [(re.compile(p), f) for p, f in MODELES]
 
 
@@ -145,12 +195,13 @@ def modele(titre: str) -> str | None:
         if m:
             g = [x.strip() if x else "" for x in m.groups()]
             return re.sub(r"\s+", " ", fmt.format(*g)).strip()
-    return None
+    return modele_vetement(t)
 
 
 # --- Prix de revente sur Vinted ----------------------------------------------------
-# vinted.json : relevé fait dans Chrome (annonces Vinted en ligne, 2 pages par produit), par modèle
-# et version ; pour chacun, [nombre, p25, médiane, p75] en occasion ("o") et en neuf ("n").
+# vinted.json : relevé fait dans Chrome, par modèle et version. Pour chacun : [nombre, p10, p25, médiane]
+# des annonces en « Très bon état » ("o") et neuves ("n"). La référence de revente est le p25 :
+# un des moins chers de très bonne qualité, le prix qu'il faut afficher pour vendre vite.
 import hashlib as _hl
 import json as _json
 from pathlib import Path as _Path
@@ -163,7 +214,7 @@ def _h(s: str) -> str:
 
 
 def prix_vinted(titre: str, neuf: bool | None = None) -> dict | None:
-    """Prix auquel CE modèle (même version) se vend sur Vinted. neuf=None : d'après le titre."""
+    """Prix de revente Vinted de CE modèle (même version). neuf=None : d'après le titre."""
     global _VINTED
     if _VINTED is None:
         f = _Path(__file__).with_name("vinted.json")
@@ -174,17 +225,17 @@ def prix_vinted(titre: str, neuf: bool | None = None) -> dict | None:
     sig = _parts(signature(titre))
     if neuf is None:
         neuf = sig["n"] == "1"
-    v = sig["v"]
+    v = sig["v"] if mod != modele_vetement(norm(titre)) else ""   # les vêtements n'ont pas de version
     essais = [v] + (v.split(",") if "," in v else [])
     choix = []
     for x in essais:
         d = _VINTED["prix"].get(_h(f"m:{mod}|{x}"))
         if not d:
             continue
-        for etat in (("n", "o") if neuf else ("o",)):    # en neuf, à défaut, le prix d'occasion (prudent)
+        for etat in (("n", "o") if neuf else ("o",)):    # en neuf, à défaut, le très bon état (prudent)
             st = d.get(etat)
             if st and st[0] >= MIN_SIMILAIRES:
-                choix.append({"n": st[0], "p25": st[1], "mediane": st[2], "p75": st[3],
+                choix.append({"n": st[0], "p10": st[1], "ref": st[2], "mediane": st[3],
                               "neuf": etat == "n", "modele": mod, "date": _VINTED.get("date", "")})
                 break
-    return min(choix, key=lambda c: c["mediane"]) if choix else None
+    return min(choix, key=lambda c: c["ref"]) if choix else None

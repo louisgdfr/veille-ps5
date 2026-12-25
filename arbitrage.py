@@ -36,6 +36,7 @@ PAGES = [
     ("https://www.dealabs.com/groupe/consoles-jeux-video", "https://www.dealabs.com", None),
     ("https://www.dealabs.com/groupe/high-tech", "https://www.dealabs.com", None),
     ("https://www.dealabs.com/groupe/smartphones", "https://www.dealabs.com", None),
+    ("https://www.dealabs.com/groupe/mode-accessoires", "https://www.dealabs.com", None),
     # mydealz (Allemagne) : uniquement Amazon.de, qui livre en France
     ("https://www.mydealz.de/new", "https://www.mydealz.de", ("amazon.de",)),
     # pages thématiques : les produits qui se revendent au-dessus du prix neuf
@@ -155,7 +156,9 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
     if groupe in GROUPES_EXCLUS or any(h in hote for h in HOTES_DEMAT):
         return None
     # \b : « table » ne doit pas exclure « portable »
-    if any(re.search(r"\b" + re.escape(base.norm(m)), tn) for m in MOTS_EXCLUS) or not fiable(t):
+    vet = comp.modele_vetement(comp.norm(titre)) and comp.prix_vinted(titre, neuf=True)
+    exclus = [m for m in MOTS_EXCLUS if not (vet and m in ("tailles", "taille "))]   # vêtement coté : la taille n'exclut plus
+    if any(re.search(r"\b" + re.escape(base.norm(m)), tn) for m in exclus) or not fiable(t):
         return None
     coef = COEF.get(groupe, COEF_DEFAUT)
     for marque, c in BONUS_MARQUES.items():
@@ -165,7 +168,7 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
     reel = revente_reelle(titre)
     if reel:                                     # prix réellement pratiqué en occasion : il prime
         # −5 % pour vendre vite ; le prix Vinted est fiable, il n'est donc pas plafonné au prix neuf
-        revente, source = (reel[0] * 0.95 if reel[2] else min(reel[0] * 0.95, ref)), reel[1]
+        revente, source = (reel[0] if reel[2] else min(reel[0] * 0.95, ref)), reel[1]
     port = 0 if (t.get("shipping") or {}).get("isFree") else float((t.get("shipping") or {}).get("price") or 0)
     marge = revente - prix - port
     if marge < MARGE_MIN_EUR or marge / (prix + port) < MARGE_MIN_PCT:
@@ -193,8 +196,8 @@ def revente_reelle(titre: str) -> tuple[float, str, bool] | None:
         return None
     vt = comp.prix_vinted(titre, neuf=True)      # 1) Vinted : prix auquel le produit neuf se revend vraiment
     if vt:
-        return vt["mediane"], (f"médiane de {vt['n']} annonces Vinted « {mod} » "
-                               + ("neuves" if vt["neuf"] else "d'occasion")), True
+        return vt["ref"], (f"un des moins chers parmi {vt['n']} annonces Vinted « {mod} » "
+                           + ("neuves" if vt["neuf"] else "en très bon état")), True
     sig = comp.signature(titre)
     v = comp._parts(sig)["v"]
     try:
