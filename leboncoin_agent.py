@@ -40,6 +40,10 @@ def decode(s: str) -> str:
     return "".join(x.decode(c or "utf-8", "replace") if isinstance(x, bytes) else x
                    for x, c in decode_header(s or ""))
 
+def nom_depuis_sujet(sujet: str) -> str:
+    m = re.search(r'[«"“]\s*([^»"”]+?)\s*[»"”]', sujet)
+    return m.group(1) if m else re.sub(r"(?i)^.*?(annonces?|alerte)\s*(pour|:)?\s*", "", sujet).strip() or sujet
+
 def parse_alert(html_body: str) -> tuple[str, list[dict]]:
     """Renvoie (nom de la recherche, annonces [{id, titre, prix, lieu}])."""
     b = html_body[html_body.find("<body"):]
@@ -123,6 +127,10 @@ def lire_alertes(cfg: dict) -> list[tuple[str, list[dict]]]:
                     if part.get_content_type() == "text/html":
                         corps = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")
                         rech, ads = parse_alert(corps) if source == "lbc" else parse_vinted(corps, sujet)
+                        if rech == "?":
+                            rech = nom_depuis_sujet(sujet)
+                        if not ads:   # format inattendu : on le signale (sans contenu, le journal est public)
+                            base.log(f"Alertes : e-mail {source} sans annonce lisible ({len(corps)} caractères)")
                         if ads:
                             out.append((rech, ads))
                             ranger(M, num)
@@ -146,6 +154,47 @@ def message(rech: str, ad: dict, mediane: float, n: int) -> str:
         f"ℹ️ Prix habituel = médiane de {n} annonces vues pour cette recherche. "
         "Vérifie l'état, la facture et le vendeur avant d'acheter.",
     ]).replace("\n\n", "\n")
+
+RAPPORT_TOUTES = 3600   # pendant l'apprentissage : un point d'étape par heure
+
+def rapport_apprentissage(cfg, stats, alertes, dry):
+    """Toutes les heures tant que l'agent apprend : où il en est, recherche par recherche.
+    Les noms des recherches ne viennent que des e-mails du moment : rien n'est écrit en clair dans le dépôt."""
+    etat = stats.setdefault("apprentissage", {"dernier": 0, "fini": False})
+    noms = {h(r.lower()): r for r, _ in alertes}
+    lignes, appris = [], 0
+    for cle, prix in sorted(stats["prix"].items(), key=lambda kv: -len(kv[1])):
+        n, nom = len(prix), noms.get(cle, "recherche sans e-mail récent")
+        if n >= MIN_HISTO:
+            appris += 1
+            q = statistics.quantiles(prix, n=4) if n >= 4 else [min(prix), 0, max(prix)]
+            lignes.append(f"✅ {nom} : ~{statistics.median(prix):.0f} € (la moitié entre {q[0]:.0f} et {q[2]:.0f} €), "
+                          f"{n} annonces → alerte sous {SEUIL * statistics.median(prix):.0f} €")
+        else:
+            lignes.append(f"⏳ {nom} : {n}/{MIN_HISTO} annonces")
+    total = len(stats["prix"])
+    fini = total > 0 and appris == total
+    if fini and etat["fini"]:
+        return
+    if not fini and time.time() - etat["dernier"] < RAPPORT_TOUTES:
+        return
+    if total == 0:
+        texte = ("📚 Apprentissage du marché : aucun e-mail d'alerte Leboncoin reçu pour l'instant. "
+                 "Les premières annonces arrivent en général dans les heures qui suivent la création des recherches.")
+    else:
+        tete = ("🎓 Apprentissage terminé : je connais le prix habituel de toutes tes recherches. "
+                "Désormais je ne t'écris plus que pour les vraies bonnes affaires, vérifiées chaque minute."
+                if fini else f"📚 Apprentissage du marché : {appris}/{total} recherches maîtrisées")
+        texte = "\n".join([tete, ""] + lignes)
+    if dry or not base.telegram_ok(cfg, "revente"):
+        print(texte)
+    else:
+        try:
+            base.send_telegram(cfg, texte, canal="revente")
+        except Exception as e:
+            base.log(f"Leboncoin : point d'étape non envoyé : {e!r}")
+            return
+    etat["dernier"], etat["fini"] = time.time(), fini
 
 def main():
     dry = "--dry-run" in sys.argv
@@ -186,6 +235,7 @@ def main():
                 except Exception as e:
                     base.log(f"Leboncoin : alerte non envoyée : {e!r}")
     base.log(f"Leboncoin : {len(alertes)} alerte(s) lue(s), {nouvelles} nouvelle(s) annonce(s).")
+    rapport_apprentissage(cfg, stats, alertes, dry)
     if not dry:
         cutoff = time.time() - 30 * 86400
         stats["vus"] = {k: v for k, v in stats["vus"].items() if v > cutoff}
