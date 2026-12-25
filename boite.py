@@ -10,28 +10,28 @@ import time
 
 import ps5_watcher as base
 
-FICHIER = base.BASE / "telegram_boite.json"
+FICHIERS = {"revente": base.BASE / "telegram_boite.json", "pepites": base.BASE / "telegram_boite_pepites.json"}
 
 
-def _bot(cfg: dict) -> tuple[str | None, str]:
-    rv = cfg.get("telegram_revente") or {}
+def _bot(cfg: dict, bot: str = "revente") -> tuple[str | None, str]:
+    rv = cfg.get(f"telegram_{bot}") or {}
     return rv.get("token"), str(rv.get("chat_id", ""))
 
 
-def _charger() -> list:
-    return base.load_json(FICHIER, [])
+def _charger(bot: str = "revente") -> list:
+    return base.load_json(FICHIERS[bot], [])
 
 
-def _sauver(items: list):
-    FICHIER.write_text(json.dumps(items[-200:], ensure_ascii=False))
+def _sauver(items: list, bot: str = "revente"):
+    FICHIERS[bot].write_text(json.dumps(items[-200:], ensure_ascii=False))
 
 
-def relever(cfg: dict) -> list:
+def relever(cfg: dict, bot: str = "revente") -> list:
     """Lit les nouveaux messages et boutons du propriétaire et les ajoute à la boîte."""
-    token, owner = _bot(cfg)
+    token, owner = _bot(cfg, bot)
     if not (token and owner):
-        return _charger()
-    items = _charger()
+        return _charger(bot)
+    items = _charger(bot)
     try:
         ups = base._telegram(token, "getUpdates", {"timeout": 0,
                                                    "allowed_updates": '["message","callback_query"]'})["result"]
@@ -59,18 +59,18 @@ def relever(cfg: dict) -> list:
             photo = (m.get("photo") or [{}])[-1].get("file_id")
             items.append({"type": "photo" if photo else "texte", "texte": (m.get("text") or m.get("caption") or "").strip(),
                           "file_id": photo, "t": time.time()})
-    _sauver(items)
+    _sauver(items, bot)
     return items
 
 
-def prendre(cfg: dict, filtre) -> list:
+def prendre(cfg: dict, filtre, bot: str = "revente") -> list:
     """Relève puis retire de la boîte les éléments pour lesquels filtre(item) est vrai."""
-    items = relever(cfg)
+    items = relever(cfg, bot)
     pris = [i for i in items if filtre(i)]
     if pris:
-        _sauver([i for i in items if not filtre(i)])
+        _sauver([i for i in items if not filtre(i)], bot)
     return pris
 
 
-def purger(age_max: float = 2 * 86400):
-    _sauver([i for i in _charger() if time.time() - i.get("t", 0) < age_max])
+def purger(age_max: float = 2 * 86400, bot: str = "revente"):
+    _sauver([i for i in _charger(bot) if time.time() - i.get("t", 0) < age_max], bot)

@@ -251,7 +251,7 @@ def send_telegram(cfg: dict, text: str, buttons: list | None = None, canal: str 
         data["reply_markup"] = json.dumps({"inline_keyboard": rows})
     _telegram(t["token"], "sendMessage", data)
 
-def telegram_setup():
+def telegram_setup(prefixe: str = "TELEGRAM", bienvenue: str = ""):
     """Demande le token du bot, trouve ta discussion et enregistre tout en secrets GitHub."""
     import getpass
     token = getpass.getpass("Token donné par @BotFather (rien ne s'affiche, c'est normal) : ").strip()
@@ -261,9 +261,9 @@ def telegram_setup():
     if not chats:
         sys.exit("Aucun message reçu par le bot : envoie-lui /start puis relance.")
     chat_id = str(chats[-1]["id"])
-    for name, val in (("TELEGRAM_TOKEN", token), ("TELEGRAM_CHAT_ID", chat_id)):
+    for name, val in ((f"{prefixe}_TOKEN", token), (f"{prefixe}_CHAT_ID", chat_id)):
         subprocess.run(["gh", "secret", "set", name], input=val, text=True, check=True, cwd=BASE)
-    _telegram(token, "sendMessage", {"chat_id": chat_id, "text": "✅ Agent PS5 connecté. Je t'écris dès qu'une PS5 Digitale passe sous le prix."})
+    _telegram(token, "sendMessage", {"chat_id": chat_id, "text": bienvenue or "✅ Agent PS5 connecté. Je t'écris dès qu'une PS5 Digitale passe sous le prix."})
     print("C'est bon : secrets enregistrés et message de bienvenue envoyé.")
 
 def send_email(cfg: dict, subject: str, body: str):
@@ -410,7 +410,9 @@ def load_config():
         cfg.setdefault("email", {})["password"] = os.environ["SMTP_PASSWORD"]
     for var, sect, key in (("TELEGRAM_TOKEN", "telegram", "token"), ("TELEGRAM_CHAT_ID", "telegram", "chat_id"),
                            ("REVENTE_TOKEN", "telegram_revente", "token"),
-                           ("REVENTE_CHAT_ID", "telegram_revente", "chat_id")):
+                           ("REVENTE_CHAT_ID", "telegram_revente", "chat_id"),
+                           ("PEPITES_TOKEN", "telegram_pepites", "token"),
+                           ("PEPITES_CHAT_ID", "telegram_pepites", "chat_id")):
         if os.environ.get(var):
             cfg.setdefault(sect, {})[key] = os.environ[var]
     return cfg
@@ -531,6 +533,10 @@ def listen(cfg: dict, seconds: float):
 def main():
     if "--telegram-setup" in sys.argv:
         telegram_setup()
+        return
+    if "--pepites-setup" in sys.argv:
+        telegram_setup("PEPITES", "💎 Agent Pépites connecté. Je t'envoie ici 5 gadgets à fort potentiel par jour, "
+                                  "et les Reels Instagram quand tu valides.")
         return
     cfg = load_config()
     if "--test-sms" in sys.argv:

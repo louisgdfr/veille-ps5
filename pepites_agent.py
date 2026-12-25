@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Agent Pépites : te soumet 5 fois par jour (9 h, 12 h, 15 h, 18 h, 21 h) un objet qui peut devenir viral,
-sur le bot Telegram Revente, avec deux boutons ✅ / ❌.
+sur le bot Telegram Pépites (distinct du bot Revente), avec deux boutons ✅ / ❌.
 
   ✅  → il te demande 1 à 3 captures du produit (Amazon), puis fabrique le Reel dès que tu
         écris « go » (ou tout seul 3 h plus tard, en texte animé s'il n'a pas de photo) ;
@@ -116,7 +116,8 @@ def prix_psycho(x: float) -> str:
 
 
 def _bot(cfg):
-    rv = cfg.get("telegram_revente") or {}
+    """Bot Pépites dédié (gadgets et Reels). Rien ne part tant qu'il n'est pas configuré."""
+    rv = cfg.get("telegram_pepites") or {}
     return rv.get("token"), str(rv.get("chat_id", ""))
 
 
@@ -212,7 +213,7 @@ def fabriquer_reel(cfg, p: dict, dry: bool):
 
 
 def traiter_boite(cfg, etat, dry):
-    items = boite.prendre(cfg, lambda i: (i["type"] == "bouton" and i["data"].startswith("pp:")) or
+    items = boite.prendre(cfg, bot="pepites", filtre=lambda i: (i["type"] == "bouton" and i["data"].startswith("pp:")) or
                           i["type"] == "photo" or (i["type"] == "texte" and re.match(
                               r"^(go|prix\s*[\d.,]+|oui|non)\b", i["texte"].lower())))
     actifs = sorted(((k, v) for k, v in etat["produits"].items() if v["statut"] in ("attente", "photos")),
@@ -287,7 +288,7 @@ def main():
             base.log(f"Pépites : « {etat['produits'][pid]['q']} » soumis.")
     if not dry:
         ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=0))
-        boite.purger()
+        boite.purger(bot="pepites")
 
 
 if __name__ == "__main__":

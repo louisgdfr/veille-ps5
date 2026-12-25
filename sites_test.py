@@ -1,4 +1,5 @@
-import re, time, urllib.request, urllib.parse, urllib.robotparser
+import re, time, socket, urllib.request, urllib.parse, urllib.robotparser
+socket.setdefaulttimeout(15)
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 Q = "ps5 digital"
 SITES = {
@@ -39,5 +40,6 @@ for nom, modele in SITES.items():
     prix = len(re.findall(r"\d{2,3}[,.]\d{2}\s*(?:€|&euro;)|€\s*\d{2,3}", h))
     bot = bool(re.search(r"captcha|datadome|px-captcha|cf-chl|access denied|robot", h, re.I))
     ld = h.count("application/ld+json")
+    print(flush=True, end="")
     print(f"{nom:20} code={code} robots={ok_robots} taille={len(h)} prix={prix} jsonld={ld} antibot={bot} ps5={h.lower().count('ps5')}")
     time.sleep(2)
