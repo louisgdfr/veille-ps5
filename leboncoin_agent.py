@@ -33,6 +33,13 @@ MIN_HISTO = 8         # nombre d'annonces nécessaires avant de juger un prix
 MARGE_MIN = 20        # € d'écart minimum avec le prix habituel
 JOURS = 3             # e-mails des 3 derniers jours
 
+# Annonces écartées : accessoires, pièces, objets en panne, demandes d'achat (« recherche PS5 »)...
+# elles fausseraient le prix habituel et déclencheraient de fausses bonnes affaires.
+HORS_SUJET = re.compile(r"\b(boite vide|boitier|coque|housse|chargeur|cable|hs|panne|pieces?|cass[ée]e?|bloqu[ée]e?|"
+                        r"icloud|r[ée]plique|replica|faux|fake|cherche|recherche|ach[eè]te|verre|sticker|skin|[ée]tui|"
+                        r"sacoche|bracelet|support|socle|t[ée]l[ée]commande|[ée]cran seul|location|[ée]change|"
+                        r"pour pi[eè]ces|d[ée]fectueu[sx]e?|ne s.allume|sans manette|manette seule)\b", re.I)
+
 def h(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()[:16]
 
@@ -190,8 +197,13 @@ def rapport_apprentissage(cfg, stats, alertes, dry, force=False):
     etat = stats.setdefault("apprentissage", {"dernier": 0, "fini": False})
     noms = {h(r.lower()): r for r, _ in alertes}
     lignes, appris = [], 0
+    sans_nom = 0
     for cle, prix in sorted(stats["prix"].items(), key=lambda kv: -len(kv[1])):
-        n, nom = len(prix), noms.get(cle, "recherche sans e-mail récent")
+        n, nom = len(prix), noms.get(cle)
+        if nom is None:            # recherche amorcée par l'étude de marché, pas encore d'e-mail
+            sans_nom += 1
+            appris += n >= MIN_HISTO
+            continue
         if n >= MIN_HISTO:
             appris += 1
             q = statistics.quantiles(prix, n=4) if n >= 4 else [min(prix), 0, max(prix)]
@@ -214,6 +226,9 @@ def rapport_apprentissage(cfg, stats, alertes, dry, force=False):
                 "🎓 Apprentissage terminé : je connais le prix habituel de toutes tes recherches. "
                 "Désormais je ne t'écris plus que pour les vraies bonnes affaires, vérifiées chaque minute."
                 if fini else f"📚 Apprentissage du marché : {appris}/{total} recherches maîtrisées")
+        if sans_nom:
+            lignes.append(f"➕ {sans_nom} autre(s) recherche(s) : prix de départ issus de l'étude de marché, "
+                          "en attente de leurs premières annonces")
         texte = "\n".join([tete, ""] + lignes)
     if dry or not base.telegram_ok(cfg, "revente"):
         print(texte)
@@ -235,6 +250,11 @@ def main():
         return
     force = not dry and demandes_point(cfg)
     stats = base.load_json(STATE, {"vus": {}, "prix": {}})
+    # prix de départ de l'étude de marché : alertes possibles dès la première annonce
+    for cle, prix in base.load_json(base.BASE / "amorce.json", {}).get("prix", {}).items():
+        if len(stats["prix"].get(cle, [])) < MIN_HISTO and not stats.setdefault("amorcees", {}).get(cle):
+            stats["prix"][cle] = prix + stats["prix"].get(cle, [])
+            stats["amorcees"][cle] = time.time()
     try:
         alertes = lire_alertes(cfg)
     except Exception as e:
@@ -246,6 +266,9 @@ def main():
         historique = stats["prix"].setdefault(cle, [])
         for ad in ads:
             if h(ad["id"]) in stats["vus"]:
+                continue
+            if HORS_SUJET.search(ad["titre"]):
+                stats["vus"][h(ad["id"])] = time.time()
                 continue
             stats["vus"][h(ad["id"])] = time.time()
             nouvelles += 1
