@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Agent Pépites : te soumet 5 fois par jour (9 h, 12 h, 15 h, 18 h, 21 h) un objet qui peut devenir viral,
+Agent Pépites : te soumet chaque soir à 20 h (ou dès que tu écris « pépites »), le lot du jour un objet qui peut devenir viral,
 sur le bot Telegram Pépites (distinct du bot Revente), avec deux boutons ✅ / ❌.
 
   ✅  → il te demande 1 à 3 captures du produit (Amazon), puis fabrique le Reel dès que tu
@@ -31,7 +31,9 @@ import ps5_watcher as base
 
 CANDIDATS = base.BASE / "pepites_candidats.json"
 ETAT = base.BASE / "pepites_etat.json"
-CRENEAUX = (9, 12, 15, 18, 21)
+HEURE_SOIR = 20          # le lot du jour part à 20 h
+TAILLE_LOT = 8           # pépites par lot (chacune avec ses boutons ✅ / ❌)
+DEMANDE = re.compile(r"^(/start|/pepites?|pepites?|pépites?|plus|encore|recherche|lot|envoie|go pepites?)\b")
 DELAI_PHOTOS = 3 * 3600
 HASHTAGS = {
     "deco": "#decochambre #roomdecor #pepite #trouvaille #tiktokmademebuyit",
@@ -171,7 +173,7 @@ def soumettre(cfg, etat, cands, dry):
         achat = c.get("prix_achat")
         amazon = "https://www.amazon.fr/s?k=" + urllib.parse.quote(c.get("recherche_amazon") or c["q"])
         texte = "\n".join(x for x in [
-            f"💎 Pépite à valider ({len(etat['produits'])})",
+            f"💎 Pépite n°{len(etat['produits'])}" + (" · 🆕 repérée aujourd'hui" if c.get("url") else ""),
             f"{c.get('nom') or c['q'].capitalize()}",
             f"🛒 Achat ~{achat:.0f} € · prix conseillé {prix}" + (f" (×{float(prix.split()[0].replace(',', '.')) / achat:.1f})" if achat else ""),
             f"🔥 Pourquoi : {c.get('pourquoi', '')}",
@@ -185,6 +187,30 @@ def soumettre(cfg, etat, cands, dry):
                      ([[{"text": "🔥 Le deal Dealabs", "url": c["url"]}]] if c.get("url") else []), dry)
         return pid
     return None
+
+
+def envoyer_lot(cfg, etat, cands, dry):
+    """Le résultat de toutes les recherches depuis le dernier lot, puis les meilleures pépites une par une."""
+    depuis = etat.get("dernier_lot", 0)
+    neuves = [d for d in etat.get("decouvertes", []) if d.get("t", 0) > depuis]
+    attente = sum(1 for p in etat["produits"].values() if p["statut"] == "attente")
+    restantes = sum(1 for c in cands if _id(c["q"]) not in etat["produits"])
+    envoyer(cfg, "\n".join([
+        f"🔎 Recherche continue — {datetime.now():%d/%m %H:%M}",
+        f"• {len(neuves)} gadget(s) repéré(s) sur Dealabs depuis le dernier lot",
+        f"• {restantes} pépite(s) en réserve, triées par potentiel",
+        f"• {attente} proposition(s) encore sans réponse" if attente else "",
+        f"Voici les {TAILLE_LOT} meilleures. Écris « pépites » quand tu veux un nouveau lot.",
+    ]).replace("\n\n", "\n"), dry=dry)
+    n = 0
+    for _ in range(TAILLE_LOT):
+        pid = soumettre(cfg, etat, cands, dry)
+        if not pid:
+            break
+        n += 1
+        time.sleep(0 if dry else 1)
+    etat["dernier_lot"] = time.time()
+    base.log(f"Pépites : lot de {n} envoyé.")
 
 
 def fabriquer_reel(cfg, p: dict, dry: bool):
@@ -215,9 +241,10 @@ def fabriquer_reel(cfg, p: dict, dry: bool):
 def traiter_boite(cfg, etat, dry):
     items = boite.prendre(cfg, bot="pepites", filtre=lambda i: (i["type"] == "bouton" and i["data"].startswith("pp:")) or
                           i["type"] == "photo" or (i["type"] == "texte" and re.match(
-                              r"^(go|prix\s*[\d.,]+|oui|non)\b", i["texte"].lower())))
+                              r"^(go|prix\s*[\d.,]+|oui|non)\b", i["texte"].lower()) or DEMANDE.match(i["texte"].lower())))
+    # le dernier produit validé (✅) passe en premier : c'est lui qui reçoit photos, « go » et « prix »
     actifs = sorted(((k, v) for k, v in etat["produits"].items() if v["statut"] in ("attente", "photos")),
-                    key=lambda kv: -kv[1]["t"])
+                    key=lambda kv: (kv[1]["statut"] == "photos", kv[1].get("t_oui", 0), kv[1]["t"]), reverse=True)
     for it in items:
         if it["type"] == "bouton":
             _, choix, pid = it["data"].split(":")
@@ -238,6 +265,8 @@ def traiter_boite(cfg, etat, dry):
                 cible["photos"].append(it["file_id"])
                 if len(cible["photos"]) >= 3:
                     cible["go"] = True
+        elif DEMANDE.match(it["texte"].lower()):
+            etat["demande"] = True
         else:
             t = it["texte"].lower()
             cible = actifs[0][1] if actifs else None
@@ -278,14 +307,11 @@ def main():
     # les découvertes fraîches passent devant la liste de recherche si elles sont aussi bien notées
     cands = sorted(etat.get("decouvertes", []) + cands, key=lambda c: -(c.get("score") or 0))
     jour, heure = datetime.now().strftime("%Y-%m-%d"), datetime.now().hour
-    if etat["jour"] != jour:
-        etat.update(jour=jour, creneaux=[])
-    du = [h for h in CRENEAUX if h <= heure and h not in etat["creneaux"]]
-    if du or "--soumettre" in sys.argv:
-        pid = soumettre(cfg, etat, cands, dry)
-        etat["creneaux"] += du          # créneaux manqués : un seul envoi
-        if pid:
-            base.log(f"Pépites : « {etat['produits'][pid]['q']} » soumis.")
+    soir = heure >= HEURE_SOIR and etat.get("lot_jour") != jour
+    if soir or etat.pop("demande", False) or "--soumettre" in sys.argv:
+        envoyer_lot(cfg, etat, cands, dry)
+        if soir:
+            etat["lot_jour"] = jour
     if not dry:
         ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=0))
         boite.purger(bot="pepites")
