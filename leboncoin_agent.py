@@ -25,6 +25,7 @@ import sys
 import time
 from email.header import decode_header
 
+import comparables as comp
 import ps5_watcher as base
 
 STATE = base.BASE / "leboncoin_stats.json"
@@ -156,17 +157,19 @@ def lire_alertes(cfg: dict, tout: bool = False) -> list[tuple[str, list[dict]]]:
 def lien(ad: dict) -> str:
     return ad.get("url") or f"https://www.leboncoin.fr/vi/{ad['id']}.htm"
 
-def message(rech: str, ad: dict, mediane: float, n: int) -> str:
+def message(rech: str, ad: dict, ref: dict, sig: str) -> str:
+    mediane, n = ref["mediane"], ref["n"]
     ecart = mediane - ad["prix"]
+    autres = ", ".join(f"{p:.0f} €" for p in ref["moins_cheres"])
     return "\n".join([
         ("🟢" if rech.startswith("Vinted") else "🟠 Leboncoin ·") + f" bonne affaire sur « {rech} »",
         f"{ad['titre']}",
-        f"💶 {ad['prix']:.0f} € au lieu de ~{mediane:.0f} € habituellement "
+        f"💶 {ad['prix']:.0f} € au lieu de ~{mediane:.0f} € pour un produit équivalent "
         f"(−{ecart / mediane * 100:.0f} %, soit {ecart:.0f} € d'écart)",
+        f"🔍 Comparé à {n} annonces similaires ({comp.decrire(sig)}) ; les moins chères vues : {autres}",
         f"📍 {ad['lieu']}" if ad["lieu"] else "",
         f"🔗 {lien(ad)}",
-        f"ℹ️ Prix habituel = médiane de {n} annonces vues pour cette recherche. "
-        "Vérifie l'état, la facture et le vendeur avant d'acheter.",
+        "ℹ️ Vérifie l'état, la facture et le vendeur avant d'acheter.",
     ]).replace("\n\n", "\n")
 
 RAPPORT_TOUTES = 3600   # pendant l'apprentissage : un point d'étape par heure
@@ -284,33 +287,40 @@ def main():
         base.log(f"Leboncoin : lecture Gmail impossible : {e!r}")
         return
     nouvelles = 0
+    sigs = stats.setdefault("sig", {})
     for rech, ads in alertes:
         cle = h(rech.lower())
         historique = stats["prix"].setdefault(cle, [])
+        # historique détaillé [prix, signature] ; les anciens prix (et l'amorce) comptent comme version de base
+        hs = sigs.setdefault(cle, [[p, "v=;s=;n=0;p=0"] for p in historique])
         for ad in ads:
             if h(ad["id"]) in stats["vus"]:
                 continue
-            if HORS_SUJET.search(ad["titre"]):
-                stats["vus"][h(ad["id"])] = time.time()
-                continue
             stats["vus"][h(ad["id"])] = time.time()
-            nouvelles += 1
-            n = len(historique)
-            mediane = statistics.median(historique) if historique else None
-            historique.append(ad["prix"])
-            del historique[:-200]                      # garde les 200 derniers prix
-            if n < MIN_HISTO or mediane is None:
+            if HORS_SUJET.search(ad["titre"]):
                 continue
-            if ad["prix"] <= SEUIL * mediane and mediane - ad["prix"] >= MARGE_MIN and ad["prix"] > 0.2 * mediane:
-                msg = message(rech, ad, mediane, n)   # < 20 % de la médiane : souvent une arnaque ou une pièce
-                if dry or not base.telegram_ok(cfg, "revente"):
-                    print(msg, "\n")
-                    continue
-                try:
-                    base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", lien(ad))], canal="revente")
-                    base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{mediane:.0f} €)")
-                except Exception as e:
-                    base.log(f"Leboncoin : alerte non envoyée : {e!r}")
+            nouvelles += 1
+            sig = comp.signature(ad["titre"], rech)
+            ref = comp.reference(sig, hs)        # seulement les annonces similaires, avant d'ajouter celle-ci
+            historique.append(ad["prix"]); del historique[:-200]
+            hs.append([ad["prix"], sig]); del hs[:-300]
+            if not ref:
+                continue                         # trop peu d'annonces similaires pour juger
+            med = ref["mediane"]
+            bonne = (ad["prix"] <= SEUIL * med and med - ad["prix"] >= MARGE_MIN
+                     and ad["prix"] > 0.2 * med   # sous 20 % : souvent une arnaque ou une pièce
+                     and ad["prix"] <= ref["p10"])  # et parmi les 10 % les moins chers des produits similaires
+            if not bonne:
+                continue
+            msg = message(rech, ad, ref, sig)
+            if dry or not base.telegram_ok(cfg, "revente"):
+                print(msg, "\n")
+                continue
+            try:
+                base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", lien(ad))], canal="revente")
+                base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{med:.0f} € pour {ref['n']} similaires)")
+            except Exception as e:
+                base.log(f"Leboncoin : alerte non envoyée : {e!r}")
     base.log(f"Leboncoin : {len(alertes)} alerte(s) lue(s), {nouvelles} nouvelle(s) annonce(s).")
     etat = stats.get("apprentissage") or {"dernier": 0, "fini": False}
     tout_fini = etat["fini"] and all(len(v) >= MIN_HISTO for v in stats["prix"].values())
