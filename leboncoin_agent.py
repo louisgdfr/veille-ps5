@@ -165,8 +165,9 @@ def message(rech: str, ad: dict, ref: dict | None, sig: str, mod: str | None = N
     lignes = [("🟢" if rech.startswith("Vinted") else "🟠 Leboncoin ·") + f" bonne affaire sur « {rech} »",
               f"{ad['titre']}"]
     if vt:
-        gain = vt["ref"] - ad["prix"]
-        lignes += [f"💶 {ad['prix']:.0f} € · se revend ~{vt['ref']:.0f} € sur Vinted → +{gain:.0f} € possibles",
+        rv = min(vt["ref"], ref["mediane"]) if ref else vt["ref"]
+        lignes += [f"💶 {ad['prix']:.0f} € · se revend ~{rv:.0f} € → +{rv - ad['prix']:.0f} € possibles",
+                   f"✅ Moins cher que 90 % des annonces Vinted de ce modèle (les moins chères dès {vt['p10']:.0f} €)",
                    f"🟢 Vinted : {vt['ref']:.0f} € = un des moins chers parmi {vt['n']} annonces « {vt['modele']} » "
                    + ("neuves" if vt["neuf"] else "en très bon état")
                    + f" (milieu du marché : {vt['mediane']:.0f} €)"]
@@ -330,19 +331,15 @@ def main():
                 hs.append([ad["prix"], comp.signature(ad["titre"], rech)]); del hs[:-300]
             if hm is not None:
                 hm.append([ad["prix"], sig_m]); del hm[:-300]
-            if not ref and not vt:
-                continue                         # trop peu d'annonces similaires pour juger
-            med = vt["ref"] if vt else ref["mediane"]
-            # La référence qui compte : le prix auquel le même produit SE REVEND sur Vinted.
-            # Si Vinted est connu, il faut une vraie marge face à lui ; Leboncoin sert en plus de contrôle.
-            if vt:
-                rv = vt["ref"]                       # un des moins chers en très bon état sur Vinted
-                bonne = (rv - ad["prix"] >= MARGE_MIN and ad["prix"] <= 0.80 * rv
-                         and ad["prix"] > 0.2 * rv)          # sous 20 % : souvent une arnaque ou une pièce
-            else:
-                bonne = (ad["prix"] <= SEUIL * med and med - ad["prix"] >= MARGE_MIN
-                         and ad["prix"] > 0.2 * med
-                         and ad["prix"] <= ref["p10"])    # parmi les 10 % les moins chers des similaires
+            if not vt:
+                continue                         # sans cote Vinted fiable, pas d'alerte
+            med = vt["ref"]
+            # La référence qui compte : le prix auquel le même produit SE REVEND sur Vinted
+            # (un des moins chers en très bon état). Si Leboncoin le vend moins cher, c'est lui qui compte.
+            rv = min(vt["ref"], ref["mediane"]) if ref else vt["ref"]
+            bonne = (rv - ad["prix"] >= MARGE_MIN and ad["prix"] <= 0.80 * rv
+                     and ad["prix"] <= vt["p10"]                # moins cher que 90 % des annonces Vinted
+                     and ad["prix"] > 0.2 * rv)                 # sous 20 % : souvent une arnaque ou une pièce
             if not bonne:
                 continue
             msg = message(rech, ad, ref, sig, mod, vt)

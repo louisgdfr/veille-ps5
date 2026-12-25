@@ -58,11 +58,13 @@ SPECULATIFS = [
      "LEGO de collection à −30 % ou plus : revendable vite, ou à garder scellé "
      "(+22 % en médiane un an après le retrait d'un set)."),
 ]
+# Produits de collection : leur prix d'occasion peut dépasser le prix neuf (pas de plafond)
+COLLECTION = r"\b(lego|pokemon|one piece|jordan|dunk|yeezy|samba|moncler|stone island|arcteryx|carhartt|ralph lauren|the north face|canada goose)\b"
 EXCLU_SPECULATIF = r"\b(jeu|switch|ps5|xbox|t-shirt|peluche|coloriage|pyjama|sweat|mug|figurine|chaussettes|livre)\b"
 
 # Règles (modifiables) ---------------------------------------------------------
 PRIX_MIN, PRIX_MAX = 15, 500          # budget par article
-MARGE_MIN_EUR, MARGE_MIN_PCT = 20, 0.30
+MARGE_MIN_EUR, MARGE_MIN_PCT = 20, 0.25
 
 # Part du prix habituel qu'on récupère en revendant NEUF sur Leboncoin/Vinted,
 # par catégorie Dealabs (estimations prudentes : un acheteur d'occasion veut une remise).
@@ -160,22 +162,29 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
     exclus = [m for m in MOTS_EXCLUS if not (vet and m in ("tailles", "taille "))]   # vêtement coté : la taille n'exclut plus
     if any(re.search(r"\b" + re.escape(base.norm(m)), tn) for m in exclus) or not fiable(t):
         return None
-    coef = COEF.get(groupe, COEF_DEFAUT)
-    for marque, c in BONUS_MARQUES.items():
-        if base.norm(marque) in tn:
-            coef = max(coef, c)
-    revente, source = coef * ref, ""
-    reel = revente_reelle(titre)
-    if reel:                                     # prix réellement pratiqué en occasion : il prime
-        # −5 % pour vendre vite ; le prix Vinted est fiable, il n'est donc pas plafonné au prix neuf
-        revente, source = (reel[0] if reel[2] else min(reel[0] * 0.95, ref)), reel[1]
+    # Seule référence acceptée : le prix auquel CE produit se revend vraiment sur Vinted.
+    # Sans cote Vinted fiable, pas d'alerte (les estimations « prix neuf × coefficient »
+    # faisaient passer des produits qu'on trouve encore moins cher sur Vinted).
+    vt = comp.prix_vinted(titre, neuf=True)
+    if not vt:
+        return None
     port = 0 if (t.get("shipping") or {}).get("isFree") else float((t.get("shipping") or {}).get("price") or 0)
-    marge = revente - prix - port
-    if marge < MARGE_MIN_EUR or marge / (prix + port) < MARGE_MIN_PCT:
+    cout = prix + port
+    if cout > vt["p10"] or cout < 0.3 * vt["ref"]:   # sous 30 % : sûrement un accessoire, pas le produit
+        return None                              # Vinted en a déjà de moins chers : rien à gagner
+    revente = vt["ref"]
+    if not re.search(COLLECTION, tn):
+        # Sur Vinted, les vendeurs affichent souvent plus que le prix neuf sans vendre :
+        # au-delà de 85 % du prix neuf, un acheteur prend du neuf.
+        revente = min(revente, 0.85 * ref)
+    source = (f"un des moins chers parmi {vt['n']} annonces Vinted « {vt['modele']} » "
+              + ("neuves" if vt["neuf"] else "en très bon état"))
+    marge = revente - cout
+    if marge < MARGE_MIN_EUR or marge / cout < MARGE_MIN_PCT:
         return None
     return {
         "id": ("md-" if "mydealz" in site else "") + str(t["threadId"]), "titre": titre, "prix": prix, "ref": ref, "port": port,
-        "revente": revente, "marge": marge, "roi": marge / (prix + port),
+        "revente": revente, "marge": marge, "roi": marge / (prix + port), "vt": vt,
         "remise": 1 - prix / ref, "temp": t.get("temperature") or 0, "source": source,
         "marchand": (t.get("merchant") or {}).get("merchantName") or hote,
         "local": bool(t.get("isLocal")), "groupe": groupe,
@@ -244,8 +253,8 @@ def message(o: dict) -> str:
         f"🏷️ {o['prix']:.2f} € chez {o['marchand']}"
         + (f" + {o['port']:.2f} € de port" if o["port"] else "")
         + f" (habituel {o['ref']:.0f} €, −{o['remise'] * 100:.0f} %)",
-        f"📈 Revente : ~{o['revente']:.0f} € " + (f"(d'après la {o['source']})" if o.get("source")
-                                                 else "(estimation, modèle encore inconnu)"),
+        f"📈 Revente : ~{o['revente']:.0f} € ({o['source']})",
+        f"🟢 Moins cher que 90 % des annonces Vinted de ce modèle (les 10 % les moins chères partent dès {o['vt']['p10']:.0f} €)",
         f"🔥 Popularité {o['site']} : {o['temp']:.0f}°" + (" · offre en magasin" if o["local"] else ""),
     ]
     return "\n".join(lignes)

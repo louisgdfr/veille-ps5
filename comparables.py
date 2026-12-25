@@ -140,7 +140,23 @@ MODELES = [
     (r"\bgame ?boy (advance sp|advance|color|pocket)?\b", "game boy {0}"),
     (r"\b(gamecube|wii u|wii|steam deck|rog ally|legion go)\b", "{0}"),
     (r"\bmeta quest (\d)\b|\boculus quest (\d)\b", "quest {0}{1}"),
-    (r"\b(rtx|gtx|rx) ?(\d{3,4})( ti| super| xt)?\b", "{0} {1}{2}"),
+    (r"\b(rtx|gtx|rx) ?(\d{3,4})( ti super| ti| super| xtx| xt)?\b", "{0} {1}{2}"),
+    (r"\barc ?(b580|b570|a770|a750)\b", "arc {0}"),
+    (r"\bryzen ?([579]) ?(\d{4}x3d|\d{4}x?)\b", "ryzen {0} {1}"),
+    # périphériques gaming / bureautique
+    (r"\b(?:logitech )?(?:g ?pro ?x? )?superlight ?(2)?\b", "logitech superlight {0}"),
+    (r"\b(?:logitech )?mx (master|anywhere|keys) ?(\d)?(s)?\b", "logitech mx {0} {1}{2}"),
+    (r"\blogitech (g) ?(\d{2,3})( x)?\b", "logitech {0}{1}{2}"),
+    (r"\brazer (deathadder|viper|basilisk|blackshark|kraken|huntsman|blackwidow|barracuda)( v\d)?\b", "razer {0}{1}"),
+    (r"\bsteelseries (arctis nova \d|arctis \d|apex pro|aerox \d|rival \d)\b", "steelseries {0}"),
+    (r"\bhyperx cloud ?(ii|iii|alpha|2|3)?\b", "hyperx cloud {0}"),
+    (r"\bcorsair (k\d{2}|hs\d{2}|virtuoso)\b", "corsair {0}"),
+    (r"\bastro (a\d0)\b", "astro {0}"),
+    (r"\bkeychron ([kqv]\d{1,2})\b", "keychron {0}"),
+    (r"\bstream ?deck\b", "elgato stream deck"),
+    (r"\bwooting (60he|80he|two he)\b", "wooting {0}"),
+    (r"\bfanatec (csl dd|gt dd pro)\b", "fanatec {0}"),
+    (r"\bthrustmaster (t\d{3}|t gt)\b", "thrustmaster {0}"),
     (r"\bdyson (v\d{1,2}|airwrap|supersonic|gen5)\b", "dyson {0}"),
     (r"\bgopro (?:hero ?)?(\d{1,2})\b", "gopro {0}"),
     (r"\bdji (mini \d|air \d|avata ?\d?)\b", "dji {0}"),
@@ -221,6 +237,19 @@ def prix_vinted(titre: str, neuf: bool | None = None) -> dict | None:
         _VINTED = _json.loads(f.read_text()) if f.exists() else {}
     mod = modele(titre)
     if not mod or not _VINTED.get("prix"):
+        return None
+    # Cartes graphiques et processeurs : sur Vinted, noyés sous les PC complets et portables
+    # (« RTX 5070 » à 900 €), donc pas de cote fiable.
+    if re.match(r"(rtx|gtx|rx|arc|ryzen) ", mod):
+        return None
+    # Taille enfant, copie, lot : ce n'est pas le produit coté
+    if re.search(r"\b(enfants?|kids?|bebe|junior|fille|garcon|\d{1,2} ?ans|imitation|replique|copie|inspired|"
+                 r"style|lot|pour pieces|hs|en panne|boite vide)\b", norm(titre)):
+        return None
+    # Jeu, manette ou accessoire d'une console : pas le prix de la console
+    if re.search(r"\b(sur|pour) (la |nintendo )?(switch|ps[345]|playstation|xbox)|\b(jeux?|dematerialise|manettes?|"
+                 r"chargeur|coque|housse|etui|cable|support|station)\b", norm(titre)) and \
+            re.match(r"(switch|ps[345]|xbox|steam deck|playstation|quest|rog ally)", mod):
         return None
     sig = _parts(signature(titre))
     if neuf is None:
