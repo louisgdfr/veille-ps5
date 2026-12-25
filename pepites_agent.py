@@ -67,6 +67,13 @@ PAS_PEPITE = re.compile(r"\b(abonnement|forfait|carte|code|offert|gratuit|lot de
                         r"smartphone|telephone|tablette|pc |ordinateur|forfait|assurance|voyage)\b")
 
 
+def _image_dealabs(t: dict) -> str | None:
+    im = t.get("mainImage") or {}
+    if not (im.get("path") and im.get("name")):
+        return None
+    return f"https://static-pepper.dealabs.com/{im['path']}/{im['name']}/re/1024x1024/qt/80/{im.get('uid') or im['name'] + '.jpg'}"
+
+
 def decouvrir(etat: dict):
     """Ajoute à etat["decouvertes"] les objets à moins de 35 € qui chauffent sur Dealabs."""
     if time.time() - etat.get("decouverte_t", 0) < 2 * 3600:
@@ -99,7 +106,7 @@ def decouvrir(etat: dict):
                 "prix_revente": max(14.9, prix * 3), "score": round(min(8.0, 6.5 + temp / 500), 1),
                 "pourquoi": f"{round(temp)}° sur Dealabs : les gens se l'arrachent à {prix:.2f} €.",
                 "accroche": "Le gadget que tout le monde s'arrache", "atouts": [titre[:55]],
-                "recherche_amazon": q, "url": f"https://www.dealabs.com/bons-plans/{t.get('titleSlug', 'deal')}-{t.get('threadId')}",
+                "recherche_amazon": q, "image": _image_dealabs(t), "url": f"https://www.dealabs.com/bons-plans/{t.get('titleSlug', 'deal')}-{t.get('threadId')}",
                 "t": time.time()})
         time.sleep(3)
     etat["decouvertes"] = [d for d in etat["decouvertes"] if time.time() - d["t"] < 10 * 86400][-300:]
@@ -134,11 +141,14 @@ def envoyer(cfg, texte: str, boutons: list | None = None, dry=False):
     base._telegram(token, "sendMessage", data)
 
 
-def envoyer_video(cfg, chemin: str, legende: str):
+def envoyer_video(cfg, chemin: str, legende: str, boutons: list | None = None):
     token, chat = _bot(cfg)
     limite = "----" + uuid.uuid4().hex
     corps = bytearray()
-    for k, v in (("chat_id", chat), ("caption", legende[:1000]), ("supports_streaming", "true")):
+    champs = [("chat_id", chat), ("caption", legende[:1000]), ("supports_streaming", "true")]
+    if boutons:
+        champs.append(("reply_markup", json.dumps({"inline_keyboard": boutons})))
+    for k, v in champs:
         corps += f"--{limite}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
     corps += (f"--{limite}\r\nContent-Disposition: form-data; name=\"video\"; filename=\"reel.mp4\"\r\n"
               f"Content-Type: video/mp4\r\n\r\n").encode() + Path(chemin).read_bytes() + f"\r\n--{limite}--\r\n".encode()
@@ -215,6 +225,15 @@ def fabriquer_reel(cfg, p: dict, dry: bool):
     atouts = c.get("atouts") or [c.get("pourquoi", "")[:60]]
     with tempfile.TemporaryDirectory() as d:
         photos = [x for x in (telecharger_photo(cfg, f, Path(d)) for f in p["photos"][:3]) if x] if not dry else []
+        if not photos and c.get("image"):
+            try:
+                dest = Path(d) / "produit.jpg"
+                req = urllib.request.Request(c["image"], headers={"User-Agent": base.UA})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    dest.write_bytes(r.read())
+                photos = [str(dest)]
+            except Exception as e:
+                base.log(f"Pépites : image Dealabs illisible : {e!r}")
         sortie = str(Path(d) / "reel.mp4")
         subprocess.run([sys.executable, str(base.BASE / "reel.py"), sortie, nom, accroche, "|".join(atouts),
                         p["prix"], *photos], check=True)
@@ -224,7 +243,11 @@ def fabriquer_reel(cfg, p: dict, dry: bool):
         if dry:
             print("Reel :", sortie, "\n", legende)
             return
-        envoyer_video(cfg, sortie, "🎬 Ton Reel est prêt. Ajoute un son tendance dans Instagram avant de publier.")
+        envoyer_video(cfg, sortie, "🎬 Ton Reel est prêt.\n1. Appuie longuement sur la vidéo → Enregistrer\n"
+                                   "2. Publie-la sur Instagram et TikTok avec un son tendance\n"
+                                   "3. Colle la légende du message suivant",
+                      [[{"text": "📲 Instagram", "url": "https://www.instagram.com/"},
+                        {"text": "📲 TikTok", "url": "https://www.tiktok.com/upload"}]])
     prompt = (f"Vertical 9:16 UGC-style product video, 8 seconds. Close-up of a person's hands unboxing and using "
               f"a {c.get('nom_en') or c['q']} on a bedroom desk, natural window light, handheld phone camera, "
               f"slight motion, realistic skin and fingers, no text, no logo.")
@@ -260,15 +283,19 @@ def traiter_boite(cfg, etat, dry):
             else:
                 etat["serie_non"] = 0
                 p.update(statut="photos", t_oui=time.time())
-                envoyer(cfg, f"✅ « {p['q']} » validé à {p['prix']}.\n📸 Envoie-moi 1 à 3 captures du produit "
-                             f"(depuis Amazon), puis écris « go ». Sans photo, je fais un Reel en texte animé "
-                             f"dans 3 h, ou tout de suite si tu écris « go ».", dry=dry)
+                if p["c"].get("image"):
+                    p["go"] = True
+                    envoyer(cfg, f"✅ « {p['q']} » validé à {p['prix']}. 🎬 Je fabrique le Reel, il arrive "
+                                 f"dans 1 à 2 minutes.", dry=dry)
+                else:
+                    envoyer(cfg, f"✅ « {p['q']} » validé à {p['prix']}.\n📸 Envoie-moi juste 1 capture du "
+                                 f"produit (bouton Amazon ou Google Shopping ci-dessus, puis capture d'écran) : "
+                                 f"le Reel part tout seul une minute après. Tu peux en mettre jusqu'à 3.", dry=dry)
         elif it["type"] == "photo":
             cible = next((v for k, v in actifs if v["statut"] == "photos"), None)
             if cible:
                 cible["photos"].append(it["file_id"])
-                if len(cible["photos"]) >= 3:
-                    cible["go"] = True
+                cible["t_photo"] = time.time()
         elif DEMANDE.match(it["texte"].lower()):
             etat["demande"] = True
         else:
@@ -287,7 +314,8 @@ def traiter_boite(cfg, etat, dry):
                 items.append(it2)
     # Reels à fabriquer
     for pid, p in etat["produits"].items():
-        if p["statut"] == "photos" and (p.get("go") or time.time() - p.get("t_oui", 0) > DELAI_PHOTOS):
+        pret = p.get("go") or len(p["photos"]) >= 3 or (p["photos"] and time.time() - p.get("t_photo", 0) > 50)
+        if p["statut"] == "photos" and (pret or time.time() - p.get("t_oui", 0) > DELAI_PHOTOS):
             try:
                 fabriquer_reel(cfg, p, dry)
                 p["statut"] = "reel"
