@@ -8001,6 +8001,4006 @@
 "src": "mode",
 "score": 3,
 "emergent": true
+},
+{
+"q": "ikea tokabo",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "ikea knixhult",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "ikea gradvis",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "ikea frekvens",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "ikea obegransad",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "ikea symfonisk",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lampe flos bellhop",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lampe hay pc portable",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "lampe gras",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lampe nessino",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "lampe atollo",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lampe pipistrello",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lampe tolomeo",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lampe snoopy flos",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lampe plissee",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "lampe boule opaline",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "lampe travertin",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "lampe tour de cou",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "veilleuse lapin",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "veilleuse canard",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "fatboy bolleke",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "kartell battery",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "kartell bourgie",
+"vet": false,
+"cat": "deco-lampe",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "kartell componibili",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "string shelf etagere",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "usm haller",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "artek tabouret 60",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "chaise panton",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "chaise tulip",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "chaise cesca",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "vitra eames elephant",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "vitra hang it all",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "togo ligne roset",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 5,
+"emergent": false
+},
+{
+"q": "fauteuil pacha",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "fauteuil bouclette",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "table basse travertin",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "miroir ultrafragola",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "miroir forme organique",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "tapis damier",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "verre ondule colore",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "bougeoir ondule",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "bougie bulle",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "iittala vase aalto",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "iittala kastehelmi",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "marimekko unikko",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "affiche exposition vintage",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "affiche formule 1 vintage",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "carte etoiles personnalisee",
+"vet": false,
+"cat": "couple",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "boite 365 dates",
+"vet": false,
+"cat": "couple",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "lettres ouvre quand",
+"vet": false,
+"cat": "couple",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bracelet couple aimant",
+"vet": false,
+"cat": "couple",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "carte a gratter voyage",
+"vet": false,
+"cat": "cadeaux",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "book nook",
+"vet": false,
+"cat": "cadeaux",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "rolife maison miniature",
+"vet": false,
+"cat": "cadeaux",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "puzzle 3d ugears",
+"vet": false,
+"cat": "cadeaux",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "kit crochet",
+"vet": false,
+"cat": "loisirs",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "kit tricot",
+"vet": false,
+"cat": "loisirs",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "kit broderie",
+"vet": false,
+"cat": "loisirs",
+"src": "gadget",
+"score": 2,
+"emergent": false
+},
+{
+"q": "kit poterie autodurcissante",
+"vet": false,
+"cat": "loisirs",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "diamond painting",
+"vet": false,
+"cat": "loisirs",
+"src": "gadget",
+"score": 2,
+"emergent": false
+},
+{
+"q": "stylo 3d",
+"vet": false,
+"cat": "loisirs",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "etiqueteuse phomemo",
+"vet": false,
+"cat": "loisirs",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "jeu skyjo",
+"vet": false,
+"cat": "jeux",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "jeu flip 7",
+"vet": false,
+"cat": "jeux",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "jeu hitster",
+"vet": false,
+"cat": "jeux",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "jeu taco chat bouc cheese pizza",
+"vet": false,
+"cat": "jeux",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "jeu exploding kittens",
+"vet": false,
+"cat": "jeux",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "jeu blanc manger coco",
+"vet": false,
+"cat": "jeux",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "jeu codenames",
+"vet": false,
+"cat": "jeux",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "uno show em no mercy",
+"vet": false,
+"cat": "jeux",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "jeu loups garous",
+"vet": false,
+"cat": "jeux",
+"src": "gadget",
+"score": 2,
+"emergent": false
+},
+{
+"q": "vinyle taylor swift",
+"vet": false,
+"cat": "vinyles",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "vinyle sabrina carpenter",
+"vet": false,
+"cat": "vinyles",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "vinyle tyler the creator",
+"vet": false,
+"cat": "vinyles",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "vinyle frank ocean blonde",
+"vet": false,
+"cat": "vinyles",
+"src": "gadget",
+"score": 5,
+"emergent": false
+},
+{
+"q": "vinyle daft punk",
+"vet": false,
+"cat": "vinyles",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "vinyle pnl",
+"vet": false,
+"cat": "vinyles",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "vinyle billie eilish",
+"vet": false,
+"cat": "vinyles",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "vinyle sza",
+"vet": false,
+"cat": "vinyles",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "vinyle kendrick lamar",
+"vet": false,
+"cat": "vinyles",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "livre jaspage",
+"vet": false,
+"cat": "livres",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "fourth wing edition collector",
+"vet": false,
+"cat": "livres",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "acotar edition collector",
+"vet": false,
+"cat": "livres",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "coffret manga collector",
+"vet": false,
+"cat": "livres",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "parfum lattafa khamrah",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "parfum lattafa yara",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "armaf club de nuit intense",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "baccarat rouge 540",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "kayali vanilla 28",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "jean paul gaultier le male elixir",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "dior sauvage elixir",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "replica by the fireplace",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "prada paradoxe",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "valentino born in roma",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "ariana grande cloud",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "glossier you",
+"vet": false,
+"cat": "parfum",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "rare beauty soft pinch",
+"vet": false,
+"cat": "beaute",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "laneige lip sleeping mask",
+"vet": false,
+"cat": "beaute",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "fenty gloss bomb",
+"vet": false,
+"cat": "beaute",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "huda beauty easy bake",
+"vet": false,
+"cat": "beaute",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "charlotte tilbury flawless filter",
+"vet": false,
+"cat": "beaute",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "anua toner",
+"vet": false,
+"cat": "beaute",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "beauty of joseon creme solaire",
+"vet": false,
+"cat": "beaute",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "cosrx snail mucin",
+"vet": false,
+"cat": "beaute",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "gisou huile cheveux",
+"vet": false,
+"cat": "beaute",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "ghd duet style",
+"vet": false,
+"cat": "beaute-tech",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "dyson corrale",
+"vet": false,
+"cat": "beaute-tech",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "philips lumea",
+"vet": false,
+"cat": "beaute-tech",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "solawave baguette",
+"vet": false,
+"cat": "beaute-tech",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "mini frigo cosmetique",
+"vet": false,
+"cat": "beaute-tech",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "fellow stagg ekg",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "fellow opus",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "aeropress go",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "hario v60",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nespresso vertuo pop",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "smeg grille pain",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "kitchenaid artisan",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "le creuset cocotte",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "our place always pan",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "caraway poele",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "machine a glacons",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "machine bubble tea",
+"vet": false,
+"cat": "cuisine",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "stanley aerolight",
+"vet": false,
+"cat": "gourde",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "frank green gourde",
+"vet": false,
+"cat": "gourde",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "hydro flask",
+"vet": false,
+"cat": "gourde",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "couverture a manches",
+"vet": false,
+"cat": "cosy",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "plaid chauffant",
+"vet": false,
+"cat": "cosy",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bouillotte electrique",
+"vet": false,
+"cat": "cosy",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sac cabine 40x20x25",
+"vet": false,
+"cat": "voyage",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "packing cubes",
+"vet": false,
+"cat": "voyage",
+"src": "gadget",
+"score": 2,
+"emergent": false
+},
+{
+"q": "pickleball raquette",
+"vet": false,
+"cat": "sport",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "penny skate",
+"vet": false,
+"cat": "sport",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "surfskate carver",
+"vet": false,
+"cat": "sport",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "roller impala",
+"vet": false,
+"cat": "sport",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "roller moxi",
+"vet": false,
+"cat": "sport",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "pilates reformer pliable",
+"vet": false,
+"cat": "sport",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "ballon trionda",
+"vet": false,
+"cat": "sport",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "corde a sauter lestee",
+"vet": false,
+"cat": "sport",
+"src": "gadget",
+"score": 2,
+"emergent": false
+},
+{
+"q": "tapis yoga liforme",
+"vet": false,
+"cat": "sport",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "trottinette electrique xiaomi",
+"vet": false,
+"cat": "mobilite",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "segway ninebot max g3",
+"vet": false,
+"cat": "mobilite",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "litiere autonettoyante petkit",
+"vet": false,
+"cat": "animaux",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "arbre a chat design",
+"vet": false,
+"cat": "animaux",
+"src": "gadget",
+"score": 2,
+"emergent": false
+},
+{
+"q": "jouet chat interactif",
+"vet": false,
+"cat": "animaux",
+"src": "gadget",
+"score": 2,
+"emergent": false
+},
+{
+"q": "monstera thai constellation",
+"vet": false,
+"cat": "plantes",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "terrarium",
+"vet": false,
+"cat": "plantes",
+"src": "gadget",
+"score": 2,
+"emergent": false
+},
+{
+"q": "cadre frameo",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "horloge nixie",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "radio tivoli model one",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "vitrine acrylique figurine",
+"vet": false,
+"cat": "deco-maison",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "adidas superstar",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "adidas campus 00s",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "adidas sl 76",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "adidas country og",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "adidas jabbar lo",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "adidas gazelle bold",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "asics gel nimbus 10 1",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "asics gel kinsei",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "asics novablast 5",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "onitsuka tiger delegation",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "new balance 550",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "new balance 327",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "new balance 1080",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "new balance 860v2",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "new balance 2010",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "new balance 993",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "new balance 990v4",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nike dunk low panda",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "nike air max 90",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nike air max 1",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "nike p 6000",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nike v2k run",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nike cortez",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nike air pegasus 2005",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "nike zoom spiridon",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "nike sabrina 2",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "nike air more uptempo",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nike tiempo",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "nike kobe 8 protro",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "air jordan 6",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "air jordan 12",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "jordan spizike",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "puma palermo",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "vans old skool",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 4,
+"emergent": true
+},
+{
+"q": "vans sk8 hi",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "vans half cab",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "vans slip on damier",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "reebok club c 85",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "saucony shadow 5000",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "saucony progrid triumph 4",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "mizuno wave prophecy",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "salomon speedcross",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "hoka mafate speed 2",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "on cloudtilt",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "merrell jungle moc",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "crocs echo clog",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "birkenstock london",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "dr martens 1460",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "dr martens adrian",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "ugg goldenstar clog",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "ugg tazz",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "moon boot",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bass weejuns",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "sebago docksides",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "paraboot michael",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "loewe flow runner",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "mihara yasuhiro blakey",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "rick owens geobasket",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "balenciaga triple s",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "converse chuck 70",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "golden goose superstar",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bape sta",
+"vet": true,
+"cat": "sneakers",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "hellstar sweat",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 4,
+"emergent": true
+},
+{
+"q": "sp5der hoodie",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "eric emanuel short",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "gallery dept jean",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "palm angels survetement",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "amiri jean",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "purple brand jean",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "drole de monsieur sweat",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "maison kitsune sweat",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "carsicko hoodie",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 4,
+"emergent": true
+},
+{
+"q": "scuffers sweat",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "supreme veste",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bape hoodie",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "gymshark legging",
+"vet": true,
+"cat": "sport_mode",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "skims body",
+"vet": true,
+"cat": "femme",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "brandy melville top",
+"vet": true,
+"cat": "femme",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "free people bloomer",
+"vet": true,
+"cat": "femme",
+"src": "mode",
+"score": 4,
+"emergent": true
+},
+{
+"q": "dries van noten jupe",
+"vet": true,
+"cat": "femme",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "reformation robe",
+"vet": true,
+"cat": "femme",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "ganni sac",
+"vet": true,
+"cat": "femme",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "apc sac demi lune",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "marc jacobs tote bag",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "loewe puzzle",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "bottega veneta jodie",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "the row margaux",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 4,
+"emergent": true
+},
+{
+"q": "alaia le coeur",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "hermes evelyne",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "louis vuitton neverfull",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "gucci horsebit 1955",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "mulberry bayswater",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "sac guess vintage",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sac hobo cuir vintage",
+"vet": true,
+"cat": "sacs_accessoires",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "maillot angleterre vintage",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "maillot mexique vintage",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "maillot jamaique",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "maillot maroc",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "maillot algerie",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "maillot senegal",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "maillot as roma vintage",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "maillot napoli maradona",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "maillot olympique lyonnais vintage",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "maillot liverpool vintage",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "maillot usa 1994",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "maillot athletic bilbao",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "maillot wrexham",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "polo rugby vintage",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "maillot cyclisme vintage",
+"vet": true,
+"cat": "maillots_vintage",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "veste ferrari vintage",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "veste f1 vintage",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 4,
+"emergent": true
+},
+{
+"q": "casquette mclaren",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "veste nascar vintage",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "veste racing cuir",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "veste harley davidson vintage",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "t shirt harley davidson vintage",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "t shirt metallica vintage",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "t shirt rap vintage",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sweat universite americaine",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "veste bleu de travail",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "pull irlandais aran",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "pull saint james",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "cardigan grand pere",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "pull tommy hilfiger vintage",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "levis 550",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "miss sixty jean",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "jean taille basse y2k",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "juicy couture survetement",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "ceinture bb simon",
+"vet": true,
+"cat": "vintage",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "carhartt bonnet",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "patagonia retro x",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "the north face denali",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "the north face steep tech",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "napapijri skidoo",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "champion reverse weave",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "our legacy chemise",
+"vet": true,
+"cat": "streetwear",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "cagoule tricot",
+"vet": true,
+"cat": "accessoire",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bob kangol",
+"vet": true,
+"cat": "accessoire",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "casquette new era 59fifty",
+"vet": true,
+"cat": "accessoire",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "echarpe toteme",
+"vet": true,
+"cat": "accessoire",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lunettes cartier vintage",
+"vet": true,
+"cat": "accessoire",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lunettes prada linea rossa",
+"vet": true,
+"cat": "accessoire",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "lunettes chrome hearts",
+"vet": true,
+"cat": "accessoire",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "collier van cleef alhambra",
+"vet": true,
+"cat": "accessoire",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "bracelet cartier love",
+"vet": true,
+"cat": "accessoire",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "seiko 5",
+"vet": true,
+"cat": "montre",
+"src": "mode",
+"score": 3,
+"emergent": false
+},
+{
+"q": "citizen tsuyosa",
+"vet": true,
+"cat": "montre",
+"src": "mode",
+"score": 3,
+"emergent": true
+},
+{
+"q": "rolex datejust",
+"vet": true,
+"cat": "montre",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "omega speedmaster",
+"vet": true,
+"cat": "montre",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "cartier santos",
+"vet": true,
+"cat": "montre",
+"src": "mode",
+"score": 4,
+"emergent": false
+},
+{
+"q": "pixel 10 pro",
+"vet": false,
+"cat": "smartphone",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "pixel 10a",
+"vet": false,
+"cat": "smartphone",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "galaxy s26 edge",
+"vet": false,
+"cat": "smartphone",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "iphone 17e",
+"vet": false,
+"cat": "smartphone",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "iphone 12 mini",
+"vet": false,
+"cat": "smartphone",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "fairphone 6",
+"vet": false,
+"cat": "smartphone",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "honor magic v5",
+"vet": false,
+"cat": "smartphone",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "nokia 3310",
+"vet": false,
+"cat": "retro_tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "motorola razr v3",
+"vet": false,
+"cat": "retro_tech",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "sony ericsson",
+"vet": false,
+"cat": "retro_tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "ipod video",
+"vet": false,
+"cat": "retro_tech",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "ipod mini",
+"vet": false,
+"cat": "retro_tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "koss porta pro",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "we are rewind",
+"vet": false,
+"cat": "retro_tech",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "tv cathodique",
+"vet": false,
+"cat": "retro_tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lecteur dvd portable",
+"vet": false,
+"cat": "retro_tech",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "nintendo dsi",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "new 2ds xl",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nintendo switch lite",
+"vet": false,
+"cat": "console",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "wii",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "ps1",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "xbox 360",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "dreamcast",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sega mega drive",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nes",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sega game gear",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "neo geo pocket",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "pokemon heartgold",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "pokemon cristal",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "pokemon emeraude",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "zelda tears of the kingdom collector",
+"vet": false,
+"cat": "console",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "modretro chromatic",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 4,
+"emergent": true
+},
+{
+"q": "analogue duo",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "ayaneo flip",
+"vet": false,
+"cat": "console",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "ayn odin 3",
+"vet": false,
+"cat": "console",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "retroid pocket classic",
+"vet": false,
+"cat": "console",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "anbernic rg cube",
+"vet": false,
+"cat": "console",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "miyoo a30",
+"vet": false,
+"cat": "console",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "trimui brick",
+"vet": false,
+"cat": "console",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "lenovo legion go 2",
+"vet": false,
+"cat": "console",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nintendo classic mini",
+"vet": false,
+"cat": "console_retro",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "dualsense edge",
+"vet": false,
+"cat": "gaming",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "pulse elite",
+"vet": false,
+"cat": "gaming",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "pulse explore",
+"vet": false,
+"cat": "gaming",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bigscreen beyond 2",
+"vet": false,
+"cat": "gaming",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "elgato stream deck",
+"vet": false,
+"cat": "setup",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bose quietcomfort earbuds",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bose soundlink flex",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bose soundlink max",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sonos ace",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sonos roam 2",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "beats powerbeats pro 2",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "homepod mini",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nothing ear a",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "marshall minor iv",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "marshall woburn iii",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "jbl go 4",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sennheiser momentum 4",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "focal bathys",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "audio technica m50x",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "teenage engineering tp 7",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "pocket operator",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "teenage engineering op xy",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 4,
+"emergent": true
+},
+{
+"q": "korg volca",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "roland sp 404",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "elektron digitakt",
+"vet": false,
+"cat": "audio",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "dji mic mini",
+"vet": false,
+"cat": "video",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "hollyland lark m2",
+"vet": false,
+"cat": "video",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sony a7 iv",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "sony zv e10 ii",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "canon r50",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "fujifilm x t5",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "fujifilm x s20",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "fujifilm xf10",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 4,
+"emergent": true
+},
+{
+"q": "fujifilm finepix",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nikon z fc",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "leica d lux 8",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "olympus pen f",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "olympus pen e p7",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "panasonic lumix lx100",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "kodak easyshare",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "casio exilim",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "yashica t4",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "konica big mini",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nikon fm2",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lomo lc a",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "polaroid sx 70",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "instax wide 400",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "pellicule kodak gold",
+"vet": false,
+"cat": "photo",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "dji osmo mobile 7",
+"vet": false,
+"cat": "video",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "dji avata 2",
+"vet": false,
+"cat": "video",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "dji mini 4 pro",
+"vet": false,
+"cat": "video",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "insta360 flow 2 pro",
+"vet": false,
+"cat": "video",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "garmin forerunner 265",
+"vet": false,
+"cat": "montre_tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "garmin fenix 8",
+"vet": false,
+"cat": "montre_tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "coros pace 3",
+"vet": false,
+"cat": "montre_tech",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "galaxy ring",
+"vet": false,
+"cat": "montre_tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "fitbit air",
+"vet": false,
+"cat": "montre_tech",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "amazfit helio strap",
+"vet": false,
+"cat": "montre_tech",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "macbook pro m5",
+"vet": false,
+"cat": "informatique",
+"src": "tech",
+"score": 4,
+"emergent": false
+},
+{
+"q": "mac mini m4",
+"vet": false,
+"cat": "informatique",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "apple vision pro",
+"vet": false,
+"cat": "lunettes_xr",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "apple pencil pro",
+"vet": false,
+"cat": "informatique",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "galaxy tab s11",
+"vet": false,
+"cat": "informatique",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "kindle scribe",
+"vet": false,
+"cat": "informatique",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "remarkable 2",
+"vet": false,
+"cat": "informatique",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "boox go color 7",
+"vet": false,
+"cat": "informatique",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "roborock qrevo",
+"vet": false,
+"cat": "tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "dyson pencilvac",
+"vet": false,
+"cat": "tech",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "samsung freestyle 2",
+"vet": false,
+"cat": "video",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nebula capsule 3",
+"vet": false,
+"cat": "video",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "sharge retro 67",
+"vet": false,
+"cat": "tech",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "even realities g1",
+"vet": false,
+"cat": "lunettes_xr",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "viture pro xr",
+"vet": false,
+"cat": "lunettes_xr",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "rokid glasses",
+"vet": false,
+"cat": "lunettes_xr",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "plaud notepin",
+"vet": false,
+"cat": "tech",
+"src": "tech",
+"score": 3,
+"emergent": true
+},
+{
+"q": "bambu lab p1s",
+"vet": false,
+"cat": "tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "bambu lab x1 carbon",
+"vet": false,
+"cat": "tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "cricut maker 3",
+"vet": false,
+"cat": "tech",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lametric time",
+"vet": false,
+"cat": "setup",
+"src": "tech",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 10331",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10334",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10332",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10335",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10330",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10337",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 10338",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 10341",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10348",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10349",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 10314",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 10309",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 10289",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10327",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 10325",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 10317",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10306",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10299",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 10298",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 75375",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 75381",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 75379",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 75356",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 75376",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 75377",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 76405",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 76391",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 76422",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 76428",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 76210",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 76178",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 42171",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 42141",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 42177",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 42161",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 21343",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 21347",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 21338",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 21354",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 21357",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 21058",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 21060",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 77050",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "lego 77073",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 76934",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "etb zenith supreme",
+"vet": false,
+"cat": "pokemon_tcg",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "display astres radieux",
+"vet": false,
+"cat": "pokemon_tcg",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "display tempete argentee",
+"vet": false,
+"cat": "pokemon_tcg",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "display couronne stellaire",
+"vet": false,
+"cat": "pokemon_tcg",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "display mascarade crepusculaire",
+"vet": false,
+"cat": "pokemon_tcg",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "display forces temporelles",
+"vet": false,
+"cat": "pokemon_tcg",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "display one piece op05",
+"vet": false,
+"cat": "one_piece_tcg",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "display one piece op07",
+"vet": false,
+"cat": "one_piece_tcg",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "display one piece eb01",
+"vet": false,
+"cat": "one_piece_tcg",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "magic tortues ninja",
+"vet": false,
+"cat": "tcg_autre",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "star wars unlimited display",
+"vet": false,
+"cat": "tcg_autre",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "dragon ball fusion world",
+"vet": false,
+"cat": "tcg_autre",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "yu gi oh lob",
+"vet": false,
+"cat": "tcg_autre",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "pucky tap tap",
+"vet": false,
+"cat": "designer_toy",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "dimoo figurine",
+"vet": false,
+"cat": "designer_toy",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "molly figurine",
+"vet": false,
+"cat": "designer_toy",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "hacipupu",
+"vet": false,
+"cat": "designer_toy",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "nyota figurine",
+"vet": false,
+"cat": "designer_toy",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "mokoko figurine",
+"vet": false,
+"cat": "designer_toy",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "baby three blind box",
+"vet": false,
+"cat": "designer_toy",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "shinwoo finding unicorn",
+"vet": false,
+"cat": "designer_toy",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "ikea blahaj",
+"vet": false,
+"cat": "peluche",
+"src": "gadget",
+"score": 4,
+"emergent": false
+},
+{
+"q": "peluche capybara",
+"vet": false,
+"cat": "peluche",
+"src": "gadget",
+"score": 4,
+"emergent": true
+},
+{
+"q": "peluche miffy",
+"vet": false,
+"cat": "peluche",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "peluche totoro",
+"vet": false,
+"cat": "peluche",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "peluche kirby",
+"vet": false,
+"cat": "peluche",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "furby",
+"vet": false,
+"cat": "peluche",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "peluche bisounours",
+"vet": false,
+"cat": "peluche",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "figurine hatsune miku",
+"vet": false,
+"cat": "figurine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "nendoroid",
+"vet": false,
+"cat": "figurine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "figurine frieren",
+"vet": false,
+"cat": "figurine",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "figurine kaiju no 8",
+"vet": false,
+"cat": "figurine",
+"src": "gadget",
+"score": 3,
+"emergent": true
+},
+{
+"q": "funko pop one piece",
+"vet": false,
+"cat": "figurine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "warhammer combat patrol",
+"vet": false,
+"cat": "figurine",
+"src": "gadget",
+"score": 3,
+"emergent": false
+},
+{
+"q": "lego 21342",
+"vet": false,
+"cat": "lego",
+"src": "gadget",
+"score": 3,
+"emergent": false
 }
 ]
 }
