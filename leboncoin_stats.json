@@ -1,4 +1,8 @@
 {
  "vus": {},
- "prix": {}
+ "prix": {},
+ "apprentissage": {
+  "dernier": 1798165391.2361498,
+  "fini": false
+ }
 }
