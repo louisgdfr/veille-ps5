@@ -49,6 +49,9 @@ def decode(s: str) -> str:
                    for x, c in decode_header(s or ""))
 
 def nom_depuis_sujet(sujet: str) -> str:
+    m = re.match(r"\s*(.+?)\s*:\s*\d+\s+nouve", sujet)          # « iphone 13 : 2 nouveaux résultats »
+    if m:
+        return m.group(1)
     m = re.search(r'[«"“]\s*([^»"”]+?)\s*[»"”]', sujet)
     return m.group(1) if m else re.sub(r"(?i)^.*?(annonces?|alerte)\s*(pour|:)?\s*", "", sujet).strip() or sujet
 
@@ -124,7 +127,7 @@ def lire_alertes(cfg: dict, tout: bool = False) -> list[tuple[str, list[dict]]]:
             if M.select(box, readonly=False)[0] == "OK":
                 break
         out = []
-        for source, requete in (("lbc", f'"from:no.reply@leboncoin.fr newer_than:{JOURS}d"'),
+        for source, requete in (("lbc", f'"from:alerte@recherche.leboncoin.fr newer_than:{JOURS}d"'),
                                 ("vinted", f'"from:vinted newer_than:{JOURS}d"')):
             if not tout:
                 requete = requete[:-1] + f' -label:{LIBELLE.lower().replace(" ", "-")}"'
@@ -133,7 +136,7 @@ def lire_alertes(cfg: dict, tout: bool = False) -> list[tuple[str, list[dict]]]:
                 typ, msg_data = M.fetch(num, "(BODY.PEEK[])")   # PEEK : l'e-mail reste non lu
                 msg = email.message_from_bytes(msg_data[0][1])
                 sujet = decode(msg["Subject"])
-                if source == "lbc" and "nouve" not in sujet.lower():   # seulement les alertes de recherche
+                if source == "lbc" and ("nouve" not in sujet.lower() or "appareil" in sujet.lower()):
                     continue
                 if source == "vinted" and re.search(r"(?i)offre|commande|colis|paiement|vérifi|conditions|message", sujet):
                     continue                                            # pas les e-mails de compte
@@ -297,7 +300,7 @@ def main():
             if h(ad["id"]) in stats["vus"]:
                 continue
             stats["vus"][h(ad["id"])] = time.time()
-            if HORS_SUJET.search(ad["titre"]):
+            if HORS_SUJET.search(ad["titre"]) or HORS_SUJET.search(comp.norm(ad["titre"])):
                 continue
             nouvelles += 1
             sig = comp.signature(ad["titre"], rech)
