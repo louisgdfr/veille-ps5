@@ -157,7 +157,27 @@ def message(rech: str, ad: dict, mediane: float, n: int) -> str:
 
 RAPPORT_TOUTES = 3600   # pendant l'apprentissage : un point d'étape par heure
 
-def rapport_apprentissage(cfg, stats, alertes, dry):
+BOUTON = "🔄 Point sur le marché"
+CLAVIER = json.dumps({"keyboard": [[{"text": BOUTON}]], "resize_keyboard": True, "is_persistent": True})
+
+def demandes_point(cfg) -> bool:
+    """Le bouton « 🔄 Point sur le marché » (ou n'importe quel message) envoyé au bot Revente
+    demande un point immédiat. Vérifié à chaque passage, donc réponse en une minute environ."""
+    rv = cfg.get("telegram_revente") or {}
+    token, owner = rv.get("token"), str(rv.get("chat_id", ""))
+    if not (token and owner):
+        return False
+    try:
+        ups = base._telegram(token, "getUpdates", {"timeout": 0, "allowed_updates": '["message"]'})["result"]
+        if not ups:
+            return False
+        base._telegram(token, "getUpdates", {"offset": ups[-1]["update_id"] + 1, "timeout": 0})  # marque comme lus
+        return any(str((u.get("message") or {}).get("chat", {}).get("id", "")) == owner for u in ups)
+    except Exception as e:
+        base.log(f"Revente : lecture des messages impossible : {e!r}")
+        return False
+
+def rapport_apprentissage(cfg, stats, alertes, dry, force=False):
     """Toutes les heures tant que l'agent apprend : où il en est, recherche par recherche.
     Les noms des recherches ne viennent que des e-mails du moment : rien n'est écrit en clair dans le dépôt."""
     etat = stats.setdefault("apprentissage", {"dernier": 0, "fini": False})
@@ -174,15 +194,17 @@ def rapport_apprentissage(cfg, stats, alertes, dry):
             lignes.append(f"⏳ {nom} : {n}/{MIN_HISTO} annonces")
     total = len(stats["prix"])
     fini = total > 0 and appris == total
-    if fini and etat["fini"]:
+    if not force and fini and etat["fini"]:
         return
-    if not fini and time.time() - etat["dernier"] < RAPPORT_TOUTES:
+    if not force and not fini and time.time() - etat["dernier"] < RAPPORT_TOUTES:
         return
     if total == 0:
         texte = ("📚 Apprentissage du marché : aucun e-mail d'alerte Leboncoin reçu pour l'instant. "
                  "Les premières annonces arrivent en général dans les heures qui suivent la création des recherches.")
     else:
-        tete = ("🎓 Apprentissage terminé : je connais le prix habituel de toutes tes recherches. "
+        tete = (f"📊 Point sur le marché ({time.strftime('%H:%M')}) : {total} recherches suivies, toutes apprises."
+                if fini and etat["fini"] else
+                "🎓 Apprentissage terminé : je connais le prix habituel de toutes tes recherches. "
                 "Désormais je ne t'écris plus que pour les vraies bonnes affaires, vérifiées chaque minute."
                 if fini else f"📚 Apprentissage du marché : {appris}/{total} recherches maîtrisées")
         texte = "\n".join([tete, ""] + lignes)
@@ -190,7 +212,9 @@ def rapport_apprentissage(cfg, stats, alertes, dry):
         print(texte)
     else:
         try:
-            base.send_telegram(cfg, texte, canal="revente")
+            rv = cfg["telegram_revente"] if (cfg.get("telegram_revente") or {}).get("token") else cfg["telegram"]
+            base._telegram(rv["token"], "sendMessage", {"chat_id": rv["chat_id"], "text": texte,
+                                                        "disable_web_page_preview": "true", "reply_markup": CLAVIER})
         except Exception as e:
             base.log(f"Leboncoin : point d'étape non envoyé : {e!r}")
             return
@@ -202,7 +226,7 @@ def main():
     if not (cfg.get("email") or {}).get("password"):
         base.log("Leboncoin : pas d'accès Gmail configuré.")
         return
-    tg = cfg.get("telegram") or {}
+    force = not dry and demandes_point(cfg)
     stats = base.load_json(STATE, {"vus": {}, "prix": {}})
     try:
         alertes = lire_alertes(cfg)
@@ -235,7 +259,7 @@ def main():
                 except Exception as e:
                     base.log(f"Leboncoin : alerte non envoyée : {e!r}")
     base.log(f"Leboncoin : {len(alertes)} alerte(s) lue(s), {nouvelles} nouvelle(s) annonce(s).")
-    rapport_apprentissage(cfg, stats, alertes, dry)
+    rapport_apprentissage(cfg, stats, alertes, dry, force)
     if not dry:
         cutoff = time.time() - 30 * 86400
         stats["vus"] = {k: v for k, v in stats["vus"].items() if v > cutoff}
