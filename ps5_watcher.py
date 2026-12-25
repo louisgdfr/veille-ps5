@@ -254,12 +254,18 @@ def send_telegram(cfg: dict, text: str, buttons: list | None = None, canal: str 
 def telegram_setup(prefixe: str = "TELEGRAM", bienvenue: str = ""):
     """Demande le token du bot, trouve ta discussion et enregistre tout en secrets GitHub."""
     import getpass
-    token = getpass.getpass("Token donné par @BotFather (rien ne s'affiche, c'est normal) : ").strip()
+    if "--presse-papiers" in sys.argv:   # sans terminal interactif : token copié depuis BotFather
+        token = subprocess.run(["pbpaste"], capture_output=True, text=True).stdout.strip()
+        if not re.fullmatch(r"\d+:[\w-]{30,}", token):
+            sys.exit("Le presse-papiers ne contient pas de token BotFather : copie-le puis relance.")
+    else:
+        token = getpass.getpass("Token donné par @BotFather (rien ne s'affiche, c'est normal) : ").strip()
     me = _telegram(token, "getMe")["result"]
-    input(f"Ouvre Telegram, va sur @{me['username']}, appuie sur Démarrer (/start), puis Entrée ici...")
+    if "--presse-papiers" not in sys.argv:
+        input(f"Ouvre Telegram, va sur @{me['username']}, appuie sur Démarrer (/start), puis Entrée ici...")
     chats = [u["message"]["chat"] for u in _telegram(token, "getUpdates")["result"] if "message" in u]
     if not chats:
-        sys.exit("Aucun message reçu par le bot : envoie-lui /start puis relance.")
+        sys.exit(f"Aucun message reçu par @{me['username']} : ouvre-le dans Telegram, appuie sur Démarrer, puis relance.")
     chat_id = str(chats[-1]["id"])
     for name, val in ((f"{prefixe}_TOKEN", token), (f"{prefixe}_CHAT_ID", chat_id)):
         subprocess.run(["gh", "secret", "set", name], input=val, text=True, check=True, cwd=BASE)
