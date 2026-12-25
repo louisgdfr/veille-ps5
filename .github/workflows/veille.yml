@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Outils vidéo (Reels)
+        run: sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null || true
       - name: Vérification
         env:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
@@ -37,6 +39,7 @@ jobs:
             python3 arbitrage.py || true         # promos du neuf revendables
             python3 leboncoin_agent.py || true   # tes alertes Leboncoin sous la cote
             python3 tendances_agent.py || true   # ce qui buzze (toutes les 30 min, résumé à 19 h)
+            python3 pepites_agent.py || true     # pépites à valider (10 h, 13 h, 19 h) et Reels
             # entre deux vérifications, le bot répond aussitôt à tes questions
             python3 ps5_watcher.py --listen 60 || sleep 60
           done
@@ -45,5 +48,5 @@ jobs:
           git config user.name "veille-ps5"
           git config user.email "actions@users.noreply.github.com"
           git add seen.json arbitrage_seen.json leboncoin_stats.json
-          git add tendances_veille.json tendances_auto.json 2>/dev/null || true
+          git add tendances_veille.json tendances_auto.json pepites_etat.json telegram_boite.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "maj offres vues" && git pull --rebase -X theirs && git push)

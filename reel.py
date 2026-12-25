@@ -80,10 +80,10 @@ def fabriquer(sortie: str, nom: str, accroche: str, atouts: list[str], prix: str
         for k, ph in enumerate(demo):
             at = atouts[k % len(atouts)] if atouts else nom
             plans.append(_plan(d, k + 1, par, ph, [_draw(_T(d, f"nom{k}", nom, 20), 70, "200", OR, fond=True),
-                                                   _draw(_T(d, f"at{k}", at, 22), 62, "h-460", debut=0.3, fond=True)]))
+                                                   _draw(_T(d, f"at{k}", at, 22), 62, "1560", debut=0.3, fond=True)]))
         pl = photos[-1] if photos else None
         plans.append(_plan(d, 8, 2.6, pl, [_draw(_T(d, "p1", "Prix pépite", 30), 64, "250", fond=True),
-                                           _draw(_T(d, "p2", prix, 12), 170, "h-520", OR, debut=0.15, fond=True)]))
+                                           _draw(_T(d, "p2", prix, 12), 150, "1550", OR, debut=0.15, fond=True)]))
         plans.append(_plan(d, 9, 2.4, None, [_draw(_T(d, "c1", "Écris PÉPITE en DM", 14), 100, "700"),
                                              _draw(_T(d, "c2", "Envoi partout en France", 26), 56, "1060", OR, 0.3),
                                              _draw(_T(d, "c3", COMPTE, 30), 50, "h-260")]))
