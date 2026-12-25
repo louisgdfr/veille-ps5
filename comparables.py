@@ -202,6 +202,25 @@ def modele_vetement(t: str) -> str | None:
 _MODELES = [(re.compile(p), f) for p, f in MODELES]
 
 
+_TEND = None
+
+
+def modele_tendance(t: str) -> str | None:
+    """Un des 1000 produits tendance (tendances.json) dont tous les mots sont dans le titre normalisé."""
+    global _TEND
+    if _TEND is None:
+        prods = []
+        for nom in ("tendances.json", "tendances_auto.json"):
+            f = _Path(__file__).with_name(nom)
+            prods += _json.loads(f.read_text()).get("produits", []) if f.exists() else []
+        _TEND = sorted(((p["q"], [re.compile(r"\b" + re.escape(w)) for w in p["q"].split() if len(w) > 1 or w.isdigit()])
+                        for p in prods), key=lambda x: -len(x[1]))
+    for q, mots in _TEND:
+        if mots and all(m.search(t) for m in mots):
+            return q
+    return None
+
+
 def modele(titre: str) -> str | None:
     """« Apple iPhone 13 Pro 256 Go » -> "iphone 13" ; « LEGO Star Wars 75192 Faucon » -> "lego 75192".
     La version (pro, max...) n'est pas dans le modèle : elle est dans la signature."""
@@ -211,7 +230,7 @@ def modele(titre: str) -> str | None:
         if m:
             g = [x.strip() if x else "" for x in m.groups()]
             return re.sub(r"\s+", " ", fmt.format(*g)).strip()
-    return modele_vetement(t)
+    return modele_tendance(t) or modele_vetement(t)
 
 
 # --- Prix de revente sur Vinted ----------------------------------------------------
@@ -254,7 +273,7 @@ def prix_vinted(titre: str, neuf: bool | None = None) -> dict | None:
     sig = _parts(signature(titre))
     if neuf is None:
         neuf = sig["n"] == "1"
-    v = sig["v"] if mod != modele_vetement(norm(titre)) else ""   # les vêtements n'ont pas de version
+    v = sig["v"] if mod not in (modele_vetement(norm(titre)), modele_tendance(norm(titre))) else ""   # les vêtements n'ont pas de version
     essais = [v] + (v.split(",") if "," in v else [])
     choix = []
     for x in essais:
