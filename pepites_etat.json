@@ -1,0 +1,79 @@
+{
+"produits": {
+"5cef0dee": {
+"q": "lampe vase cristal led",
+"statut": "attente",
+"prix": "34,90 €",
+"photos": [],
+"t": 1798240661.2277749,
+"c": {
+"q": "lampe vase cristal led",
+"nom": "Lampe vase cristal led",
+"categorie": "deco lumiere",
+"prix_achat": 7.0,
+"prix_revente": 34.9,
+"score": 8.8,
+"pourquoi": "Lampe cristal qui projette des reflets diamant au plafond, cadeau Saint-Valentin parfait et encore peu vue en France.",
+"idee_reel": "0-2s accroche : Chambre noire, un doigt touche le cristal et le plafond explose en reflets. 2-12s demo : Rotation lente, changement des 16 couleurs, zoom sur les reflets. Texte a l'ecran : \"La lampe que tout le monde me demande\" + prix 34,9 EUR.",
+"accroche": "La lampe que tout le monde me demande",
+"atouts": [
+"Lampe cristal qui projette des reflets diamant au plafond"
+],
+"recherche_amazon": "lampe cristal led tactile vase rose"
+}
+}
+},
+"jour": "2026-12-26",
+"creneaux": [],
+"decouverte_t": 1798240635.012985,
+"decouvertes": [
+{
+"q": "lampe de lecture hionxmga rechargeable a",
+"nom": "Lampe de Lecture Hionxmga Rechargeable à Pince (Vendeur Tier",
+"categorie": "luminaires",
+"prix_achat": 6.99,
+"prix_revente": 20.97,
+"score": 7.7,
+"pourquoi": "614° sur Dealabs : les gens se l'arrachent à 6.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Lampe de Lecture Hionxmga Rechargeable à Pince (Vendeur"
+],
+"recherche_amazon": "lampe de lecture hionxmga rechargeable a",
+"url": "https://www.dealabs.com/bons-plans/lampe-de-lecture-hionxmga-rechargeable-a-pince-3473067",
+"t": 1798240638.4254029
+},
+{
+"q": "lampe de running pectorale run light",
+"nom": "Lampe de running pectorale run light 250 fw19 noire",
+"categorie": "luminaires",
+"prix_achat": 27.99,
+"prix_revente": 83.97,
+"score": 7.0,
+"pourquoi": "259° sur Dealabs : les gens se l'arrachent à 27.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Lampe de running pectorale run light 250 fw19 noire"
+],
+"recherche_amazon": "lampe de running pectorale run light",
+"url": "https://www.dealabs.com/bons-plans/lampe-de-running-pectorale-run-light-250-fw19-noire-3481551",
+"t": 1798240638.425569
+},
+{
+"q": "maquette book nook magasin de noel",
+"nom": "Maquette Book Nook Magasin de Noël - Puzzle 3D Bois avec LED",
+"categorie": "jeux-jouets",
+"prix_achat": 13.98,
+"prix_revente": 41.94,
+"score": 7.8,
+"pourquoi": "669° sur Dealabs : les gens se l'arrachent à 13.98 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Maquette Book Nook Magasin de Noël - Puzzle 3D Bois ave"
+],
+"recherche_amazon": "maquette book nook magasin de noel",
+"url": "https://www.dealabs.com/bons-plans/book-nook-magasin-de-noelpuzzle-3d-bois-avec-led-et-musique-3488986",
+"t": 1798240648.0384152
+}
+]
+}
