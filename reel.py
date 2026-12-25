@@ -23,17 +23,28 @@ OR = "0xE8B44A"
 COMPTE = "@pepites.drop"
 
 
-def _txt(dossier: Path, nom: str, texte: str, largeur: int) -> str:
-    f = dossier / f"{nom}.txt"
-    f.write_text("\n".join(textwrap.wrap(texte, largeur)) or " ")
-    return str(f)
+class _T:
+    """Texte à afficher : coupé en lignes, une commande drawtext par ligne (centrage exact)."""
+    def __init__(self, dossier: Path, nom: str, texte: str, largeur: int):
+        self.lignes = []
+        for k, l in enumerate(textwrap.wrap(texte, largeur) or [" "]):
+            f = dossier / f"{nom}_{k}.txt"
+            f.write_text(l)
+            self.lignes.append(str(f))
 
 
-def _draw(fichier: str, taille: int, y: str, couleur="white", debut=0.0, fond=False) -> str:
-    boite = ":box=1:boxcolor=black@0.55:boxborderw=24" if fond else ""
-    return (f"drawtext=fontfile='{POLICE}':textfile='{fichier}':fontsize={taille}:fontcolor={couleur}"
-            f":borderw=5:bordercolor=black@0.8:line_spacing=12:x=(w-text_w)/2:y={y}{boite}"
-            f":alpha='if(lt(t,{debut}),0,min(1,(t-{debut})*4))'")
+def _draw(t: "_T", taille: int, y: str, couleur="white", debut=0.0, fond=False) -> str:
+    """y : position de la première ligne ; « centre » pour centrer le bloc verticalement."""
+    pas = int(taille * 1.25)
+    n = len(t.lignes)
+    out = []
+    for k, f in enumerate(t.lignes):
+        yy = (f"(h-{pas * n})/2+{k * pas}" if y == "centre" else f"{y}+{k * pas}")
+        boite = f":box=1:boxcolor=black@0.55:boxborderw=18" if fond else ""
+        out.append(f"drawtext=fontfile='{POLICE}':textfile='{f}':fontsize={taille}:fontcolor={couleur}"
+                   f":borderw=5:bordercolor=black@0.8:x=(w-text_w)/2:y={yy}{boite}"
+                   f":alpha='if(lt(t,{debut}),0,min(1,(t-{debut})*4))'")
+    return ",".join(out)
 
 
 def _plan(dossier: Path, i: int, duree: float, image: str | None, textes: list[str]) -> Path:
@@ -62,20 +73,20 @@ def fabriquer(sortie: str, nom: str, accroche: str, atouts: list[str], prix: str
     try:
         photos = [p for p in photos if p and Path(p).exists()][:3]
         p0 = photos[0] if photos else None
-        plans = [_plan(d, 0, 2.6, p0, [_draw(_txt(d, "acc", accroche, 16), 92, "260", fond=True),
-                                        _draw(_txt(d, "cpt", COMPTE, 30), 44, "h-220", OR)])]
+        plans = [_plan(d, 0, 2.6, p0, [_draw(_T(d, "acc", accroche, 16), 92, "240", fond=True),
+                                        _draw(_T(d, "cpt", COMPTE, 30), 44, "h-220", OR)])]
         demo = photos or [None]
         par = max(2.2, 5.2 / len(demo))
         for k, ph in enumerate(demo):
             at = atouts[k % len(atouts)] if atouts else nom
-            plans.append(_plan(d, k + 1, par, ph, [_draw(_txt(d, f"nom{k}", nom, 20), 70, "200", OR, fond=True),
-                                                   _draw(_txt(d, f"at{k}", at, 22), 62, "h-420", debut=0.3, fond=True)]))
+            plans.append(_plan(d, k + 1, par, ph, [_draw(_T(d, f"nom{k}", nom, 20), 70, "200", OR, fond=True),
+                                                   _draw(_T(d, f"at{k}", at, 22), 62, "h-460", debut=0.3, fond=True)]))
         pl = photos[-1] if photos else None
-        plans.append(_plan(d, 8, 2.6, pl, [_draw(_txt(d, "p1", "Prix pépite", 30), 64, "300", fond=True),
-                                           _draw(_txt(d, "p2", prix, 12), 170, "h-560", OR, debut=0.25, fond=True)]))
-        plans.append(_plan(d, 9, 2.4, None, [_draw(_txt(d, "c1", "Écris PÉPITE en DM", 14), 96, "(h-text_h)/2-160"),
-                                             _draw(_txt(d, "c2", "Envoi partout en France", 26), 54, "(h-text_h)/2+140", OR, 0.3),
-                                             _draw(_txt(d, "c3", COMPTE, 30), 50, "h-260")]))
+        plans.append(_plan(d, 8, 2.6, pl, [_draw(_T(d, "p1", "Prix pépite", 30), 64, "250", fond=True),
+                                           _draw(_T(d, "p2", prix, 12), 170, "h-520", OR, debut=0.15, fond=True)]))
+        plans.append(_plan(d, 9, 2.4, None, [_draw(_T(d, "c1", "Écris PÉPITE en DM", 14), 100, "700"),
+                                             _draw(_T(d, "c2", "Envoi partout en France", 26), 56, "1060", OR, 0.3),
+                                             _draw(_T(d, "c3", COMPTE, 30), 50, "h-260")]))
         liste = d / "liste.txt"
         liste.write_text("".join(f"file '{p}'\n" for p in plans))
         duree = sum(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
