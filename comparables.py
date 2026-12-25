@@ -78,3 +78,50 @@ def decrire(sig: str) -> str:
     bouts.append("neuf" if x["n"] == "1" else "occasion")
     bouts.append("en pack" if x["p"] == "1" else "seul")
     return ", ".join(bouts)
+
+
+# --- Reconnaissance du modèle exact -------------------------------------------------
+# Une recherche « iphone 13 » ramène aussi des iPhone 12, une recherche « lego star wars » mélange
+# des centaines de boîtes. On identifie donc le modèle dans le titre et on compare modèle par modèle.
+MODELES = [
+    (r"\biphone (\d{1,2}|se|x[rs]?)\b", "iphone {0}"),
+    (r"\bipad (pro|air|mini)? ?(\d{1,2})?\b", "ipad {0} {1}"),
+    (r"\bmacbook (air|pro) (m\d)\b", "macbook {0} {1}"),
+    (r"\bimac (m\d)\b", "imac {0}"),
+    (r"\bairpods (pro|max)? ?(\d)?\b", "airpods {0} {1}"),
+    (r"\bapple watch (?:series |s)?(\d{1,2}|se|ultra ?\d?)\b", "apple watch {0}"),
+    (r"\bgalaxy (s\d{2}|z (?:flip|fold) ?\d|a\d{2}|tab s\d)\b", "galaxy {0}"),
+    (r"\bpixel (\d{1,2}a?)\b", "pixel {0}"),
+    (r"\b(ps5|ps4|ps3|ps vita|psp)\b", "{0}"),
+    (r"\bplaystation (5|4|portal|vr ?2)\b", "playstation {0}"),
+    (r"\bxbox (series [xs]|one [xs]?|360)\b", "xbox {0}"),
+    (r"\b(?:nintendo )?switch ?(2|oled|lite)?\b", "switch {0}"),
+    (r"\b(new )?(2|3)ds( xl)?\b", "{0}{1}ds{2}"),
+    (r"\bgame ?boy (advance sp|advance|color|pocket)?\b", "game boy {0}"),
+    (r"\b(gamecube|wii u|wii|steam deck|rog ally|legion go)\b", "{0}"),
+    (r"\bmeta quest (\d)\b|\boculus quest (\d)\b", "quest {0}{1}"),
+    (r"\b(rtx|gtx|rx) ?(\d{3,4})( ti| super| xt)?\b", "{0} {1}{2}"),
+    (r"\bdyson (v\d{1,2}|airwrap|supersonic|gen5)\b", "dyson {0}"),
+    (r"\bgopro (?:hero ?)?(\d{1,2})\b", "gopro {0}"),
+    (r"\bdji (mini \d|air \d|osmo pocket \d|osmo action \d)\b", "dji {0}"),
+    (r"\b(?:sony )?wh ?1000 ?xm(\d)\b|\bsony xm(\d)\b", "sony xm{0}{1}"),
+    (r"\bbose (qc ?\d{2}|quietcomfort ?(?:\d{2}|ultra)?)\b", "bose {0}"),
+    (r"\blego\b.*?\b(\d{4,6})\b", "lego {0}"),          # numéro de boîte LEGO : identification exacte
+    (r"\bkindle (paperwhite|oasis|scribe)\b", "kindle {0}"),
+    (r"\bthermomix (tm\d)\b", "thermomix {0}"),
+    (r"\b(?:nike )?(dunk|air jordan|jordan) ?(low|high|mid|\d)?\b", "{0} {1}"),
+    (r"\bnew balance (\d{3,4}r?)\b", "new balance {0}"),
+]
+_MODELES = [(re.compile(p), f) for p, f in MODELES]
+
+
+def modele(titre: str) -> str | None:
+    """« Apple iPhone 13 Pro 256 Go » -> "iphone 13" ; « LEGO Star Wars 75192 Faucon » -> "lego 75192".
+    La version (pro, max...) n'est pas dans le modèle : elle est dans la signature."""
+    t = norm(titre)
+    for rx, fmt in _MODELES:
+        m = rx.search(t)
+        if m:
+            g = [x.strip() if x else "" for x in m.groups()]
+            return re.sub(r"\s+", " ", fmt.format(*g)).strip()
+    return None

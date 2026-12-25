@@ -160,7 +160,7 @@ def lire_alertes(cfg: dict, tout: bool = False) -> list[tuple[str, list[dict]]]:
 def lien(ad: dict) -> str:
     return ad.get("url") or f"https://www.leboncoin.fr/vi/{ad['id']}.htm"
 
-def message(rech: str, ad: dict, ref: dict, sig: str) -> str:
+def message(rech: str, ad: dict, ref: dict, sig: str, mod: str | None = None) -> str:
     mediane, n = ref["mediane"], ref["n"]
     ecart = mediane - ad["prix"]
     autres = ", ".join(f"{p:.0f} €" for p in ref["moins_cheres"])
@@ -169,7 +169,8 @@ def message(rech: str, ad: dict, ref: dict, sig: str) -> str:
         f"{ad['titre']}",
         f"💶 {ad['prix']:.0f} € au lieu de ~{mediane:.0f} € pour un produit équivalent "
         f"(−{ecart / mediane * 100:.0f} %, soit {ecart:.0f} € d'écart)",
-        f"🔍 Comparé à {n} annonces similaires ({comp.decrire(sig)}) ; les moins chères vues : {autres}",
+        f"🔍 Comparé à {n} annonces similaires" + (f" de « {mod} »" if mod else "")
+        + f" ({comp.decrire(sig)}) ; les moins chères vues : {autres}",
         f"📍 {ad['lieu']}" if ad["lieu"] else "",
         f"🔗 {lien(ad)}",
         "ℹ️ Vérifie l'état, la facture et le vendeur avant d'acheter.",
@@ -303,10 +304,22 @@ def main():
             if HORS_SUJET.search(ad["titre"]) or HORS_SUJET.search(comp.norm(ad["titre"])):
                 continue
             nouvelles += 1
+            mod = comp.modele(ad["titre"])        # modèle exact reconnu dans le titre (iphone 13, lego 75192...)
+            sig_m = comp.signature(ad["titre"])   # version complète, pour comparer modèle par modèle
+            hm = sigs.setdefault(h("m:" + mod), []) if mod else None
             sig = comp.signature(ad["titre"], rech)
-            ref = comp.reference(sig, hs)        # seulement les annonces similaires, avant d'ajouter celle-ci
+            # 1) annonces du même modèle et de même version ; 2) à défaut, annonces similaires de la
+            #    recherche (prix de départ compris), seulement si l'annonce est bien le produit recherché
+            ref = comp.reference(sig_m, hm) if hm is not None else None
+            if ref is None and (mod is None or mod == comp.modele(rech)):
+                ref = comp.reference(sig, hs)
+            else:
+                sig = sig_m
             historique.append(ad["prix"]); del historique[:-200]
-            hs.append([ad["prix"], sig]); del hs[:-300]
+            if mod is None or mod == comp.modele(rech):   # l'historique de la recherche ne garde que son produit
+                hs.append([ad["prix"], comp.signature(ad["titre"], rech)]); del hs[:-300]
+            if hm is not None:
+                hm.append([ad["prix"], sig_m]); del hm[:-300]
             if not ref:
                 continue                         # trop peu d'annonces similaires pour juger
             med = ref["mediane"]
@@ -315,7 +328,7 @@ def main():
                      and ad["prix"] <= ref["p10"])  # et parmi les 10 % les moins chers des produits similaires
             if not bonne:
                 continue
-            msg = message(rech, ad, ref, sig)
+            msg = message(rech, ad, ref, sig, mod)
             if dry or not base.telegram_ok(cfg, "revente"):
                 print(msg, "\n")
                 continue
