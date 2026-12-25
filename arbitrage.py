@@ -23,12 +23,19 @@ import urllib.parse
 from pathlib import Path
 
 import ps5_watcher as base   # fetch, log, Telegram, config, marchands fiables
+import comparables as comp
+from leboncoin_agent import h
 
 STATE = base.BASE / "arbitrage_seen.json"
 # (adresse, site, hôtes marchands acceptés : None = tous)
 PAGES = [
     ("https://www.dealabs.com/nouveaux", "https://www.dealabs.com", None),
     ("https://www.dealabs.com/nouveaux?page=2", "https://www.dealabs.com", None),
+    ("https://www.dealabs.com/nouveaux?page=3", "https://www.dealabs.com", None),
+    # pages thématiques où se trouvent les produits les plus revendables
+    ("https://www.dealabs.com/groupe/consoles-jeux-video", "https://www.dealabs.com", None),
+    ("https://www.dealabs.com/groupe/high-tech", "https://www.dealabs.com", None),
+    ("https://www.dealabs.com/groupe/smartphones", "https://www.dealabs.com", None),
     # mydealz (Allemagne) : uniquement Amazon.de, qui livre en France
     ("https://www.mydealz.de/new", "https://www.mydealz.de", ("amazon.de",)),
     # pages thématiques : les produits qui se revendent au-dessus du prix neuf
@@ -53,7 +60,7 @@ SPECULATIFS = [
 EXCLU_SPECULATIF = r"\b(jeu|switch|ps5|xbox|t-shirt|peluche|coloriage|pyjama|sweat|mug|figurine|chaussettes|livre)\b"
 
 # Règles (modifiables) ---------------------------------------------------------
-PRIX_MIN, PRIX_MAX = 15, 300          # budget par article
+PRIX_MIN, PRIX_MAX = 15, 500          # budget par article
 MARGE_MIN_EUR, MARGE_MIN_PCT = 20, 0.30
 
 # Part du prix habituel qu'on récupère en revendant NEUF sur Leboncoin/Vinted,
@@ -154,7 +161,10 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
     for marque, c in BONUS_MARQUES.items():
         if base.norm(marque) in tn:
             coef = max(coef, c)
-    revente = coef * ref
+    revente, source = coef * ref, ""
+    reel = revente_reelle(titre)
+    if reel:                                     # prix réellement pratiqué en occasion : il prime
+        revente, source = min(reel[0] * 0.95, ref), reel[1]   # −5 % pour vendre vite
     port = 0 if (t.get("shipping") or {}).get("isFree") else float((t.get("shipping") or {}).get("price") or 0)
     marge = revente - prix - port
     if marge < MARGE_MIN_EUR or marge / (prix + port) < MARGE_MIN_PCT:
@@ -162,12 +172,43 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
     return {
         "id": ("md-" if "mydealz" in site else "") + str(t["threadId"]), "titre": titre, "prix": prix, "ref": ref, "port": port,
         "revente": revente, "marge": marge, "roi": marge / (prix + port),
-        "remise": 1 - prix / ref, "temp": t.get("temperature") or 0,
+        "remise": 1 - prix / ref, "temp": t.get("temperature") or 0, "source": source,
         "marchand": (t.get("merchant") or {}).get("merchantName") or hote,
         "local": bool(t.get("isLocal")), "groupe": groupe,
         "url": f"{site}/{'bons-plans' if 'dealabs' in site else 'deals'}/{t.get('titleSlug', 'deal')}-{t['threadId']}",
         "site": "mydealz 🇩🇪" if "mydealz" in site else "Dealabs",
     }
+
+_REVENTES = None
+_SIGS = None
+
+
+def revente_reelle(titre: str) -> tuple[float, str] | None:
+    """Prix de revente observé pour CE modèle et CETTE version : d'abord les annonces Leboncoin
+    apprises par l'agent (même modèle, même stockage, au moins 5), sinon l'étude de marché."""
+    global _REVENTES, _SIGS
+    mod = comp.modele(titre)
+    if not mod:
+        return None
+    sig = comp.signature(titre)
+    v = comp._parts(sig)["v"]
+    try:
+        if _SIGS is None:
+            _SIGS = base.load_json(base.BASE / "leboncoin_stats.json", {}).get("sig") or {}
+        hm = _SIGS.get(h("m:" + mod))
+        neuf = comp.reference(sig.replace("n=0", "n=1"), hm) if hm else None
+        ref = neuf or (comp.reference(sig.replace("n=1", "n=0"), hm) if hm else None)
+        if ref:
+            return ref["mediane"], f"médiane de {ref['n']} annonces Leboncoin « {mod} »" + (" neuves" if neuf else " d'occasion")
+    except Exception as e:
+        base.log(f"Arbitrage : historique Leboncoin illisible : {e!r}")
+    if _REVENTES is None:
+        _REVENTES = base.load_json(base.BASE / "reventes.json", {}).get("prix", {})
+    # version exacte, sinon chaque variante seule (« slim,digital » -> « slim » ou « digital »), au plus bas
+    essais = [v] + (v.split(",") if "," in v else []) + ([""] if not v else [])
+    prix = [_REVENTES[k] for k in (h(f"m:{mod}|{x}") for x in essais) if k in _REVENTES]
+    return (min(prix), f"étude de marché Leboncoin/Vinted « {mod} »") if prix else None
+
 
 def recherche(titre: str) -> str:
     """Mots-clés courts pour vérifier les prix d'occasion (marque + modèle)."""
@@ -195,7 +236,8 @@ def message(o: dict) -> str:
         f"🏷️ {o['prix']:.2f} € chez {o['marchand']}"
         + (f" + {o['port']:.2f} € de port" if o["port"] else "")
         + f" (habituel {o['ref']:.0f} €, −{o['remise'] * 100:.0f} %)",
-        f"📈 Revente estimée neuf : ~{o['revente']:.0f} € sur Leboncoin / Vinted",
+        f"📈 Revente : ~{o['revente']:.0f} € " + (f"(d'après la {o['source']})" if o.get("source")
+                                                 else "(estimation, modèle encore inconnu)"),
         f"🔥 Popularité {o['site']} : {o['temp']:.0f}°" + (" · offre en magasin" if o["local"] else ""),
     ]
     return "\n".join(lignes)

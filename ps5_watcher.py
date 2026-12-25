@@ -416,7 +416,7 @@ def load_config():
     return cfg
 
 def collect_offers(cfg: dict) -> list:
-    max_price = float(cfg.get("max_price", 650))
+    max_price = float(cfg.get("max_price", 750))
     found = []
     feeds = cfg.get("dealabs_feeds") or [cfg.get("dealabs_feed", "https://www.dealabs.com/rss/groupe/ps5-slim")]
     for feed in feeds:
@@ -478,7 +478,7 @@ def answer(cfg: dict) -> str:
     heure = time.strftime("%H:%M")
     if not offers:
         return (f"Non, rien pour l'instant 🙁\nAucune PS5 Slim Digitale neuve sous "
-                f"{float(cfg.get('max_price', 650)):.0f} € chez un vendeur fiable (vérifié à {heure}).\n"
+                f"{float(cfg.get('max_price', 750)):.0f} € chez un vendeur fiable (vérifié à {heure}).\n"
                 "Je te préviens dès que ça bouge.")
     seen = load_seen()
     parts = [f"Oui ! {len(offers)} offre(s) en ce moment (vérifié à {heure}) :"]
@@ -515,7 +515,7 @@ def listen(cfg: dict, seconds: float):
                 continue
             text = (m.get("text") or "").strip().lower()
             try:
-                reply = (HELP.format(prix=float(cfg.get("max_price", 650))) if text in ("/start", "/aide", "aide", "/help")
+                reply = (HELP.format(prix=float(cfg.get("max_price", 750))) if text in ("/start", "/aide", "aide", "/help")
                          else answer(cfg))
                 _telegram(token, "sendMessage", {"chat_id": owner, "text": reply,
                                                  "disable_web_page_preview": "true"})
