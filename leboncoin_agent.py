@@ -192,21 +192,12 @@ BOUTON = "🔄 Point sur le marché"
 CLAVIER = json.dumps({"keyboard": [[{"text": BOUTON}]], "resize_keyboard": True, "is_persistent": True})
 
 def demandes_point(cfg) -> bool:
-    """Le bouton « 🔄 Point sur le marché » (ou n'importe quel message) envoyé au bot Revente
-    demande un point immédiat. Vérifié à chaque passage, donc réponse en une minute environ."""
-    rv = cfg.get("telegram_revente") or {}
-    token, owner = rv.get("token"), str(rv.get("chat_id", ""))
-    if not (token and owner):
-        return False
-    try:
-        ups = base._telegram(token, "getUpdates", {"timeout": 0, "allowed_updates": '["message"]'})["result"]
-        if not ups:
-            return False
-        base._telegram(token, "getUpdates", {"offset": ups[-1]["update_id"] + 1, "timeout": 0})  # marque comme lus
-        return any(str((u.get("message") or {}).get("chat", {}).get("id", "")) == owner for u in ups)
-    except Exception as e:
-        base.log(f"Revente : lecture des messages impossible : {e!r}")
-        return False
+    """Le bouton « 🔄 Point sur le marché » (ou le mot « point ») envoyé au bot Revente demande un
+    point immédiat. Les autres messages (validation des pépites, photos, prix) restent dans la boîte."""
+    import boite
+    pris = boite.prendre(cfg, lambda i: i["type"] == "texte" and (
+        i["texte"] == BOUTON or "point" in i["texte"].lower() or i["texte"].lower() in ("/start", "marche", "marché")))
+    return bool(pris)
 
 def rapport_apprentissage(cfg, stats, alertes, dry, force=False):
     """Toutes les heures tant que l'agent apprend : où il en est, recherche par recherche.
