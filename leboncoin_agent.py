@@ -160,17 +160,23 @@ def lire_alertes(cfg: dict, tout: bool = False) -> list[tuple[str, list[dict]]]:
 def lien(ad: dict) -> str:
     return ad.get("url") or f"https://www.leboncoin.fr/vi/{ad['id']}.htm"
 
-def message(rech: str, ad: dict, ref: dict, sig: str, mod: str | None = None) -> str:
-    mediane, n = ref["mediane"], ref["n"]
-    ecart = mediane - ad["prix"]
-    autres = ", ".join(f"{p:.0f} €" for p in ref["moins_cheres"])
-    return "\n".join([
-        ("🟢" if rech.startswith("Vinted") else "🟠 Leboncoin ·") + f" bonne affaire sur « {rech} »",
-        f"{ad['titre']}",
-        f"💶 {ad['prix']:.0f} € au lieu de ~{mediane:.0f} € pour un produit équivalent "
-        f"(−{ecart / mediane * 100:.0f} %, soit {ecart:.0f} € d'écart)",
-        f"🔍 Comparé à {n} annonces similaires" + (f" de « {mod} »" if mod else "")
-        + f" ({comp.decrire(sig)}) ; les moins chères vues : {autres}",
+def message(rech: str, ad: dict, ref: dict | None, sig: str, mod: str | None = None,
+            vt: dict | None = None) -> str:
+    lignes = [("🟢" if rech.startswith("Vinted") else "🟠 Leboncoin ·") + f" bonne affaire sur « {rech} »",
+              f"{ad['titre']}"]
+    if vt:
+        gain = vt["mediane"] - ad["prix"]
+        lignes += [f"💶 {ad['prix']:.0f} € · se revend ~{vt['mediane']:.0f} € sur Vinted → +{gain:.0f} € possibles",
+                   f"🟢 Vinted : médiane de {vt['n']} annonces « {vt['modele']} » "
+                   + ("neuves" if vt["neuf"] else "d'occasion")
+                   + f" (les 25 % les moins chères à {vt['p25']:.0f} €)"]
+    if ref:
+        mediane = ref["mediane"]
+        autres = ", ".join(f"{p:.0f} €" for p in ref["moins_cheres"])
+        lignes.append(f"🔍 Leboncoin : ~{mediane:.0f} € pour {ref['n']} annonces similaires"
+                      + (f" de « {mod} »" if mod else "")
+                      + f" ({comp.decrire(sig)}) ; les moins chères vues : {autres}")
+    return "\n".join(lignes + [
         f"📍 {ad['lieu']}" if ad["lieu"] else "",
         f"🔗 {lien(ad)}",
         "ℹ️ Vérifie l'état, la facture et le vendeur avant d'acheter.",
@@ -315,26 +321,36 @@ def main():
                 ref = comp.reference(sig, hs)
             else:
                 sig = sig_m
+            vt = comp.prix_vinted(ad["titre"]) or (comp.prix_vinted(rech + " " + ad["titre"]) if mod is None else None)
             historique.append(ad["prix"]); del historique[:-200]
             if mod is None or mod == comp.modele(rech):   # l'historique de la recherche ne garde que son produit
                 hs.append([ad["prix"], comp.signature(ad["titre"], rech)]); del hs[:-300]
             if hm is not None:
                 hm.append([ad["prix"], sig_m]); del hm[:-300]
-            if not ref:
+            if not ref and not vt:
                 continue                         # trop peu d'annonces similaires pour juger
-            med = ref["mediane"]
-            bonne = (ad["prix"] <= SEUIL * med and med - ad["prix"] >= MARGE_MIN
-                     and ad["prix"] > 0.2 * med   # sous 20 % : souvent une arnaque ou une pièce
-                     and ad["prix"] <= ref["p10"])  # et parmi les 10 % les moins chers des produits similaires
+            med = (vt or ref)["mediane"]
+            # La référence qui compte : le prix auquel le même produit SE REVEND sur Vinted.
+            # Si Vinted est connu, il faut une vraie marge face à lui ; Leboncoin sert en plus de contrôle.
+            if vt:
+                rv = vt["mediane"]
+                bonne = (rv - ad["prix"] >= MARGE_MIN and ad["prix"] <= 0.80 * rv
+                         and ad["prix"] > 0.2 * rv          # sous 20 % : souvent une arnaque ou une pièce
+                         and (not ref or ad["prix"] <= ref["p10"] or ad["prix"] <= vt["p25"]))
+            else:
+                bonne = (ad["prix"] <= SEUIL * med and med - ad["prix"] >= MARGE_MIN
+                         and ad["prix"] > 0.2 * med
+                         and ad["prix"] <= ref["p10"])    # parmi les 10 % les moins chers des similaires
             if not bonne:
                 continue
-            msg = message(rech, ad, ref, sig, mod)
+            msg = message(rech, ad, ref, sig, mod, vt)
             if dry or not base.telegram_ok(cfg, "revente"):
                 print(msg, "\n")
                 continue
             try:
                 base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", lien(ad))], canal="revente")
-                base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{med:.0f} € pour {ref['n']} similaires)")
+                base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{med:.0f} € "
+                         + ("sur Vinted)" if vt else f"pour {ref['n']} similaires)"))
             except Exception as e:
                 base.log(f"Leboncoin : alerte non envoyée : {e!r}")
     base.log(f"Leboncoin : {len(alertes)} alerte(s) lue(s), {nouvelles} nouvelle(s) annonce(s).")

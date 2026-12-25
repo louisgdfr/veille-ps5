@@ -146,3 +146,45 @@ def modele(titre: str) -> str | None:
             g = [x.strip() if x else "" for x in m.groups()]
             return re.sub(r"\s+", " ", fmt.format(*g)).strip()
     return None
+
+
+# --- Prix de revente sur Vinted ----------------------------------------------------
+# vinted.json : relevé fait dans Chrome (annonces Vinted en ligne, 2 pages par produit), par modèle
+# et version ; pour chacun, [nombre, p25, médiane, p75] en occasion ("o") et en neuf ("n").
+import hashlib as _hl
+import json as _json
+from pathlib import Path as _Path
+
+_VINTED = None
+
+
+def _h(s: str) -> str:
+    return _hl.sha256(s.encode()).hexdigest()[:16]
+
+
+def prix_vinted(titre: str, neuf: bool | None = None) -> dict | None:
+    """Prix auquel CE modèle (même version) se vend sur Vinted. neuf=None : d'après le titre."""
+    global _VINTED
+    if _VINTED is None:
+        f = _Path(__file__).with_name("vinted.json")
+        _VINTED = _json.loads(f.read_text()) if f.exists() else {}
+    mod = modele(titre)
+    if not mod or not _VINTED.get("prix"):
+        return None
+    sig = _parts(signature(titre))
+    if neuf is None:
+        neuf = sig["n"] == "1"
+    v = sig["v"]
+    essais = [v] + (v.split(",") if "," in v else [])
+    choix = []
+    for x in essais:
+        d = _VINTED["prix"].get(_h(f"m:{mod}|{x}"))
+        if not d:
+            continue
+        for etat in (("n", "o") if neuf else ("o",)):    # en neuf, à défaut, le prix d'occasion (prudent)
+            st = d.get(etat)
+            if st and st[0] >= MIN_SIMILAIRES:
+                choix.append({"n": st[0], "p25": st[1], "mediane": st[2], "p75": st[3],
+                              "neuf": etat == "n", "modele": mod, "date": _VINTED.get("date", "")})
+                break
+    return min(choix, key=lambda c: c["mediane"]) if choix else None

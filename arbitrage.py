@@ -164,7 +164,8 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
     revente, source = coef * ref, ""
     reel = revente_reelle(titre)
     if reel:                                     # prix réellement pratiqué en occasion : il prime
-        revente, source = min(reel[0] * 0.95, ref), reel[1]   # −5 % pour vendre vite
+        # −5 % pour vendre vite ; le prix Vinted est fiable, il n'est donc pas plafonné au prix neuf
+        revente, source = (reel[0] * 0.95 if reel[2] else min(reel[0] * 0.95, ref)), reel[1]
     port = 0 if (t.get("shipping") or {}).get("isFree") else float((t.get("shipping") or {}).get("price") or 0)
     marge = revente - prix - port
     if marge < MARGE_MIN_EUR or marge / (prix + port) < MARGE_MIN_PCT:
@@ -183,13 +184,17 @@ _REVENTES = None
 _SIGS = None
 
 
-def revente_reelle(titre: str) -> tuple[float, str] | None:
+def revente_reelle(titre: str) -> tuple[float, str, bool] | None:
     """Prix de revente observé pour CE modèle et CETTE version : d'abord les annonces Leboncoin
     apprises par l'agent (même modèle, même stockage, au moins 5), sinon l'étude de marché."""
     global _REVENTES, _SIGS
     mod = comp.modele(titre)
     if not mod:
         return None
+    vt = comp.prix_vinted(titre, neuf=True)      # 1) Vinted : prix auquel le produit neuf se revend vraiment
+    if vt:
+        return vt["mediane"], (f"médiane de {vt['n']} annonces Vinted « {mod} » "
+                               + ("neuves" if vt["neuf"] else "d'occasion")), True
     sig = comp.signature(titre)
     v = comp._parts(sig)["v"]
     try:
@@ -199,7 +204,7 @@ def revente_reelle(titre: str) -> tuple[float, str] | None:
         neuf = comp.reference(sig.replace("n=0", "n=1"), hm) if hm else None
         ref = neuf or (comp.reference(sig.replace("n=1", "n=0"), hm) if hm else None)
         if ref:
-            return ref["mediane"], f"médiane de {ref['n']} annonces Leboncoin « {mod} »" + (" neuves" if neuf else " d'occasion")
+            return ref["mediane"], f"médiane de {ref['n']} annonces Leboncoin « {mod} »" + (" neuves" if neuf else " d'occasion"), False
     except Exception as e:
         base.log(f"Arbitrage : historique Leboncoin illisible : {e!r}")
     if _REVENTES is None:
@@ -207,7 +212,7 @@ def revente_reelle(titre: str) -> tuple[float, str] | None:
     # version exacte, sinon chaque variante seule (« slim,digital » -> « slim » ou « digital »), au plus bas
     essais = [v] + (v.split(",") if "," in v else []) + ([""] if not v else [])
     prix = [_REVENTES[k] for k in (h(f"m:{mod}|{x}") for x in essais) if k in _REVENTES]
-    return (min(prix), f"étude de marché Leboncoin/Vinted « {mod} »") if prix else None
+    return (min(prix), f"étude de marché Leboncoin/Vinted « {mod} »", False) if prix else None
 
 
 def recherche(titre: str) -> str:
