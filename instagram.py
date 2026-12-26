@@ -18,7 +18,12 @@ import time
 import urllib.parse
 import urllib.request
 
-GRAPH = "https://graph.instagram.com/v23.0"
+GRAPH_IG = "https://graph.instagram.com/v23.0"
+GRAPH_FB = "https://graph.facebook.com/v23.0"   # jetons système « EAA… » (connexion unifiée, sans expiration)
+
+
+def _graph(token: str) -> str:
+    return GRAPH_FB if token.startswith("EAA") else GRAPH_IG
 COMPTE_ATTENDU = "pepites.drop"
 
 
@@ -61,7 +66,7 @@ def config() -> tuple[str | None, str | None]:
 def entretien_jeton(log=print):
     """Une fois par semaine : prolonge le jeton et le range chiffré dans le dépôt."""
     token, _ = config()
-    if not (token and os.environ.get("IG_CLE")):
+    if not (token and os.environ.get("IG_CLE")) or token.startswith("EAA"):   # jeton système : n'expire pas
         return
     dernier = float(open(DATE).read()) if os.path.exists(DATE) else 0
     if time.time() - dernier < 7 * 86400:
@@ -80,7 +85,8 @@ def publier_reel(video_url: str, legende: str) -> str:
     token, uid = config()
     if not (token and uid):
         raise RuntimeError("IG_TOKEN / IG_USER_ID absents")
-    moi = _req(f"{GRAPH}/me?fields=username&access_token={token}")
+    GRAPH = _graph(token)
+    moi = _req(f"{GRAPH}/{uid}?fields=username&access_token={token}")
     if moi.get("username") != COMPTE_ATTENDU:        # garde-fou : jamais un autre compte
         raise RuntimeError(f"Jeton lié à @{moi.get('username')}, pas à @{COMPTE_ATTENDU} : publication annulée")
     c = _req(f"{GRAPH}/{uid}/media", {"media_type": "REELS", "video_url": video_url, "caption": legende[:2200],
@@ -101,7 +107,7 @@ def publier_reel(video_url: str, legende: str) -> str:
 
 def renouveler(token: str) -> str:
     """Prolonge le jeton de 60 jours (possible dès qu'il a plus de 24 h)."""
-    return _req(f"{GRAPH.rsplit('/', 1)[0]}/refresh_access_token?grant_type=ig_refresh_token&access_token={token}")["access_token"]
+    return _req(f"{GRAPH_IG.rsplit('/', 1)[0]}/refresh_access_token?grant_type=ig_refresh_token&access_token={token}")["access_token"]
 
 
 def setup():
@@ -110,7 +116,7 @@ def setup():
     token = subprocess.run(["pbpaste"], capture_output=True, text=True).stdout.strip()
     if not re.fullmatch(r"[A-Za-z0-9_\-|.]{40,}", token):
         sys.exit("Le presse-papiers ne contient pas de jeton Instagram : copie-le puis relance.")
-    moi = _req(f"{GRAPH}/me?fields=user_id,username&access_token={token}")
+    moi = _req(f"{_graph(token)}/me?fields=user_id,username&access_token={token}")
     if moi.get("username") != COMPTE_ATTENDU:
         sys.exit(f"Ce jeton est celui de @{moi.get('username')}, pas de @{COMPTE_ATTENDU} : rien n'est enregistré.")
     try:                                    # jeton longue durée (60 jours) si c'en est un court
