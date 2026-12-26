@@ -167,7 +167,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798316879.4009356,
+"decouverte_t": 1798324102.0440059,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -417,6 +417,70 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/RFqRE/3493263_1/re/1024x1024/qt/80/3493263_1.raw",
 "url": "https://www.dealabs.com/bons-plans/govee-table-lamp-2-connectee-matter-smart-voice-dimmable-app-control-16m-color-rgb-3493263",
 "t": 1798316883.344994
+},
+{
+"q": "lampe frontale led rechargeable blukar gen",
+"nom": "Lampe frontale LED rechargeable Blukar Gen.2 - 1400 mAh, 10 ",
+"categorie": "luminaires",
+"prix_achat": 12.99,
+"prix_revente": 38.97,
+"score": 6.7,
+"pourquoi": "82° sur Dealabs : les gens se l'arrachent à 12.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Lampe frontale LED rechargeable Blukar Gen.2 - 1400 mAh"
+],
+"recherche_amazon": "lampe frontale led rechargeable blukar gen",
+"image": "https://static-pepper.dealabs.com/threads/raw/BTCbG/3493198_1/re/1024x1024/qt/80/3493198_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/lampe-frontale-led-rechargeable-blukar-gen2-1400-mah-10-modes-detecteur-de-mouvement-vendeur-tiers-3493198",
+"t": 1798324106.8654592
+},
+{
+"q": "coffret 5 cd a ha original",
+"nom": "Coffret 5 CD A-ha : Original Album Series",
+"categorie": "hot",
+"prix_achat": 12.99,
+"prix_revente": 38.97,
+"score": 6.7,
+"pourquoi": "105° sur Dealabs : les gens se l'arrachent à 12.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Coffret 5 CD A-ha : Original Album Series"
+],
+"recherche_amazon": "coffret 5 cd a ha original",
+"image": "https://static-pepper.dealabs.com/threads/raw/QBYzk/3492850_1/re/1024x1024/qt/80/3492850_1.raw",
+"url": "https://www.dealabs.com/bons-plans/coffret-5-cd-a-ha-original-album-series-3492850",
+"t": 1798324124.2736793
+},
+{
+"q": "porte cles chat carre peluche",
+"nom": "Porte cles chat carre peluche",
+"categorie": "bijou de sac peluche",
+"prix_achat": 3.68,
+"prix_revente": 14.9,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 3.68 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "porte cles chat carre peluche",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S641910bcc5d64a1bab9afb2bdeeb8e91U.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005012705504667.html",
+"t": 1798324132.9629738
+},
+{
+"q": "machine karaoke portable haut parleur",
+"nom": "Machine karaoke portable haut parleur",
+"categorie": "enceinte lumineuse",
+"prix_achat": 15.39,
+"prix_revente": 49.248000000000005,
+"score": 6.9,
+"pourquoi": "3 000 ventes sur AliExpress à 15.39 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "machine karaoke portable haut parleur",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sf802bd0ddc854d9482adda599bb1cb39t.png",
+"ali_url": "https://fr.aliexpress.com/item/1005013175308007.html",
+"t": 1798324142.4902856
 }
 ],
 "serie_non": 0,
@@ -500,12 +564,24 @@
 "vendus": 3000,
 "url": "https://fr.aliexpress.com/item/1005006506862816.html",
 "t": 1798309604.3506975
+},
+"1fb77d95": {
+"prix": 3.68,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005012705504667.html",
+"t": 1798324132.9629757
+},
+"0d1b2379": {
+"prix": 15.39,
+"vendus": 3000,
+"url": "https://fr.aliexpress.com/item/1005013175308007.html",
+"t": 1798324142.4902873
 }
 },
-"theme_ali": 12,
-"dm_t": 1798316879.4010038,
+"theme_ali": 14,
+"dm_t": 1798324152.8516974,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798316880.1703484,
+"dm_compte_t": 1798320563.8552291,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
