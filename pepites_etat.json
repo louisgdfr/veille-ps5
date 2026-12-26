@@ -70,7 +70,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798240635.012985,
+"decouverte_t": 1798250405.2013395,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -122,5 +122,6 @@
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798244222.5293214
+"dernier_lot": 1798244222.5293214,
+"jeton_t": 1798250405.2014506
 }
