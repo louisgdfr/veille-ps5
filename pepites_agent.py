@@ -117,6 +117,71 @@ def decouvrir(etat: dict):
         base.log(f"Pépites : {n} objet(s) découvert(s) sur Dealabs.")
 
 
+# Deuxième source : les gadgets qui se vendent par milliers sur AliExpress (demande prouvée),
+# à petit prix, recherchés par thème (2 thèmes par passage, en rotation).
+THEMES_ALI = ["gadget insolite", "lampe ambiance chambre", "veilleuse originale", "projecteur galaxie",
+              "fidget anti stress", "gadget bureau", "decoration chambre led", "lampe lune 3d",
+              "humidificateur flamme", "mini imprimante thermique", "gadget cuisine insolite",
+              "porte cle original", "bijou de sac peluche", "enceinte lumineuse", "horloge led originale",
+              "book nook", "lampe coucher soleil", "gadget voiture insolite", "cadeau couple original",
+              "jouet magnetique adulte", "lampe nuage", "gadget salle de bain", "ventilateur portable mini",
+              "lampe cristal tactile", "gadget animaux chat", "jeu de soiree adulte", "squishy geant"]
+VENDUS_MIN_ALI, PRIX_MAX_ALI = 1000, 15
+MOTS_VIDES = re.compile(r"\b(nouveau|nouvelle|neuf|2024|2025|2026|pour|avec|de|du|des|la|le|les|en|et|a|au|aux|"
+                        r"un|une|cadeau|cadeaux|haute|qualite|livraison|gratuite|hot|vente|top|best|forme|style|type|creatif|creative)\b")
+
+
+def nom_ali(titre: str) -> str:
+    """« Lampe de nuit LED 3D en forme de lune, veilleuse USB… » -> « lampe nuit led 3d forme lune »."""
+    t = base.norm(re.split(r"[,|/(\[]", titre)[0])
+    t = MOTS_VIDES.sub(" ", re.sub(r"[^a-z0-9 ]", " ", t))
+    return " ".join(t.split()[:5])
+
+
+def _proche(q: str, connus: set) -> bool:
+    m = set(q.split())
+    return any(len(m & set(k.split())) >= max(2, 0.6 * min(len(m), len(k.split()))) for k in connus)
+
+
+def decouvrir_ali(etat: dict, n_themes: int = 2):
+    import aliexpress
+    i = etat.get("theme_ali", 0)
+    connus = {d["q"] for d in etat.setdefault("decouvertes", [])} | {c["q"] for c in base.load_json(CANDIDATS, [])}
+    n = 0
+    for k in range(n_themes):
+        theme = THEMES_ALI[(i + k) % len(THEMES_ALI)]
+        try:
+            res = aliexpress.chercher(theme)
+        except Exception as e:
+            base.log(f"Pépites : AliExpress « {theme} » illisible : {e!r}")
+            break
+        if not res:
+            break                                       # limite de requêtes : on reprendra plus tard
+        for r in sorted(res, key=lambda r: -r["vendus"])[:12]:
+            tn = base.norm(r["titre"])
+            if (r["vendus"] < VENDUS_MIN_ALI or not 1.5 <= r["prix"] <= PRIX_MAX_ALI or aliexpress.EXCLUS.search(tn)
+                    or PAS_PEPITE.search(tn) or MARQUES.search(tn)):
+                continue
+            q = nom_ali(r["titre"])
+            if len(q.split()) < 2 or _proche(q, connus) or _id(q) in etat["produits"]:
+                continue
+            connus.add(q)
+            n += 1
+            etat["decouvertes"].append({
+                "q": q, "nom": q.capitalize(), "categorie": theme, "prix_achat": r["prix"],
+                "prix_revente": max(14.9, r["prix"] * 3.2), "score": round(min(8.3, 6.6 + math.log10(r["vendus"]) * 0.35), 1),
+                "pourquoi": f"{r['vendus']:,} ventes sur AliExpress à {r['prix']:.2f} € : la demande est prouvée, "
+                            "et peu de gens le connaissent en France.".replace(",", " "),
+                "accroche": "Le gadget que personne ne connaît encore", "atouts": [],
+                "recherche_amazon": q, "image": r["image"], "ali_url": r["url"], "t": time.time()})
+            etat.setdefault("ali", {})[_id(q)] = {"prix": r["prix"], "vendus": r["vendus"], "url": r["url"],
+                                                   "t": time.time()}
+        time.sleep(8)
+    etat["theme_ali"] = (i + n_themes) % len(THEMES_ALI)
+    if n:
+        base.log(f"Pépites : {n} gadget(s) très vendu(s) repéré(s) sur AliExpress.")
+
+
 def _id(q: str) -> str:
     return hashlib.sha256(q.encode()).hexdigest()[:8]
 
@@ -558,12 +623,15 @@ def taches(cfg, etat, dry):
             try:
                 with VERROU:
                     copie = {"decouvertes": list(etat.get("decouvertes", [])), "produits": dict(etat["produits"]),
-                             "decouverte_t": etat.get("decouverte_t", 0), "ali": dict(etat.get("ali", {}))}
+                             "decouverte_t": etat.get("decouverte_t", 0), "ali": dict(etat.get("ali", {})),
+                             "theme_ali": etat.get("theme_ali", 0)}
                 decouvrir(copie)
+                decouvrir_ali(copie)
                 enrichir(copie)
                 with VERROU:
                     etat["decouvertes"], etat["decouverte_t"] = copie["decouvertes"], copie["decouverte_t"]
                     etat.setdefault("ali", {}).update(copie["ali"])
+                    etat["theme_ali"] = copie["theme_ali"]
                     sauver(etat)
             except Exception as e:
                 base.log(f"Pépites : découverte impossible : {e!r}")

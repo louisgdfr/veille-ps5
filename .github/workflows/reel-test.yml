@@ -19,4 +19,4 @@ jobs:
           PEPITES_CHAT_ID: ${{ secrets.PEPITES_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
           TZ: Europe/Paris
-        run: python3 -u voix_essai.py
+        run: python3 -u ali_essai.py
