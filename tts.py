@@ -113,7 +113,20 @@ def _venv_clone() -> str:
     return str(py)
 
 
-def dire_tout(textes: list[str], dossier: str, mode: str = "piper", log=print) -> list[tuple[str, float]]:
+def decaler(wav: str, demi_tons: float):
+    """Modifie un peu la voix : hauteur décalée (en demi-tons), durée inchangée."""
+    if abs(demi_tons) < 0.05:
+        return
+    with wave.open(wav) as w:
+        sr = w.getframerate()
+    r = 2 ** (demi_tons / 12)
+    tmp = wav + ".tmp.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-af",
+                    f"asetrate={int(sr * r)},aresample={sr},atempo={1 / r:.5f}", "-c:a", "pcm_s16le", tmp], check=True)
+    Path(tmp).replace(wav)
+
+
+def dire_tout(textes: list[str], dossier: str, mode: str = "piper", log=print, hauteur: float = 0.0) -> list[tuple[str, float]]:
     """Toutes les phrases d'un Reel -> [(wav, durée)]. mode « clone » : ta voix ; sinon (ou en cas d'échec) Piper."""
     d = Path(dossier)
     if mode == "clone":
@@ -129,6 +142,7 @@ def dire_tout(textes: list[str], dossier: str, mode: str = "piper", log=print) -
             out = []
             for i in range(len(textes)):
                 f = str(d / f"c{i}.wav")
+                decaler(f, hauteur)
                 with wave.open(f) as w:
                     out.append((f, w.getnframes() / w.getframerate()))
             log(f"Voix clonée : {len(out)} phrases.")

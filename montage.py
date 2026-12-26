@@ -571,7 +571,8 @@ def fabriquer(spec: dict) -> str:
         lignes = spec["lignes"]
         # 1) la voix, phrase par phrase
         voix = []
-        for wav, dv in tts.dire_tout([l["voix"] for l in lignes], str(d), spec.get("voix", "piper")):
+        for wav, dv in tts.dire_tout([l["voix"] for l in lignes], str(d), spec.get("voix", "piper"),
+                                     hauteur=spec.get("hauteur", 0.0)):
             x, sr = _lire_wav(wav)
             voix.append((_vers_44k(x, sr), dv))
         # 2) la musique (tempo connu) et le calage des phrases sur les demi-temps

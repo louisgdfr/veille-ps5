@@ -431,7 +431,8 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
         if len(atouts) < 2:                                   # atouts tirés de la fiche produit
             atouts += reel.atouts_du_titre(" ".join([c.get("nom") or "", (ali or {}).get("titre") or ""]))
         sortie = str(Path(d) / "reel.mp4")
-        reel.fabriquer(sortie, nom, accroche, atouts, prix, photos, voix=etat.get("voix", "piper"))
+        reel.fabriquer(sortie, nom, accroche, atouts, prix, photos, voix=etat.get("voix", "piper"),
+                       hauteur=etat.get("voix_hauteur", -1.5))
         etapes[-1] = "✅ Vidéo montée"
         cat = next((k for k in HASHTAGS if k and k in (c.get("categorie") or "")), "")
         legende = (f"{reel.accents(accroche)} 👀\n{reel.accents(nom)} — {prix}\n💌 Écris-moi en DM · envoi partout en France\n"
@@ -640,6 +641,14 @@ def traiter_update(cfg, etat, u: dict, dry=False):
     if vocal:                                  # ton message vocal = la voix de tes prochains Reels
         enregistrer_voix(cfg, etat, vocal, (m.get("voice") or m.get("audio") or {}).get("duration", 0), dry)
         return
+    if t in ("voix plus grave", "plus grave", "voix plus aigue", "voix plus aiguë", "plus aigu", "plus aiguë", "voix exacte"):
+        h = etat.get("voix_hauteur", -1.5)
+        h = 0.0 if t == "voix exacte" else h - 1 if "grave" in t else h + 1
+        etat["voix_hauteur"] = max(-5.0, min(5.0, h))
+        envoyer(cfg, f"🎚️ Voix réglée à {etat['voix_hauteur']:+.1f} demi-ton(s) par rapport à ta vraie voix "
+                     f"(« voix exacte » = sans modification).", dry=dry)
+        sauver(etat)
+        return
     if t in ("voix robot", "voix synthese", "voix synthèse", "voix normale"):
         etat["voix"] = "piper"
         envoyer(cfg, "🤖 OK, retour à la voix de synthèse pour les prochains Reels.", dry=dry)
@@ -699,7 +708,8 @@ def enregistrer_voix(cfg, etat, file_id: str, duree: float, dry=False):
         etat["voix"] = "clone"
         sauver(etat)
         envoyer(cfg, "🎙️ Voix enregistrée (chiffrée, jamais en clair sur GitHub) ! Les prochains Reels seront "
-                     "faits avec ta voix clonée. « voix robot » pour revenir à la voix de synthèse.", dry=dry)
+                     "faits avec ta voix clonée, légèrement modifiée (un peu plus grave). Réglages : « voix plus grave », "
+                     "« voix plus aiguë », « voix exacte », « voix robot ».", dry=dry)
     except Exception as e:
         base.log(f"Pépites : voix non enregistrée : {e!r}")
         envoyer(cfg, f"🎙️ Je n'ai pas réussi à enregistrer ta voix ({str(e)[:120]}). Réessaie ?", dry=dry)
