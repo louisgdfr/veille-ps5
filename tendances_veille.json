@@ -1,5 +1,5 @@
 {
-"dernier": 1798285578.6286955,
+"dernier": 1798287417.765433,
 "resume": "",
 "buzz": {
 "matelas ressorts jena": {
@@ -75,7 +75,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2591,
+"max": 2592,
 "jours": [
 "2026-12-26"
 ],
@@ -210,7 +210,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 917,
+"max": 919,
 "jours": [
 "2026-12-26"
 ],
@@ -228,7 +228,7 @@
 "connu": true
 },
 "figurine grendizer abystyle studio": {
-"max": 771,
+"max": 773,
 "jours": [
 "2026-12-26"
 ],
@@ -453,7 +453,7 @@
 "connu": true
 },
 "lego 72159": {
-"max": 232,
+"max": 233,
 "jours": [
 "2026-12-26"
 ],
@@ -615,7 +615,7 @@
 "connu": true
 },
 "parure lit tissaia 100": {
-"max": 310,
+"max": 363,
 "jours": [
 "2026-12-26"
 ],
@@ -624,7 +624,7 @@
 "connu": false
 },
 "chaussures enfiler sketcher black": {
-"max": 181,
+"max": 196,
 "jours": [
 "2026-12-26"
 ],
@@ -639,6 +639,33 @@
 ],
 "dernier": "Lot De 3 Dentifrices Blancheur Elmex",
 "url": "https://www.dealabs.com/bons-plans/elmex-dentifrice-blancheur-lot-de-3-3492878",
+"connu": false
+},
+"ray-ban meta": {
+"max": 190,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Lunettes connectées IA Ray-Ban Meta Gen 2 Skyler Noir brillant - Caméra 12 MP, Vidéo 3K, Autonomie 8",
+"url": "https://www.dealabs.com/bons-plans/lunettes-connectees-ia-ray-ban-meta-gen-2-skyler-noir-brillant-camera-12-mp-video-3k-autonomie-8h-3493222",
+"connu": true
+},
+"moto ktm 390 duke": {
+"max": 160,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Moto KTM 390 Duke 2025 ABS - 373cm³, 44ch, Écran TFT, ABS Supermoto",
+"url": "https://www.dealabs.com/bons-plans/moto-ktm-390-duke-2025-abs-373cm3-44ch-ecran-tft-abs-supermoto-3493191",
+"connu": false
+},
+"seances cinema screen x": {
+"max": 157,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Séances de Cinéma Screen X à 8€ et 4DX/IMAX à 10€",
+"url": "https://www.dealabs.com/bons-plans/seances-de-cinema-screen-x-a-8eur-et-4dximax-a-10eur-3493026",
 "connu": false
 }
 },
