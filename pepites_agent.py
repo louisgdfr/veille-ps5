@@ -740,13 +740,13 @@ def ecouter(cfg, etat, duree: float, dry=False):
                 base._telegram(token, "getUpdates", {"offset": offset, "timeout": 0})
             except Exception:
                 pass
-        if _signature_code() != code and not any(f.is_alive() for f in FILS if getattr(f, "nom", "") != "decouverte"):
+        if _signature_code() != code and not any(f.is_alive() for f in FILS):   # recherche ou Reel en cours : on attend
             base.log("Pépites : nouveau code reçu, redémarrage de l'écoute.")
             break
     for f in FILS:
-        if getattr(f, "nom", "") != "decouverte":
-            f.join(timeout=600)
-    sauver(etat)
+        f.join(timeout=300 if getattr(f, "nom", "") == "decouverte" else 600)
+    with VERROU:
+        sauver(etat)
 
 
 def main():
