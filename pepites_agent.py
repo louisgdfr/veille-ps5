@@ -127,20 +127,32 @@ THEMES_ALI = ["gadget insolite", "lampe ambiance chambre", "veilleuse originale"
               "jouet magnetique adulte", "lampe nuage", "gadget salle de bain", "ventilateur portable mini",
               "lampe cristal tactile", "gadget animaux chat", "jeu de soiree adulte", "squishy geant"]
 VENDUS_MIN_ALI, PRIX_MAX_ALI = 1000, 15
+WAOUH = re.compile(r"\b(projecteur|projection|galaxie|aurore|levitation|cristal|sablier|lune|nuage|flamme|"
+                   r"coucher de soleil|hologramme|3d|magnetique|fidget|squishy|book nook|terrarium|neon|"
+                   r"lave|kawaii|capybara|insolite|rigolo|anti.?stress|bulles?|arc.?en.?ciel|etoiles?|"
+                   r"astronaute|dinosaure|chat|mini imprimante|polaroid|karaoke|hypnoti\w*|zen)\b")
+UTILITAIRE = re.compile(r"\b(bande|ruban|detecteur|capteur|meuleuse|perceuse|eplucheur|trancheur|rape|barre|"
+                        r"placard|escalier|couloir|armoire|cuisine|outil|reparation|nettoyage|brosse|"
+                        r"rangement|organisateur|support|crochet|adhesif|interrupteur)\b")
 MOTS_VIDES = re.compile(r"\b(nouveau|nouvelle|neuf|2024|2025|2026|pour|avec|de|du|des|la|le|les|en|et|a|au|aux|"
                         r"un|une|cadeau|cadeaux|haute|qualite|livraison|gratuite|hot|vente|top|best|forme|style|type|creatif|creative)\b")
 
 
 def nom_ali(titre: str) -> str:
-    """« Lampe de nuit LED 3D en forme de lune, veilleuse USB… » -> « lampe nuit led 3d forme lune »."""
-    t = base.norm(re.split(r"[,|/(\[]", titre)[0])
+    """« Lampe de nuit LED 3D en forme de lune, veilleuse USB… » -> « lampe nuit led 3d lune »."""
+    debut = re.split(r"[,|/(\[]", titre)[0].split()
+    while debut and re.fullmatch(r"[A-Z0-9]{3,}", debut[0]) and debut[0] not in ("LED", "USB", "RGB", "RVB"):
+        debut = debut[1:]                       # marque en capitales (« PZSUNLY ») : sans intérêt
+    t = base.norm(" ".join(debut))
     t = MOTS_VIDES.sub(" ", re.sub(r"[^a-z0-9 ]", " ", t))
     return " ".join(t.split()[:5])
 
 
 def _proche(q: str, connus: set) -> bool:
-    m = set(q.split())
-    return any(len(m & set(k.split())) >= max(2, 0.6 * min(len(m), len(k.split()))) for k in connus)
+    banals = {"led", "lampe", "veilleuse", "mini", "usb", "lumiere", "nuit", "chambre", "rechargeable"}
+    m = set(q.split()) - banals
+    return not m or any(m <= set(k.split()) or len(m & (set(k.split()) - banals)) >= max(2, 0.6 * len(m))
+                        for k in connus)
 
 
 def decouvrir_ali(etat: dict, n_themes: int = 2):
@@ -157,19 +169,22 @@ def decouvrir_ali(etat: dict, n_themes: int = 2):
             break
         if not res:
             break                                       # limite de requêtes : on reprendra plus tard
-        for r in sorted(res, key=lambda r: -r["vendus"])[:12]:
+        pris = 0
+        for r in sorted(res, key=lambda r: -r["vendus"])[:15]:
             tn = base.norm(r["titre"])
-            if (r["vendus"] < VENDUS_MIN_ALI or not 1.5 <= r["prix"] <= PRIX_MAX_ALI or aliexpress.EXCLUS.search(tn)
-                    or PAS_PEPITE.search(tn) or MARQUES.search(tn)):
+            if (pris >= 2 or r["vendus"] < VENDUS_MIN_ALI or not 1.5 <= r["prix"] <= PRIX_MAX_ALI
+                    or aliexpress.EXCLUS.search(tn) or PAS_PEPITE.search(tn) or MARQUES.search(tn)
+                    or UTILITAIRE.search(tn) or not WAOUH.search(tn)):
                 continue
             q = nom_ali(r["titre"])
             if len(q.split()) < 2 or _proche(q, connus) or _id(q) in etat["produits"]:
                 continue
             connus.add(q)
             n += 1
+            pris += 1
             etat["decouvertes"].append({
                 "q": q, "nom": q.capitalize(), "categorie": theme, "prix_achat": r["prix"],
-                "prix_revente": max(14.9, r["prix"] * 3.2), "score": round(min(8.3, 6.6 + math.log10(r["vendus"]) * 0.35), 1),
+                "prix_revente": max(14.9, r["prix"] * 3.2), "score": round(6.0 + math.log10(r["vendus"]) * 0.25, 1),
                 "pourquoi": f"{r['vendus']:,} ventes sur AliExpress à {r['prix']:.2f} € : la demande est prouvée, "
                             "et peu de gens le connaissent en France.".replace(",", " "),
                 "accroche": "Le gadget que personne ne connaît encore", "atouts": [],
