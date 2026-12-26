@@ -17,6 +17,7 @@ Ce qui change par rapport aux diaporamas :
 """
 import math
 import random
+import time
 import shutil
 import subprocess
 import tempfile
@@ -387,7 +388,7 @@ class Plan:
         self.sens = r.choice([-1, 1])
         self.cx, self.cy = r.uniform(0.45, 0.55), r.uniform(0.42, 0.55)
         self.phase = r.uniform(0, 6.28)
-        c = photo.couleur if photo else (90, 70, 160)
+        c = getattr(photo, "couleur", None) or (90, 70, 160)
         if kind in ("hero", "prix", "spin"):
             self.fond = _degrade(c, (int(W * 1.1), int(H * 1.1)))
             self.rayons = _rayons(c)
@@ -401,6 +402,8 @@ class Plan:
         elif kind == "parallaxe":
             self.decor = photo.decor
             self.fond_flou = None
+        elif kind == "ugc":
+            self.clip = photo                                  # ici : objet Clip (images de la vidéo IA)
         elif kind == "cta":
             self.flou = _cadrer(photo.im if photo else Image.new("RGB", (W, H), c)).filter(ImageFilter.GaussianBlur(30))
             self.flou = Image.eval(self.flou, lambda v: int(v * 0.45))
@@ -443,6 +446,10 @@ class Plan:
             self.parts.dessiner(img, t)
             self._produit(img, t, W / 2, H * (0.40 if k == "prix" else 0.45), entree=k != "spin")
             return img
+        if k == "ugc":                                     # main qui montre le produit (vidéo IA, ancrée sur la photo)
+            im = self.clip.image(t)
+            z = 1.0 + 0.03 * t / max(1, self.duree)
+            return _cadrer(im, z, 0.5, 0.5).convert("RGBA")
         if k == "parallaxe":
             p = t / self.duree
             z = 1.06 + 0.06 * p
@@ -496,6 +503,62 @@ class Plan:
                 _coller_centre(img, cut, W / 2, 520 + 10 * math.sin(t * 2), e * (0.6 + 0.4 * ease_out_back(t / 0.3)))
             return img
         return Image.new("RGBA", (W, H), (20, 20, 20, 255))
+
+
+class Clip:
+    """Vidéo courte chargée en mémoire (720x1280), lue à n'importe quel instant (fondu entre 2 images)."""
+
+    def __init__(self, chemin: str, w=720, h=1280):
+        r = subprocess.run([FFMPEG, "-v", "error", "-i", chemin, "-vf",
+                            f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},unsharp=5:5:0.6",
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        self.img = np.frombuffer(r, np.uint8).reshape(-1, h, w, 3)
+        self.fps = 16.0
+        try:
+            info = subprocess.run([FFMPEG, "-i", chemin], capture_output=True, text=True).stderr
+            import re as _re
+            m = _re.search(r"(\d+(?:\.\d+)?) fps", info)
+            if m:
+                self.fps = float(m.group(1))
+        except Exception:
+            pass
+        self.duree = len(self.img) / self.fps
+
+    def image(self, t: float) -> Image.Image:
+        x = min(max(0.0, t * self.fps), len(self.img) - 1.001)
+        i = int(x)
+        a = x - i
+        f = self.img[i] if a < 0.05 or i + 1 >= len(self.img) else (
+            self.img[i].astype(np.float32) * (1 - a) + self.img[i + 1].astype(np.float32) * a).astype(np.uint8)
+        return Image.fromarray(f)
+
+
+def plans_ia(photos: list, nom: str, d: Path, n: int = 2, log=print) -> list:
+    """1-2 plans « main qui montre le produit » générés depuis les meilleures photos d'ambiance."""
+    try:
+        import ugc
+    except Exception as e:
+        log(f"Plans IA indisponibles : {e!r}")
+        return []
+    scenes = sorted([p for p in photos if p.blanc < 0.5 and p.textes < 3 and p.peau < 0.3],
+                    key=lambda p: (not p.bon_cut, p.idx))
+    clips, debut = [], time.time()
+    for k, ph in enumerate(scenes[: n + 1]):
+        if len(clips) >= n or time.time() - debut > 420:
+            break
+        bx, by = 0.5, 0.5
+        if ph.boite:
+            iw, ih = ph.im.size
+            bx, by = (ph.boite[0] + ph.boite[2]) / 2 / iw, (ph.boite[1] + ph.boite[3]) / 2 / ih
+        entree = str(d / f"ia_in{k}.jpg")
+        _cadrer(ph.im, 1.0, bx, by, 544, 960).save(entree, quality=95)
+        v = ugc.generer(entree, nom, str(d), geste=k, log=log, delai=max(60, 420 - (time.time() - debut)))
+        if v:
+            try:
+                clips.append((Clip(v), ph))
+            except Exception as e:
+                log(f"Plan IA illisible : {e!r}")
+    return clips
 
 
 # ------------------------------------------------------------------ transitions
@@ -566,6 +629,9 @@ def fabriquer(spec: dict) -> str:
     d = Path(tempfile.mkdtemp())
     try:
         photos = preparer([p for p in spec.get("photos", []) if p and Path(p).exists()])
+        clips = plans_ia(photos, spec.get("nom", ""), d) if spec.get("ia", True) else []
+        if clips:
+            Path(spec["sortie"] + ".ia").write_text("1")        # pour déclarer le contenu IA à TikTok
         cuts = sorted([p for p in photos if p.bon_cut and p.peau < 0.3], key=lambda p: -p.note_vedette)
         print("photos :", [(p.idx, round(p.note_vedette, 2), p.textes, round(p.peau, 2)) for p in photos])
         lignes = spec["lignes"]
@@ -596,7 +662,9 @@ def fabriquer(spec: dict) -> str:
             role = l.get("role", "demo")
             t0 = debuts[i] if i else 0.0
             t1 = debuts[i + 1] if i + 1 < len(lignes) else duree
-            if role == "accroche":
+            if role == "accroche" and clips:
+                kinds = [("ugc", clips[0][0])]                 # ouverture : la main qui montre le produit
+            elif role == "accroche":
                 if cuts:
                     kinds = [("hero", cuts[0])]
                 else:
@@ -608,6 +676,11 @@ def fabriquer(spec: dict) -> str:
                 kinds = [("prix", cuts[0])] if cuts else [("plein", photos[0] if photos else None)]
             elif role == "cta":
                 kinds = [("cta", cuts[0] if cuts else (photos[0] if photos else None))]
+            elif k_demo == 0 and len(clips) > 1:
+                kinds = [("ugc", clips[1][0])]
+                if t1 - t0 > 3.0 and cuts:
+                    kinds.append(("hero", cuts[0]))
+                k_demo += 1
             else:
                 n = 1 if t1 - t0 < 1.7 else 2 if t1 - t0 < 3.2 else 3
                 kinds = []

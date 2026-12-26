@@ -23,4 +23,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TZ: Europe/Paris
           U2NET_HOME: ${{ github.workspace }}/modeles
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python3 -u reel_sec.py

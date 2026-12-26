@@ -463,7 +463,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
         if tiktok.actif():
             etape("⏳ Publication TikTok…")
             try:
-                liens["TikTok"] = tiktok.publier(sortie, legende)
+                liens["TikTok"] = tiktok.publier(sortie, legende, ia=Path(sortie + ".ia").exists())
                 etapes[-1] = "✅ Publié sur TikTok"
             except Exception as e:
                 etapes[-1] = "⚠️ TikTok a refusé (détail dans le journal)"
@@ -814,7 +814,7 @@ def bilan_videos(cfg, etat):
 def _signature_code() -> str:
     """Empreinte du contenu du code (la date des fichiers change à chaque synchronisation git)."""
     h = hashlib.sha256()
-    for f in ("pepites_agent.py", "dm.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
+    for f in ("pepites_agent.py", "dm.py", "ugc.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
         try:
             h.update((base.BASE / f).read_bytes())
         except OSError:

@@ -6,3 +6,4 @@ opencv-python-headless
 onnxruntime
 rembg[cpu]
 rapidocr_onnxruntime
+gradio_client

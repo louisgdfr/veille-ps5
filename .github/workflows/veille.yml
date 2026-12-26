@@ -46,6 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TZ: Europe/Paris
           U2NET_HOME: ${{ github.workspace }}/modeles
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         # GitHub ne lance ce workflow qu'environ toutes les heures :
         # chaque lancement vérifie donc toutes les minutes pendant ~60 minutes.
         run: |

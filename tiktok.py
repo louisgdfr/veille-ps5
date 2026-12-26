@@ -65,14 +65,16 @@ def envoyer_fichier(chemin: str) -> str:
     return fin.get("url") or up["url"]
 
 
-def publier(video: str, legende: str, attendre: float = 300) -> str:
+def publier(video: str, legende: str, attendre: float = 300, ia: bool = False) -> str:
     """Publie la vidéo (fichier local ou URL) en public ; renvoie le lien TikTok (ou du profil s'il tarde)."""
     video_url = video if video.startswith("http") else envoyer_fichier(video)
     corps = {"content": legende[:2200], "mediaItems": [{"type": "video", "url": video_url}],
              "platforms": [{"platform": "tiktok", "accountId": compte(),
                             "platformOptions": {"privacyLevel": "PUBLIC_TO_EVERYONE", "allowComment": True,
                                                 "allowDuet": True, "allowStitch": True,
-                                                "contentPreviewConfirmed": True, "expressConsentGiven": True}}],
+                                                "contentPreviewConfirmed": True, "expressConsentGiven": True,
+                                                # plans « mains » générés par IA : déclaration exigée par TikTok
+                                                "videoMadeWithAi": bool(ia)}}],
              "publishNow": True}
     post = _req("/posts", corps)
     pid = post.get("id") or post.get("_id") or (post.get("post") or {}).get("_id") or (post.get("post") or {}).get("id")
