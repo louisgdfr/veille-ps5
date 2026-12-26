@@ -349,7 +349,11 @@ def trouver_photos(c: dict, dossier: Path, file_ids: list, cfg) -> tuple[list[st
     try:
         import aliexpress
         attendu = c.get("prix_achat")
-        ali = aliexpress.trouver(c["q"], prix_attendu=attendu) or (
+        m = re.search(r"/item/(\d+)\.html", c.get("ali_url") or "")
+        if m:                                   # repéré directement sur AliExpress : la fiche exacte
+            ali = {"titre": c.get("nom") or c["q"], "prix": attendu, "url": c["ali_url"], "vendus": 0,
+                   "images": (aliexpress.images_fiche(m.group(1)) or [])[:6]}
+        ali = ali or aliexpress.trouver(c["q"], prix_attendu=attendu) or (
             aliexpress.trouver(c["recherche_amazon"], prix_attendu=attendu) if c.get("recherche_amazon") else None)
         if ali:
             urls += ali["images"]
