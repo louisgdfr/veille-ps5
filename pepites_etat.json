@@ -140,6 +140,29 @@
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
 "instagram": "https://www.instagram.com/reel/Dha5LghIGSi/"
+},
+"2e1ca5ba": {
+"q": "lampe lune galaxie chevet led",
+"statut": "attente",
+"prix": "22,90 €",
+"photos": [],
+"t": 1798311614.841944,
+"c": {
+"q": "lampe lune galaxie chevet led",
+"nom": "Lampe lune galaxie chevet led",
+"categorie": "lampe lune 3d",
+"prix_achat": 7.09,
+"prix_revente": 22.688000000000002,
+"score": 7.1,
+"pourquoi": "20 000 ventes sur AliExpress à 7.09 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "lampe lune galaxie chevet led",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S770c78f1a15d40f197331a86c2d07f8a7.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005008323008233.html",
+"t": 1798302165.3901029
+},
+"msg": 55
 }
 },
 "jour": "2026-12-26",
@@ -380,7 +403,7 @@
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798306096.8512077,
+"dernier_lot": 1798311615.4176335,
 "jeton_t": 1798250405.2014506,
 "ali": {
 "a68567cb": {
@@ -463,10 +486,11 @@
 }
 },
 "theme_ali": 10,
-"dm_t": 1798309566.1677809,
+"dm_t": 1798311486.2829494,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798309566.6912358,
 "dm_vus": {},
 "dm_repondus": {},
-"dm_init": true
+"dm_init": true,
+"lot_jour": "2026-12-26"
 }
