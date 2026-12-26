@@ -104,6 +104,31 @@
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
 "instagram": "https://www.instagram.com/reel/DhaxqtThRfP/"
+},
+"a349d7f9": {
+"q": "rideaux lumineux etoiles led telecommande",
+"statut": "fabrication",
+"prix": "14,90 €",
+"photos": [],
+"t": 1798306096.4015262,
+"c": {
+"q": "rideaux lumineux etoiles led telecommande",
+"nom": "Rideaux lumineux etoiles led telecommande",
+"categorie": "decoration chambre led",
+"prix_achat": 2.82,
+"prix_revente": 14.9,
+"score": 7.1,
+"pourquoi": "30 000 ventes sur AliExpress à 2.82 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "rideaux lumineux etoiles led telecommande",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S0c3305f134c9470fa5265e9dbde0f703w.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005010089232181.html",
+"t": 1798302156.0340369
+},
+"msg": 51,
+"t_oui": 1798306119.2842858,
+"msg_suivi": 52
 }
 },
 "jour": "2026-12-26",
@@ -314,7 +339,7 @@
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798300430.9501405,
+"dernier_lot": 1798306096.8512077,
 "jeton_t": 1798250405.2014506,
 "ali": {
 "a68567cb": {
@@ -385,9 +410,9 @@
 }
 },
 "theme_ali": 8,
-"dm_t": 1798302254.4592862,
+"dm_t": 1798306086.327366,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798299606.0294497,
+"dm_compte_t": 1798305832.7919495,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true
