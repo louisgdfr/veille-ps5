@@ -420,6 +420,8 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
         atouts = [a for a in (c.get("atouts") or []) if a and a.lower()[:25] not in nom.lower()]
         if c.get("url") and not c.get("idee_reel"):          # découverte Dealabs : pas d'atout rédigé
             atouts = []
+        if len(atouts) < 2:                                   # atouts tirés de la fiche produit
+            atouts += reel.atouts_du_titre(" ".join([c.get("nom") or "", (ali or {}).get("titre") or ""]))
         sortie = str(Path(d) / "reel.mp4")
         reel.fabriquer(sortie, nom, accroche, atouts, prix, photos)
         etapes[-1] = "✅ Vidéo montée"

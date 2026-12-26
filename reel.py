@@ -226,6 +226,41 @@ def accents(t: str) -> str:
         ACCENTS.get(m.group(1).lower(), m.group(1))) if m.group(1).lower() in ACCENTS else m.group(1), t)
 
 
+# Caractéristiques reconnues dans un titre de fiche produit -> phrase parlée naturelle
+TRAITS = [
+    (r"\b(16|256) ?(couleurs|colors|rgb|rvb)|\brgb\b|\brvb\b|multicolore", "Ça change de couleur comme tu veux."),
+    (r"\b(\d{1,2}) ?(couleurs|colors)\b", "{0} couleurs au choix, selon ton humeur."),
+    (r"telecommande|remote|bluetooth|application|app\b", "Tu contrôles tout depuis ton canapé."),
+    (r"tactile|touch", "Une simple touche et ça s'allume."),
+    (r"rechargeable|batterie|sans fil|usb.?c", "Sans fil, ça se recharge en USB."),
+    (r"minuterie|timer|arret automatique", "Ça s'éteint tout seul, parfait pour s'endormir."),
+    (r"magnetique|aimant", "Ça tient tout seul grâce aux aimants."),
+    (r"levitation|flottant|antigravit", "Ça flotte littéralement dans les airs."),
+    (r"projection|projecteur|projette", "Et ça projette tout sur ton plafond."),
+    (r"musique|haut.?parleur|enceinte|speaker", "Et en plus, ça fait enceinte pour ta musique."),
+    (r"pliable|portable|poche|mini\b", "Tout petit, ça tient partout."),
+    (r"personnalis", "Et c'est personnalisable à ton nom."),
+    (r"humidificateur|brume|diffuseur", "Ça diffuse une brume douce, l'ambiance est folle."),
+]
+
+
+def atouts_du_titre(titre: str) -> list[str]:
+    """« Lampe LED 16 couleurs télécommande rechargeable » -> 2-3 phrases d'atouts concrets."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", titre or "").encode("ascii", "ignore").decode().lower()
+    out = []
+    for motif, phrase in TRAITS:
+        m = re.search(motif, t)
+        if m:
+            try:
+                p = phrase.format(*[g for g in m.groups() if g])
+            except (IndexError, KeyError):
+                p = phrase
+            if p not in out and not (out and "couleur" in p and any("couleur" in x for x in out)):
+                out.append(p)
+    return out[:3]
+
+
 def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
     """Script parlé façon créateur : accroche, 2-3 phrases de démo, prix, appel à l'action."""
     nom_c = accents(nom.strip().rstrip("."))
