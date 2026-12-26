@@ -1,5 +1,5 @@
 {
-"dernier": 1798326214.848464,
+"dernier": 1798328024.644106,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -1005,7 +1005,7 @@
 "connu": true
 },
 "galette rois boissons chaudes": {
-"max": 198,
+"max": 212,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1015,7 +1015,7 @@
 "connu": false
 },
 "cible flechettes winmau": {
-"max": 175,
+"max": 188,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1049,6 +1049,33 @@
 ],
 "dernier": "Lot de 2 câbles Iniu 240W, USB-C vers USB-C– 2 x 2 m, tressés avec indicateur LED, noir",
 "url": "https://www.dealabs.com/bons-plans/lot-de-2-cables-iniu-240w-usb-c-vers-usb-c-2-x-2-m-tresses-avec-indicateur-led-noir-3477582",
+"connu": true
+},
+"squelette anatomie": {
+"max": 158,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Squelette Anatomie - Grandeur nature, 181cm (Via coupon)",
+"url": "https://www.dealabs.com/bons-plans/squelette-anatomie-grandeur-nature-181cm-via-coupon-3493446",
+"connu": false
+},
+"bose quietcomfort": {
+"max": 159,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Reconditionné Casque Bose QuietComfort",
+"url": "https://www.dealabs.com/bons-plans/casque-bose-quietcomfort-remis-a-neuf-3493134",
+"connu": true
+},
+"montre timex 1983 e": {
+"max": 153,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Montre Timex 1983 E-Line 34mm Automatique - Cadran bleu (TW6A00700)",
+"url": "https://www.dealabs.com/bons-plans/timex-1983-e-line-34mm-automatique-cadran-bleu-a-240eur-sur-amazon-espagne-3493052",
 "connu": false
 }
 },
