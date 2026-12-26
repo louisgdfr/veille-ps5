@@ -3,11 +3,9 @@ import subprocess
 import numpy as np
 import tts
 from faster_whisper import WhisperModel
-variantes = ["Une lampe sablier.", "Une lampe sa-blier.", "Une lampe sabli-é.", "Une lampe en sablier.",
-             "Une lampe LED.", "Une lampe lède.", "Un câble USB.", "Une lampe 3D.", "Une lampe trois dé.",
-             "Un projecteur aurore boréale.", "Une peluche capybara.", "Un squishy géant.", "Un fidget.",
-             "Une veilleuse galaxie.", "Un book nook.", "Le gadget TikTok.", "Un humidificateur flamme.",
-             "Écris pépite en DM.", "Écris pépite en message privé."]
+variantes = ["Une lampe sablié.", "Une lampe sabblier.", "Une lampe zablier.", "Un sablier lumineux.",
+             "Une lampe Sablier.", "Une lampe sabeulier.", "Une lampe sablyé.", "Un squouichi géant.",
+             "Un skouiche géant.", "Un bouk nouk.", "Une lampe en forme de sablier.", "Le sablier tourne."]
 m = WhisperModel("small", compute_type="int8")
 for k, l in enumerate(variantes):
     tts.dire(l, f"v{k}.wav")
