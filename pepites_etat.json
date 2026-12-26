@@ -144,7 +144,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798302127.1146383,
+"decouverte_t": 1798309351.7786534,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -347,6 +347,36 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S770c78f1a15d40f197331a86c2d07f8a7.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005008323008233.html",
 "t": 1798302165.3901029
+},
+{
+"q": "diffuseur aromatherapie effet flamme",
+"nom": "Diffuseur aromatherapie effet flamme",
+"categorie": "humidificateur flamme",
+"prix_achat": 10.59,
+"prix_revente": 33.888,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 10.59 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "diffuseur aromatherapie effet flamme",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S11805f164d404ba3818ef9091bbb7c35C.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005010141227642.html",
+"t": 1798309380.9720647
+},
+{
+"q": "mini imprimante thermique dolewa d3",
+"nom": "Mini imprimante thermique dolewa d3",
+"categorie": "mini imprimante thermique",
+"prix_achat": 20.19,
+"prix_revente": 64.608,
+"score": 6.9,
+"pourquoi": "3 000 ventes sur AliExpress à 20.19 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "mini imprimante thermique dolewa d3",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S6697f191c0404c97bfe2689dd8d64243a.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005006506862816.html",
+"t": 1798309390.2231596
 }
 ],
 "serie_non": 0,
@@ -418,10 +448,22 @@
 "vendus": 20000,
 "url": "https://fr.aliexpress.com/item/1005008323008233.html",
 "t": 1798302165.3901048
+},
+"f3f47b6f": {
+"prix": 10.59,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005010141227642.html",
+"t": 1798309380.9720669
+},
+"e994d9e4": {
+"prix": 20.19,
+"vendus": 3000,
+"url": "https://fr.aliexpress.com/item/1005006506862816.html",
+"t": 1798309390.2231617
 }
 },
-"theme_ali": 8,
-"dm_t": 1798306222.5217369,
+"theme_ali": 10,
+"dm_t": 1798309427.6421952,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798305832.7919495,
 "dm_vus": {},
