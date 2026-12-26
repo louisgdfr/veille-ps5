@@ -457,11 +457,14 @@ def collect_offers(cfg: dict) -> list:
     max_price = float(cfg.get("max_price", 750))
     found = []
     feeds = cfg.get("dealabs_feeds") or [cfg.get("dealabs_feed", "https://www.dealabs.com/rss/groupe/ps5-slim")]
+    erreurs = 0
     for feed in feeds:
         try:
             found += check_dealabs(feed, max_price, float(cfg.get("max_deal_age_hours", 48)))
         except Exception as e:
+            erreurs += 1
             log(f"Dealabs ({feed.rsplit('/', 1)[-1]}) : erreur {e!r}")
+    cfg["_flux_en_panne"] = erreurs == len(feeds)
     for entry in cfg.get("product_pages", []):
         try:
             found += check_product_page(entry, max_price)
@@ -503,6 +506,8 @@ def run_check(cfg: dict, dry: bool = False):
             log(f"ALERTE NON ENVOYÉE : {e!r} :: " + msg.replace("\n", " | "))
     if not dry:
         save_seen(seen)
+    if cfg.get("_flux_en_panne"):
+        sys.exit(2)                      # tous les flux Dealabs illisibles : le garde-fou prévient
 
 # --- Réponses aux questions sur Telegram ------------------------------------
 

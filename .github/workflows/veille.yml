@@ -49,16 +49,16 @@ jobs:
           fin=$(( $(date +%s) + 60*60 ))
           # bot Pépites branché en continu sur Telegram : réponse à la seconde (redémarre seul si le code change)
           ( while [ $(date +%s) -lt $fin ]; do
-              timeout $(( fin - $(date +%s) + 300 )) python3 pepites_agent.py --ecoute $(( fin - $(date +%s) )) || sleep 5
+              timeout $(( fin - $(date +%s) + 300 )) python3 pepites_agent.py --ecoute $(( fin - $(date +%s) )); c=$?; python3 sante.py pepites $c || true; [ $c -eq 0 ] || sleep 5
             done ) &
           ECOUTE=$!
           while [ $(date +%s) -lt $fin ]; do
-            python3 ps5_watcher.py || true
-            python3 arbitrage.py || true         # promos du neuf revendables
-            python3 leboncoin_agent.py || true   # tes alertes Leboncoin sous la cote
-            python3 tendances_agent.py || true   # ce qui buzze (toutes les 30 min, résumé à 19 h)
+            python3 ps5_watcher.py; python3 sante.py ps5 $? || true
+            python3 arbitrage.py; python3 sante.py arbitrage $? || true         # promos du neuf revendables
+            python3 leboncoin_agent.py; python3 sante.py leboncoin $? || true   # tes alertes Leboncoin sous la cote
+            python3 tendances_agent.py; python3 sante.py tendances $? || true   # ce qui buzze (toutes les 30 min, résumé à 19 h)
             # mémoire enregistrée à chaque tour (un passage interrompu ne perd rien) et code à jour
-            for f in seen.json arbitrage_seen.json leboncoin_stats.json tendances_veille.json tendances_auto.json pepites_etat.json telegram_boite.json telegram_boite_pepites.json ig_token.enc ig_token_date.txt; do [ -f "$f" ] && git add "$f"; done
+            for f in sante.json seen.json arbitrage_seen.json leboncoin_stats.json tendances_veille.json tendances_auto.json pepites_etat.json telegram_boite.json telegram_boite_pepites.json ig_token.enc ig_token_date.txt; do [ -f "$f" ] && git add "$f"; done
             git -c user.name=veille-ps5 -c user.email=actions@users.noreply.github.com commit -qm "maj état" >/dev/null 2>&1 || true
             git pull -q --rebase --autostash -X theirs >/dev/null 2>&1 && git push -q >/dev/null 2>&1 || git rebase --abort >/dev/null 2>&1 || true
             # entre deux vérifications, le bot répond aussitôt à tes questions

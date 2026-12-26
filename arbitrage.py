@@ -310,9 +310,12 @@ def main():
     tg = cfg.get("telegram") or {}
     seen = base.load_json(STATE, {})
     found = {}
+    nb_cartes = 0
     for url, site, hotes in PAGES:
         try:
-            for t in cards(base.fetch(url)):
+            cs = cards(base.fetch(url))
+            nb_cartes += len(cs)
+            for t in cs:
                 o = evaluer(t, site, hotes)
                 if o:
                     found[o["id"]] = o
@@ -333,6 +336,10 @@ def main():
             base.log(f"Arbitrage non envoyé : {e!r}")
     if not new:
         base.log(f"Arbitrage : rien de nouveau ({len(found)} opportunité(s) déjà signalée(s)).")
+    if nb_cartes == 0:
+        base.log("Arbitrage : aucune annonce lue (pages Dealabs changées ou bloquées ?)")
+        if not dry:
+            sys.exit(2)
     if not dry:
         cutoff = time.time() - 14 * 86400
         STATE.write_text(json.dumps({k: v for k, v in seen.items() if v > cutoff}, indent=1),
