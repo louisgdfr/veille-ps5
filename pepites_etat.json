@@ -69,7 +69,7 @@
 },
 "9873fae0": {
 "q": "plaque musique code personnalisee",
-"statut": "fabrication",
+"statut": "reel",
 "prix": "24,90 €",
 "photos": [],
 "t": 1798300430.5317252,
@@ -98,7 +98,12 @@
 "prix": 2.12,
 "url": "https://fr.aliexpress.com/item/1005008295219525.html",
 "vendus": 237
-}
+},
+"liens": {
+"Instagram": "https://www.instagram.com/reel/DhaxqtThRfP/",
+"TikTok": "https://www.tiktok.com/@pepites.drop"
+},
+"instagram": "https://www.instagram.com/reel/DhaxqtThRfP/"
 }
 },
 "jour": "2026-12-26",
@@ -380,7 +385,7 @@
 }
 },
 "theme_ali": 8,
-"dm_t": 1798302127.1147254,
+"dm_t": 1798302254.4592862,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798299606.0294497,
 "dm_vus": {},
