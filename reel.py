@@ -122,7 +122,7 @@ def _plan(d: Path, i: int, duree: float, image: str | None, mode: str, textes: l
     else:
         fond = (f"[0]null")
     filtre = (fond + ",noise=alls=6:allf=t,vignette=angle=PI/5,eq=contrast=1.05:saturation=1.08:gamma_r=1.03,"
-              + (",".join(textes) + "," if textes else "") + "format=yuv420p[v]")
+              + (",".join(textes) + "," if textes else "") + f"scale={W}:{H},setsar=1,format=yuv420p[v]")
     if image:
         entree = ["-loop", "1", "-framerate", str(FPS), "-t", f"{duree:.3f}", "-i", image]
     else:
@@ -197,7 +197,8 @@ def fabriquer_spec(spec: dict) -> str:
             if role not in ("cta", "prix"):
                 textes += _sous_titres(d, l["voix"], 0.12, dv)
             plans.append(_plan(d, i, duree, image, mode, textes, wav))
-        liste = "".join(f"[{k}:v][{k}:a]" for k in range(len(plans)))
+        norm = "".join(f"[{k}:v]setsar=1[n{k}];" for k in range(len(plans)))
+        liste = norm + "".join(f"[n{k}][{k}:a]" for k in range(len(plans)))
         entrees = [x for p in plans for x in ("-i", str(p))]
         _run(["ffmpeg", "-y", "-loglevel", "warning", *entrees, "-filter_complex",
               f"{liste}concat=n={len(plans)}:v=1:a=1[v][a0];[a0]loudnorm=I=-14:TP=-1.5:LRA=9[a]",
