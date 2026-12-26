@@ -1,13 +1,17 @@
-"""Contrôle de la voix off : synthèse de phrases types puis transcription automatique (Whisper)."""
-import reel, tts
+"""Contrôle de prononciation : chaque variante est synthétisée puis transcrite (Whisper)."""
+import subprocess
+import numpy as np
+import tts
 from faster_whisper import WhisperModel
-lignes = [l["voix"] for l in reel.script("Lampe sablier à projection", "Hypnotisant", ["Le sable coule et projette des ombres sur le mur"], "35,90 €")]
-lignes += ["Et le prix ? Seulement 14,90 €.", "Écris pépite en message, j'envoie partout en France."]
+variantes = ["Une lampe sablier.", "Une lampe sa-blier.", "Une lampe sabli-é.", "Une lampe en sablier.",
+             "Une lampe LED.", "Une lampe lède.", "Un câble USB.", "Une lampe 3D.", "Une lampe trois dé.",
+             "Un projecteur aurore boréale.", "Une peluche capybara.", "Un squishy géant.", "Un fidget.",
+             "Une veilleuse galaxie.", "Un book nook.", "Le gadget TikTok.", "Un humidificateur flamme.",
+             "Écris pépite en DM.", "Écris pépite en message privé."]
 m = WhisperModel("small", compute_type="int8")
-for k, l in enumerate(lignes):
-    d = tts.dire(l, f"v{k}.wav")
-    import subprocess, numpy as np
+for k, l in enumerate(variantes):
+    tts.dire(l, f"v{k}.wav")
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"v{k}.wav", "-ar", "16000", "-ac", "1", "-f", "s16le", "-"],
                          capture_output=True, check=True).stdout
     segs, _ = m.transcribe(np.frombuffer(raw, np.int16).astype(np.float32) / 32768, language="fr")
-    print(f"{d:4.1f}s | dit : {l}\n       | entendu : {' '.join(s.text.strip() for s in segs)}")
+    print(f"ÉCRIT : {l:38} | ENTENDU : {' '.join(s.text.strip() for s in segs)}")
