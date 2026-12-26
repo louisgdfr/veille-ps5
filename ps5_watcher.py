@@ -82,6 +82,27 @@ def is_ps5_digital(title: str) -> bool:
     t_check = t.replace("sans lecteur", "")
     return not any(bad in t_check for bad in EXCLUDE)
 
+# Offres réservées à des magasins précis : gardées seulement en Île-de-France (pas de voiture).
+DEPTS_IDF = {"75", "77", "78", "91", "92", "93", "94", "95"}
+VILLES_IDF = re.compile(r"\b(paris|ile de france|idf|montigny|montesson|velizy|rosny|creteil|cergy|"
+                        r"la defense|boulogne|saint denis|nanterre|versailles|evry|massy|ivry)\b")
+
+def hors_zone(title: str) -> bool:
+    """Vrai si l'offre n'est valable que dans des magasins loin de Paris."""
+    t = norm(title)
+    depts = re.findall(r"\((\d{2})\)", t)
+    if depts:
+        return not any(d in DEPTS_IDF for d in depts)
+    if re.search(r"selection de (magasins|villes)|certains magasins|magasins participants", t):
+        return False                      # peut-être près de chez toi : on garde, avec la mention
+    return False
+
+def fidelite(title: str) -> float:
+    """Montant crédité sur une carte fidélité (« via 50€ sur la carte ») : ce n'est pas une remise en caisse."""
+    t = norm(title)
+    m = re.search(r"(\d+(?:[.,]\d+)?) ?(?:€|e|eur|euros?)? (?:sur|de|en)? ?(?:la |ta |votre )?(?:carte|fidelite|cagnott)", t)
+    return float(m.group(1).replace(",", ".")) if m and re.search(r"carte|fidelite|cagnott", t) else 0.0
+
 def is_trusted(merchant: str) -> bool:
     m = norm(merchant)
     return any(tm in m for tm in TRUSTED_MERCHANTS)
@@ -150,6 +171,8 @@ def check_dealabs(feed_url: str, max_price: float, max_age_h: float):
         if not is_ps5_digital(title):
             continue
         if not merchant or not is_trusted(merchant):
+            continue
+        if hors_zone(title):
             continue
         if price is None or price > max_price or price < 150:  # <150 € = suspect
             continue
@@ -398,8 +421,13 @@ def still_valid(o: dict, max_price: float) -> bool:
 
 def format_sms(o: dict) -> str:
     link = direct_link(o)
-    lines = [f"🎮 PS5 Slim Digitale NEUVE dispo !", f"💶 {o['price']:.2f} € chez {o['merchant']}",
-             o["title"][:80], f"🛒 Acheter : {link}"]
+    fid = fidelite(o["title"])
+    prix = f"💶 {o['price']:.2f} € chez {o['merchant']}"
+    if fid:
+        prix += f"\n⚠️ Dont {fid:.0f} € en carte fidélité : tu paies {o['price'] + fid:.2f} € en caisse"
+    lines = [f"🎮 PS5 Slim Digitale NEUVE dispo !", prix, o["title"][:80], f"🛒 Acheter : {link}"]
+    if re.search(r"selection de (magasins|villes)|certains magasins", norm(o["title"])):
+        lines.insert(3, "📍 Seulement dans certains magasins : vérifie qu'il y en a un près de chez toi")
     if link != o["url"]:
         lines.append(f"ℹ️ Avis Dealabs : {o['url']}")
     return "\n".join(lines)
@@ -412,6 +440,8 @@ def load_config():
     if cfg is None:
         sys.exit("config.json introuvable ou invalide.")
     # En ligne (GitHub Actions), les secrets viennent de l'environnement, jamais du fichier.
+    if os.environ.get("EMAIL_ADDR"):
+        cfg.setdefault("email", {}).update({"to": os.environ["EMAIL_ADDR"], "from": os.environ["EMAIL_ADDR"]})
     if os.environ.get("SMTP_PASSWORD"):
         cfg.setdefault("email", {})["password"] = os.environ["SMTP_PASSWORD"]
     for var, sect, key in (("TELEGRAM_TOKEN", "telegram", "token"), ("TELEGRAM_CHAT_ID", "telegram", "chat_id"),

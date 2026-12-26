@@ -94,7 +94,10 @@ MOTS_EXCLUS = [  # impossible ou risqué à revendre, ou trop encombrant sans vo
     "download", "gutschein", "abo ", "abonnement", "kindle", "prime video", "gebraucht",
     "refurbished", "generalüberholt", "marketplace", "größe",
 ]
-MARCHANDS_EN_PLUS = {"decathlon", "ikea", "lidl", "apple", "nike", "adidas", "foot locker",
+MARCHANDS_EN_PLUS = {"intersport", "uniqlo", "lacoste", "smyths", "euronics", "go sport", "sephora",
+                     "nocibe", "jd sports", "courir", "snipes", "asos", "galeries lafayette", "printemps",
+                     "sarenza", "pixmania", "top achat",
+"decathlon", "ikea", "lidl", "apple", "nike", "adidas", "foot locker",
                      "zalando", "king jouet", "joueclub", "la grande recre", "fixami",
                      "manomano", "leroy merlin", "castorama", "nintendo", "lego"}
 
@@ -167,7 +170,7 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
     # faisaient passer des produits qu'on trouve encore moins cher sur Vinted).
     vt = comp.prix_vinted(titre, neuf=True)
     if not vt:
-        return None
+        return remise_extreme(t, titre, tn, prix, ref, groupe, hote, site)
     port = 0 if (t.get("shipping") or {}).get("isFree") else float((t.get("shipping") or {}).get("price") or 0)
     cout = prix + port
     if cout > vt["p10"] or cout < 0.3 * vt["ref"]:   # sous 30 % : sûrement un accessoire, pas le produit
@@ -191,6 +194,41 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
         "url": f"{site}/{'bons-plans' if 'dealabs' in site else 'deals'}/{t.get('titleSlug', 'deal')}-{t['threadId']}",
         "site": "mydealz 🇩🇪" if "mydealz" in site else "Dealabs",
     }
+
+# Remises extrêmes (souvent des erreurs de prix) : sans cote Vinted, on estime prudemment
+# la revente avec la part du prix habituel qu'un acheteur d'occasion paie pour du neuf.
+REMISE_EXTREME, TEMP_EXTREME = 0.55, 30
+
+
+def remise_extreme(t, titre, tn, prix, ref, groupe, hote, site) -> dict | None:
+    remise = 1 - prix / ref
+    if remise < REMISE_EXTREME or (t.get("temperature") or 0) < TEMP_EXTREME:
+        return None
+    if re.search(r"\b(via|odr|remboursement|coupon|code|carte|fidelite|cagnotte|reprise|lot de|pack de)\b", tn):
+        return None                       # la remise n'est pas un vrai prix en caisse
+    if re.search(r"\b(echo|fire tv|kindle|ring|blink|alexa|google nest|chromecast)\b", tn):
+        return None                       # appareils bradés en permanence : revente faible
+    coef = COEF.get(groupe, COEF_DEFAUT)
+    for marque, c in BONUS_MARQUES.items():
+        if marque in tn:
+            coef = max(coef, c)
+    port = 0 if (t.get("shipping") or {}).get("isFree") else float((t.get("shipping") or {}).get("price") or 0)
+    cout = prix + port
+    revente = coef * ref * 0.9            # 10 % de marge de sécurité en plus
+    marge = revente - cout
+    if marge < MARGE_MIN_EUR or marge / cout < MARGE_MIN_PCT:
+        return None
+    return {
+        "id": ("md-" if "mydealz" in site else "") + str(t["threadId"]), "titre": titre, "prix": prix, "ref": ref,
+        "port": port, "revente": revente, "marge": marge, "roi": marge / cout, "vt": None, "estime": True,
+        "remise": remise, "temp": t.get("temperature") or 0,
+        "source": f"estimation : ~{coef * 90:.0f} % du prix habituel, sans cote Vinted pour ce modèle",
+        "marchand": (t.get("merchant") or {}).get("merchantName") or hote,
+        "local": bool(t.get("isLocal")), "groupe": groupe,
+        "url": f"{site}/{'bons-plans' if 'dealabs' in site else 'deals'}/{t.get('titleSlug', 'deal')}-{t['threadId']}",
+        "site": "mydealz 🇩🇪" if "mydealz" in site else "Dealabs",
+    }
+
 
 _REVENTES = None
 _SIGS = None
@@ -254,7 +292,8 @@ def message(o: dict) -> str:
         + (f" + {o['port']:.2f} € de port" if o["port"] else "")
         + f" (habituel {o['ref']:.0f} €, −{o['remise'] * 100:.0f} %)",
         f"📈 Revente : ~{o['revente']:.0f} € ({o['source']})",
-        f"🟢 Moins cher que 90 % des annonces Vinted de ce modèle (les 10 % les moins chères partent dès {o['vt']['p10']:.0f} €)",
+        (f"🟢 Moins cher que 90 % des annonces Vinted de ce modèle (les 10 % les moins chères partent dès {o['vt']['p10']:.0f} €)"
+         if o.get("vt") else "⚠️ Revente estimée, pas mesurée : vérifie les prix Vinted (bouton) avant d'acheter"),
         f"🔥 Popularité {o['site']} : {o['temp']:.0f}°" + (" · offre en magasin" if o["local"] else ""),
     ]
     return "\n".join(lignes)

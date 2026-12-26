@@ -29,6 +29,7 @@ jobs:
       - name: Vérification
         env:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_ADDR: ${{ secrets.EMAIL_ADDR }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           REVENTE_TOKEN: ${{ secrets.REVENTE_TOKEN }}

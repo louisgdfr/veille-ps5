@@ -126,13 +126,15 @@ EXCLUS = re.compile(r"\b(kit|diy|bricolage|pcb|module|carte|piece|pieces|remplac
                     r"autocollant|sticker|housse|etui|support|batterie|cable|chargeur|ampoule|accessoires?)\b")
 
 
-def trouver(q: str, prix_max: float = 60, prix_attendu: float | None = None) -> dict | None:
+def trouver(q: str, prix_max: float = 60, prix_attendu: float | None = None, images: bool = True, strict: bool = False) -> dict | None:
     """Le produit qui correspond le mieux à q : tous les mots distinctifs (ex. « sablier »), aucun mot
     d'accessoire ou de kit, prix cohérent, en respectant l'ordre de pertinence d'AliExpress."""
     cible, cles = _mots(q), _distinctifs(q)
     if not cible:
         return None
     res = chercher(q)
+    if not res and strict:
+        raise RuntimeError("AliExpress n'a renvoyé aucun résultat (limite de requêtes ?)")
     notes = []
     for rang, r in enumerate(res):
         t = _mots(r["titre"])
@@ -144,6 +146,8 @@ def trouver(q: str, prix_max: float = 60, prix_attendu: float | None = None) -> 
         import math
         notes.append((commun * 4 - rang * 0.12 + math.log10(1 + r["vendus"]) * 0.6, r))
     for _, r in sorted(notes, key=lambda x: -x[0])[:1]:
+        if not images:
+            return r
         time.sleep(1.5)
         try:
             imgs = images_fiche(r["id"])

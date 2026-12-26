@@ -13,6 +13,7 @@ Agent Pépites (bot Telegram dédié, distinct du bot Revente) : propose des obj
 Usage : python3 pepites_agent.py [--ecoute 3600] [--dry-run] [--soumettre]
 """
 import hashlib
+import math
 import json
 import os
 import re
@@ -201,9 +202,12 @@ def soumettre(cfg, etat, cands, dry):
             continue
         pid = _id(c["q"])
         prix = prix_psycho(float(c.get("prix_revente") or (c.get("prix_achat") or 10) * 3))
+        ali = etat.get("ali", {}).get(pid) or {}
+        if ali.get("prix"):
+            prix = _cible_prix(ali["prix"], prix)
         etat["produits"][pid] = {"q": c["q"], "statut": "attente", "prix": prix, "photos": [], "t": time.time(),
                                  "c": c}
-        achat = c.get("prix_achat")
+        achat = ali.get("prix") or c.get("prix_achat")
         amazon = "https://www.amazon.fr/s?k=" + urllib.parse.quote_plus(c.get("recherche_amazon") or c["q"])
         texte = "\n".join(x for x in [
             f"💎 Pépite" + (f" (essai {etat.get('serie_non', 0) + 1}/{MAX_NON})" if etat.get("serie_non") else "")
@@ -212,7 +216,9 @@ def soumettre(cfg, etat, cands, dry):
             f"🛒 Achat ~{achat:.0f} € · prix conseillé {prix}" + (f" (×{float(prix.split()[0].replace(',', '.')) / achat:.1f})" if achat else ""),
             f"🔥 Pourquoi : {c.get('pourquoi', '')}",
             f"🎬 Idée de Reel : {c.get('idee_reel', '')}" if c.get("idee_reel") else "",
-            f"⭐ Potentiel : {c.get('score', '?')}/10",
+            (lambda a: f"📦 Vérifié sur AliExpress : {a['vendus']:,} vendus".replace(",", " ") if a and a.get("prix")
+             else "")(etat.get("ali", {}).get(pid)),
+            f"⭐ Potentiel : {score_reel(c, etat.get('ali', {}).get(pid)):.1f}/10",
             "✅ = je trouve les photos, monte le Reel et le publie · ❌ = une autre",
         ] if x)
         etat["produits"][pid]["msg"] = envoyer(cfg, texte, [[{"text": "✅ Oui", "callback_data": f"pp:oui:{pid}"},
@@ -409,9 +415,50 @@ def lancer_reel(cfg, etat, pid, dry):
     FILS.append(t)
 
 
+def score_reel(c: dict, ali: dict | None) -> float:
+    """Potentiel corrigé par la réalité AliExpress : trouvable, vraiment acheté, avec une vraie marge."""
+    s = float(c.get("score") or 0)
+    if ali is None:
+        return s
+    if not ali.get("prix"):
+        return s - 1.5                                  # introuvable : impossible à commander
+    vendus, achat = ali.get("vendus") or 0, ali["prix"]
+    s += min(1.2, math.log10(1 + vendus) * 0.3) - (0.6 if vendus < 50 else 0)
+    revente = float(c.get("prix_revente") or achat * 3)
+    ratio = max(revente, achat * 1.6 + 3) / achat
+    s += 0.5 if ratio >= 4 else (-0.8 if ratio < 2.2 else 0)
+    return round(s, 2)
+
+
+def enrichir(etat: dict, n: int = 10):
+    """Vérifie sur AliExpress les meilleures idées pas encore contrôlées (prix d'achat réel, nombre de ventes).
+    Cache de 7 jours, n recherches par passage pour rester discret."""
+    import aliexpress
+    cache = etat.setdefault("ali", {})
+    a_voir = [c for c in candidats(etat) if _id(c["q"]) not in etat["produits"]
+              and time.time() - cache.get(_id(c["q"]), {}).get("t", 0) > 7 * 86400][:n]
+    for c in a_voir:
+        try:
+            r = aliexpress.trouver(c["q"], prix_attendu=c.get("prix_achat"), images=False, strict=True) or (
+                aliexpress.trouver(c["recherche_amazon"], prix_attendu=c.get("prix_achat"), images=False, strict=True)
+                if c.get("recherche_amazon") and c["recherche_amazon"] != c["q"] else None)
+        except Exception as e:
+            base.log(f"Pépites : vérification AliExpress interrompue : {e!r}")
+            break                                       # bloqué : on reprendra au prochain passage
+        cache[_id(c["q"])] = ({"prix": r["prix"], "vendus": r.get("vendus") or 0, "url": r["url"], "t": time.time()}
+                             if r else {"prix": None, "t": time.time()})
+        time.sleep(8)
+    vus = [c for c in a_voir if time.time() - cache.get(_id(c["q"]), {}).get("t", 0) < 3600]
+    if vus:
+        ok = sum(1 for c in vus if cache[_id(c["q"])].get("prix"))
+        base.log(f"Pépites : {len(vus)} idée(s) vérifiée(s) sur AliExpress, {ok} trouvée(s).")
+
+
 def candidats(etat) -> list:
     cands = base.load_json(CANDIDATS, [])
-    return sorted(etat.get("decouvertes", []) + cands, key=lambda c: -(c.get("score") or 0))
+    cache = etat.get("ali", {})
+    return sorted(etat.get("decouvertes", []) + cands,
+                  key=lambda c: -score_reel(c, cache.get(_id(c["q"]))))
 
 
 def _retrouver(etat, pid):
@@ -511,10 +558,12 @@ def taches(cfg, etat, dry):
             try:
                 with VERROU:
                     copie = {"decouvertes": list(etat.get("decouvertes", [])), "produits": dict(etat["produits"]),
-                             "decouverte_t": etat.get("decouverte_t", 0)}
+                             "decouverte_t": etat.get("decouverte_t", 0), "ali": dict(etat.get("ali", {}))}
                 decouvrir(copie)
+                enrichir(copie)
                 with VERROU:
                     etat["decouvertes"], etat["decouverte_t"] = copie["decouvertes"], copie["decouverte_t"]
+                    etat.setdefault("ali", {}).update(copie["ali"])
                     sauver(etat)
             except Exception as e:
                 base.log(f"Pépites : découverte impossible : {e!r}")
