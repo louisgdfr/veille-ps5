@@ -60,7 +60,8 @@ jobs:
             python3 ps5_watcher.py; python3 sante.py ps5 $? || true
             python3 arbitrage.py; python3 sante.py arbitrage $? || true         # promos du neuf revendables
             python3 leboncoin_agent.py; python3 sante.py leboncoin $? || true   # tes alertes Leboncoin sous la cote
-            python3 tendances_agent.py; python3 sante.py tendances $? || true   # ce qui buzze (toutes les 30 min, résumé à 19 h)
+            python3 tendances_agent.py; python3 sante.py tendances $? || true
+            python3 recap.py || true                                            # récap du soir (21 h 30)   # ce qui buzze (toutes les 30 min, résumé à 19 h)
             # mémoire enregistrée à chaque tour (un passage interrompu ne perd rien) et code à jour
             bash sauver_etat.sh
             # entre deux vérifications, le bot répond aussitôt à tes questions

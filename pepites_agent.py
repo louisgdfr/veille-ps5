@@ -36,6 +36,7 @@ CANDIDATS = base.BASE / "pepites_candidats.json"
 ETAT = base.BASE / "pepites_etat.json"
 HEURE_SOIR = 20          # le lot du jour part à 20 h
 MAX_NON = 5              # après 5 « Non » d'affilée, on s'arrête jusqu'à la prochaine demande
+AUTO_DELAI = 2 * 3600    # pas de réponse 2 h après la proposition du soir : la meilleure idée est publiée seule
 DEMANDE = re.compile(r"^(/start|/pepites?|pepites?|pépites?|plus|encore|recherche|lot|envoie|go pepites?)\b")
 DELAI_PHOTOS = 3 * 3600
 HASHTAGS = {
@@ -52,7 +53,7 @@ PAGES_DECOUVERTE = ["https://www.dealabs.com/groupe/decoration", "https://www.de
                     "https://www.dealabs.com/groupe/maison-habitat", "https://www.dealabs.com/groupe/objets-connectes",
                     "https://www.dealabs.com/groupe/jeux-jouets", "https://www.dealabs.com/groupe/high-tech",
                     "https://www.dealabs.com/hot", "https://www.dealabs.com/nouveaux"]
-PRIX_MAX_DECOUVERTE, TEMP_MIN_DECOUVERTE = 35, 60
+PRIX_MAX_DECOUVERTE, TEMP_MIN_DECOUVERTE = 80, 60      # pas de vrai plafond : le score juge le potentiel
 GADGET = re.compile(r"\b(lampe|veilleuse|projecteur|led|neon|book nook|puzzle 3d|maquette bois|peluche|mini|gadget|"
                     r"humidificateur|diffuseur|fidget|magnetique|aimant|levitation|lumineu\w*|galaxie|aurore|"
                     r"lave|cristal|sablier|horloge|reveil lumiere|enceinte|karaoke|polaroid|instantane|"
@@ -78,7 +79,7 @@ def _image_dealabs(t: dict) -> str | None:
 
 
 def decouvrir(etat: dict):
-    """Ajoute à etat["decouvertes"] les objets à moins de 35 € qui chauffent sur Dealabs."""
+    """Ajoute à etat["decouvertes"] les objets à moins de 80 € qui chauffent sur Dealabs."""
     if time.time() - etat.get("decouverte_t", 0) < 2 * 3600:
         return
     etat["decouverte_t"] = time.time()
@@ -126,7 +127,7 @@ THEMES_ALI = ["gadget insolite", "lampe ambiance chambre", "veilleuse originale"
               "book nook", "lampe coucher soleil", "gadget voiture insolite", "cadeau couple original",
               "jouet magnetique adulte", "lampe nuage", "gadget salle de bain", "ventilateur portable mini",
               "lampe cristal tactile", "gadget animaux chat", "jeu de soiree adulte", "squishy geant"]
-VENDUS_MIN_ALI, PRIX_MAX_ALI = 1000, 15
+VENDUS_MIN_ALI, PRIX_MAX_ALI = 1000, 40
 WAOUH = re.compile(r"\b(projecteur|projection|galaxie|aurore|levitation|cristal|sablier|lune|nuage|flamme|"
                    r"coucher de soleil|hologramme|3d|magnetique|fidget|squishy|book nook|terrarium|neon|"
                    r"lave|kawaii|capybara|insolite|rigolo|anti.?stress|bulles?|arc.?en.?ciel|etoiles?|"
@@ -305,6 +306,8 @@ def soumettre(cfg, etat, cands, dry):
             f"⭐ Potentiel : {score_reel(c, etat.get('ali', {}).get(pid)):.1f}/10",
             "✅ = je trouve les photos, monte le Reel et le publie · ❌ = une autre",
         ] if x)
+        if not dry:
+            __import__("recap").noter("pepites_prop")
         etat["produits"][pid]["msg"] = envoyer(cfg, texte, [[{"text": "✅ Oui", "callback_data": f"pp:oui:{pid}"},
                               {"text": "❌ Non", "callback_data": f"pp:non:{pid}"}],
                              [{"text": "🛒 Amazon", "url": amazon},
@@ -466,6 +469,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
                 p["erreur_tiktok"] = str(e)[:200]
         with VERROU:
             p.update(statut="reel", liens=liens, instagram=liens.get("Instagram"))
+            __import__("recap").noter("pepites_reel")
             sauver(etat)
         boutons = [[{"text": f"👀 {k}", "url": v} for k, v in liens.items()]]
         if "TikTok" not in liens:
@@ -550,11 +554,17 @@ def enrichir(etat: dict, n: int = 10):
         base.log(f"Pépites : {len(vus)} idée(s) vérifiée(s) sur AliExpress, {ok} trouvée(s).")
 
 
+TEXTES = base.BASE / "pepites_textes.json"     # noms et accroches réécrits chaque jour par une tâche Claude
+
+
 def candidats(etat) -> list:
     cands = base.load_json(CANDIDATS, [])
     cache = etat.get("ali", {})
-    return sorted(etat.get("decouvertes", []) + cands,
-                  key=lambda c: -score_reel(c, cache.get(_id(c["q"]))))
+    textes = base.load_json(TEXTES, {})
+    tous = [{**c, **{k: v for k, v in (textes.get(_id(c["q"])) or {}).items()
+                     if k in ("nom", "accroche", "atouts", "pourquoi") and v}}
+            for c in etat.get("decouvertes", []) + cands]
+    return sorted(tous, key=lambda c: -score_reel(c, cache.get(_id(c["q"]))))
 
 
 def _retrouver(etat, pid):
@@ -643,7 +653,34 @@ def traiter_update(cfg, etat, u: dict, dry=False):
     elif t in ("oui", "non") and actifs and actifs[0]["statut"] == "attente":
         traiter_update(cfg, etat, {"callback_query": {"id": "", "from": {"id": owner}, "message": {},
                                                       "data": f"pp:{t}:{_id(actifs[0]['q'])}"}}, dry)
+    elif t:                                    # n'importe quel autre message : une proposition tout de suite
+        with VERROU:
+            envoyer_lot(cfg, etat, candidats(etat), dry)
     sauver(etat)
+
+
+def publication_auto(cfg, etat, dry):
+    """« Publie toujours la meilleure idée » : si la proposition du soir reste sans réponse AUTO_DELAI,
+    elle est validée toute seule (une fois par jour, jamais après une série de refus terminée)."""
+    jour = datetime.now().strftime("%Y-%m-%d")
+    if etat.get("auto_jour") == jour or etat.get("lot_jour") != jour:
+        return
+    debut_jour = datetime.now().replace(hour=0, minute=0, second=0).timestamp()
+    produits = list(etat["produits"].items())
+    if any(p.get("t_oui", 0) > debut_jour for _, p in produits):      # déjà un ✅ aujourd'hui
+        etat["auto_jour"] = jour
+        return
+    attente = sorted(((pid, p) for pid, p in produits if p["statut"] == "attente" and p["t"] > debut_jour),
+                     key=lambda x: -x[1]["t"])
+    if not attente or time.time() - attente[0][1]["t"] < AUTO_DELAI:
+        return
+    pid, p = attente[0]
+    etat["auto_jour"] = jour
+    envoyer(cfg, f"⏰ Pas de réponse depuis 2 h : je valide « {p['c'].get('nom') or p['q']} » et je publie.", dry=dry)
+    _, owner = _bot(cfg)
+    traiter_update(cfg, etat, {"callback_query": {"id": "", "from": {"id": owner},
+                                                  "message": {"message_id": p.get("msg")},
+                                                  "data": f"pp:oui:{pid}"}}, dry)
 
 
 def taches(cfg, etat, dry):
@@ -676,6 +713,7 @@ def taches(cfg, etat, dry):
             etat["lot_jour"] = jour
             envoyer_lot(cfg, etat, candidats(etat), dry)
             sauver(etat)
+    publication_auto(cfg, etat, dry)
     if not dry and datetime.now().hour >= 21 and etat.get("bilan_jour") != jour:
         etat["bilan_jour"] = jour
         try:

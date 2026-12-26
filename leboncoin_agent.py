@@ -31,7 +31,7 @@ import ps5_watcher as base
 STATE = base.BASE / "leboncoin_stats.json"
 SEUIL = 0.75          # alerte si prix <= 75 % du prix habituel de la recherche
 MIN_HISTO = 8         # nombre d'annonces nécessaires avant de juger un prix
-MARGE_MIN = 20        # € d'écart minimum avec le prix habituel
+MARGE_MIN = 15        # € d'écart minimum avec le prix habituel (choix du 26/12)
 JOURS = 3             # e-mails des 3 derniers jours
 
 # Annonces écartées : accessoires, pièces, objets en panne, demandes d'achat (« recherche PS5 »)...
@@ -100,13 +100,32 @@ def parse_vinted(html_body: str, sujet: str) -> tuple[str, list[dict]]:
 
 LIBELLE = "Alertes revente"
 
-def ranger(M, num):
-    """Sort l'alerte de la boîte de réception, la marque comme lue et la range dans le libellé
-    « Alertes revente » (rien n'est supprimé ; l'e-mail reste lisible par l'agent)."""
+def dossiers_speciaux(M) -> dict:
+    """Noms IMAP des dossiers « Tous les messages » (\\All) et « Spam » (\\Junk), quelle que soit la langue."""
+    out = {}
+    try:
+        for ligne in M.list()[1] or []:
+            l = ligne.decode("utf-8", "replace") if isinstance(ligne, bytes) else str(ligne)
+            nom = l.rsplit(' "/" ', 1)[-1].strip()
+            if "\\All" in l:
+                out["tous"] = nom
+            elif "\\Junk" in l:
+                out["spam"] = nom
+    except Exception:
+        pass
+    return out
+
+
+def ranger(M, num, spam: str | None = None):
+    """Alerte traitée : libellé « Alertes revente », marquée comme lue, puis envoyée dans les SPAMS
+    (demande de l'utilisateur, 26/12 : rien dans la boîte de réception). Rien n'est supprimé :
+    Gmail vide les spams après 30 jours, l'agent a déjà enregistré les prix."""
     try:
         M.store(num, "+X-GM-LABELS", f'"{LIBELLE}"')
         M.store(num, "-X-GM-LABELS", "\\Inbox")
         M.store(num, "+FLAGS", "\\Seen")   # marqué comme lu : aucune pastille, aucune notification
+        if spam:
+            M.copy(num, spam)                  # chez Gmail, copier vers Spam = signaler comme spam (déplacé)
     except Exception as e:
         base.log(f"Alertes : rangement impossible : {e!r}")
 
@@ -122,15 +141,31 @@ def lire_alertes(cfg: dict, tout: bool = False) -> list[tuple[str, list[dict]]]:
     except Exception:
         pass
     try:
-        # « Tous les messages » : les alertes peuvent être rangées dans un onglet ou un libellé
-        for box in ('"[Gmail]/Tous les messages"', '"[Gmail]/All Mail"', "INBOX"):
+        sp = dossiers_speciaux(M)
+        out = []
+        # 1) « Tous les messages » (les alertes peuvent être dans un onglet ou un libellé), 2) les spams :
+        # une fois signalées, Gmail y range directement les alertes suivantes.
+        boites = [b for b in (sp.get("tous"), '"[Gmail]/Tous les messages"', '"[Gmail]/All Mail"', "INBOX") if b]
+        for box in boites:
             if M.select(box, readonly=False)[0] == "OK":
                 break
-        out = []
-        for source, requete in (("lbc", f'"from:alerte@recherche.leboncoin.fr newer_than:{JOURS}d"'),
-                                ("vinted", f'"from:vinted newer_than:{JOURS}d"')):
+        out += _lire_boite(M, tout, spam=sp.get("spam"), dans_spam=False)
+        if sp.get("spam") and M.select(sp["spam"], readonly=False)[0] == "OK":
+            out += _lire_boite(M, tout, spam=None, dans_spam=True)
+        return out
+    finally:
+        M.logout()
+
+
+def _lire_boite(M, tout: bool, spam: str | None, dans_spam: bool) -> list:
+    out = []
+    if True:
+        # Vinted n'envoie aucune alerte de recherche par e-mail : ses e-mails (ventes, messages) ne sont JAMAIS
+        # touchés, ils restent dans la boîte de réception.
+        for source, requete in (("lbc", f'"from:alerte@recherche.leboncoin.fr newer_than:{JOURS}d"'),):
             if not tout:
-                requete = requete[:-1] + f' -label:{LIBELLE.lower().replace(" ", "-")}"'
+                # pas encore traitées : sans le libellé (boîte normale) ; non lues (dans les spams)
+                requete = requete[:-1] + (" is:unread\"" if dans_spam else f' -label:{LIBELLE.lower().replace(" ", "-")}"')
             typ, data = M.search(None, "X-GM-RAW", requete)
             for num in data[0].split():
                 typ, msg_data = M.fetch(num, "(BODY.PEEK[])")   # PEEK : l'e-mail reste non lu
@@ -152,10 +187,8 @@ def lire_alertes(cfg: dict, tout: bool = False) -> list[tuple[str, list[dict]]]:
                             out.append((rech, ads))
                         break
                 if not tout:
-                    ranger(M, num)   # toute alerte, lisible ou non, quitte la boîte de réception
-        return out
-    finally:
-        M.logout()
+                    ranger(M, num, spam)   # toute alerte, lisible ou non, quitte la boîte de réception
+    return out
 
 def lien(ad: dict) -> str:
     return ad.get("url") or f"https://www.leboncoin.fr/vi/{ad['id']}.htm"
@@ -339,11 +372,14 @@ def main():
                 continue
             try:
                 base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", lien(ad))], canal="revente")
+                __import__("recap").noter("leboncoin")
                 base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{med:.0f} € "
                          + ("sur Vinted)" if vt else f"pour {ref['n']} similaires)"))
             except Exception as e:
                 base.log(f"Leboncoin : alerte non envoyée : {e!r}")
     base.log(f"Leboncoin : {len(alertes)} alerte(s) lue(s), {nouvelles} nouvelle(s) annonce(s).")
+    if alertes:
+        __import__("recap").noter("leboncoin_lues", len(alertes))
     etat = stats.get("apprentissage") or {"dernier": 0, "fini": False}
     tout_fini = etat["fini"] and all(len(v) >= MIN_HISTO for v in stats["prix"].values())
     if force or (not tout_fini and time.time() - etat["dernier"] >= RAPPORT_TOUTES):

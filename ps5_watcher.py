@@ -500,6 +500,7 @@ def run_check(cfg: dict, dry: bool = False):
             continue
         try:
             sent = notify(cfg, o, msg)
+            __import__("recap").noter("ps5")
             seen[o["id"]] = time.time()
             log(f"ALERTE ({', '.join(sent)}) : " + msg.replace("\n", " | "))
         except Exception as e:

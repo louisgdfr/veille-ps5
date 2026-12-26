@@ -64,7 +64,7 @@ EXCLU_SPECULATIF = r"\b(jeu|switch|ps5|xbox|t-shirt|peluche|coloriage|pyjama|swe
 
 # Règles (modifiables) ---------------------------------------------------------
 PRIX_MIN, PRIX_MAX = 15, 500          # budget par article
-MARGE_MIN_EUR, MARGE_MIN_PCT = 20, 0.25
+MARGE_MIN_EUR, MARGE_MIN_PCT = 15, 0.25          # choix de l utilisateur (26/12) : 15 € et 25 %
 
 # Part du prix habituel qu'on récupère en revendant NEUF sur Leboncoin/Vinted,
 # par catégorie Dealabs (estimations prudentes : un acheteur d'occasion veut une remise).
@@ -332,6 +332,7 @@ def main():
             base.send_telegram(cfg, msg, boutons(o), canal="revente")
             seen[o["id"]] = time.time()
             base.log(f"Arbitrage signalé : +{o['marge']:.0f} € · {o['titre'][:60]}")
+            __import__("recap").noter("revente")
         except Exception as e:
             base.log(f"Arbitrage non envoyé : {e!r}")
     if not new:
