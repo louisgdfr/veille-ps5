@@ -759,6 +759,13 @@ def taches(cfg, etat, dry):
             envoyer_lot(cfg, etat, candidats(etat), dry)
             sauver(etat)
     publication_auto(cfg, etat, dry)
+    if not dry and time.time() - etat.get("dm_t", 0) > 120:        # messages privés Instagram (si reliés à Zernio)
+        etat["dm_t"] = time.time()
+        try:
+            import dm
+            dm.relever(etat, lambda txt: envoyer(cfg, txt), base.log)
+        except Exception as e:
+            base.log(f"DM Instagram : relève impossible : {e!r}"[:300])
     if not dry and datetime.now().hour >= 21 and etat.get("bilan_jour") != jour:
         etat["bilan_jour"] = jour
         try:
@@ -796,7 +803,7 @@ def bilan_videos(cfg, etat):
 def _signature_code() -> str:
     """Empreinte du contenu du code (la date des fichiers change à chaque synchronisation git)."""
     h = hashlib.sha256()
-    for f in ("pepites_agent.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
+    for f in ("pepites_agent.py", "dm.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
         try:
             h.update((base.BASE / f).read_bytes())
         except OSError:
