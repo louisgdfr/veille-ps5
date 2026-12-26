@@ -425,7 +425,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
         etape("⏳ Montage : détourage du produit, voix, musique, effets (2-4 min)…")
         accroche = c.get("accroche") or "Le gadget que personne ne connaît encore"
         atouts = [a for a in (c.get("atouts") or []) if a and a.lower()[:25] not in nom.lower()]
-        if c.get("url") and not c.get("idee_reel"):          # découverte Dealabs : pas d'atout rédigé
+        if c.get("url") and not c.get("idee_reel") and not c.get("textes_ok"):   # découverte Dealabs : pas d'atout rédigé
             atouts = []
         if len(atouts) < 2:                                   # atouts tirés de la fiche produit
             atouts += reel.atouts_du_titre(" ".join([c.get("nom") or "", (ali or {}).get("titre") or ""]))
@@ -562,7 +562,8 @@ def candidats(etat) -> list:
     cache = etat.get("ali", {})
     textes = base.load_json(TEXTES, {})
     tous = [{**c, **{k: v for k, v in (textes.get(_id(c["q"])) or {}).items()
-                     if k in ("nom", "accroche", "atouts", "pourquoi") and v}}
+                     if k in ("nom", "accroche", "atouts", "pourquoi") and v},
+             **({"textes_ok": True} if textes.get(_id(c["q"])) else {})}
             for c in etat.get("decouvertes", []) + cands]
     return sorted(tous, key=lambda c: -score_reel(c, cache.get(_id(c["q"]))))
 
