@@ -664,6 +664,12 @@ def taches(cfg, etat, dry):
             etat["lot_jour"] = jour
             envoyer_lot(cfg, etat, candidats(etat), dry)
             sauver(etat)
+    if not dry and datetime.now().hour >= 21 and etat.get("bilan_jour") != jour:
+        etat["bilan_jour"] = jour
+        try:
+            bilan_videos(cfg, etat)
+        except Exception as e:
+            base.log(f"Pépites : bilan TikTok impossible : {e!r}")
     if not dry and time.time() - etat.get("jeton_t", 0) > 86400:
         etat["jeton_t"] = time.time()
         try:
@@ -671,6 +677,25 @@ def taches(cfg, etat, dry):
             instagram.entretien_jeton(base.log)
         except Exception as e:
             base.log(f"Instagram : entretien du jeton impossible : {e!r}")
+
+
+def bilan_videos(cfg, etat):
+    """Chaque soir : vues et likes des vidéos TikTok, mémorisés par produit (pour apprendre ce qui marche)."""
+    import tiktok
+    if not tiktok.actif():
+        return
+    st = tiktok.stats()
+    lignes = []
+    for pid, p in etat["produits"].items():
+        lien = (p.get("liens") or {}).get("TikTok")
+        if lien and lien in st:
+            p["perf"] = st[lien]
+            lignes.append((st[lien]["vues"], f"• {p['q']} : {st[lien]['vues']:,} vues · {st[lien]['likes']:,} ❤️"
+                           .replace(",", " ")))
+    if lignes:
+        lignes.sort(reverse=True)
+        envoyer(cfg, "📊 Bilan TikTok du jour\n" + "\n".join(l for _, l in lignes[:10]))
+        sauver(etat)
 
 
 def _signature_code() -> str:

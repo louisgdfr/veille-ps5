@@ -89,6 +89,27 @@ def publier(video: str, legende: str, attendre: float = 300) -> str:
     return f"https://www.tiktok.com/@{COMPTE_ATTENDU}"
 
 
+def _nombre(d: dict, *cles) -> int:
+    for k in cles:
+        for src in (d, d.get("metrics") or {}, d.get("analytics") or {}):
+            v = src.get(k) if isinstance(src, dict) else None
+            if isinstance(v, (int, float)):
+                return int(v)
+    return 0
+
+
+def stats() -> dict:
+    """Vues et likes de chaque vidéo publiée, par lien (TikTok synchronise ~ toutes les 90 min)."""
+    out = {}
+    for d in _req(f"/metrics/posts?accountId={compte()}").get("data") or []:
+        lien = (d.get("platformPostUrl") or d.get("url") or d.get("permalink")
+                or next((p.get("platformPostUrl") for p in d.get("platforms") or [] if p.get("platformPostUrl")), ""))
+        out[lien or str(d.get("postId") or d.get("_id") or d.get("id"))] = {
+            "vues": _nombre(d, "views", "video_views", "plays"), "likes": _nombre(d, "likes"),
+            "partages": _nombre(d, "shares"), "commentaires": _nombre(d, "comments")}
+    return out
+
+
 def setup():
     """python3 tiktok.py --setup : lit la clé Zernio (sk_…) dans le presse-papiers, vérifie le compte
     @pepites.drop, puis l'enregistre en secret GitHub. La clé n'est jamais affichée."""
