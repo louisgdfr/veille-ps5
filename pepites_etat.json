@@ -69,7 +69,7 @@
 },
 "9873fae0": {
 "q": "plaque musique code personnalisee",
-"statut": "fabrication",
+"statut": "reel",
 "prix": "24,90 €",
 "photos": [],
 "t": 1798300430.5317252,
@@ -92,7 +92,18 @@
 },
 "msg": 45,
 "t_oui": 1798300445.3879142,
-"msg_suivi": 46
+"msg_suivi": 46,
+"ali": {
+"titre": "Plaque d'Album Acrylique Personnalisée, Liste de Musique, Code GérFriends, Cadeaux d'Amis Personnalisés, Décoration de Bureau et de Maison",
+"prix": 2.12,
+"url": "https://fr.aliexpress.com/item/1005008295219525.html",
+"vendus": 237
+},
+"liens": {
+"Instagram": "https://www.instagram.com/reel/Dhaud-yRnEh/",
+"TikTok": "https://www.tiktok.com/@pepites.drop"
+},
+"instagram": "https://www.instagram.com/reel/Dhaud-yRnEh/"
 }
 },
 "jour": "2026-12-26",
@@ -277,7 +288,7 @@
 }
 },
 "theme_ali": 6,
-"dm_t": 1798300371.2247307,
+"dm_t": 1798300625.2687297,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798299606.0294497,
 "dm_vus": {},
