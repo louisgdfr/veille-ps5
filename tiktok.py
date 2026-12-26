@@ -80,3 +80,23 @@ def publier(video: str, legende: str, attendre: float = 300) -> str:
         if tk.get("status") == "failed":
             raise RuntimeError(f"TikTok a refusé : {tk.get('error') or tk}")
     return f"https://www.tiktok.com/@{COMPTE_ATTENDU}"
+
+
+def setup():
+    """python3 tiktok.py --setup : lit la clé Zernio (sk_…) dans le presse-papiers, vérifie le compte
+    @pepites.drop, puis l'enregistre en secret GitHub. La clé n'est jamais affichée."""
+    import re
+    import subprocess
+    cle = subprocess.run(["pbpaste"], capture_output=True, text=True).stdout.strip()
+    if not re.fullmatch(r"sk_[A-Za-z0-9]{20,}", cle):
+        raise SystemExit("Copie d'abord ta clé API Zernio (elle commence par sk_), puis relance.")
+    os.environ["ZERNIO_API_KEY"] = cle
+    print("Compte TikTok trouvé :", compte())
+    subprocess.run(["gh", "secret", "set", "ZERNIO_API_KEY"], input=cle, text=True, check=True)
+    print("✅ Clé enregistrée : les prochains Reels partiront aussi sur TikTok.")
+
+
+if __name__ == "__main__":
+    import sys
+    if "--setup" in sys.argv:
+        setup()
