@@ -6,6 +6,7 @@ r = next(x for x in aliexpress.chercher("lampe sablier projection") if x["vendus
 c = {"q": pa.nom_ali(r["titre"]), "nom": pa.nom_ali(r["titre"]).capitalize(), "prix_achat": r["prix"],
      "ali_url": r["url"], "atouts": []}
 print("PRODUIT", c["q"], r["prix"], r["titre"][:90])
+import time; time.sleep(20)
 with tempfile.TemporaryDirectory() as d:
     photos, ali = pa.trouver_photos(c, Path(d), [], {})
     print("PHOTOS", len(photos))

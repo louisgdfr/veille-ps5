@@ -117,9 +117,12 @@ def images_fiche(pid: str) -> list[str]:
     h = _get(f"{BASE}/item/{pid}.html")
     m = re.search(r'"imagePathList":(\[[^\]]*\])', h)
     try:
-        return [u for u in json.loads(m.group(1)) if u.startswith("http")] if m else []
+        imgs = [u for u in json.loads(m.group(1)) if u.startswith("http")] if m else []
     except Exception:
-        return []
+        imgs = []
+    if not imgs:                                   # autre mise en page : image de partage de la fiche
+        imgs = re.findall(r'<meta[^>]+property="og:image"[^>]+content="(https://[^"]+)"', h)[:1]
+    return imgs
 
 
 EXCLUS = re.compile(r"\b(kit|diy|bricolage|pcb|module|carte|piece|pieces|remplacement|rechange|moule|"
