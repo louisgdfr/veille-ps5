@@ -571,9 +571,7 @@ def fabriquer(spec: dict) -> str:
         lignes = spec["lignes"]
         # 1) la voix, phrase par phrase
         voix = []
-        for i, l in enumerate(lignes):
-            wav = str(d / f"v{i}.wav")
-            dv = tts.dire(l["voix"], wav)
+        for wav, dv in tts.dire_tout([l["voix"] for l in lignes], str(d), spec.get("voix", "piper")):
             x, sr = _lire_wav(wav)
             voix.append((_vers_44k(x, sr), dv))
         # 2) la musique (tempo connu) et le calage des phrases sur les demi-temps
@@ -663,7 +661,7 @@ def fabriquer(spec: dict) -> str:
         # 5) rendu image par image -> ffmpeg
         video = str(d / "video.mp4")
         proc = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                                 "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                                 "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "9M", "-bufsize", "18M",
                                  "-pix_fmt", "yuv420p", video], stdin=subprocess.PIPE)
         n_img = int(duree * FPS)
         cache_prec = {}

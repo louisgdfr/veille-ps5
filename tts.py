@@ -66,3 +66,73 @@ def dire(texte: str, sortie: str) -> float:
 
 if __name__ == "__main__":
     print(dire(" ".join(sys.argv[2:]) or "Attends, t'as déjà vu ce truc ?", sys.argv[1] if len(sys.argv) > 1 else "test.wav"))
+
+
+# ---------------------------------------------------------------- voix clonée (ta vraie voix)
+# La référence (ton message vocal) est CHIFFRÉE dans voix_ref.enc (AES-256, clé = secret IG_CLE) :
+# le dépôt public ne contient jamais ta voix en clair. Mode choisi dans pepites_etat.json (« voix »).
+ICI = Path(__file__).resolve().parent
+REF_ENC = ICI / "voix_ref.enc"
+VENV_CLONE = Path.home() / ".voix_clone"
+
+
+def _openssl(args: list, entree: bytes) -> bytes:
+    import os
+    if not os.environ.get("IG_CLE"):
+        raise RuntimeError("clé IG_CLE absente")
+    return subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", *args, "-pass", "env:IG_CLE"],
+                          input=entree, capture_output=True, check=True).stdout
+
+
+def enregistrer_reference(audio: str):
+    """Message vocal Telegram (.oga/.ogg/.mp3…) -> 20 s max, chiffré dans voix_ref.enc."""
+    sortie = Path(audio).with_suffix(".ref.ogg")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", audio, "-t", "20", "-ac", "1", "-ar", "24000",
+                    "-af", "highpass=f=70,loudnorm=I=-18", "-c:a", "libopus", "-b:a", "48k", str(sortie)], check=True)
+    REF_ENC.write_bytes(_openssl(["-a"], sortie.read_bytes()))
+
+
+def _reference(dossier: Path) -> str | None:
+    if not REF_ENC.exists():
+        return None
+    ogg = dossier / "ref.ogg"
+    ogg.write_bytes(_openssl(["-d", "-a"], REF_ENC.read_bytes()))
+    wav = dossier / "ref.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ogg), "-ac", "1", "-ar", "24000", str(wav)], check=True)
+    return str(wav)
+
+
+def _venv_clone() -> str:
+    """Environnement Python séparé pour Chatterbox (installé une fois par machine, ~2 min)."""
+    py = VENV_CLONE / "bin" / "python"
+    if py.exists():
+        return str(py)
+    subprocess.run([sys.executable, "-m", "venv", str(VENV_CLONE)], check=True)
+    subprocess.run([str(py), "-m", "pip", "install", "-q", "--extra-index-url", "https://download.pytorch.org/whl/cpu",
+                    "chatterbox-tts", "setuptools<81"], check=True, timeout=1200)
+    return str(py)
+
+
+def dire_tout(textes: list[str], dossier: str, mode: str = "piper", log=print) -> list[tuple[str, float]]:
+    """Toutes les phrases d'un Reel -> [(wav, durée)]. mode « clone » : ta voix ; sinon (ou en cas d'échec) Piper."""
+    d = Path(dossier)
+    if mode == "clone":
+        try:
+            ref = _reference(d)
+            if not ref:
+                raise RuntimeError("aucune voix de référence enregistrée")
+            py = _venv_clone()
+            r = subprocess.run([py, str(ICI / "clone_voix.py"), ref, str(d), *[prononcable(t) for t in textes]],
+                               capture_output=True, text=True, timeout=1500)
+            if r.returncode:
+                raise RuntimeError(r.stderr[-600:])
+            out = []
+            for i in range(len(textes)):
+                f = str(d / f"c{i}.wav")
+                with wave.open(f) as w:
+                    out.append((f, w.getnframes() / w.getframerate()))
+            log(f"Voix clonée : {len(out)} phrases.")
+            return out
+        except Exception as e:
+            log(f"Voix clonée impossible, voix de synthèse à la place : {e!r}"[:400])
+    return [(str(d / f"v{i}.wav"), dire(t, str(d / f"v{i}.wav"))) for i, t in enumerate(textes)]

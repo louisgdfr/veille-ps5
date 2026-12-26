@@ -305,9 +305,11 @@ def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
     return lignes
 
 
-def fabriquer(sortie, nom, accroche, atouts, prix, photos) -> str:
-    """Montage v3 (vraie vidéo : détourage, parallaxe, transitions, musique) ; ancien montage en secours."""
-    spec = {"sortie": sortie, "nom": nom, "prix": prix, "photos": photos, "lignes": script(nom, accroche, atouts, prix)}
+def fabriquer(sortie, nom, accroche, atouts, prix, photos, voix="piper") -> str:
+    """Montage v3 (vraie vidéo : détourage, parallaxe, transitions, musique) ; ancien montage en secours.
+    voix : « piper » (synthèse) ou « clone » (ta voix, depuis ton message vocal)."""
+    spec = {"sortie": sortie, "nom": nom, "prix": prix, "photos": photos, "lignes": script(nom, accroche, atouts, prix),
+            "voix": voix}
     try:
         import montage
         return montage.fabriquer(spec)

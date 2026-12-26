@@ -430,7 +430,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
         if len(atouts) < 2:                                   # atouts tirés de la fiche produit
             atouts += reel.atouts_du_titre(" ".join([c.get("nom") or "", (ali or {}).get("titre") or ""]))
         sortie = str(Path(d) / "reel.mp4")
-        reel.fabriquer(sortie, nom, accroche, atouts, prix, photos)
+        reel.fabriquer(sortie, nom, accroche, atouts, prix, photos, voix=etat.get("voix", "piper"))
         etapes[-1] = "✅ Vidéo montée"
         cat = next((k for k in HASHTAGS if k and k in (c.get("categorie") or "")), "")
         legende = (f"{reel.accents(accroche)} 👀\n{reel.accents(nom)} — {prix}\n💌 Écris-moi en DM · envoi partout en France\n"
@@ -635,6 +635,24 @@ def traiter_update(cfg, etat, u: dict, dry=False):
     texte = (m.get("text") or m.get("caption") or "").strip()
     t = texte.lower()
     photo = (m.get("photo") or [{}])[-1].get("file_id")
+    vocal = (m.get("voice") or m.get("audio") or {}).get("file_id")
+    if vocal:                                  # ton message vocal = la voix de tes prochains Reels
+        enregistrer_voix(cfg, etat, vocal, (m.get("voice") or m.get("audio") or {}).get("duration", 0), dry)
+        return
+    if t in ("voix robot", "voix synthese", "voix synthèse", "voix normale"):
+        etat["voix"] = "piper"
+        envoyer(cfg, "🤖 OK, retour à la voix de synthèse pour les prochains Reels.", dry=dry)
+        sauver(etat)
+        return
+    if t in ("ma voix", "voix moi", "voix clone", "voix clonée"):
+        import tts
+        if tts.REF_ENC.exists():
+            etat["voix"] = "clone"
+            envoyer(cfg, "🎙️ OK, les prochains Reels seront faits avec ta voix.", dry=dry)
+        else:
+            envoyer(cfg, "🎙️ Envoie-moi d'abord un message vocal de 15-20 s (voir le texte à lire plus haut).", dry=dry)
+        sauver(etat)
+        return
     with VERROU:
         actifs = sorted((v for v in etat["produits"].values() if v["statut"] in ("attente", "photos")),
                         key=lambda v: (v["statut"] == "photos", v.get("t_oui", 0), v["t"]), reverse=True)
@@ -658,6 +676,32 @@ def traiter_update(cfg, etat, u: dict, dry=False):
         with VERROU:
             envoyer_lot(cfg, etat, candidats(etat), dry)
     sauver(etat)
+
+
+TEXTE_VOIX = ("Lis ce texte naturellement, comme si tu parlais à un pote (15-20 s, endroit calme) :\n\n"
+              "« Attends, regarde ce truc. Je l'ai trouvé cette semaine et franchement, je savais même pas que ça "
+              "existait. Ça s'allume tout seul, ça change de couleur, et le prix est vraiment cool. Si tu le veux, "
+              "écris-moi en message, j'envoie partout en France. »")
+
+
+def enregistrer_voix(cfg, etat, file_id: str, duree: float, dry=False):
+    import tts
+    if duree and duree < 8:
+        envoyer(cfg, "🎙️ Un peu court : il me faut 10 à 20 secondes.\n\n" + TEXTE_VOIX, dry=dry)
+        return
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            f = telecharger_photo(cfg, file_id, Path(d))
+            if not f:
+                raise RuntimeError("fichier introuvable")
+            tts.enregistrer_reference(f)
+        etat["voix"] = "clone"
+        sauver(etat)
+        envoyer(cfg, "🎙️ Voix enregistrée (chiffrée, jamais en clair sur GitHub) ! Les prochains Reels seront "
+                     "faits avec ta voix clonée. « voix robot » pour revenir à la voix de synthèse.", dry=dry)
+    except Exception as e:
+        base.log(f"Pépites : voix non enregistrée : {e!r}")
+        envoyer(cfg, f"🎙️ Je n'ai pas réussi à enregistrer ta voix ({str(e)[:120]}). Réessaie ?", dry=dry)
 
 
 def publication_auto(cfg, etat, dry):
