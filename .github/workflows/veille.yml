@@ -30,6 +30,10 @@ jobs:
           REVENTE_CHAT_ID: ${{ secrets.REVENTE_CHAT_ID }}
           PEPITES_TOKEN: ${{ secrets.PEPITES_TOKEN }}
           PEPITES_CHAT_ID: ${{ secrets.PEPITES_CHAT_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_CLE: ${{ secrets.IG_CLE }}
+          GH_TOKEN: ${{ github.token }}
           TZ: Europe/Paris
         # GitHub ne lance ce workflow qu'environ toutes les heures :
         # chaque lancement vérifie donc toutes les minutes pendant ~60 minutes.
@@ -50,5 +54,5 @@ jobs:
           git config user.name "veille-ps5"
           git config user.email "actions@users.noreply.github.com"
           git add seen.json arbitrage_seen.json leboncoin_stats.json
-          git add tendances_veille.json tendances_auto.json pepites_etat.json telegram_boite.json telegram_boite_pepites.json 2>/dev/null || true
+          for f in tendances_veille.json tendances_auto.json pepites_etat.json telegram_boite.json telegram_boite_pepites.json ig_token.enc ig_token_date.txt; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet || (git commit -m "maj offres vues" && git pull --rebase -X theirs && git push)

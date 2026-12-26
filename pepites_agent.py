@@ -243,17 +243,46 @@ def fabriquer_reel(cfg, p: dict, dry: bool):
         if dry:
             print("Reel :", sortie, "\n", legende)
             return
-        envoyer_video(cfg, sortie, "🎬 Ton Reel est prêt.\n1. Appuie longuement sur la vidéo → Enregistrer\n"
-                                   "2. Publie-la sur Instagram et TikTok avec un son tendance\n"
-                                   "3. Colle la légende du message suivant",
-                      [[{"text": "📲 Instagram", "url": "https://www.instagram.com/"},
-                        {"text": "📲 TikTok", "url": "https://www.tiktok.com/upload"}]])
-    prompt = (f"Vertical 9:16 UGC-style product video, 8 seconds. Close-up of a person's hands unboxing and using "
-              f"a {c.get('nom_en') or c['q']} on a bedroom desk, natural window light, handheld phone camera, "
-              f"slight motion, realistic skin and fingers, no text, no logo.")
-    envoyer(cfg, "📝 Légende à copier :\n\n" + legende +
-            "\n\n🤖 Prompt pour un générateur vidéo IA (crédits gratuits Kling, Veo…) :\n" + prompt +
-            "\n\n⚠️ Si tu utilises une vidéo IA réaliste, active l'étiquette « Info sur l'IA » d'Instagram.")
+        lien_ig = publier_instagram(sortie, legende, p)
+        texte = (f"✅ Publié sur Instagram : {lien_ig}\n\n" if lien_ig else "🎬 Ton Reel est prêt.\n") + \
+            ("Pour TikTok : appuie longuement sur la vidéo → Enregistrer, puis publie-la avec un son tendance "
+             "et la légende du message suivant." if lien_ig else
+             "1. Appuie longuement sur la vidéo → Enregistrer\n2. Publie-la sur Instagram et TikTok avec un son "
+             "tendance\n3. Colle la légende du message suivant")
+        boutons = [[{"text": "📲 TikTok", "url": "https://www.tiktok.com/upload"}]]
+        if lien_ig:
+            boutons[0].insert(0, {"text": "👀 Voir le Reel", "url": lien_ig})
+        else:
+            boutons[0].insert(0, {"text": "📲 Instagram", "url": "https://www.instagram.com/"})
+        envoyer_video(cfg, sortie, texte, boutons)
+    envoyer(cfg, "📝 Légende à copier :\n\n" + legende)
+
+
+def publier_instagram(video: str, legende: str, p: dict) -> str | None:
+    """Héberge la vidéo (release GitHub publique « reels ») puis la publie sur @pepites.drop."""
+    import instagram
+    if not all(instagram.config()):
+        return None
+    nom = f"{_id(p['q'])}-{int(time.time())}.mp4"
+    try:
+        depot = subprocess.run(["gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"],
+                               capture_output=True, text=True, check=True, cwd=base.BASE).stdout.strip()
+        subprocess.run(["gh", "release", "view", "reels"], capture_output=True, cwd=base.BASE).returncode == 0 or \
+            subprocess.run(["gh", "release", "create", "reels", "--title", "Reels publiés",
+                            "--notes", "Vidéos publiées sur @pepites.drop"], check=True, cwd=base.BASE)
+        dest = Path(video).with_name(nom)
+        Path(video).rename(dest)
+        subprocess.run(["gh", "release", "upload", "reels", str(dest), "--clobber"], check=True, cwd=base.BASE)
+        dest.rename(video)
+        url = f"https://github.com/{depot}/releases/download/reels/{nom}"
+        lien = instagram.publier_reel(url, legende)
+        p["instagram"] = lien
+        base.log(f"Pépites : Reel publié sur Instagram ({lien}).")
+        return lien or "https://www.instagram.com/pepites.drop/"
+    except Exception as e:
+        base.log(f"Pépites : publication Instagram impossible : {e!r}")
+        p["erreur_ig"] = str(e)[:200]
+        return None
 
 
 def traiter_boite(cfg, etat, dry):
@@ -348,6 +377,11 @@ def main():
     elif etat.pop("suivant", False):
         soumettre(cfg, etat, cands, dry)
     if not dry:
+        try:
+            import instagram
+            instagram.entretien_jeton(base.log)
+        except Exception as e:
+            base.log(f"Instagram : entretien du jeton impossible : {e!r}")
         ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=0))
         boite.purger(bot="pepites")
 
