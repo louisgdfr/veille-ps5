@@ -536,10 +536,15 @@ def taches(cfg, etat, dry):
             base.log(f"Instagram : entretien du jeton impossible : {e!r}")
 
 
-def _signature_code() -> float:
-    return max((base.BASE / f).stat().st_mtime for f in
-               ("pepites_agent.py", "reel.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py")
-               if (base.BASE / f).exists())
+def _signature_code() -> str:
+    """Empreinte du contenu du code (la date des fichiers change à chaque synchronisation git)."""
+    h = hashlib.sha256()
+    for f in ("pepites_agent.py", "reel.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
+        try:
+            h.update((base.BASE / f).read_bytes())
+        except OSError:
+            pass
+    return h.hexdigest()
 
 
 def ecouter(cfg, etat, duree: float, dry=False):
