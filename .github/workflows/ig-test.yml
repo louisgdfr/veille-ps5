@@ -1,0 +1,33 @@
+name: Test Instagram
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 reel.py test.mp4 "Test" "Test technique" "Ne pas publier" "9,90 €" test_reel/a.jpg
+          gh release view reels >/dev/null 2>&1 || gh release create reels --title "Reels publiés" --notes "Vidéos publiées sur @pepites.drop"
+          gh release upload reels test.mp4 --clobber
+          python3 - <<'P'
+          import instagram, time
+          tok, uid = instagram.config()
+          G = instagram._graph(tok)
+          print("compte:", instagram._req(f"{G}/{uid}?fields=username&access_token={tok}"))
+          url = "https://github.com/louisgdfr/veille-ps5/releases/download/reels/test.mp4"
+          c = instagram._req(f"{G}/{uid}/media", {"media_type": "REELS", "video_url": url, "caption": "test", "access_token": tok})["id"]
+          for _ in range(30):
+              st = instagram._req(f"{G}/{c}?fields=status_code,status&access_token={tok}")
+              print(st)
+              if st.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"): break
+              time.sleep(8)
+          print("RESULTAT:", st.get("status_code"), "(non publié)")
+          P
+          gh release delete-asset reels test.mp4 -y
