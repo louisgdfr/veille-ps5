@@ -486,11 +486,12 @@
 }
 },
 "theme_ali": 10,
-"dm_t": 1798311486.2829494,
+"dm_t": 1798313152.8283508,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798309566.6912358,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
-"lot_jour": "2026-12-26"
+"lot_jour": "2026-12-26",
+"auto_jour": "2026-12-26"
 }
