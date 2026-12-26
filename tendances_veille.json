@@ -1,5 +1,5 @@
 {
-"dernier": 1798316909.8419418,
+"dernier": 1798318735.9814873,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -210,7 +210,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 929,
+"max": 931,
 "jours": [
 "2026-12-26"
 ],
@@ -228,7 +228,7 @@
 "connu": true
 },
 "figurine grendizer abystyle studio": {
-"max": 812,
+"max": 816,
 "jours": [
 "2026-12-26"
 ],
@@ -255,7 +255,7 @@
 "connu": true
 },
 "lego 77093": {
-"max": 704,
+"max": 709,
 "jours": [
 "2026-12-26"
 ],
@@ -831,7 +831,7 @@
 "connu": false
 },
 "kit ram 32 go": {
-"max": 192,
+"max": 205,
 "jours": [
 "2026-12-26"
 ],
@@ -840,7 +840,7 @@
 "connu": false
 },
 "camera eufy c31 full": {
-"max": 200,
+"max": 208,
 "jours": [
 "2026-12-26"
 ],
@@ -867,7 +867,7 @@
 "connu": false
 },
 "manette xbox nano": {
-"max": 207,
+"max": 227,
 "jours": [
 "2026-12-26"
 ],
@@ -876,7 +876,7 @@
 "connu": false
 },
 "lego 71052": {
-"max": 170,
+"max": 174,
 "jours": [
 "2026-12-26"
 ],
@@ -903,12 +903,39 @@
 "connu": false
 },
 "friteuse air chaud air": {
-"max": 154,
+"max": 169,
 "jours": [
 "2026-12-26"
 ],
 "dernier": "Friteuse à air chaud Air Fryer Ninja DualZone MAX DZ400EU 9,5 L 6-en-1",
 "url": "https://www.dealabs.com/bons-plans/air-fryer-ninja-dualzone-max-dz400eu-95-l-6-en-1-avec-code-3493261",
+"connu": false
+},
+"10 savons d alep": {
+"max": 161,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Lot de 10 Savons d'Alep 25% Laurier - Vrac, 10x200g",
+"url": "https://www.dealabs.com/bons-plans/10x-savon-dalep-25-laurier-vrac-3493382",
+"connu": false
+},
+"montre casio w 221h": {
+"max": 152,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Montre Casio W-221H-1AVEF",
+"url": "https://www.dealabs.com/bons-plans/montre-casio-w-221h-1avef-3493348",
+"connu": false
+},
+"veste ski softshell homme": {
+"max": 164,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Veste de ski Softshell homme Wedze 900 noire et kaki - Du S au 2XL",
+"url": "https://www.dealabs.com/bons-plans/veste-de-ski-softshell-homme-wedze-900-noire-et-kaki-du-s-au-2xl-3493123",
 "connu": false
 }
 },
