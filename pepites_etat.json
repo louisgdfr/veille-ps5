@@ -70,7 +70,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798280030.4823737,
+"decouverte_t": 1798287245.4945893,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -119,6 +119,51 @@
 "recherche_amazon": "maquette book nook magasin de noel",
 "url": "https://www.dealabs.com/bons-plans/book-nook-magasin-de-noelpuzzle-3d-bois-avec-led-et-musique-3488986",
 "t": 1798240648.0384152
+},
+{
+"q": "veilleuses led ciel etoile lune",
+"nom": "Veilleuses led ciel etoile lune",
+"categorie": "veilleuse originale",
+"prix_achat": 8.18,
+"prix_revente": 26.176000000000002,
+"score": 6.8,
+"pourquoi": "2 000 ventes sur AliExpress à 8.18 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "veilleuses led ciel etoile lune",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sfad23779ba3f43d1a2680b470cb04c5bZ.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005010575564780.html",
+"t": 1798287275.0111792
+},
+{
+"q": "veilleuse coucher soleil led lampe",
+"nom": "Veilleuse coucher soleil led lampe",
+"categorie": "veilleuse originale",
+"prix_achat": 8.99,
+"prix_revente": 28.768,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 8.99 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "veilleuse coucher soleil led lampe",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S2590d8a326364a498a9203c24794610dt.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005007843676158.html",
+"t": 1798287275.0115063
+},
+{
+"q": "projecteur galaxie lampe ciel etoile",
+"nom": "Projecteur galaxie lampe ciel etoile",
+"categorie": "projecteur galaxie",
+"prix_achat": 4.69,
+"prix_revente": 15.008000000000003,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 4.69 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "projecteur galaxie lampe ciel etoile",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S3cd765ef2a844e5da71348be2dc57e8dE.png",
+"ali_url": "https://fr.aliexpress.com/item/1005012912194339.html",
+"t": 1798287284.048093
 }
 ],
 "serie_non": 0,
@@ -142,7 +187,25 @@
 "3179154f": {
 "prix": null,
 "t": 1798280108.9204385
+},
+"ff517f9d": {
+"prix": 8.18,
+"vendus": 2000,
+"url": "https://fr.aliexpress.com/item/1005010575564780.html",
+"t": 1798287275.011181
+},
+"f4f726b3": {
+"prix": 8.99,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005007843676158.html",
+"t": 1798287275.011507
+},
+"4568997f": {
+"prix": 4.69,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005012912194339.html",
+"t": 1798287284.0480947
 }
 },
-"theme_ali": 2
+"theme_ali": 4
 }
