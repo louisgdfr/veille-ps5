@@ -442,7 +442,8 @@ def traiter_update(cfg, etat, u: dict, dry=False):
         _, choix, pid = data.split(":")
         with VERROU:
             p = _retrouver(etat, pid)
-            deja = not p or p["statut"] != "attente"
+            # ✅ encore possible sur une pépite restée en attente de photo ou dont le Reel a échoué
+            deja = not p or p["statut"] not in ("attente", "photos", "erreur")
             if not deja:
                 if choix == "non":
                     p["statut"] = "non"
