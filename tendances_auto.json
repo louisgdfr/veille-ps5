@@ -108,6 +108,15 @@
 "score": 4,
 "emergent": true,
 "ajoute": "2026-12-26"
+},
+{
+"q": "5 ventilateurs arctic p12",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
 }
 ]
 }

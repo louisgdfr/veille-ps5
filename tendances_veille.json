@@ -1,5 +1,5 @@
 {
-"dernier": 1798305859.4430199,
+"dernier": 1798307692.6275804,
 "resume": "",
 "buzz": {
 "matelas ressorts jena": {
@@ -228,7 +228,7 @@
 "connu": true
 },
 "figurine grendizer abystyle studio": {
-"max": 797,
+"max": 800,
 "jours": [
 "2026-12-26"
 ],
@@ -768,7 +768,7 @@
 "connu": false
 },
 "2 lames philips oneblade": {
-"max": 166,
+"max": 179,
 "jours": [
 "2026-12-26"
 ],
@@ -777,7 +777,7 @@
 "connu": false
 },
 "nike chaussures": {
-"max": 163,
+"max": 176,
 "jours": [
 "2026-12-26"
 ],
@@ -795,12 +795,30 @@
 "connu": false
 },
 "montre automatique citizen zenshin": {
-"max": 167,
+"max": 181,
 "jours": [
 "2026-12-26"
 ],
 "dernier": "Montre automatique Citizen Zenshin 60 Super Titanium (vendeur tiers)",
 "url": "https://www.dealabs.com/bons-plans/montre-automatique-citizen-zenshin-60-super-titanium-3493281",
+"connu": false
+},
+"chaussons sweeper mop go": {
+"max": 176,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Chaussons Sweeper Mop-Go",
+"url": "https://www.dealabs.com/bons-plans/chaussons-sweeper-mop-go-3493234",
+"connu": false
+},
+"5 ventilateurs arctic p12": {
+"max": 1111,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Pack de 5 Ventilateurs Arctic P12 Pro PST LN - 120 mm (Vendeur tiers)",
+"url": "https://www.dealabs.com/bons-plans/arctic-p12-pro-pst-ln-5-pieces-120-mm-ventilateur-premium-a-faible-bruit-3448570",
 "connu": false
 }
 },
