@@ -68,9 +68,11 @@ def _texte(d, t, taille, y, couleur="white", debut=0.0, fin=99.0, bulle=False, p
     f = _fichier(d, t)
     style = (f":fontcolor=black:box=1:boxcolor=white@0.96:boxborderw=26" if bulle else
              f":fontcolor={couleur}:borderw=9:bordercolor=black:shadowx=0:shadowy=5:shadowcolor=black@0.5")
-    taille_expr = (f"'{taille}*(1+0.22*max(0\\,1-(t-{debut:.3f})*9))'" if pop else str(taille))
-    return (f"drawtext=fontfile='{POLICE}':textfile='{f}':fontsize={taille_expr}{style}"
-            f":x=(w-text_w)/2:y={y}-text_h/2:enable='between(t\\,{debut:.3f}\\,{fin:.3f})'")
+    # apparition : fondu rapide + petit glissé vers le haut (la taille animée fait planter ffmpeg 8.0)
+    anim = (f":alpha='min(1\\,max(0\\,(t-{debut:.3f})*10))'" if pop else "")
+    yy = f"{y}-text_h/2+22*max(0\\,1-(t-{debut:.3f})*8)" if pop else f"{y}-text_h/2"
+    return (f"drawtext=fontfile='{POLICE}':textfile='{f}':expansion=none:fontsize={taille}{style}{anim}"
+            f":x=(w-text_w)/2:y={yy}:enable='between(t\\,{debut:.3f}\\,{fin:.3f})'")
 
 
 def _bulle(d, t, taille, y) -> str:
@@ -199,7 +201,10 @@ def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
     lignes = [{"role": "accroche", "voix": random.choice(hooks), "titre": acc or nom_c}]
     lignes.append({"role": "demo", "voix": random.choice([f"C'est {nom_c.lower()}.", f"Ça, c'est {nom_c.lower()}.",
                                                           f"Regarde : {nom_c.lower()}."])})
-    for a in [x for x in atouts if x][:2]:
+    bons = [x for x in atouts if x and not re.search(r"[%+]|\d{3,}|\bpost\b", x) and len(x) < 90]
+    if not bons:
+        bons = [random.choice(["Franchement, l'effet est incroyable en vrai.", "Tout le monde me demande où je l'ai trouvé."])]
+    for a in bons[:2]:
         a = a.strip().rstrip(".")
         lignes.append({"role": "demo", "voix": a[0].upper() + a[1:] + "."})
     lignes.append({"role": "demo", "voix": random.choice(["Franchement, en vrai c'est encore plus beau.",
