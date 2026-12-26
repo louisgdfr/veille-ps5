@@ -1,1 +1,242 @@
-{}
+{
+ "9873fae0": {
+  "nom": "Plaque musicale personnalisée",
+  "accroche": "Votre chanson, gravée sur une plaque",
+  "atouts": [
+   "Tu scannes le code, et votre chanson se lance.",
+   "Le cadeau de couple qui fait son effet."
+  ]
+ },
+ "9d4922db": {
+  "nom": "Balles anti-stress sensorielles",
+  "accroche": "Impossible de les lâcher",
+  "atouts": [
+   "Ça s'écrase, ça reprend sa forme.",
+   "Parfait pour occuper tes mains."
+  ]
+ },
+ "0e7d2662": {
+  "nom": "Jeu de pierres magnétiques",
+  "accroche": "Le jeu qui met l'ambiance en soirée",
+  "atouts": [
+   "Chacun pose sa pierre sans faire coller les aimants.",
+   "Une partie dure deux minutes, et on en refait dix."
+  ]
+ },
+ "7f9ab2d3": {
+  "nom": "Diffuseur gouttes antigravité",
+  "accroche": "Les gouttes remontent ?!",
+  "atouts": [
+   "Les gouttes ont l'air de remonter vers le haut.",
+   "Ça diffuse une brume douce, l'effet est fou."
+  ]
+ },
+ "f7b6794e": {
+  "nom": "Projecteur aurore boréale",
+  "accroche": "Une aurore boréale au plafond",
+  "atouts": [
+   "Ça projette des aurores qui bougent au plafond.",
+   "Lumière éteinte, ta chambre change d'ambiance."
+  ]
+ },
+ "bd97dab8": {
+  "nom": "Bracelets couple aimantés",
+  "accroche": "On s'attire, littéralement",
+  "atouts": [
+   "Les deux bracelets se collent grâce aux aimants.",
+   "Un pour toi, un pour ta moitié."
+  ]
+ },
+ "a43686bd": {
+  "nom": "Collier à photo cachée",
+  "accroche": "Il y a une photo cachée dedans",
+  "atouts": [
+   "Mets-le face à la lumière, une photo apparaît.",
+   "Un petit secret à porter autour du cou."
+  ]
+ },
+ "323cc829": {
+  "nom": "Fidget slider en métal",
+  "accroche": "L'objet le plus satisfaisant du bureau",
+  "atouts": [
+   "Ça glisse avec un petit clic métallique.",
+   "Parfait pour occuper tes mains en réunion."
+  ]
+ },
+ "0327c515": {
+  "nom": "Peluche capybara",
+  "accroche": "Le capybara qu'il te faut",
+  "atouts": [
+   "Toute douce, avec la tête la plus zen du monde.",
+   "Le cadeau mignon qui plaît à tout le monde."
+  ]
+ },
+ "aace2211": {
+  "nom": "Lampe photo personnalisée",
+  "accroche": "Ta photo projetée au plafond",
+  "atouts": [
+   "Ça projette ta photo préférée au plafond.",
+   "Le cadeau perso qui marque à coup sûr."
+  ]
+ },
+ "d0493e81": {
+  "nom": "Lampe aquarium méduses",
+  "accroche": "Des méduses qui nagent dans ta lampe",
+  "atouts": [
+   "Les méduses flottent comme dans un vrai aquarium.",
+   "Ça calme, tu peux regarder ça pendant des heures."
+  ]
+ },
+ "2c55ccc1": {
+  "nom": "Humidificateur effet flamme",
+  "accroche": "Une flamme qui ne brûle pas",
+  "atouts": [
+   "La brume ressemble à une vraie flamme.",
+   "Ça humidifie l'air et l'ambiance devient cosy."
+  ]
+ },
+ "8e6ff80d": {
+  "nom": "Book nook magasin de Noël",
+  "accroche": "Un petit monde caché dans ta bibliothèque",
+  "atouts": [
+   "C'est un puzzle en bois à monter toi-même.",
+   "Avec les LED, ça s'allume comme une vraie rue."
+  ]
+ },
+ "0fec0d1e": {
+  "nom": "Porte-clés phoque en peluche",
+  "accroche": "Il m'a regardé, je l'ai pris",
+  "atouts": [
+   "Un mini phoque tout doux à accrocher partout.",
+   "Le petit cadeau mignon qui fait sourire."
+  ]
+ },
+ "104f6aa2": {
+  "nom": "Mini scelleuse aimantée",
+  "accroche": "Fini les chips molles",
+  "atouts": [
+   "Ça referme un paquet en deux secondes.",
+   "Aimantée, ça reste sur ton frigo."
+  ]
+ },
+ "09de3355": {
+  "nom": "Touches de clavier artisanales",
+  "accroche": "Ton clavier mérite mieux",
+  "atouts": [
+   "Des touches en résine, chacune est unique.",
+   "Ça se clipse sur ton clavier en une seconde."
+  ]
+ },
+ "08e9545a": {
+  "nom": "Lampes tactiles longue distance",
+  "accroche": "Quand tu penses à moi, ta lampe s'allume",
+  "atouts": [
+   "Tu touches ta lampe, la sienne s'allume, même loin.",
+   "Le cadeau parfait pour un couple à distance."
+  ]
+ },
+ "ff517f9d": {
+  "nom": "Veilleuse ciel étoilé",
+  "accroche": "Ta chambre sous un ciel étoilé",
+  "atouts": [
+   "Ça projette la lune et les étoiles au plafond.",
+   "Parfait pour s'endormir en douceur."
+  ]
+ },
+ "e2dfea37": {
+  "nom": "Projecteur galaxie",
+  "accroche": "La galaxie dans ta chambre",
+  "atouts": [
+   "Ça projette une galaxie sur tout ton plafond.",
+   "Lumière éteinte, l'effet est fou."
+  ]
+ },
+ "09901db0": {
+  "nom": "Lampe de lecture à pince",
+  "accroche": "La lampe qui se pince partout",
+  "atouts": [
+   "Ça se pince sur ton livre ou ton bureau.",
+   "Rechargeable, sans fil qui traîne."
+  ]
+ },
+ "62ff9e19": {
+  "nom": "Projecteur de Noël",
+  "accroche": "Noël s'invite sur tes murs",
+  "atouts": [
+   "Ça projette des motifs de Noël sur tes murs.",
+   "Une ambiance de fête en un clic."
+  ]
+ },
+ "676ba727": {
+  "nom": "Bague anti-stress rotative",
+  "accroche": "Le petit truc qui calme",
+  "atouts": [
+   "L'anneau tourne sans fin autour de ton doigt.",
+   "Discret, ça occupe tes mains quand t'es stressé."
+  ]
+ },
+ "9bd31305": {
+  "nom": "Lampe champignon en verre",
+  "accroche": "Ton bureau a besoin de ça",
+  "atouts": [
+   "Une lumière ambrée toute douce, sans fil.",
+   "Le genre de déco qui rend bien en photo."
+  ]
+ },
+ "21707784": {
+  "nom": "Charms pour sabots",
+  "accroche": "Le glow up de tes sabots",
+  "atouts": [
+   "Des petits charms qui se clipsent sur tes sabots.",
+   "Tu changes de style quand tu veux."
+  ]
+ },
+ "5c99cf9d": {
+  "nom": "Jeu de cartes défis couple",
+  "accroche": "Le jeu qui fait parler en couple",
+  "atouts": [
+   "Des questions et des défis à faire à deux.",
+   "Parfait pour une soirée en amoureux."
+  ]
+ },
+ "10ed57df": {
+  "nom": "Bracelet à charms italiens",
+  "accroche": "Un bracelet qui te ressemble",
+  "atouts": [
+   "Chaque maillon se change, tu crées ton bracelet.",
+   "Tu le complètes au fil des envies."
+  ]
+ },
+ "88755ea0": {
+  "nom": "Collier à charms modulable",
+  "accroche": "Construis ton propre collier",
+  "atouts": [
+   "Tu choisis les charms et tu composes ton collier.",
+   "Unique, comme toi."
+  ]
+ },
+ "b0d4bf0c": {
+  "nom": "Porte-clés squishy kawaii",
+  "accroche": "Le porte-clés le plus satisfaisant",
+  "atouts": [
+   "Ça s'écrase tout doucement et reprend sa forme.",
+   "Mignon et apaisant, à accrocher partout."
+  ]
+ },
+ "fca878d3": {
+  "nom": "Balle anti-stress gelée",
+  "accroche": "L'ASMR dans ta main",
+  "atouts": [
+   "Elle s'écrase comme de la gelée.",
+   "Ultra satisfaisant, impossible à reposer."
+  ]
+ },
+ "f0b686a5": {
+  "nom": "Stylo nettoyeur d'écouteurs",
+  "accroche": "Regarde l'intérieur de tes écouteurs",
+  "atouts": [
+   "Brosse, pointe et éponge pour nettoyer tes écouteurs.",
+   "L'avant-après est très satisfaisant."
+  ]
+ }
+}
