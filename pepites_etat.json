@@ -66,6 +66,33 @@
 ],
 "recherche_amazon": "porte cle peluche sac charm"
 }
+},
+"9873fae0": {
+"q": "plaque musique code personnalisee",
+"statut": "fabrication",
+"prix": "24,90 €",
+"photos": [],
+"t": 1798300430.5317252,
+"c": {
+"q": "plaque musique code personnalisee",
+"nom": "Plaque musicale personnalisée",
+"categorie": "cadeau personnalise",
+"prix_achat": 3.0,
+"prix_revente": 24.9,
+"score": 8.3,
+"pourquoi": "Plaque avec chanson et code scannable, cadeau couple viral, cout tres bas.",
+"idee_reel": "0-2s accroche : Telephone scanne la plaque, la musique part. 2-12s demo : Plaque posee, lumiere, packaging. Texte a l'ecran : \"Notre chanson sur une plaque\" + prix 24,9 EUR.",
+"accroche": "Votre chanson, gravée sur une plaque",
+"atouts": [
+"Tu scannes le code, et votre chanson se lance.",
+"Le cadeau de couple qui fait son effet."
+],
+"recherche_amazon": "plaque musique personnalisee code",
+"textes_ok": true
+},
+"msg": 45,
+"t_oui": 1798300445.3879142,
+"msg_suivi": 46
 }
 },
 "jour": "2026-12-26",
@@ -197,7 +224,7 @@
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798244222.5293214,
+"dernier_lot": 1798300430.9501405,
 "jeton_t": 1798250405.2014506,
 "ali": {
 "a68567cb": {
@@ -250,7 +277,10 @@
 }
 },
 "theme_ali": 6,
-"dm_t": 1798298424.1221526,
-"dm_compte": null,
-"dm_compte_t": 1798296000.1013484
+"dm_t": 1798300371.2247307,
+"dm_compte": "6b2fd47db08faabad051e020",
+"dm_compte_t": 1798299606.0294497,
+"dm_vus": {},
+"dm_repondus": {},
+"dm_init": true
 }
