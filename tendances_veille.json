@@ -1,5 +1,5 @@
 {
-"dernier": 1798318735.9814873,
+"dernier": 1798320635.3946476,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1416,
+"max": 1418,
 "jours": [
 "2026-12-26"
 ],
@@ -120,7 +120,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 1998,
+"max": 2006,
 "jours": [
 "2026-12-26"
 ],
@@ -210,7 +210,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 931,
+"max": 934,
 "jours": [
 "2026-12-26"
 ],
@@ -372,7 +372,7 @@
 "connu": true
 },
 "display 36 boosters me04": {
-"max": 465,
+"max": 466,
 "jours": [
 "2026-12-26"
 ],
@@ -819,7 +819,7 @@
 ],
 "dernier": "Pack de 5 Ventilateurs Arctic P12 Pro PST LN - 120 mm (Vendeur tiers)",
 "url": "https://www.dealabs.com/bons-plans/arctic-p12-pro-pst-ln-5-pieces-120-mm-ventilateur-premium-a-faible-bruit-3448570",
-"connu": false
+"connu": true
 },
 "bidon 5l d eau": {
 "max": 210,
@@ -831,7 +831,7 @@
 "connu": false
 },
 "kit ram 32 go": {
-"max": 205,
+"max": 224,
 "jours": [
 "2026-12-26"
 ],
@@ -867,7 +867,7 @@
 "connu": false
 },
 "manette xbox nano": {
-"max": 227,
+"max": 248,
 "jours": [
 "2026-12-26"
 ],
@@ -903,7 +903,7 @@
 "connu": false
 },
 "friteuse air chaud air": {
-"max": 169,
+"max": 178,
 "jours": [
 "2026-12-26"
 ],
@@ -912,7 +912,7 @@
 "connu": false
 },
 "10 savons d alep": {
-"max": 161,
+"max": 177,
 "jours": [
 "2026-12-26"
 ],
@@ -921,7 +921,7 @@
 "connu": false
 },
 "montre casio w 221h": {
-"max": 152,
+"max": 159,
 "jours": [
 "2026-12-26"
 ],
@@ -930,13 +930,31 @@
 "connu": false
 },
 "veste ski softshell homme": {
-"max": 164,
+"max": 178,
 "jours": [
 "2026-12-26"
 ],
 "dernier": "Veste de ski Softshell homme Wedze 900 noire et kaki - Du S au 2XL",
 "url": "https://www.dealabs.com/bons-plans/veste-de-ski-softshell-homme-wedze-900-noire-et-kaki-du-s-au-2xl-3493123",
 "connu": false
+},
+"ray ban meta gen 2": {
+"max": 171,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Lunettes Connectées IA Meta Ray-Ban Skyler (Gen 2) - Noir brillant",
+"url": "https://www.dealabs.com/bons-plans/lunettes-connectees-ia-meta-ray-ban-skyler-gen-2-noir-brillant-3493385",
+"connu": true
+},
+"switch": {
+"max": 157,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Dragon Quest III HD-2D Remake sur Nintendo Switch",
+"url": "https://www.dealabs.com/bons-plans/dragon-quest-iii-hd-2d-remake-sur-nintendo-switch-3493332",
+"connu": true
 }
 },
 "trends": {}
