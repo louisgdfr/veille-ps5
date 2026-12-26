@@ -70,7 +70,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798287384.8008032,
+"decouverte_t": 1798294609.9294553,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -164,6 +164,36 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sfad23779ba3f43d1a2680b470cb04c5bZ.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005010575564780.html",
 "t": 1798287424.0362773
+},
+{
+"q": "stress jouet sensoriel anti balles",
+"nom": "Stress jouet sensoriel anti balles",
+"categorie": "fidget anti stress",
+"prix_achat": 8.6,
+"prix_revente": 27.52,
+"score": 7.0,
+"pourquoi": "10 000 ventes sur AliExpress à 8.60 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "stress jouet sensoriel anti balles",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/See10f40406bc46b2b5dd5a79947ce6b3D.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005008660285500.html",
+"t": 1798294640.0433788
+},
+{
+"q": "fidget stress jouets soulage spinner",
+"nom": "Fidget stress jouets soulage spinner",
+"categorie": "fidget anti stress",
+"prix_achat": 4.28,
+"prix_revente": 14.9,
+"score": 6.9,
+"pourquoi": "4 000 ventes sur AliExpress à 4.28 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "fidget stress jouets soulage spinner",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S31def1f591f7492285d9ccedd8e5e197n.png",
+"ali_url": "https://fr.aliexpress.com/item/1005006778353473.html",
+"t": 1798294640.0438306
 }
 ],
 "serie_non": 0,
@@ -205,7 +235,19 @@
 "vendus": 2000,
 "url": "https://fr.aliexpress.com/item/1005010575564780.html",
 "t": 1798287424.036279
+},
+"9d4922db": {
+"prix": 8.6,
+"vendus": 10000,
+"url": "https://fr.aliexpress.com/item/1005008660285500.html",
+"t": 1798294640.0433815
+},
+"7d137214": {
+"prix": 4.28,
+"vendus": 4000,
+"url": "https://fr.aliexpress.com/item/1005006778353473.html",
+"t": 1798294640.0438318
 }
 },
-"theme_ali": 4
+"theme_ali": 6
 }
