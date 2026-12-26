@@ -108,7 +108,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798294732.3348951,
+"decouverte_t": 1798301951.3390384,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -232,6 +232,85 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3d34a24d3f4c4b50939199e37ee9a14dV.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005011762548440.html",
 "t": 1798294761.447372
+},
+{
+"q": "sapin de noel artificiel 210 cm",
+"nom": "Sapin de Noël artificiel 210 cm avec Led contrôlé par app et",
+"categorie": "decoration",
+"prix_achat": 39.99,
+"prix_revente": 119.97,
+"score": 7.3,
+"pourquoi": "408° sur Dealabs : les gens se l'arrachent à 39.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Sapin de Noël artificiel 210 cm avec Led contrôlé par a"
+],
+"recherche_amazon": "sapin de noel artificiel 210 cm",
+"image": "https://static-pepper.dealabs.com/threads/raw/EXHQE/3490758_1/re/1024x1024/qt/80/3490758_1.raw",
+"url": "https://www.dealabs.com/bons-plans/sapin-de-noel-artificiel-210cm-avec-lumineux-led-1800-pointes-350-led-rgb-controle-par-app-et-telecommande-vendeur-tiers-3490758",
+"t": 1798301952.378255
+},
+{
+"q": "lampe de plongee wurkkos d70 vendeur",
+"nom": "Lampe de plongée Wurkkos D70 (vendeur tiers)",
+"categorie": "luminaires",
+"prix_achat": 66.39,
+"prix_revente": 199.17000000000002,
+"score": 6.7,
+"pourquoi": "79° sur Dealabs : les gens se l'arrachent à 66.39 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Lampe de plongée Wurkkos D70 (vendeur tiers)"
+],
+"recherche_amazon": "lampe de plongee wurkkos d70 vendeur",
+"image": "https://static-pepper.dealabs.com/threads/raw/ZC5Tm/3485913_1/re/1024x1024/qt/80/3485913_1.raw",
+"url": "https://www.dealabs.com/bons-plans/lampe-de-plongee-wurkkos-d70-3485913",
+"t": 1798301956.7411954
+},
+{
+"q": "rideaux lumineux etoiles led telecommande",
+"nom": "Rideaux lumineux etoiles led telecommande",
+"categorie": "decoration chambre led",
+"prix_achat": 2.82,
+"prix_revente": 14.9,
+"score": 7.1,
+"pourquoi": "30 000 ventes sur AliExpress à 2.82 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "rideaux lumineux etoiles led telecommande",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S0c3305f134c9470fa5265e9dbde0f703w.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005010089232181.html",
+"t": 1798301981.5926108
+},
+{
+"q": "chambre led enseigne neon personnalisee",
+"nom": "Chambre led enseigne neon personnalisee",
+"categorie": "decoration chambre led",
+"prix_achat": 20.33,
+"prix_revente": 65.056,
+"score": 6.8,
+"pourquoi": "2 000 ventes sur AliExpress à 20.33 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "chambre led enseigne neon personnalisee",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sddb6a0069820412a88980ca3be049832P.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005007603942785.html",
+"t": 1798301981.5932014
+},
+{
+"q": "lampe lune galaxie chevet led",
+"nom": "Lampe lune galaxie chevet led",
+"categorie": "lampe lune 3d",
+"prix_achat": 7.09,
+"prix_revente": 22.688000000000002,
+"score": 7.1,
+"pourquoi": "20 000 ventes sur AliExpress à 7.09 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "lampe lune galaxie chevet led",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Se3046e51aa5148379663eb942a5c294b5.png",
+"ali_url": "https://fr.aliexpress.com/item/1005008323008233.html",
+"t": 1798301990.8811963
 }
 ],
 "serie_non": 0,
@@ -285,10 +364,28 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005011762548440.html",
 "t": 1798294761.447373
+},
+"a349d7f9": {
+"prix": 2.82,
+"vendus": 30000,
+"url": "https://fr.aliexpress.com/item/1005010089232181.html",
+"t": 1798301981.592613
+},
+"1a2da799": {
+"prix": 20.33,
+"vendus": 2000,
+"url": "https://fr.aliexpress.com/item/1005007603942785.html",
+"t": 1798301981.5932024
+},
+"2e1ca5ba": {
+"prix": 7.09,
+"vendus": 20000,
+"url": "https://fr.aliexpress.com/item/1005008323008233.html",
+"t": 1798301990.8811982
 }
 },
-"theme_ali": 6,
-"dm_t": 1798300625.2687297,
+"theme_ali": 8,
+"dm_t": 1798301951.3391557,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798299606.0294497,
 "dm_vus": {},
