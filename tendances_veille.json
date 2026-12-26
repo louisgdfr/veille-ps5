@@ -1,9 +1,9 @@
 {
-"dernier": 1798257868.3220475,
+"dernier": 1798259750.689128,
 "resume": "",
 "buzz": {
 "matelas ressorts jena": {
-"max": 168,
+"max": 171,
 "jours": [
 "2026-12-26"
 ],
@@ -12,7 +12,7 @@
 "connu": false
 },
 "claquettes under armour armr": {
-"max": 212,
+"max": 222,
 "jours": [
 "2026-12-26"
 ],
@@ -75,7 +75,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2581,
+"max": 2584,
 "jours": [
 "2026-12-26"
 ],
@@ -255,7 +255,7 @@
 "connu": true
 },
 "lego 77093": {
-"max": 685,
+"max": 687,
 "jours": [
 "2026-12-26"
 ],
@@ -318,7 +318,7 @@
 "connu": true
 },
 "lego 21365": {
-"max": 574,
+"max": 579,
 "jours": [
 "2026-12-26"
 ],
@@ -471,7 +471,7 @@
 "connu": false
 },
 "smartphone 6 99 redmi": {
-"max": 166,
+"max": 171,
 "jours": [
 "2026-12-26"
 ],
@@ -480,7 +480,7 @@
 "connu": false
 },
 "set 6 couteaux victorinox": {
-"max": 156,
+"max": 159,
 "jours": [
 "2026-12-26"
 ],
@@ -489,7 +489,7 @@
 "connu": false
 },
 "gants moto furygan jet": {
-"max": 159,
+"max": 161,
 "jours": [
 "2026-12-26"
 ],
@@ -498,7 +498,7 @@
 "connu": false
 },
 "batterie cuisine tefal ingenio": {
-"max": 156,
+"max": 158,
 "jours": [
 "2026-12-26"
 ],
@@ -507,13 +507,22 @@
 "connu": false
 },
 "ninja crispi": {
-"max": 161,
+"max": 162,
 "jours": [
 "2026-12-26"
 ],
 "dernier": "Friteuse sans huile Ninja CRISPi Pro & Grill AS104EUBR - Airfryer en Verre, 5,7L + 3,8L, Plaque Gril",
 "url": "https://www.dealabs.com/bons-plans/friteuse-sans-huile-ninja-crispi-pro-grill-as104eubr-airfryer-en-verre-57l-38l-plaque-grill-7-modes-3493002",
 "connu": true
+},
+"blu ray 4k cinquieme": {
+"max": 151,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Blu-ray 4k Le Cinquième Élément",
+"url": "https://www.dealabs.com/bons-plans/blu-ray-4k-le-cinquieme-element-3485404",
+"connu": false
 }
 },
 "trends": {}
