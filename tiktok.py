@@ -26,6 +26,13 @@ def _req(chemin: str, corps: dict | None = None, methode: str | None = None) -> 
             return json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"Zernio {e.code} : {e.read().decode('utf-8', 'replace')[:300]}") from None
+    except urllib.error.URLError as e:
+        if "CERTIFICATE" not in str(e):
+            raise
+        import subprocess        # Python du Mac sans certificats : on passe par curl
+        cmd = ["curl", "-s", "-X", req.get_method(), API + chemin, "-H", f"Authorization: Bearer {cle}",
+               "-H", "Content-Type: application/json"] + (["-d", json.dumps(corps)] if corps is not None else [])
+        return json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout or "{}")
 
 
 def actif() -> bool:
