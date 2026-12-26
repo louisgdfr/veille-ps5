@@ -1,0 +1,8 @@
+# Montage Reel v3 (montage.py) : détourage, détection de texte, rendu image par image
+piper-tts
+numpy
+pillow
+opencv-python-headless
+onnxruntime
+rembg[cpu]
+rapidocr_onnxruntime

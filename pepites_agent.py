@@ -419,7 +419,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
                 p["prix"] = _cible_prix(ali["prix"], p["prix"])
             prix = p["prix"]
         etape(f"✅ {len(photos)} photo(s) trouvée(s)" + (f" · achat AliExpress {ali['prix']:.2f} €" if ali else ""))
-        etape("⏳ Montage : voix off, sous-titres, effets…")
+        etape("⏳ Montage : détourage du produit, voix, musique, effets (2-4 min)…")
         accroche = c.get("accroche") or "Le gadget que personne ne connaît encore"
         atouts = [a for a in (c.get("atouts") or []) if a and a.lower()[:25] not in nom.lower()]
         if c.get("url") and not c.get("idee_reel"):          # découverte Dealabs : pas d'atout rédigé
@@ -430,7 +430,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
         reel.fabriquer(sortie, nom, accroche, atouts, prix, photos)
         etapes[-1] = "✅ Vidéo montée"
         cat = next((k for k in HASHTAGS if k and k in (c.get("categorie") or "")), "")
-        legende = (f"{reel.accents(accroche)} 👀\n{reel.accents(nom)} — {prix}\n💌 Écris « PÉPITE » en DM · envoi partout en France\n"
+        legende = (f"{reel.accents(accroche)} 👀\n{reel.accents(nom)} — {prix}\n💌 Écris-moi en DM · envoi partout en France\n"
                    f"{HASHTAGS[cat]}")
         if dry:
             print("Reel :", sortie, "\n", legende)
@@ -713,7 +713,7 @@ def bilan_videos(cfg, etat):
 def _signature_code() -> str:
     """Empreinte du contenu du code (la date des fichiers change à chaque synchronisation git)."""
     h = hashlib.sha256()
-    for f in ("pepites_agent.py", "reel.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
+    for f in ("pepites_agent.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
         try:
             h.update((base.BASE / f).read_bytes())
         except OSError:

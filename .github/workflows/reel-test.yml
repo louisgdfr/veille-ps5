@@ -8,15 +8,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-reel.txt }
       - uses: actions/cache@v4
         with: { path: voix, key: piper-fr_FR-siwis-medium }
+      - name: Modèle de détourage (cache)
+        uses: actions/cache@v4
+        with: { path: modeles, key: rembg-isnet-general-use }
       - run: |
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat >/dev/null || true
-          pip install -q piper-tts faster-whisper
+          pip install -q -r requirements-reel.txt
       - env:
           PEPITES_TOKEN: ${{ secrets.PEPITES_TOKEN }}
           PEPITES_CHAT_ID: ${{ secrets.PEPITES_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
           TZ: Europe/Paris
+          U2NET_HOME: ${{ github.workspace }}/modeles
         run: python3 -u reel_sec.py

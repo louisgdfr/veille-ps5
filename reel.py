@@ -261,33 +261,61 @@ def atouts_du_titre(titre: str) -> list[str]:
     return out[:3]
 
 
+ACCROCHES = [
+    (r"lamp|lumi|veilleuse|projecteur|galax|etoile|néon|neon|led|aurore|lune", [
+        "Regarde ce que ça donne quand tu éteins la lumière.", "Ta chambre va plus jamais être la même.",
+        "Le genre de lumière qui calme direct.", "Éteins la lumière, et regarde."]),
+    (r"anti.?stress|fidget|squish|sable|sablier|slime|satisf|magn", [
+        "Je te préviens, c'est hyper satisfaisant.", "Impossible de lâcher ce truc.", "Ça, c'est hypnotisant."]),
+    (r"cuisine|cafe|café|tasse|mug|verre|bouteille|gourde", [
+        "Petit truc de cuisine que je connaissais pas.", "Ça, ça va servir tous les jours."]),
+    (r"bureau|clavier|souris|telephone|téléphone|chargeur|ecran|écran", [
+        "Ton bureau mérite ça.", "Petit upgrade pour ton bureau."]),
+]
+ACCROCHES_TOUS = ["Je savais même pas que ça existait.", "Ok, je comprends pourquoi tout le monde en parle.",
+                  "Petite trouvaille de la semaine, regarde.", "Si tu cherches une idée cadeau, regarde ça.",
+                  "Attends, t'as déjà vu ce truc ?"]
+PRESENTATIONS = ["Regarde-moi ça : {nom}.", "Je te présente : {nom}.", "{Nom}.", "Le truc en question : {nom}."]
+AVIS = ["Franchement, pour le prix, c'est cadeau.", "Parfait en cadeau, ou juste pour toi.",
+        "Le genre de truc qu'on montre à tout le monde.", "Simple, mais ça fait son effet."]
+
+
 def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
-    """Script parlé façon créateur : accroche, 2-3 phrases de démo, prix, appel à l'action."""
+    """Script parlé façon créateur, ton naturel (pas de fausses promesses, pas de « tout le monde
+    me demande ») : accroche adaptée au produit, présentation, 1-2 atouts concrets, avis, prix, DM."""
+    import unicodedata
     nom_c = accents(nom.strip().rstrip("."))
     acc = accents((accroche or "").strip().rstrip("."))
     atouts = [accents(a) for a in atouts]
-    hooks = [f"Attends… t'as déjà vu ce truc ?", "Personne ne connaît encore ce truc.",
-             "J'ai trouvé une vraie pépite.", "Ok, ça c'est le genre de truc que tout le monde va vouloir."]
-    lignes = [{"role": "accroche", "voix": random.choice(hooks), "titre": acc or nom_c}]
-    lignes.append({"role": "demo", "voix": random.choice([f"Regarde ça : {nom_c.lower()}.", f"Je te présente : {nom_c.lower()}.",
-                                                          f"Le truc dont tout le monde parle : {nom_c.lower()}."])})
+    brut = unicodedata.normalize("NFKD", nom_c.lower()).encode("ascii", "ignore").decode()
+    choix = next((h for motif, h in ACCROCHES if re.search(motif, brut)), None) or ACCROCHES_TOUS
+    if random.random() < 0.3:
+        choix = ACCROCHES_TOUS
+    lignes = [{"role": "accroche", "voix": random.choice(choix), "titre": acc or nom_c}]
+    pres = random.choice(PRESENTATIONS)
+    lignes.append({"role": "demo", "voix": pres.format(nom=nom_c.lower(), Nom=nom_c[:1].upper() + nom_c[1:].lower())})
     bons = [x for x in atouts if x and not re.search(r"[%+]|\d{3,}|\bpost\b", x) and len(x) < 90]
-    if not bons:
-        bons = [random.choice(["Franchement, l'effet est incroyable en vrai.", "Tout le monde me demande où je l'ai trouvé."])]
     for a in bons[:2]:
         a = a.strip().rstrip(".")
         lignes.append({"role": "demo", "voix": a[0].upper() + a[1:] + "."})
-    lignes.append({"role": "demo", "voix": random.choice(["Franchement, en vrai c'est encore plus beau.",
-                                                          "En vrai, c'est encore mieux qu'en photo.",
-                                                          "Parfait en cadeau, ou juste pour toi."])})
-    lignes.append({"role": "prix", "voix": f"Et le prix ? Seulement {prix}."})
-    lignes.append({"role": "cta", "voix": "Écris pépite en message, j'envoie partout en France."})
+    lignes.append({"role": "demo", "voix": random.choice(AVIS)})
+    lignes.append({"role": "prix", "voix": random.choice([f"Et c'est {prix}.", f"Le prix ? {prix}.", f"Tout ça pour {prix}."])})
+    lignes.append({"role": "cta", "voix": random.choice(["Si tu le veux, écris-moi en DM.", "Tu le veux ? Écris-moi en DM.",
+                                                         "Écris-moi en DM, j'envoie partout en France."])})
     return lignes
 
 
 def fabriquer(sortie, nom, accroche, atouts, prix, photos) -> str:
-    return fabriquer_spec({"sortie": sortie, "nom": nom, "prix": prix, "photos": photos,
-                           "lignes": script(nom, accroche, atouts, prix)})
+    """Montage v3 (vraie vidéo : détourage, parallaxe, transitions, musique) ; ancien montage en secours."""
+    spec = {"sortie": sortie, "nom": nom, "prix": prix, "photos": photos, "lignes": script(nom, accroche, atouts, prix)}
+    try:
+        import montage
+        return montage.fabriquer(spec)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print("montage v3 en échec, ancien montage :", e)
+        return fabriquer_spec(spec)
 
 
 if __name__ == "__main__":
