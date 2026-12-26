@@ -285,6 +285,9 @@ def publier_instagram(video: str, legende: str, p: dict) -> str | None:
         return None
 
 
+CANDS_COURANTS: list = []
+
+
 def traiter_boite(cfg, etat, dry):
     items = boite.prendre(cfg, bot="pepites", filtre=lambda i: (i["type"] == "bouton" and i["data"].startswith("pp:")) or
                           i["type"] == "photo" or (i["type"] == "texte" and re.match(
@@ -296,8 +299,14 @@ def traiter_boite(cfg, etat, dry):
         if it["type"] == "bouton":
             _, choix, pid = it["data"].split(":")
             p = etat["produits"].get(pid)
-            if not p:
-                continue
+            if not p:      # proposition oubliée (passage interrompu) : on la retrouve dans les candidats
+                c = next((c for c in CANDS_COURANTS if _id(c["q"]) == pid), None)
+                if not c:
+                    if choix == "non":
+                        etat["suivant"] = True
+                    continue
+                p = etat["produits"][pid] = {"q": c["q"], "statut": "attente", "photos": [], "t": time.time(), "c": c,
+                                             "prix": prix_psycho(float(c.get("prix_revente") or (c.get("prix_achat") or 10) * 3))}
             if p["statut"] != "attente":
                 continue
             if choix == "non":
@@ -360,6 +369,7 @@ def main():
         return
     etat = base.load_json(ETAT, {"produits": {}, "jour": "", "creneaux": []})
     cands = sorted(base.load_json(CANDIDATS, []), key=lambda c: -(c.get("score") or 0))
+    CANDS_COURANTS[:] = cands + etat.get("decouvertes", [])
     traiter_boite(cfg, etat, dry)
     try:
         decouvrir(etat)
