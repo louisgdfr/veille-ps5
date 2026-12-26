@@ -133,7 +133,7 @@ WAOUH = re.compile(r"\b(projecteur|projection|galaxie|aurore|levitation|cristal|
                    r"astronaute|dinosaure|chat|mini imprimante|polaroid|karaoke|hypnoti\w*|zen)\b")
 UTILITAIRE = re.compile(r"\b(bande|ruban|detecteur|capteur|meuleuse|perceuse|eplucheur|trancheur|rape|barre|"
                         r"placard|escalier|couloir|armoire|cuisine|outil|reparation|nettoyage|brosse|"
-                        r"rangement|organisateur|support|crochet|adhesif|interrupteur)\b")
+                        r"rangement|organisateur|support|crochet|adhesif|interrupteur|fournitures?|scolaires?|papeterie)\b")
 MOTS_VIDES = re.compile(r"\b(nouveau|nouvelle|neuf|2024|2025|2026|pour|avec|de|du|des|la|le|les|en|et|a|au|aux|"
                         r"un|une|cadeau|cadeaux|haute|qualite|livraison|gratuite|hot|vente|top|best|forme|style|type|creatif|creative)\b")
 
@@ -145,7 +145,11 @@ def nom_ali(titre: str) -> str:
         debut = debut[1:]                       # marque en capitales (« PZSUNLY ») : sans intérêt
     t = base.norm(" ".join(debut))
     t = MOTS_VIDES.sub(" ", re.sub(r"[^a-z0-9 ]", " ", t))
-    return " ".join(t.split()[:5])
+    mots = []
+    for m in t.split():
+        if m not in mots and m not in ("gadget", "gadgets", "d", "l", "s", "anti") or (m == "anti" and "anti" not in mots):
+            mots.append(m)
+    return " ".join(mots[:5])
 
 
 def _proche(q: str, connus: set) -> bool:
