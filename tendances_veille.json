@@ -1,5 +1,5 @@
 {
-"dernier": 1798309608.89809,
+"dernier": 1798311452.3983824,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1413,
+"max": 1416,
 "jours": [
 "2026-12-26"
 ],
@@ -66,7 +66,7 @@
 "connu": true
 },
 "switch 2": {
-"max": 2638,
+"max": 2640,
 "jours": [
 "2026-12-26"
 ],
@@ -201,7 +201,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 933,
+"max": 934,
 "jours": [
 "2026-12-26"
 ],
@@ -255,7 +255,7 @@
 "connu": true
 },
 "lego 77093": {
-"max": 701,
+"max": 704,
 "jours": [
 "2026-12-26"
 ],
@@ -804,7 +804,7 @@
 "connu": false
 },
 "chaussons sweeper mop go": {
-"max": 200,
+"max": 221,
 "jours": [
 "2026-12-26"
 ],
@@ -819,6 +819,15 @@
 ],
 "dernier": "Pack de 5 Ventilateurs Arctic P12 Pro PST LN - 120 mm (Vendeur tiers)",
 "url": "https://www.dealabs.com/bons-plans/arctic-p12-pro-pst-ln-5-pieces-120-mm-ventilateur-premium-a-faible-bruit-3448570",
+"connu": false
+},
+"bidon 5l d eau": {
+"max": 155,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Bidon de 5L d'eau déminéralisée anti-tartre, parfum neutre",
+"url": "https://www.dealabs.com/bons-plans/eau-demineralisee-anti-tartre-parfum-neutre-le-bidon-de-5l-3493371",
 "connu": false
 }
 },
