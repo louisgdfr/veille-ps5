@@ -367,15 +367,22 @@ def trouver_photos(c: dict, dossier: Path, file_ids: list, cfg) -> tuple[list[st
     except Exception as e:
         base.log(f"Pépites : AliExpress illisible : {e!r}")
     for k, u in enumerate(urls[:6]):
-        try:
-            dest = dossier / f"web{k}.jpg"
-            req = urllib.request.Request(u, headers={"User-Agent": base.UA})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                dest.write_bytes(r.read())
-            if dest.stat().st_size > 5000:
-                photos.append(str(dest))
-        except Exception as e:
-            base.log(f"Pépites : photo illisible ({u[:60]}) : {e!r}")
+        dest = dossier / f"web{k}.jpg"
+        for essai in range(3):                 # le CDN d'images coupe parfois : on réessaie, puis via curl
+            try:
+                if essai < 2:
+                    req = urllib.request.Request(u, headers={"User-Agent": base.UA, "Referer": "https://fr.aliexpress.com/"})
+                    with urllib.request.urlopen(req, timeout=25) as r:
+                        dest.write_bytes(r.read())
+                else:
+                    subprocess.run(["curl", "-sL", "-m", "40", "-A", base.UA, "-o", str(dest), u], check=True)
+                if dest.exists() and dest.stat().st_size > 5000:
+                    photos.append(str(dest))
+                    break
+            except Exception as e:
+                if essai == 2:
+                    base.log(f"Pépites : photo illisible ({u[:60]}) : {e!r}")
+                time.sleep(2)
     return photos, ali
 
 

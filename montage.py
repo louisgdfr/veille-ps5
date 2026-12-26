@@ -629,6 +629,8 @@ def fabriquer(spec: dict) -> str:
     d = Path(tempfile.mkdtemp())
     try:
         photos = preparer([p for p in spec.get("photos", []) if p and Path(p).exists()])
+        if not photos:
+            raise RuntimeError("aucune photo exploitable")
         clips = plans_ia(photos, spec.get("nom", ""), d) if spec.get("ia", True) else []
         if clips:
             Path(spec["sortie"] + ".ia").write_text("1")        # pour déclarer le contenu IA à TikTok
