@@ -14,13 +14,18 @@ concurrency: veille
 jobs:
   veille:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 76
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Voix off (cache)
+        uses: actions/cache@v4
+        with: { path: voix, key: piper-fr_FR-siwis-medium }
       - name: Outils vidéo (Reels)
-        run: sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null || true
+        run: |
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat >/dev/null || true
+          pip install -q piper-tts || true
       - name: Vérification
         env:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
@@ -33,6 +38,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_CLE: ${{ secrets.IG_CLE }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           TZ: Europe/Paris
         # GitHub ne lance ce workflow qu'environ toutes les heures :
@@ -40,12 +46,16 @@ jobs:
         run: |
           if [ "${{ inputs.test_email }}" = "true" ]; then python3 ps5_watcher.py --test-sms; exit 0; fi
           fin=$(( $(date +%s) + 60*60 ))
+          # bot Pépites branché en continu sur Telegram : réponse à la seconde (redémarre seul si le code change)
+          ( while [ $(date +%s) -lt $fin ]; do
+              timeout $(( fin - $(date +%s) + 300 )) python3 pepites_agent.py --ecoute $(( fin - $(date +%s) )) || sleep 5
+            done ) &
+          ECOUTE=$!
           while [ $(date +%s) -lt $fin ]; do
             python3 ps5_watcher.py || true
             python3 arbitrage.py || true         # promos du neuf revendables
             python3 leboncoin_agent.py || true   # tes alertes Leboncoin sous la cote
             python3 tendances_agent.py || true   # ce qui buzze (toutes les 30 min, résumé à 19 h)
-            python3 pepites_agent.py || true     # pépites à valider (10 h, 13 h, 19 h) et Reels
             # mémoire enregistrée à chaque tour (un passage interrompu ne perd rien) et code à jour
             for f in seen.json arbitrage_seen.json leboncoin_stats.json tendances_veille.json tendances_auto.json pepites_etat.json telegram_boite.json telegram_boite_pepites.json ig_token.enc ig_token_date.txt; do [ -f "$f" ] && git add "$f"; done
             git -c user.name=veille-ps5 -c user.email=actions@users.noreply.github.com commit -qm "maj état" >/dev/null 2>&1 || true
@@ -53,6 +63,7 @@ jobs:
             # entre deux vérifications, le bot répond aussitôt à tes questions
             python3 ps5_watcher.py --listen 60 || sleep 60
           done
+          wait $ECOUTE || true     # laisse finir un Reel en cours de montage
       - name: Mémoriser les offres déjà envoyées
         run: |
           git config user.name "veille-ps5"

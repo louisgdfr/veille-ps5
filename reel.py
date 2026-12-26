@@ -147,10 +147,27 @@ def _plan(d: Path, i: int, duree: float, image: str | None, mode: str, textes: l
     return sortie
 
 
+def _part_blanc(image: str) -> float:
+    """Part de pixels presque blancs : élevée pour les notices / visuels texte sur fond blanc."""
+    try:
+        px = subprocess.run(["ffmpeg", "-v", "error", "-i", image, "-vf", "scale=48:48,format=gray", "-frames:v", "1",
+                             "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+        return sum(b > 232 for b in px) / max(1, len(px))
+    except Exception:
+        return 0.5
+
+
+def trier_photos(photos: list[str]) -> list[str]:
+    """Photos d'ambiance d'abord ; les visuels très blancs (notices, schémas) écartés s'il en reste assez."""
+    notes = sorted(((_part_blanc(p), k, p) for k, p in enumerate(photos)))
+    bonnes = [p for b, k, p in notes if b < 0.45]
+    return (bonnes if len(bonnes) >= 2 else [p for _, _, p in notes])[:5]
+
+
 def fabriquer_spec(spec: dict) -> str:
     d = Path(tempfile.mkdtemp())
     try:
-        photos = [p for p in spec.get("photos", []) if p and Path(p).exists()]
+        photos = trier_photos([p for p in spec.get("photos", []) if p and Path(p).exists()])
         lignes = spec["lignes"]
         plans, k_demo = [], 0
         for i, l in enumerate(lignes):
@@ -199,8 +216,8 @@ def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
     hooks = [f"Attends… t'as déjà vu ce truc ?", "Personne ne connaît encore ce truc.",
              "J'ai trouvé une vraie pépite.", "Ok, ça c'est le genre de truc que tout le monde va vouloir."]
     lignes = [{"role": "accroche", "voix": random.choice(hooks), "titre": acc or nom_c}]
-    lignes.append({"role": "demo", "voix": random.choice([f"C'est {nom_c.lower()}.", f"Ça, c'est {nom_c.lower()}.",
-                                                          f"Regarde : {nom_c.lower()}."])})
+    lignes.append({"role": "demo", "voix": random.choice([f"Regarde ça : {nom_c.lower()}.", f"Je te présente : {nom_c.lower()}.",
+                                                          f"Le truc dont tout le monde parle : {nom_c.lower()}."])})
     bons = [x for x in atouts if x and not re.search(r"[%+]|\d{3,}|\bpost\b", x) and len(x) < 90]
     if not bons:
         bons = [random.choice(["Franchement, l'effet est incroyable en vrai.", "Tout le monde me demande où je l'ai trouvé."])]

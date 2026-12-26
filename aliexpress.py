@@ -36,8 +36,22 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9 ]", " ", "".join(c for c in s if not unicodedata.combining(c)))
 
 
+GENERIQUES = {"lampe", "led", "light", "mini", "projection", "projecteur", "lumiere", "lumineux", "lumineuse",
+              "veilleuse", "porte", "cle", "cles", "sac", "deco", "decoration", "maison", "chambre", "cadeau",
+              "enfant", "usb", "rechargeable", "tactile", "couleur", "couleurs", "table", "nuit", "bureau",
+              "original", "originale", "personnalise", "accessoire", "objet", "gadget", "kit", "set", "lot"}
+
+
+def _racine(m: str) -> str:
+    return m[:-1] if len(m) > 4 and m[-1] in "sx" else m
+
+
 def _mots(s: str) -> set:
-    return {m for m in _norm(s).split() if len(m) > 2 and m not in VIDE}
+    return {_racine(m) for m in _norm(s).split() if len(m) > 2 and m not in VIDE}
+
+
+def _distinctifs(q: str) -> set:
+    return {m for m in _mots(q) if m not in {_racine(g) for g in GENERIQUES}}
 
 
 def _tableau(h: str, cle: str) -> list:
@@ -109,20 +123,19 @@ def images_fiche(pid: str) -> list[str]:
 
 
 def trouver(q: str, prix_max: float = 60) -> dict | None:
-    """Le résultat le plus proche de q (mots communs), bien vendu, avec plusieurs photos."""
-    cible = _mots(q)
-    res = chercher(q)
-    if not res or not cible:
+    """Le résultat le plus vendu qui contient TOUS les mots distinctifs de q (ex. « sablier »)."""
+    cible, cles = _mots(q), _distinctifs(q)
+    if not cible:
         return None
+    res = chercher(q)
 
-    def note(r):
-        commun = len(cible & _mots(r["titre"])) / len(cible)
-        return commun * 3 + min(r["vendus"], 5000) / 5000 - (r["prix"] > prix_max) * 2
+    def ok(r):
+        t = _mots(r["titre"])
+        return cles <= t and len(cible & t) / len(cible) >= 0.5
 
-    meilleurs = sorted(res, key=note, reverse=True)[:3]
-    for r in meilleurs:
-        if len(cible & _mots(r["titre"])) / len(cible) < 0.5:
-            continue
+    bons = sorted((r for r in res if ok(r)), key=lambda r: (r["prix"] <= prix_max, len(cible & _mots(r["titre"])),
+                                                            min(r["vendus"], 5000)), reverse=True)
+    for r in bons[:2]:
         time.sleep(1.5)
         try:
             imgs = images_fiche(r["id"])
