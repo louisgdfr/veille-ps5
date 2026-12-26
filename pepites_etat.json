@@ -107,7 +107,7 @@
 },
 "a349d7f9": {
 "q": "rideaux lumineux etoiles led telecommande",
-"statut": "fabrication",
+"statut": "reel",
 "prix": "14,90 €",
 "photos": [],
 "t": 1798306096.4015262,
@@ -128,7 +128,18 @@
 },
 "msg": 51,
 "t_oui": 1798306119.2842858,
-"msg_suivi": 52
+"msg_suivi": 52,
+"ali": {
+"titre": "Rideaux lumineux en forme d'étoiles à LED avec télécommande, pour intérieur, mur, fenêtre, chambre, décoration festive pour les fêtes",
+"prix": 2.82,
+"url": "https://fr.aliexpress.com/item/1005010089232181.html",
+"vendus": 30000
+},
+"liens": {
+"Instagram": "https://www.instagram.com/reel/Dha5LghIGSi/",
+"TikTok": "https://www.tiktok.com/@pepites.drop"
+},
+"instagram": "https://www.instagram.com/reel/Dha5LghIGSi/"
 }
 },
 "jour": "2026-12-26",
@@ -410,7 +421,7 @@
 }
 },
 "theme_ali": 8,
-"dm_t": 1798306086.327366,
+"dm_t": 1798306222.5217369,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798305832.7919495,
 "dm_vus": {},
