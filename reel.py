@@ -73,6 +73,14 @@ def _texte(d, t, taille, y, couleur="white", debut=0.0, fin=99.0, bulle=False, p
             f":x=(w-text_w)/2:y={y}-text_h/2:enable='between(t\\,{debut:.3f}\\,{fin:.3f})'")
 
 
+def _bulle(d, t, taille, y) -> str:
+    """Texte natif TikTok : bulle blanche, texte noir, sur plusieurs lignes si besoin."""
+    import textwrap
+    lignes = textwrap.wrap(t, max(10, int(1500 / taille))) or [t]
+    pas = int(taille * 1.55)
+    return ",".join(_texte(d, l, taille, y + k * pas, bulle=True, pop=False) for k, l in enumerate(lignes[:3]))
+
+
 def _sous_titres(d, phrase: str, debut: float, duree: float, y=1430) -> list[str]:
     morceaux = _morceaux(phrase)
     poids = [len(m) + 3 for m in morceaux]
@@ -98,6 +106,10 @@ def _plan(d: Path, i: int, duree: float, image: str | None, mode: str, textes: l
         fond = (f"[0]scale=-2:{int(H * 1.08)},crop={W}:{H}:x='(iw-ow)/2+{sens}*(iw-ow)/2*(2*t/{n:.2f}-1)*0.9+{tremble}'"
                 f":y='(ih-oh)/2+{tremble_y}',scale=w='{W}*(1+{coup})':h='{H}*(1+{coup})':eval=frame,"
                 f"crop={W}:{H}")
+    elif image and mode == "flou":
+        fond = (f"[0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=36:2,"
+                f"eq=brightness=-0.32:saturation=1.3,scale=w='trunc({W}*(1.04+0.04*t/{n:.2f})/2)*2':h=-2:eval=frame,"
+                f"crop={W}:{H}")
     elif image:
         z = f"(1+0.07*t/{n:.2f}+{coup})"
         fond = (f"[0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,"
@@ -107,7 +119,7 @@ def _plan(d: Path, i: int, duree: float, image: str | None, mode: str, textes: l
                 f"[bg][fg]overlay=x='(W-w)/2+{tremble}':y='(H-h)/2-110+{tremble_y}':eval=frame")
     else:
         fond = (f"[0]null")
-    filtre = (fond + ",noise=alls=9:allf=t,vignette=angle=PI/5,eq=contrast=1.05:saturation=1.08:gamma_r=1.03,"
+    filtre = (fond + ",noise=alls=6:allf=t,vignette=angle=PI/5,eq=contrast=1.05:saturation=1.08:gamma_r=1.03,"
               + (",".join(textes) + "," if textes else "") + "format=yuv420p[v]")
     if image:
         entree = ["-loop", "1", "-framerate", str(FPS), "-t", f"{duree:.3f}", "-i", image]
@@ -127,9 +139,9 @@ def _plan(d: Path, i: int, duree: float, image: str | None, mode: str, textes: l
     else:
         af += "[amb][wh]amix=inputs=2:normalize=0:duration=first"
     af += f",apad,atrim=0:{duree:.3f},aformat=channel_layouts=stereo[a]"
-    _run(["ffmpeg", "-y", "-loglevel", "error", *entree, *audio, "-filter_complex", filtre + ";" + af,
+    _run(["ffmpeg", "-y", "-loglevel", "warning", *entree, *audio, "-filter_complex", filtre + ";" + af,
           "-map", "[v]", "-map", "[a]", "-r", str(FPS), "-t", f"{duree:.3f}", "-c:v", "libx264", "-preset", "veryfast",
-          "-crf", "19", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", str(sortie)])
+          "-crf", "17", "-maxrate", "20M", "-bufsize", "40M", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", str(sortie)])
     return sortie
 
 
@@ -147,14 +159,14 @@ def fabriquer_spec(spec: dict) -> str:
             textes = []
             if role == "accroche":
                 image, mode = (photos[0] if photos else None), "carte"
-                textes.append(_texte(d, l.get("titre") or l["voix"], 62, 250, bulle=True, pop=False))
+                textes.append(_bulle(d, l.get("titre") or l["voix"], 60, 230))
                 textes.append(_texte(d, COMPTE, 38, H - 300, "white", pop=False))
             elif role == "prix":
                 image, mode = (photos[min(1, len(photos) - 1)] if photos else None), "carte"
-                textes.append(_texte(d, "PRIX PÉPITE", 60, 250, bulle=True, pop=False))
+                textes.append(_bulle(d, "PRIX PÉPITE", 60, 230))
                 textes.append(_texte(d, spec["prix"], 170, 1450, JAUNE, 0.12 + dv * 0.45, 99))
             elif role == "cta":
-                image, mode = None, "carte"
+                image, mode = (photos[0] if photos else None), "flou"
                 textes += [_texte(d, "Écris « PÉPITE »", 96, 760, "white", 0.1, 99),
                            _texte(d, "en DM 💌".replace(" 💌", ""), 96, 880, "white", 0.25, 99),
                            _texte(d, "Envoi partout en France", 56, 1060, JAUNE, 0.5, 99, pop=False),
@@ -168,9 +180,9 @@ def fabriquer_spec(spec: dict) -> str:
             plans.append(_plan(d, i, duree, image, mode, textes, wav))
         liste = "".join(f"[{k}:v][{k}:a]" for k in range(len(plans)))
         entrees = [x for p in plans for x in ("-i", str(p))]
-        _run(["ffmpeg", "-y", "-loglevel", "error", *entrees, "-filter_complex",
+        _run(["ffmpeg", "-y", "-loglevel", "warning", *entrees, "-filter_complex",
               f"{liste}concat=n={len(plans)}:v=1:a=1[v][a0];[a0]loudnorm=I=-14:TP=-1.5:LRA=9[a]",
-              "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+              "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "7M", "-bufsize", "14M",
               "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
               "-movflags", "+faststart", spec["sortie"]])
         return spec["sortie"]

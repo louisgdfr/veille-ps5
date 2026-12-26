@@ -2,6 +2,8 @@ import json, sys, time, urllib.request, pathlib
 import aliexpress, reel
 q = sys.argv[1] if len(sys.argv) > 1 else "lampe sablier projection"
 t0 = time.time()
+h = aliexpress._get("https://fr.aliexpress.com/w/wholesale-lampe-sablier-projection.html")
+print("page", len(h), h.count('"itemList"'), h.count('"productId"'), h[:300].replace("\n", " "))
 r = aliexpress.trouver(q)
 print("AliExpress :", r and (r["titre"][:70], r["prix"], r["vendus"], len(r["images"])), f"{time.time()-t0:.1f}s")
 photos = []
