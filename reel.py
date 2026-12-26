@@ -1,106 +1,212 @@
 #!/usr/bin/env python3
 """
-Fabrique un Reel vertical (1080x1920, ~12 s, sans musique : le son tendance s'ajoute dans Instagram)
-à partir de 0 à 3 photos du produit, avec ffmpeg.
+Reel vertical 1080x1920 façon « créateur TikTok », gratuit (ffmpeg + voix Piper hors ligne).
 
-Plans : accroche (2,5 s) → démonstration photo par photo avec zoom lent → prix → appel à l'action.
-Sans photo : fond dégradé animé et texte seul.
+La voix off rythme tout : chaque phrase = un plan, coupé pile à la fin de la phrase.
+  • accroche dans une bulle blanche « texte natif TikTok » en haut
+  • sous-titres 2-3 mots à la fois, gros, blancs contour noir (mots clés en jaune)
+  • photo qui bouge comme filmée à la main (léger tremblé, petit coup de zoom à chaque coupe),
+    alternance photo « carte » sur fond flou et photo plein écran qui défile
+  • grain, vignettage, couleurs chaudes ; petit « whoosh » à chaque coupe, ambiance de pièce
+  • prix en gros, puis appel à l'action
 
-Usage : python3 reel.py sortie.mp4 "Nom" "Accroche" "Atout 1|Atout 2" "24,90 €" [photo1 photo2 photo3]
+Usage : python3 reel.py spec.json      (spec : {"sortie", "nom", "prix", "photos": [...], "lignes": [...]})
+        python3 reel.py sortie.mp4 "Nom" "Accroche" "Atout1|Atout2" "24,90 €" [photos...]   (ancien format)
+Une ligne : {"voix": "texte dit", "role": "accroche|demo|prix|cta", "titre": "texte en haut (optionnel)"}
 """
+import json
+import random
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
-import textwrap
 from pathlib import Path
 
+import tts
+
 W, H, FPS = 1080, 1920, 30
-POLICES = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+POLICES = ["/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf",
+           "/usr/share/fonts/opentype/montserrat/Montserrat-ExtraBold.otf",
+           "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
            "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/Library/Fonts/Arial Bold.ttf"]
 POLICE = next((p for p in POLICES if Path(p).exists()), "")
-OR = "0xE8B44A"
+JAUNE = "0xFFD43B"
 COMPTE = "@pepites.drop"
+CLES = re.compile(r"(\d|€|euros?|prix|gratuit|personne|tout le monde|incroyable|hypnoti|magique|pépite)", re.I)
 
 
-class _T:
-    """Texte à afficher : coupé en lignes, une commande drawtext par ligne (centrage exact)."""
-    def __init__(self, dossier: Path, nom: str, texte: str, largeur: int):
-        self.lignes = []
-        for k, l in enumerate(textwrap.wrap(texte, largeur) or [" "]):
-            f = dossier / f"{nom}_{k}.txt"
-            f.write_text(l)
-            self.lignes.append(str(f))
+def _run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"ffmpeg : {r.stderr[-1500:]}")
+    return r
 
 
-def _draw(t: "_T", taille: int, y: str, couleur="white", debut=0.0, fond=False) -> str:
-    """y : position de la première ligne ; « centre » pour centrer le bloc verticalement."""
-    pas = int(taille * 1.25)
-    n = len(t.lignes)
-    out = []
-    for k, f in enumerate(t.lignes):
-        yy = (f"(h-{pas * n})/2+{k * pas}" if y == "centre" else f"{y}+{k * pas}")
-        boite = f":box=1:boxcolor=black@0.55:boxborderw=18" if fond else ""
-        out.append(f"drawtext=fontfile='{POLICE}':textfile='{f}':fontsize={taille}:fontcolor={couleur}"
-                   f":borderw=5:bordercolor=black@0.8:x=(w-text_w)/2:y={yy}{boite}"
-                   f":alpha='if(lt(t,{debut}),0,min(1,(t-{debut})*4))'")
-    return ",".join(out)
+def _fichier(d: Path, texte: str) -> str:
+    f = d / f"t{random.getrandbits(40):x}.txt"
+    f.write_text(texte)
+    return str(f)
 
 
-def _plan(dossier: Path, i: int, duree: float, image: str | None, textes: list[str]) -> Path:
-    sortie = dossier / f"plan{i}.mp4"
-    n = int(duree * FPS)
-    if image:
-        entree = ["-loop", "1", "-t", str(duree), "-i", image]
-        fond = (f"[0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:2,"
-                f"eq=brightness=-0.25[bg];"
-                f"[0]scale=960:960:force_original_aspect_ratio=decrease,pad=960:960:(ow-iw)/2:(oh-ih)/2:color=white,"
-                f"zoompan=z='1+0.12*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=960x960:fps={FPS}[fg];"
-                f"[bg][fg]overlay=(W-w)/2:(H-h)/2+60")
+def _morceaux(texte: str) -> list[str]:
+    """Découpe une phrase en groupes de 2-3 mots pour les sous-titres."""
+    mots = texte.replace("…", "...").split()
+    out, cur = [], []
+    for m in mots:
+        cur.append(m)
+        if len(cur) == 3 or (len(cur) >= 2 and re.search(r"[,.!?:]$", m)) or len(" ".join(cur)) > 16:
+            out.append(" ".join(cur))
+            cur = []
+    if cur:
+        out.append(" ".join(cur))
+    return out
+
+
+def _texte(d, t, taille, y, couleur="white", debut=0.0, fin=99.0, bulle=False, pop=True):
+    """Un drawtext ; bulle = fond blanc texte noir (style texte natif TikTok)."""
+    f = _fichier(d, t)
+    style = (f":fontcolor=black:box=1:boxcolor=white@0.96:boxborderw=26" if bulle else
+             f":fontcolor={couleur}:borderw=9:bordercolor=black:shadowx=0:shadowy=5:shadowcolor=black@0.5")
+    taille_expr = (f"'{taille}*(1+0.22*max(0\\,1-(t-{debut:.3f})*9))'" if pop else str(taille))
+    return (f"drawtext=fontfile='{POLICE}':textfile='{f}':fontsize={taille_expr}{style}"
+            f":x=(w-text_w)/2:y={y}-text_h/2:enable='between(t\\,{debut:.3f}\\,{fin:.3f})'")
+
+
+def _sous_titres(d, phrase: str, debut: float, duree: float, y=1430) -> list[str]:
+    morceaux = _morceaux(phrase)
+    poids = [len(m) + 3 for m in morceaux]
+    tot, t, out = sum(poids), debut, []
+    for m, p in zip(morceaux, poids):
+        dt = duree * p / tot
+        txt = m.upper() if len(m) < 14 else m
+        out.append(_texte(d, txt, 84, y, JAUNE if CLES.search(m) else "white", t, t + dt))
+        t += dt
+    return out
+
+
+def _plan(d: Path, i: int, duree: float, image: str | None, mode: str, textes: list[str], voix: str | None) -> Path:
+    sortie = d / f"plan{i:02d}.mp4"
+    n = duree
+    ph = random.uniform(0, 6)
+    tremble = f"7*sin(t*2.3+{ph:.2f})+4*sin(t*5.7+{ph:.2f})"
+    tremble_y = f"6*cos(t*1.9+{ph:.2f})+3*sin(t*4.3)"
+    coup = "0.10*max(0,1-t*6)"            # petit coup de zoom à la coupe
+    if image and mode == "plein":
+        # photo plein écran qui défile doucement (comme un plan filmé)
+        sens = random.choice([1, -1])
+        fond = (f"[0]scale=-2:{int(H * 1.08)},crop={W}:{H}:x='(iw-ow)/2+{sens}*(iw-ow)/2*(2*t/{n:.2f}-1)*0.9+{tremble}'"
+                f":y='(ih-oh)/2+{tremble_y}',scale=w='{W}*(1+{coup})':h='{H}*(1+{coup})':eval=frame,"
+                f"crop={W}:{H}")
+    elif image:
+        z = f"(1+0.07*t/{n:.2f}+{coup})"
+        fond = (f"[0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,"
+                f"eq=brightness=-0.16:saturation=1.25[bg];"
+                f"[0]scale=980:980:force_original_aspect_ratio=decrease,format=rgba,"
+                f"scale=w='trunc(iw*{z}/2)*2':h='trunc(ih*{z}/2)*2':eval=frame[fg];"
+                f"[bg][fg]overlay=x='(W-w)/2+{tremble}':y='(H-h)/2-110+{tremble_y}':eval=frame")
     else:
-        entree = ["-f", "lavfi", "-t", str(duree), "-i",
-                  f"gradients=s={W}x{H}:c0=0x141414:c1=0x3a2a10:x0=0:y0=0:x1={W}:y1={H}:speed=0.02:r={FPS}"]
-        fond = "[0]null"
-    filtre = fond + ("," + ",".join(textes) if textes else "") + f",format=yuv420p[v]"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *entree, "-filter_complex", filtre, "-map", "[v]",
-                    "-r", str(FPS), "-t", str(duree), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                    str(sortie)], check=True)
+        fond = (f"[0]null")
+    filtre = (fond + ",noise=alls=9:allf=t,vignette=angle=PI/5,eq=contrast=1.05:saturation=1.08:gamma_r=1.03,"
+              + (",".join(textes) + "," if textes else "") + "format=yuv420p[v]")
+    if image:
+        entree = ["-loop", "1", "-framerate", str(FPS), "-t", f"{duree:.3f}", "-i", image]
+    else:
+        entree = ["-f", "lavfi", "-t", f"{duree:.3f}", "-i",
+                  f"gradients=s={W}x{H}:c0=0x1a1410:c1=0x4a3418:x0=0:y0=0:x1={W}:y1={H}:speed=0.03:r={FPS}"]
+    # son du plan : voix (si présente) + whoosh de coupe + ambiance de pièce
+    audio = ["-f", "lavfi", "-t", f"{duree:.3f}", "-i", "anoisesrc=color=pink:amplitude=0.012:r=44100",
+             "-f", "lavfi", "-t", "0.35", "-i", "anoisesrc=color=white:amplitude=0.25:r=44100"]
+    if voix:
+        audio += ["-i", voix]
+    af = ("[1]lowpass=f=900[amb];[2]highpass=f=1200,lowpass=f=6000,afade=t=in:d=0.12,afade=t=out:st=0.12:d=0.23,"
+          "volume=0.35[wh];")
+    if voix:
+        af += ("[3]aresample=44100,highpass=f=90,equalizer=f=3200:t=q:w=1.2:g=3,acompressor=threshold=0.1:ratio=3:"
+               "attack=5:release=80,adelay=120|120,volume=1.6[vx];[amb][wh][vx]amix=inputs=3:normalize=0:duration=first")
+    else:
+        af += "[amb][wh]amix=inputs=2:normalize=0:duration=first"
+    af += f",apad,atrim=0:{duree:.3f},aformat=channel_layouts=stereo[a]"
+    _run(["ffmpeg", "-y", "-loglevel", "error", *entree, *audio, "-filter_complex", filtre + ";" + af,
+          "-map", "[v]", "-map", "[a]", "-r", str(FPS), "-t", f"{duree:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+          "-crf", "19", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", str(sortie)])
     return sortie
 
 
-def fabriquer(sortie: str, nom: str, accroche: str, atouts: list[str], prix: str, photos: list[str]) -> str:
+def fabriquer_spec(spec: dict) -> str:
     d = Path(tempfile.mkdtemp())
     try:
-        photos = [p for p in photos if p and Path(p).exists()][:3]
-        p0 = photos[0] if photos else None
-        plans = [_plan(d, 0, 2.6, p0, [_draw(_T(d, "acc", accroche, 16), 92, "240", fond=True),
-                                        _draw(_T(d, "cpt", COMPTE, 30), 44, "h-220", OR)])]
-        demo = photos or [None]
-        par = max(2.2, 5.2 / len(demo))
-        for k, ph in enumerate(demo):
-            at = atouts[k % len(atouts)] if atouts else nom
-            plans.append(_plan(d, k + 1, par, ph, [_draw(_T(d, f"nom{k}", nom, 20), 70, "200", OR, fond=True),
-                                                   _draw(_T(d, f"at{k}", at, 22), 62, "1560", debut=0.3, fond=True)]))
-        pl = photos[-1] if photos else None
-        plans.append(_plan(d, 8, 2.6, pl, [_draw(_T(d, "p1", "Prix pépite", 30), 64, "250", fond=True),
-                                           _draw(_T(d, "p2", prix, 12), 150, "1550", OR, debut=0.15, fond=True)]))
-        plans.append(_plan(d, 9, 2.4, None, [_draw(_T(d, "c1", "Écris PÉPITE en DM", 14), 100, "700"),
-                                             _draw(_T(d, "c2", "Envoi partout en France", 26), 56, "1060", OR, 0.3),
-                                             _draw(_T(d, "c3", COMPTE, 30), 50, "h-260")]))
-        liste = d / "liste.txt"
-        liste.write_text("".join(f"file '{p}'\n" for p in plans))
-        duree = sum(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
-                                          "csv=p=0", str(p)], capture_output=True, text=True).stdout or 0)
-                    for p in plans)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(liste),
-                        "-f", "lavfi", "-t", f"{duree:.2f}", "-i", "anullsrc=r=44100:cl=stereo",
-                        "-c:v", "copy", "-c:a", "aac", "-shortest", "-movflags", "+faststart", sortie], check=True)
-        return sortie
+        photos = [p for p in spec.get("photos", []) if p and Path(p).exists()]
+        lignes = spec["lignes"]
+        plans, k_demo = [], 0
+        for i, l in enumerate(lignes):
+            role = l.get("role", "demo")
+            wav = str(d / f"v{i}.wav")
+            dv = tts.dire(l["voix"], wav)
+            duree = max(1.6, dv + 0.12 + 0.18)
+            textes = []
+            if role == "accroche":
+                image, mode = (photos[0] if photos else None), "carte"
+                textes.append(_texte(d, l.get("titre") or l["voix"], 62, 250, bulle=True, pop=False))
+                textes.append(_texte(d, COMPTE, 38, H - 300, "white", pop=False))
+            elif role == "prix":
+                image, mode = (photos[min(1, len(photos) - 1)] if photos else None), "carte"
+                textes.append(_texte(d, "PRIX PÉPITE", 60, 250, bulle=True, pop=False))
+                textes.append(_texte(d, spec["prix"], 170, 1450, JAUNE, 0.12 + dv * 0.45, 99))
+            elif role == "cta":
+                image, mode = None, "carte"
+                textes += [_texte(d, "Écris « PÉPITE »", 96, 760, "white", 0.1, 99),
+                           _texte(d, "en DM 💌".replace(" 💌", ""), 96, 880, "white", 0.25, 99),
+                           _texte(d, "Envoi partout en France", 56, 1060, JAUNE, 0.5, 99, pop=False),
+                           _texte(d, COMPTE, 46, H - 330, "white", pop=False)]
+            else:
+                image = photos[(k_demo + 1) % len(photos)] if photos else None
+                mode = "plein" if k_demo % 2 == 0 and len(photos) > 1 else "carte"
+                k_demo += 1
+            if role not in ("cta", "prix"):
+                textes += _sous_titres(d, l["voix"], 0.12, dv)
+            plans.append(_plan(d, i, duree, image, mode, textes, wav))
+        liste = "".join(f"[{k}:v][{k}:a]" for k in range(len(plans)))
+        entrees = [x for p in plans for x in ("-i", str(p))]
+        _run(["ffmpeg", "-y", "-loglevel", "error", *entrees, "-filter_complex",
+              f"{liste}concat=n={len(plans)}:v=1:a=1[v][a0];[a0]loudnorm=I=-14:TP=-1.5:LRA=9[a]",
+              "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+              "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
+              "-movflags", "+faststart", spec["sortie"]])
+        return spec["sortie"]
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
 
+def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
+    """Script parlé façon créateur : accroche, 2-3 phrases de démo, prix, appel à l'action."""
+    nom_c = nom.strip().rstrip(".")
+    acc = (accroche or "").strip().rstrip(".")
+    hooks = [f"Attends… t'as déjà vu ce truc ?", "Personne ne connaît encore ce truc.",
+             "J'ai trouvé une vraie pépite.", "Ok, ça c'est le genre de truc que tout le monde va vouloir."]
+    lignes = [{"role": "accroche", "voix": random.choice(hooks), "titre": acc or nom_c}]
+    lignes.append({"role": "demo", "voix": random.choice([f"C'est {nom_c.lower()}.", f"Ça, c'est {nom_c.lower()}.",
+                                                          f"Regarde : {nom_c.lower()}."])})
+    for a in [x for x in atouts if x][:2]:
+        a = a.strip().rstrip(".")
+        lignes.append({"role": "demo", "voix": a[0].upper() + a[1:] + "."})
+    lignes.append({"role": "demo", "voix": random.choice(["Franchement, en vrai c'est encore plus beau.",
+                                                          "En vrai, c'est encore mieux qu'en photo.",
+                                                          "Parfait en cadeau, ou juste pour toi."])})
+    lignes.append({"role": "prix", "voix": f"Et le prix ? Seulement {prix}."})
+    lignes.append({"role": "cta", "voix": "Écris pépite en message, j'envoie partout en France."})
+    return lignes
+
+
+def fabriquer(sortie, nom, accroche, atouts, prix, photos) -> str:
+    return fabriquer_spec({"sortie": sortie, "nom": nom, "prix": prix, "photos": photos,
+                           "lignes": script(nom, accroche, atouts, prix)})
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    fabriquer(a[0], a[1], a[2], [x for x in a[3].split("|") if x], a[4], a[5:])
-    print("Reel écrit :", a[0])
+    if len(a) == 1 and a[0].endswith(".json"):
+        print("Reel écrit :", fabriquer_spec(json.loads(Path(a[0]).read_text())))
+    else:
+        fabriquer(a[0], a[1], a[2], [x for x in a[3].split("|") if x], a[4], a[5:])
+        print("Reel écrit :", a[0])

@@ -1,8 +1,0 @@
-name: Test photos
-on: workflow_dispatch
-jobs:
-  t:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 -u photos_test.py

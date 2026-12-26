@@ -1,20 +1,19 @@
 name: Test Reel
 on: workflow_dispatch
 jobs:
-  reel:
+  t:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
       - run: |
-          python3 reel.py out.mp4 "Lampe coucher de soleil" "Tout le monde va l'avoir dans sa chambre" "Ambiance TikTok en 1 clic|16 couleurs, télécommande" "24,90 €" test_reel/a.jpg test_reel/b.jpg
-          python3 reel.py out2.mp4 "Mini imprimante" "Le gadget que personne ne connaît encore" "Sans encre|Bluetooth" "19,90 €"
-          mkdir frames && for t in 1 3.5 6 8 10.5 12; do ffmpeg -loglevel error -ss $t -i out.mp4 -frames:v 1 -vf scale=360:-1 frames/f_$t.png; done
-          ffmpeg -loglevel error -ss 1 -i out2.mp4 -frames:v 1 -vf scale=360:-1 frames/g_1.png
-          ffprobe -v error -show_entries format=duration -of csv=p=0 out.mp4
+          time sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat >/dev/null || true
+          fc-list | grep -i montserrat | head -3; ffmpeg -version | head -1
+          time pip install -q piper-tts; pip show piper-tts | head -2
+      - run: python3 -u reel_essai.py
+      - run: |
+          ffprobe -v error -show_entries format=duration -of csv=p=0 essai.mp4
+          ffmpeg -i essai.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
       - uses: actions/upload-artifact@v4
-        with:
-          name: reel
-          path: |
-            out*.mp4
-            frames/
+        with: { name: essai, path: essai.mp4 }

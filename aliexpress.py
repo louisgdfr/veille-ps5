@@ -1,0 +1,137 @@
+"""
+Photos et prix d'achat réels d'un produit, depuis AliExpress (pages publiques autorisées par
+son robots.txt : la recherche /w/wholesale-*.html et les fiches /item/<id>.html).
+
+  trouver("lampe sablier projection") -> {"id", "titre", "prix", "vendus", "url", "images": [...]} ou None
+"""
+import json
+import re
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0 Safari/537.36")
+BASE = "https://fr.aliexpress.com"
+VIDE = {"de", "du", "des", "la", "le", "les", "pour", "avec", "et", "en", "a", "au", "aux", "un", "une"}
+
+
+def _get(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read().decode("utf-8", "replace")
+    except urllib.error.URLError as e:
+        if "CERTIFICATE" not in str(e):
+            raise
+        import subprocess        # Python du Mac sans certificats
+        return subprocess.run(["curl", "-s", "-m", "30", "-A", UA, "-H", "Accept-Language: fr-FR", url],
+                              capture_output=True, text=True, check=True).stdout
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s.lower())
+    return re.sub(r"[^a-z0-9 ]", " ", "".join(c for c in s if not unicodedata.combining(c)))
+
+
+def _mots(s: str) -> set:
+    return {m for m in _norm(s).split() if len(m) > 2 and m not in VIDE}
+
+
+def _tableau(h: str, cle: str) -> list:
+    """Extrait le tableau JSON qui suit `"cle":` (comptage des crochets, chaînes comprises)."""
+    i = h.find(f'"{cle}"')
+    if i < 0:
+        return []
+    i = h.find("[", i)
+    prof, dans, esc = 0, False, False
+    for j in range(i, min(len(h), i + 2_000_000)):
+        c = h[j]
+        if dans:
+            esc = (c == "\\") and not esc
+            if c == '"' and not esc:
+                dans = False
+            continue
+        if c == '"':
+            dans = True
+        elif c == "[":
+            prof += 1
+        elif c == "]":
+            prof -= 1
+            if prof == 0:
+                try:
+                    return json.loads(h[i:j + 1])
+                except Exception:
+                    return []
+    return []
+
+
+def _vendus(t: str) -> int:
+    t = (t or "").lower().replace(" ", "").replace("+", "")
+    m = re.search(r"([\d.,]+)(k)?", t)
+    if not m:
+        return 0
+    n = float(m.group(1).replace(",", "."))
+    return int(n * 1000) if m.group(2) else int(n)
+
+
+def chercher(q: str) -> list[dict]:
+    slug = re.sub(r"\s+", "-", _norm(q).strip())
+    h = _get(f"{BASE}/w/wholesale-{urllib.parse.quote(slug)}.html")
+    m = re.search(r'"itemList":\{"content":', h)
+    items = _tableau(h[m.start():], "content") if m else []
+    out = []
+    for it in items:
+        try:
+            titre = (it.get("title") or {}).get("displayTitle") or ""
+            img = (it.get("image") or {}).get("imgUrl") or ""
+            prix = ((it.get("prices") or {}).get("salePrice") or {}).get("minPrice")
+            if not (it.get("productId") and titre and img and prix):
+                continue
+            out.append({"id": str(it["productId"]), "titre": titre, "prix": float(prix),
+                        "image": ("https:" + img) if img.startswith("//") else img,
+                        "vendus": _vendus((it.get("trade") or {}).get("tradeDesc", "")),
+                        "url": f"{BASE}/item/{it['productId']}.html"})
+        except Exception:
+            continue
+    return out
+
+
+def images_fiche(pid: str) -> list[str]:
+    h = _get(f"{BASE}/item/{pid}.html")
+    m = re.search(r'"imagePathList":(\[[^\]]*\])', h)
+    try:
+        return [u for u in json.loads(m.group(1)) if u.startswith("http")] if m else []
+    except Exception:
+        return []
+
+
+def trouver(q: str, prix_max: float = 60) -> dict | None:
+    """Le résultat le plus proche de q (mots communs), bien vendu, avec plusieurs photos."""
+    cible = _mots(q)
+    res = chercher(q)
+    if not res or not cible:
+        return None
+
+    def note(r):
+        commun = len(cible & _mots(r["titre"])) / len(cible)
+        return commun * 3 + min(r["vendus"], 5000) / 5000 - (r["prix"] > prix_max) * 2
+
+    meilleurs = sorted(res, key=note, reverse=True)[:3]
+    for r in meilleurs:
+        if len(cible & _mots(r["titre"])) / len(cible) < 0.5:
+            continue
+        time.sleep(1.5)
+        try:
+            imgs = images_fiche(r["id"])
+        except Exception:
+            imgs = []
+        r["images"] = (imgs or [r["image"]])[:6]
+        return r
+    return None
+
+
+if __name__ == "__main__":
+    import sys
+    print(json.dumps(trouver(" ".join(sys.argv[1:]) or "lampe sablier projection"), ensure_ascii=False, indent=1))
