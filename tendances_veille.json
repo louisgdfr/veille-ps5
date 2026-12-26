@@ -1,5 +1,5 @@
 {
-"dernier": 1798280060.0056944,
+"dernier": 1798281865.7366939,
 "resume": "",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1405,
+"max": 1407,
 "jours": [
 "2026-12-26"
 ],
@@ -228,7 +228,7 @@
 "connu": true
 },
 "figurine grendizer abystyle studio": {
-"max": 759,
+"max": 766,
 "jours": [
 "2026-12-26"
 ],
@@ -570,7 +570,7 @@
 "connu": false
 },
 "casque anti bruit 3m": {
-"max": 173,
+"max": 190,
 "jours": [
 "2026-12-26"
 ],
@@ -579,7 +579,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 266,
+"max": 296,
 "jours": [
 "2026-12-26"
 ],
@@ -613,6 +613,33 @@
 "dernier": "[Précommande] Lego Creator 31401 Animaux Sauvages : L’Ara Tropical",
 "url": "https://www.dealabs.com/bons-plans/precommande-lego-creator-31401-animaux-sauvages-lara-tropical-3490393",
 "connu": true
+},
+"parure lit tissaia 100": {
+"max": 175,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Parure de lit Tissaia 100% coton - Housse de couette 240x220 Cm + 2 Taies d'oreiller 63x63 cm bordea",
+"url": "https://www.dealabs.com/bons-plans/parure-de-lit-tissaia-100-coton-housse-de-couette-240x220-cm-2-taies-doreiller-63x63-cm-bordeaux-grandes-fleurs-3493187",
+"connu": false
+},
+"chaussures enfiler sketcher black": {
+"max": 156,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Chaussures à enfiler Sketcher Black Engineered Knit Trim",
+"url": "https://www.dealabs.com/bons-plans/skechers-chaussures-a-enfiler-le-coussin-de-talon-maintient-votre-pied-en-securite-semelle-interieure-en-mousse-a-memoire-de-forme-3492965",
+"connu": false
+},
+"3 dentifrices blancheur elmex": {
+"max": 157,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Lot De 3 Dentifrices Blancheur Elmex",
+"url": "https://www.dealabs.com/bons-plans/elmex-dentifrice-blancheur-lot-de-3-3492878",
+"connu": false
 }
 },
 "trends": {}
