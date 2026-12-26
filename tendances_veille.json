@@ -1,5 +1,5 @@
 {
-"dernier": 1798311452.3983824,
+"dernier": 1798313260.8829618,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -201,7 +201,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 934,
+"max": 937,
 "jours": [
 "2026-12-26"
 ],
@@ -210,7 +210,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 927,
+"max": 929,
 "jours": [
 "2026-12-26"
 ],
@@ -804,7 +804,7 @@
 "connu": false
 },
 "chaussons sweeper mop go": {
-"max": 221,
+"max": 244,
 "jours": [
 "2026-12-26"
 ],
@@ -822,12 +822,48 @@
 "connu": false
 },
 "bidon 5l d eau": {
-"max": 155,
+"max": 173,
 "jours": [
 "2026-12-26"
 ],
 "dernier": "Bidon de 5L d'eau déminéralisée anti-tartre, parfum neutre",
 "url": "https://www.dealabs.com/bons-plans/eau-demineralisee-anti-tartre-parfum-neutre-le-bidon-de-5l-3493371",
+"connu": false
+},
+"kit ram 32 go": {
+"max": 153,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Kit de Ram 32 Go DDR4 3200 MHz KingBank",
+"url": "https://www.dealabs.com/bons-plans/kit-ram-32-go-ddr4-3200-mhz-kingbank-faute-de-mieux-3493363",
+"connu": false
+},
+"camera eufy c31 full": {
+"max": 156,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Caméra Eufy C31 Full HD Vision Nocturne Couleur",
+"url": "https://www.dealabs.com/bons-plans/camera-eufy-c31-full-hd-vision-nocturne-couleur-3493303",
+"connu": false
+},
+"levis jean": {
+"max": 177,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Jean Levi's 511 Slim Fit - Coloris À la cool (bleu clair), taille 30W L",
+"url": "https://www.dealabs.com/bons-plans/jean-levis-511-slim-fit-coloris-a-la-cool-bleu-clair-taille-30w-l-3493328",
+"connu": true
+},
+"billet train nuit paris": {
+"max": 174,
+"jours": [
+"2026-12-26"
+],
+"dernier": "Billet de Train de nuit Paris - Berlin en Couchette à 30€ en janvier et février",
+"url": "https://www.dealabs.com/bons-plans/billet-de-train-de-nuit-paris-berlin-en-couchette-a-30eur-en-janvier-et-fevrier-3493355",
 "connu": false
 }
 },
