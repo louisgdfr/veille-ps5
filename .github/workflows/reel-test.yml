@@ -13,10 +13,10 @@ jobs:
         with: { path: voix, key: piper-fr_FR-siwis-medium }
       - run: |
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat >/dev/null || true
-          pip install -q piper-tts
+          pip install -q piper-tts faster-whisper
       - env:
           PEPITES_TOKEN: ${{ secrets.PEPITES_TOKEN }}
           PEPITES_CHAT_ID: ${{ secrets.PEPITES_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
           TZ: Europe/Paris
-        run: python3 -u reel_essai.py
+        run: python3 -u voix_essai.py
