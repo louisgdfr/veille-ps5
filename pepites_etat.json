@@ -21,6 +21,51 @@
 ],
 "recherche_amazon": "lampe cristal led tactile vase rose"
 }
+},
+"fef43803": {
+"q": "lampe sablier projection",
+"statut": "photos",
+"photos": [],
+"t": 1798244221.5374815,
+"c": {
+"q": "lampe sablier projection",
+"nom": "Lampe sablier projection",
+"categorie": "deco lumiere",
+"prix_achat": 6.0,
+"prix_revente": 29.9,
+"score": 8.4,
+"pourquoi": "Le sable coule et projette des ombres mouvantes, effet hypnotique tres partageable.",
+"idee_reel": "0-2s accroche : Gros plan sable qui coule dans le noir. 2-12s demo : On retourne le sablier, ombres sur le mur, 3 couleurs. Texte a l'ecran : \"Hypnotisant, impossible d'arreter de regarder\" + prix 29,9 EUR.",
+"accroche": "Hypnotisant, impossible d'arreter de regarder",
+"atouts": [
+"Le sable coule et projette des ombres mouvantes"
+],
+"recherche_amazon": "lampe sablier led projecteur"
+},
+"prix": "29,90 €",
+"t_oui": 1798244221.537499
+},
+"cedcde8a": {
+"q": "bag charm peluche porte cle",
+"statut": "attente",
+"prix": "14,90 €",
+"photos": [],
+"t": 1798244222.1475244,
+"c": {
+"q": "bag charm peluche porte cle",
+"nom": "Bag charm peluche porte cle",
+"categorie": "collection charms",
+"prix_achat": 2.0,
+"prix_revente": 14.9,
+"score": 8.5,
+"pourquoi": "Bag charms +1640 %, relais post- sans licence, collection infinie.",
+"idee_reel": "0-2s accroche : Sac nu, on accroche 3 charms. 2-12s demo : Gros plan, variantes, rotation. Texte a l'ecran : \"Ton sac a besoin d'un ami\" + prix 14,9 EUR.",
+"accroche": "Ton sac a besoin d'un ami",
+"atouts": [
+"Bag charms +1640 %"
+],
+"recherche_amazon": "porte cle peluche sac charm"
+}
 }
 },
 "jour": "2026-12-26",
@@ -75,5 +120,7 @@
 "url": "https://www.dealabs.com/bons-plans/book-nook-magasin-de-noelpuzzle-3d-bois-avec-led-et-musique-3488986",
 "t": 1798240648.0384152
 }
-]
+],
+"serie_non": 0,
+"dernier_lot": 1798244222.5293214
 }

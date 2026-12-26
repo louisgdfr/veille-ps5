@@ -1,0 +1,113 @@
+{
+"_": "Produits ajoutés automatiquement : très chauds sur Dealabs, absents des 1000.",
+"produits": [
+{
+"q": "machine cafe expresso broyeur",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "videoprojecteur ultra courte focale",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "doudoune trek synthetique homme",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "veste polaire chaude voile",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "sweatshirt zippe capuche north",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "parka north face urban",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "maillot heritage psg 00",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "veste superdry noir",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "voiture radiocommandee rc tamiya",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "figurine grendizer abystyle studio",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "kit voiture radiocommandee tamiya",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+},
+{
+"q": "mini jouet lego ferrari",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2026-12-26"
+}
+]
+}
