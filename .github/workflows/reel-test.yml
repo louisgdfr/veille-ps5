@@ -25,3 +25,6 @@ jobs:
           U2NET_HOME: ${{ github.workspace }}/modeles
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python3 -u reel_sec.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apercu, path: apercu.mp4, retention-days: 2, if-no-files-found: ignore }
