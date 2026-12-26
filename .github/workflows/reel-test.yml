@@ -11,6 +11,14 @@ jobs:
           time sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat >/dev/null || true
           fc-list | grep -i montserrat | head -3; ffmpeg -version | head -1
           time pip install -q piper-tts; pip show piper-tts | head -2
+      - run: |
+          F=/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf; ls -la $F || true
+          ffmpeg -v error -f lavfi -i color=red:s=320x240:d=1 -vf "drawtext=fontfile=$F:text=Hi:fontsize=40" -f null - && echo OK_texte
+          ffmpeg -v error -f lavfi -i color=red:s=320x240:d=1 -vf "drawtext=fontfile=$F:text=Hi:fontsize='40*(1+t)'" -f null - && echo OK_taille_expr
+          ffmpeg -v error -f lavfi -i color=red:s=320x240:d=1 -vf "noise=alls=6:allf=t,vignette=angle=PI/5" -f null - && echo OK_grain
+          ffmpeg -v error -f lavfi -i color=red:s=320x240:d=1 -vf "format=rgba,scale=w='trunc(iw*(1+t)/2)*2':h='trunc(ih*(1+t)/2)*2':eval=frame" -f null - && echo OK_scale
+          ffmpeg -v error -f lavfi -i "gradients=s=320x240:c0=0x1a1410:c1=0x4a3418:x0=0:y0=0:x1=320:y1=240:speed=0.03:r=30" -t 1 -f null - && echo OK_grad
+          ffmpeg -v error -f lavfi -t 1 -i anoisesrc=color=pink:amplitude=0.012:r=44100 -af "acompressor=threshold=0.1:ratio=3:attack=5:release=80,adelay=120|120" -f null - && echo OK_audio
       - run: python3 -u reel_essai.py
       - run: |
           ffprobe -v error -show_entries format=duration -of csv=p=0 essai.mp4

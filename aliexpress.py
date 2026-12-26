@@ -14,11 +14,12 @@ import urllib.request
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0 Safari/537.36")
 BASE = "https://fr.aliexpress.com"
+COOKIE = "aep_usuc_f=site=fra&c_tp=EUR&region=FR&b_locale=fr_FR; intl_locale=fr_FR; xman_us_f=x_locale=fr_FR&x_l=0"   # site français, en euros
 VIDE = {"de", "du", "des", "la", "le", "les", "pour", "avec", "et", "en", "a", "au", "aux", "un", "une"}
 
 
 def _get(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9", "Cookie": COOKIE})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.read().decode("utf-8", "replace")
@@ -26,7 +27,7 @@ def _get(url: str) -> str:
         if "CERTIFICATE" not in str(e):
             raise
         import subprocess        # Python du Mac sans certificats
-        return subprocess.run(["curl", "-s", "-m", "30", "-A", UA, "-H", "Accept-Language: fr-FR", url],
+        return subprocess.run(["curl", "-s", "-m", "30", "-A", UA, "-H", "Accept-Language: fr-FR", "-b", COOKIE, url],
                               capture_output=True, text=True, check=True).stdout
 
 

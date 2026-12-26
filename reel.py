@@ -39,7 +39,7 @@ CLES = re.compile(r"(\d|€|euros?|prix|gratuit|personne|tout le monde|incroyabl
 def _run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
-        raise RuntimeError(f"ffmpeg : {r.stderr[-1500:]}")
+        raise RuntimeError(f"ffmpeg (code {r.returncode}) : {r.stderr[-1500:]}")
     return r
 
 
