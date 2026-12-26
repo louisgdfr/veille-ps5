@@ -29,6 +29,14 @@ def _req(url: str, data: dict | None = None) -> dict:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"Instagram {e.code} : {e.read().decode('utf-8', 'replace')[:300]}") from None
+    except urllib.error.URLError as e:
+        if "CERTIFICATE" not in str(e):
+            raise
+        # Python du Mac sans certificats : curl utilise ceux du système
+        cmd = ["curl", "-s", "--max-time", "60", url]
+        for k, v in (data or {}).items():
+            cmd[1:1] = ["--data-urlencode", f"{k}={v}"]
+        return json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout)
 
 
 ENC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ig_token.enc")
