@@ -532,6 +532,8 @@ def enrichir(etat: dict, n: int = 10):
         cache[_id(c["q"])] = ({"prix": r["prix"], "vendus": r.get("vendus") or 0, "url": r["url"], "t": time.time()}
                              if r else {"prix": None, "t": time.time()})
         time.sleep(8)
+    for k in [k for k, v in cache.items() if time.time() - v.get("t", 0) > 30 * 86400]:
+        del cache[k]                                    # cache limité à 30 jours
     vus = [c for c in a_voir if time.time() - cache.get(_id(c["q"]), {}).get("t", 0) < 3600]
     if vus:
         ok = sum(1 for c in vus if cache[_id(c["q"])].get("prix"))
