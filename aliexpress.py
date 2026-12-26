@@ -122,20 +122,28 @@ def images_fiche(pid: str) -> list[str]:
         return []
 
 
-def trouver(q: str, prix_max: float = 60) -> dict | None:
-    """Le résultat le plus vendu qui contient TOUS les mots distinctifs de q (ex. « sablier »)."""
+EXCLUS = re.compile(r"\b(kit|diy|bricolage|pcb|module|carte|piece|pieces|remplacement|rechange|moule|"
+                    r"autocollant|sticker|housse|etui|support|batterie|cable|chargeur|ampoule|accessoires?)\b")
+
+
+def trouver(q: str, prix_max: float = 60, prix_attendu: float | None = None) -> dict | None:
+    """Le produit qui correspond le mieux à q : tous les mots distinctifs (ex. « sablier »), aucun mot
+    d'accessoire ou de kit, prix cohérent, en respectant l'ordre de pertinence d'AliExpress."""
     cible, cles = _mots(q), _distinctifs(q)
     if not cible:
         return None
     res = chercher(q)
-
-    def ok(r):
+    notes = []
+    for rang, r in enumerate(res):
         t = _mots(r["titre"])
-        return cles <= t and len(cible & t) / len(cible) >= 0.5
-
-    bons = sorted((r for r in res if ok(r)), key=lambda r: (r["prix"] <= prix_max, len(cible & _mots(r["titre"])),
-                                                            min(r["vendus"], 5000)), reverse=True)
-    for r in bons[:2]:
+        commun = len(cible & t) / len(cible)
+        if not cles <= t or commun < 0.5 or EXCLUS.search(_norm(r["titre"])) or r["prix"] > prix_max:
+            continue
+        if prix_attendu and not prix_attendu / 3 <= r["prix"] <= prix_attendu * 4:
+            continue
+        import math
+        notes.append((commun * 4 - rang * 0.12 + math.log10(1 + r["vendus"]) * 0.6, r))
+    for _, r in sorted(notes, key=lambda x: -x[0])[:1]:
         time.sleep(1.5)
         try:
             imgs = images_fiche(r["id"])

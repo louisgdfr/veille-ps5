@@ -258,8 +258,9 @@ def trouver_photos(c: dict, dossier: Path, file_ids: list, cfg) -> tuple[list[st
         urls.append(c["image"])
     try:
         import aliexpress
-        ali = aliexpress.trouver(c.get("recherche_amazon") or c["q"]) or (
-            aliexpress.trouver(c["q"]) if c.get("recherche_amazon") else None)
+        attendu = c.get("prix_achat")
+        ali = aliexpress.trouver(c["q"], prix_attendu=attendu) or (
+            aliexpress.trouver(c["recherche_amazon"], prix_attendu=attendu) if c.get("recherche_amazon") else None)
         if ali:
             urls += ali["images"]
     except Exception as e:
