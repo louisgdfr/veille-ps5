@@ -7,13 +7,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: voix, key: piper-fr_FR-siwis-medium }
       - run: |
-          time sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat >/dev/null || true
-          fc-list | grep -i montserrat | head -3; ffmpeg -version | head -1
-          time pip install -q piper-tts; pip show piper-tts | head -2
-      - run: python3 -u reel_essai.py
-      - run: |
-          ffprobe -v error -show_entries format=duration -of csv=p=0 essai.mp4
-          ffmpeg -i essai.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
-      - uses: actions/upload-artifact@v4
-        with: { name: essai, path: essai.mp4 }
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat >/dev/null || true
+          pip install -q piper-tts
+      - env:
+          PEPITES_TOKEN: ${{ secrets.PEPITES_TOKEN }}
+          PEPITES_CHAT_ID: ${{ secrets.PEPITES_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          TZ: Europe/Paris
+        run: python3 -u reel_essai.py
