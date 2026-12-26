@@ -355,10 +355,10 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
                 etapes[-1] = "⚠️ Instagram a refusé (détail dans le journal)"
                 base.log(f"Pépites : Instagram impossible : {e!r}")
                 p["erreur_ig"] = str(e)[:200]
-        if url and tiktok.actif():
+        if tiktok.actif():
             etape("⏳ Publication TikTok…")
             try:
-                liens["TikTok"] = tiktok.publier(url, legende)
+                liens["TikTok"] = tiktok.publier(sortie, legende)
                 etapes[-1] = "✅ Publié sur TikTok"
             except Exception as e:
                 etapes[-1] = "⚠️ TikTok a refusé (détail dans le journal)"

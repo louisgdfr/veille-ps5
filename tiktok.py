@@ -36,7 +36,7 @@ def compte() -> str:
     """Identifiant Zernio du compte TikTok @pepites.drop (refuse tout autre compte)."""
     if os.environ.get("ZERNIO_TIKTOK_ACCOUNT_ID"):
         return os.environ["ZERNIO_TIKTOK_ACCOUNT_ID"]
-    r = _req("/accounts")
+    r = _req("/accounts?platform=tiktok&status=connected")
     comptes = r.get("accounts") or r.get("data") or (r if isinstance(r, list) else [])
     for c in comptes:
         nom = str(c.get("username") or c.get("handle") or c.get("name") or "").lstrip("@").lower()
@@ -46,14 +46,26 @@ def compte() -> str:
                        f"({[(c.get('platform'), c.get('username')) for c in comptes]})")
 
 
-def publier(video_url: str, legende: str, attendre: float = 300) -> str:
-    """Publie la vidéo (URL publique) en public ; renvoie le lien TikTok (ou du profil si pas encore connu)."""
+def envoyer_fichier(chemin: str) -> str:
+    """Upload pré-signé Zernio (les liens GitHub redirigent, ce que Zernio n'accepte pas toujours)."""
+    up = _req("/media/uploads", {"filename": "reel.mp4", "contentType": "video/mp4"})
+    with open(chemin, "rb") as f:
+        req = urllib.request.Request(up["uploadUrl"], data=f.read(), method="PUT",
+                                     headers={"Content-Type": "video/mp4"})
+    with urllib.request.urlopen(req, timeout=300):
+        pass
+    fin = _req(f"/media/uploads/{up['id']}/complete", {})
+    return fin.get("url") or up["url"]
+
+
+def publier(video: str, legende: str, attendre: float = 300) -> str:
+    """Publie la vidéo (fichier local ou URL) en public ; renvoie le lien TikTok (ou du profil s'il tarde)."""
+    video_url = video if video.startswith("http") else envoyer_fichier(video)
     corps = {"content": legende[:2200], "mediaItems": [{"type": "video", "url": video_url}],
              "platforms": [{"platform": "tiktok", "accountId": compte(),
                             "platformOptions": {"privacyLevel": "PUBLIC_TO_EVERYONE", "allowComment": True,
                                                 "allowDuet": True, "allowStitch": True,
-                                                "contentPreviewConfirmed": True, "expressConsentGiven": True,
-                                                "videoMadeWithAi": True}}],
+                                                "contentPreviewConfirmed": True, "expressConsentGiven": True}}],
              "publishNow": True}
     post = _req("/posts", corps)
     pid = post.get("id") or post.get("_id") or (post.get("post") or {}).get("_id") or (post.get("post") or {}).get("id")
