@@ -4,7 +4,7 @@ from pathlib import Path
 import aliexpress, reel, pepites_agent as pa
 import ps5_watcher as base
 cfg = base.load_config()
-q = " ".join(sys.argv[1:]) or "projecteur galaxie astronaute"
+q = " ".join(sys.argv[1:]) or "lampe sablier projection"
 r = next(x for x in aliexpress.chercher(q) if x["vendus"] > 0)
 c = {"q": pa.nom_ali(r["titre"]), "nom": pa.nom_ali(r["titre"]).capitalize(), "prix_achat": r["prix"], "ali_url": r["url"]}
 time.sleep(10)
