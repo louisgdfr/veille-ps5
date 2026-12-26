@@ -2,26 +2,26 @@
  "ps5": {
   "echecs": 0,
   "alerte": false,
-  "ok": 1798295966.6374187
+  "ok": 1798296058.5502152
  },
  "arbitrage": {
   "echecs": 0,
   "alerte": false,
-  "ok": 1798295992.9570537
+  "ok": 1798296084.282241
  },
  "leboncoin": {
   "echecs": 0,
   "alerte": false,
-  "ok": 1798295994.8694196
+  "ok": 1798296087.7166717
  },
  "tendances": {
   "echecs": 0,
   "alerte": false,
-  "ok": 1798295994.9807913
+  "ok": 1798296087.8301315
  },
  "pepites": {
   "echecs": 0,
   "alerte": false,
-  "ok": 1798295922.9396665
+  "ok": 1798295999.4984448
  }
 }
