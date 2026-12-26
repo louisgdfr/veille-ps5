@@ -90,7 +90,8 @@ def _sous_titres(d, phrase: str, debut: float, duree: float, y=1430) -> list[str
     for m, p in zip(morceaux, poids):
         dt = duree * p / tot
         txt = m.upper() if len(m) < 14 else m
-        out.append(_texte(d, txt, 84, y, JAUNE if CLES.search(m) else "white", t, t + dt))
+        taille = min(84, int(960 / (0.66 * max(1, len(txt)) * (1.12 if txt.isupper() else 1))))
+        out.append(_texte(d, txt, taille, y, JAUNE if CLES.search(m) else "white", t, t + dt))
         t += dt
     return out
 
@@ -210,10 +211,26 @@ def fabriquer_spec(spec: dict) -> str:
         shutil.rmtree(d, ignore_errors=True)
 
 
+ACCENTS = {"arreter": "arrêter", "prenom": "prénom", "idee": "idée", "ecran": "écran", "tres": "très",
+           "deja": "déjà", "decor": "décor", "deco": "déco", "eclaire": "éclaire", "lumiere": "lumière",
+           "cle": "clé", "cles": "clés", "personnalise": "personnalisé", "a besoin": "a besoin", "ete": "été",
+           "cafe": "café", "bebe": "bébé", "generation": "génération", "noel": "Noël", "elegant": "élégant",
+           "precis": "précis", "reve": "rêve", "fenetre": "fenêtre", "tete": "tête", "fete": "fête",
+           "detente": "détente", "magnetique": "magnétique", "anti-stress": "anti-stress", "etoile": "étoile",
+           "etoiles": "étoiles", "creer": "créer", "cree": "crée", "melange": "mélange", "pres": "près"}
+
+
+def accents(t: str) -> str:
+    """Remet les accents des mots courants (les textes de la liste de recherche n'en ont pas)."""
+    return re.sub(r"\b(\w+)\b", lambda m: (lambda r: r.capitalize() if m.group(1)[0].isupper() else r)(
+        ACCENTS.get(m.group(1).lower(), m.group(1))) if m.group(1).lower() in ACCENTS else m.group(1), t)
+
+
 def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
     """Script parlé façon créateur : accroche, 2-3 phrases de démo, prix, appel à l'action."""
-    nom_c = nom.strip().rstrip(".")
-    acc = (accroche or "").strip().rstrip(".")
+    nom_c = accents(nom.strip().rstrip("."))
+    acc = accents((accroche or "").strip().rstrip("."))
+    atouts = [accents(a) for a in atouts]
     hooks = [f"Attends… t'as déjà vu ce truc ?", "Personne ne connaît encore ce truc.",
              "J'ai trouvé une vraie pépite.", "Ok, ça c'est le genre de truc que tout le monde va vouloir."]
     lignes = [{"role": "accroche", "voix": random.choice(hooks), "titre": acc or nom_c}]

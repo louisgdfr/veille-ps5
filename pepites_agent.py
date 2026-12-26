@@ -246,7 +246,7 @@ def _cible_prix(achat: float | None, prix: str) -> str:
     if not achat:
         return prix
     v = float(prix.split()[0].replace(",", "."))
-    return prix if v >= achat * 2.2 + 4 else prix_psycho(achat * 2.6 + 6)
+    return prix if v >= achat * 1.6 + 3 else prix_psycho(achat * 1.6 + 3)
 
 
 def trouver_photos(c: dict, dossier: Path, file_ids: list, cfg) -> tuple[list[str], dict | None]:
@@ -330,7 +330,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
         reel.fabriquer(sortie, nom, accroche, atouts, prix, photos)
         etapes[-1] = "✅ Vidéo montée"
         cat = next((k for k in HASHTAGS if k and k in (c.get("categorie") or "")), "")
-        legende = (f"{accroche} 👀\n{nom} — {prix}\n💌 Écris « PÉPITE » en DM · envoi partout en France\n"
+        legende = (f"{reel.accents(accroche)} 👀\n{reel.accents(nom)} — {prix}\n💌 Écris « PÉPITE » en DM · envoi partout en France\n"
                    f"{HASHTAGS[cat]}")
         if dry:
             print("Reel :", sortie, "\n", legende)
