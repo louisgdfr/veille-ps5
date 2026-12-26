@@ -27,8 +27,16 @@ def _modele() -> Path:
     return m
 
 
+# Mots que la voix Piper prononce mal (vérifié par transcription Whisper) : orthographe phonétique,
+# pour la voix seulement (les sous-titres gardent la vraie orthographe).
+PHONETIQUE = {r"\bsabliers?\b": "sablié", r"\bsquishys?\b": "squouichi", r"\bbook nook\b": "bouk nouk",
+              r"\ben DM\b": "en message privé", r"\bDM\b": "message privé"}
+
+
 def prononcable(texte: str) -> str:
     """« 24,90 € » -> « 24 euros 90 », sans émojis ni symboles."""
+    for motif, dit in PHONETIQUE.items():
+        texte = re.sub(motif, dit, texte, flags=re.I)
     t = re.sub(r"(\d+),(\d{2})\s*€", lambda m: f"{m.group(1)} euros {m.group(2)}", texte)
     t = re.sub(r"(\d+)\s*€", r"\1 euros", t)
     t = t.replace("PÉPITE", "pépite").replace("%", " pour cent")
