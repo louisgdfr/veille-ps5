@@ -1,5 +1,5 @@
 {
-"dernier": 1798348474.6292133,
+"dernier": 1798350305.257254,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -1053,7 +1053,7 @@
 "connu": true
 },
 "squelette anatomie": {
-"max": 212,
+"max": 216,
 "jours": [
 "2026-12-27"
 ],
@@ -1062,7 +1062,7 @@
 "connu": false
 },
 "bose quietcomfort": {
-"max": 195,
+"max": 200,
 "jours": [
 "2026-12-27"
 ],
@@ -1080,7 +1080,7 @@
 "connu": false
 },
 "sweat capuche homme dragon": {
-"max": 192,
+"max": 194,
 "jours": [
 "2026-12-27"
 ],
@@ -1089,7 +1089,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 200,
+"max": 202,
 "jours": [
 "2026-12-27"
 ],
@@ -1107,7 +1107,7 @@
 "connu": false
 },
 "degustation gratuite galette rois": {
-"max": 157,
+"max": 160,
 "jours": [
 "2026-12-27"
 ],
@@ -1116,5 +1116,9 @@
 "connu": false
 }
 },
-"trends": {}
+"trends": {
+"2026-12-27": [
+"nvidia rtx 6090"
+]
+}
 }
