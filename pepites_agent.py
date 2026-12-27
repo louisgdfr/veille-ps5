@@ -400,7 +400,35 @@ def heberger(video: str, p: dict) -> str:
     return f"https://github.com/{depot}/releases/download/reels/{nom}"
 
 
-def fabriquer_reel(cfg, etat, pid: str, dry: bool):
+VIDEOS = base.BASE / "videos_produits.json"
+
+
+def trouver_videos(c: dict, p: dict, dossier: Path, cfg) -> list[str]:
+    """Vraies vidéos du produit : celles que tu as envoyées sur Telegram, puis la bibliothèque
+    (vidéos des fiches AliExpress, relevées dans Chrome). Le Reel est monté dessus en priorité."""
+    out = [x for x in (telecharger_photo(cfg, f, dossier) for f in (p.get("videos") or [])[-3:]) if x]
+    try:
+        biblio = json.loads(Path(VIDEOS).read_text())
+    except Exception:
+        biblio = {}
+    m = re.search(r"/item/(\d+)\.html", (p.get("ali") or {}).get("url") or c.get("ali_url") or "")
+    urls = list(biblio.get(_id(c["q"]), {}).get("videos", []))
+    if m:
+        urls += [u for e in biblio.values() if m.group(1) in e.get("pids", []) for u in e.get("videos", [])]
+    for k, u in enumerate(dict.fromkeys(urls)):
+        if len(out) >= 3:
+            break
+        dest = dossier / f"vid{k}.mp4"
+        try:
+            subprocess.run(["curl", "-sL", "-m", "90", "-A", base.UA, "-o", str(dest), u], check=True)
+            if dest.stat().st_size > 100_000:
+                out.append(str(dest))
+        except Exception as e:
+            base.log(f"Pépites : vidéo illisible ({u[:60]}) : {e!r}")
+    return out
+
+
+def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
     """Tout le parcours d'un ✅, avec un message d'avancement mis à jour en direct."""
     import reel
     with VERROU:
@@ -416,7 +444,10 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
 
     with tempfile.TemporaryDirectory() as d:
         photos, ali = trouver_photos(c, Path(d), p.get("photos", []), cfg) if not dry else ([], None)
-        if not photos and not dry:
+        videos = trouver_videos(c, p, Path(d), cfg) if not dry else []
+        if videos:
+            etape(f"🎞️ {len(videos)} vraie(s) vidéo(s) du produit : le Reel est monté dessus")
+        if not photos and not videos and not dry:
             with VERROU:
                 p.update(statut="photos", msg_suivi=suivi)
                 sauver(etat)
@@ -438,12 +469,24 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool):
         if len(atouts) < 2:                                   # atouts tirés de la fiche produit
             atouts += reel.atouts_du_titre(" ".join([c.get("nom") or "", (ali or {}).get("titre") or ""]))
         sortie = str(Path(d) / "reel.mp4")
-        reel.fabriquer(sortie, nom, accroche, atouts, prix, photos, voix=etat.get("voix", "piper"),
-                       hauteur=etat.get("voix_hauteur", -1.5))
+        mode_voix = etat.get("voix") or "naturelle"
+        reel.fabriquer(sortie, nom, accroche, atouts, prix, photos, voix=mode_voix,
+                       hauteur=etat.get("voix_hauteur", -1.5) if mode_voix == "clone" else 0.0,
+                       videos=videos, genre=etat.get("voix_genre", "homme"))
         etapes[-1] = "✅ Vidéo montée"
         cat = next((k for k in HASHTAGS if k and k in (c.get("categorie") or "")), "")
-        legende = (f"{reel.accents(accroche)} 👀\n{reel.accents(nom)} — {prix}\n💌 Écris-moi en DM · envoi partout en France\n"
+        legende = (f"{reel.accents(accroche)} 👀\n{reel.accents(nom)} — {prix}\n"
+                   f"💬 Commente « {reel.mot_cle(nom)} » et je t'envoie -10 % en DM · envoi partout en France\n"
                    f"{HASHTAGS[cat]}")
+        if apercu and not dry:                 # remplacement : d'abord un aperçu, publication sur ton feu vert
+            envoyer_video(cfg, sortie, f"🎬 Nouvelle version de « {nom} » (pas publiée).\nSi elle te plaît : supprime "
+                                       f"l'ancienne dans Instagram/TikTok, puis appuie ici 👇",
+                          [[{"text": "✅ Publier cette version", "callback_data": f"pp:pub:{pid}"}]])
+            with VERROU:
+                p["statut"] = "reel" if p.get("liens") else "attente"
+                sauver(etat)
+            editer(cfg, suivi, f"🎬 « {nom} »\n" + "\n".join(etapes))
+            return
         if dry:
             print("Reel :", sortie, "\n", legende)
             return
@@ -507,10 +550,10 @@ def sauver(etat):
         os.replace(tmp, ETAT)
 
 
-def lancer_reel(cfg, etat, pid, dry):
+def lancer_reel(cfg, etat, pid, dry, apercu=False):
     def travail():
         try:
-            fabriquer_reel(cfg, etat, pid, dry)
+            fabriquer_reel(cfg, etat, pid, dry, apercu=apercu)
         except Exception as e:
             base.log(f"Pépites : Reel impossible : {e!r}")
             with VERROU:
@@ -603,6 +646,23 @@ def traiter_update(cfg, etat, u: dict, dry=False):
                 pass
             return
         _, choix, pid = data.split(":")
+        if choix == "pub":                       # remplacement validé après aperçu
+            with VERROU:
+                p = _retrouver(etat, pid)
+                ok = bool(p) and p["statut"] != "fabrication"
+                if ok:
+                    p["statut"] = "fabrication"
+                    p.pop("msg_suivi", None)
+            try:
+                base._telegram(token, "answerCallbackQuery", {"callback_query_id": cq["id"],
+                                                              "text": "⏳ Je publie !" if ok else "Déjà en cours"})
+            except Exception:
+                pass
+            if ok:
+                editer(cfg, msg, boutons=[[{"text": "✅ Publication en cours", "callback_data": "pp:x"}]], dry=dry)
+                lancer_reel(cfg, etat, pid, dry)
+            sauver(etat)
+            return
         with VERROU:
             p = _retrouver(etat, pid)
             # ✅ encore possible sur une pépite restée en attente de photo ou dont le Reel a échoué
@@ -644,6 +704,8 @@ def traiter_update(cfg, etat, u: dict, dry=False):
     texte = (m.get("text") or m.get("caption") or "").strip()
     t = texte.lower()
     photo = (m.get("photo") or [{}])[-1].get("file_id")
+    doc = m.get("document") or {}
+    video = (m.get("video") or m.get("animation") or (doc if str(doc.get("mime_type", "")).startswith("video") else {})).get("file_id")
     vocal = (m.get("voice") or m.get("audio") or {}).get("file_id")
     if vocal:                                  # ton message vocal = la voix de tes prochains Reels
         enregistrer_voix(cfg, etat, vocal, (m.get("voice") or m.get("audio") or {}).get("duration", 0), dry)
@@ -656,7 +718,13 @@ def traiter_update(cfg, etat, u: dict, dry=False):
                      f"(« voix exacte » = sans modification).", dry=dry)
         sauver(etat)
         return
-    if t in ("voix robot", "voix synthese", "voix synthèse", "voix normale"):
+    if t in ("voix homme", "voix femme", "voix naturelle"):
+        etat["voix"], etat["voix_genre"] = "naturelle", ("femme" if t == "voix femme" else "homme")
+        envoyer(cfg, f"🗣️ OK : voix naturelle ({etat['voix_genre']}) pour les prochains Reels. "
+                     f"Autres choix : « voix homme », « voix femme », « ma voix », « voix robot ».", dry=dry)
+        sauver(etat)
+        return
+    if t in ("voix robot", "voix synthese", "voix synthèse"):
         etat["voix"] = "piper"
         envoyer(cfg, "🤖 OK, retour à la voix de synthèse pour les prochains Reels.", dry=dry)
         sauver(etat)
@@ -673,6 +741,29 @@ def traiter_update(cfg, etat, u: dict, dry=False):
     with VERROU:
         actifs = sorted((v for v in etat["produits"].values() if v["statut"] in ("attente", "photos")),
                         key=lambda v: (v["statut"] == "photos", v.get("t_oui", 0), v["t"]), reverse=True)
+    if video:                                  # une vraie vidéo du produit : le Reel sera monté dessus
+        with VERROU:
+            recents = sorted(etat["produits"].values(), key=lambda v: max(v.get("t_oui", 0), v["t"]), reverse=True)
+            cible = next((v for v in recents if v["statut"] in ("photos", "attente", "fabrication")), None) or (
+                recents[0] if recents else None)
+        if not cible:
+            envoyer(cfg, "🎞️ Envoie la vidéo juste après une proposition : elle servira à son Reel.", dry=dry)
+        else:
+            cible.setdefault("videos", []).append(video)
+            nom = cible["c"].get("nom") or cible["q"]
+            if cible["statut"] in ("photos", "reel"):
+                cible["statut"] = "fabrication"
+                envoyer(cfg, f"🎞️ Vidéo reçue : je refais le Reel de « {nom} » avec (aperçu ici, pas publié"
+                             + (" — c'est un remplacement" if cible.get("liens") else "") + ").", dry=dry)
+                lancer_reel(cfg, etat, _id(cible["q"]), dry, apercu=bool(cible.get("liens")))
+            else:
+                envoyer(cfg, f"🎞️ Vidéo gardée pour le Reel de « {nom} ».", dry=dry)
+        sauver(etat)
+        return
+    if re.search(r"amazon\.|amzn\.", t):
+        envoyer(cfg, "🔗 Amazon bloque les robots, je ne peux pas lire la fiche. Le plus simple : enregistre l'écran "
+                     "pendant que la vidéo de la fiche tourne, et envoie-moi l'enregistrement ici 🎞️", dry=dry)
+        return
     if photo:
         cible = next((v for v in actifs if v["statut"] == "photos"), None)
         if cible:
@@ -784,6 +875,13 @@ def taches(cfg, etat, dry):
             dm.relever(etat, lambda txt: envoyer(cfg, txt), base.log)
         except Exception as e:
             base.log(f"DM Instagram : relève impossible : {e!r}"[:300])
+    if not dry and time.time() - etat.get("com_t", 0) > 300:        # commentaires « LAMPE » -> à toi d'envoyer le -10 %
+        etat["com_t"] = time.time()
+        try:
+            import commentaires
+            commentaires.relever(etat, lambda txt, b=None: envoyer(cfg, txt, b), base.log)
+        except Exception as e:
+            base.log(f"Commentaires : relève impossible : {e!r}"[:300])
     if not dry and datetime.now().hour >= 21 and etat.get("bilan_jour") != jour:
         etat["bilan_jour"] = jour
         try:
@@ -821,7 +919,7 @@ def bilan_videos(cfg, etat):
 def _signature_code() -> str:
     """Empreinte du contenu du code (la date des fichiers change à chaque synchronisation git)."""
     h = hashlib.sha256()
-    for f in ("pepites_agent.py", "dm.py", "ugc.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
+    for f in ("pepites_agent.py", "dm.py", "commentaires.py", "videos_produits.json", "ugc.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
         try:
             h.update((base.BASE / f).read_bytes())
         except OSError:

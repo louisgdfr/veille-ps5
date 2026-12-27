@@ -299,17 +299,44 @@ def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
         a = a.strip().rstrip(".")
         lignes.append({"role": "demo", "voix": a[0].upper() + a[1:] + "."})
     lignes.append({"role": "demo", "voix": random.choice(AVIS)})
-    lignes.append({"role": "prix", "voix": random.choice([f"Et c'est {prix}.", f"Le prix ? {prix}.", f"Tout ça pour {prix}."])})
-    lignes.append({"role": "cta", "voix": random.choice(["Si tu le veux, écris-moi en DM.", "Tu le veux ? Écris-moi en DM.",
-                                                         "Écris-moi en DM, j'envoie partout en France."])})
+    pv = prix_parle(prix)
+    lignes.append({"role": "prix", "voix": random.choice([f"Et c'est {pv}.", f"Le prix ? {pv}.", f"Tout ça pour {pv}."])})
+    mot = mot_cle(nom_c).lower()
+    lignes.append({"role": "cta", "voix": random.choice([
+        f"Commente « {mot} », et je t'envoie moins dix pour cent en DM.",
+        f"Tu le veux ? Commente « {mot} », je t'envoie moins dix pour cent en DM.",
+        f"Commente « {mot} » et je t'envoie le lien avec moins dix pour cent en DM."])})
     return lignes
 
 
-def fabriquer(sortie, nom, accroche, atouts, prix, photos, voix="piper", hauteur=0.0) -> str:
+def prix_parle(prix: str) -> str:
+    """« 19,90 € » -> « 19 euros 90 » (sinon les voix lisent « 19 euros et 90 centimes d'euros »)."""
+    m = re.match(r"\s*(\d+)(?:[,.](\d{1,2}))?", prix or "")
+    if not m:
+        return prix
+    e, c = m.group(1), (m.group(2) or "").ljust(2, "0") if m.group(2) else ""
+    return f"{e} euros {int(c)}" if c and int(c) else f"{e} euros"
+
+
+GENERIQUES = {"mini", "petit", "petite", "set", "kit", "lot", "porte", "bag", "led", "new", "super", "smart", "pack",
+              "3d", "le", "la", "les", "un", "une", "de", "du", "des", "en", "a", "pour", "avec", "et"}
+
+
+def mot_cle(nom: str) -> str:
+    """Le mot à commenter (« LAMPE », « PROJECTEUR »…) : premier mot parlant du nom du produit."""
+    mots = re.findall(r"[A-Za-zÀ-ÿ'’-]+", nom or "")
+    for m in mots:
+        if len(m) >= 4 and m.lower() not in GENERIQUES:
+            return m.upper()
+    return (mots[0] if mots else "PÉPITE").upper()
+
+
+def fabriquer(sortie, nom, accroche, atouts, prix, photos, voix="naturelle", hauteur=0.0, videos=None, genre="homme") -> str:
     """Montage v3 (vraie vidéo : détourage, parallaxe, transitions, musique) ; ancien montage en secours.
     voix : « piper » (synthèse) ou « clone » (ta voix, depuis ton message vocal)."""
     spec = {"sortie": sortie, "nom": nom, "prix": prix, "photos": photos, "lignes": script(nom, accroche, atouts, prix),
-            "voix": voix, "hauteur": hauteur}
+            "voix": voix, "hauteur": hauteur, "videos": videos or [], "genre": genre,
+            "cta1": "COMMENTE", "cta_mot": f"« {mot_cle(nom)} »", "cta2": "-10 % pour toi en DM"}
     try:
         import montage
         return montage.fabriquer(spec)

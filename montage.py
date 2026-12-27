@@ -404,6 +404,11 @@ class Plan:
             self.fond_flou = None
         elif kind == "ugc":
             self.clip = photo                                  # ici : objet Clip (images de la vidéo IA)
+        elif kind in ("video", "cta_video"):
+            self.src, self.t0, self.vit = photo                # (Source, début, vitesse)
+            self.ph = None
+            self.plein = 0.5 <= self.src.ratio <= 0.62          # vidéo verticale : plein écran
+            self.zoom0 = r.uniform(1.04, 1.09)
         elif kind == "cta":
             self.flou = _cadrer(photo.im if photo else Image.new("RGB", (W, H), c)).filter(ImageFilter.GaussianBlur(30))
             self.flou = Image.eval(self.flou, lambda v: int(v * 0.45))
@@ -446,6 +451,29 @@ class Plan:
             self.parts.dessiner(img, t)
             self._produit(img, t, W / 2, H * (0.40 if k == "prix" else 0.45), entree=k != "spin")
             return img
+        if k in ("video", "cta_video"):
+            p = t / max(0.1, self.duree)
+            im = self.src.image(self.t0 + t * self.vit)
+            if k == "cta_video" or not self.plein:
+                petit = im.copy()
+                petit.thumbnail((240, 240))
+                fond = _cadrer(petit, 1.15, 0.5, 0.5, 270, 480).filter(ImageFilter.GaussianBlur(9))
+                fond = fond.resize((W, H), Image.BILINEAR)
+                fond = Image.eval(fond, lambda v: int(v * (0.38 if k == "cta_video" else 0.62)))
+                img = fond.convert("RGBA")
+                if k == "cta_video":
+                    return img
+                e = min(1000 / im.width, 1240 / im.height) * (1.0 + 0.04 * p)
+                av = _arrondi(im.resize((int(im.width * e), int(im.height * e)), Image.BICUBIC))
+                ombre = Image.new("RGBA", (av.width + 80, av.height + 80), (0, 0, 0, 0))
+                ImageDraw.Draw(ombre).rounded_rectangle((40, 50, av.width + 40, av.height + 50), 44, fill=(0, 0, 0, 150))
+                ombre = ombre.filter(ImageFilter.GaussianBlur(22))
+                cy = H * 0.47
+                img.alpha_composite(ombre, (int(W / 2 - ombre.width / 2), int(cy - ombre.height / 2)))
+                img.alpha_composite(av, (int(W / 2 - av.width / 2), int(cy - av.height / 2)))
+                return img
+            z = self.zoom0 + 0.04 * p                           # légère poussée (cache aussi les logos dans les coins)
+            return _cadrer(im, z, 0.5, 0.5).convert("RGBA")
         if k == "ugc":                                     # main qui montre le produit (vidéo IA, ancrée sur la photo)
             im = self.clip.image(t)
             z = 1.0 + 0.03 * t / max(1, self.duree)
@@ -531,6 +559,101 @@ class Clip:
         f = self.img[i] if a < 0.05 or i + 1 >= len(self.img) else (
             self.img[i].astype(np.float32) * (1 - a) + self.img[i + 1].astype(np.float32) * a).astype(np.uint8)
         return Image.fromarray(f)
+
+
+class Source:
+    """Vraie vidéo du produit (fiche AliExpress, vidéo envoyée sur Telegram…), décodée à 15 i/s.
+    On repère les passages propres : ni intro/fin (logos), ni gros textes incrustés, ni écran noir."""
+
+    FPS_S = 15.0
+
+    def __init__(self, chemin: str, ocr=None, max_s=45):
+        info = subprocess.run([FFMPEG, "-i", chemin], capture_output=True, text=True).stderr
+        import re as _re
+        m = _re.search(r", (\d{2,5})x(\d{2,5})", info)
+        if not m:
+            raise RuntimeError("vidéo illisible")
+        w0, h0 = int(m.group(1)), int(m.group(2))
+        e = min(720 / w0, 1280 / h0, 1.0) if w0 / h0 < 0.7 else min(1080 / w0, 1080 / h0, 1.0)
+        self.w, self.h = max(2, int(w0 * e) // 2 * 2), max(2, int(h0 * e) // 2 * 2)
+        r = subprocess.run([FFMPEG, "-v", "error", "-t", str(max_s), "-i", chemin, "-vf",
+                            f"fps={self.FPS_S},scale={self.w}:{self.h}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                           capture_output=True, check=True).stdout
+        self.img = np.frombuffer(r, np.uint8).reshape(-1, self.h, self.w, 3)
+        self.duree = len(self.img) / self.FPS_S
+        if self.duree < 1.5:
+            raise RuntimeError("vidéo trop courte")
+        self.ratio = self.w / self.h
+        # qualité de chaque demi-seconde
+        pas = int(self.FPS_S / 2)
+        propre = []
+        for i in range(0, len(self.img), pas):
+            f = self.img[i]
+            g = f.mean()
+            ok = 18 < g < 245 and f.std() > 12                 # ni noir, ni blanc uni
+            if ok and ocr is not None:
+                try:
+                    petit = np.asarray(Image.fromarray(f).resize((self.w // 2, self.h // 2)))
+                    boites, _ = ocr(petit[:, :, ::-1], use_cls=False, use_rec=False)
+                    ok = len(boites or []) < 3
+                except Exception:
+                    pass
+            propre.append(ok)
+        n = len(propre)
+        debut, fin = 1 if n > 8 else 0, n - (2 if n > 10 else 0)          # pas l'intro ni le carton de fin
+        self.segments, a = [], None
+        for k in range(debut, fin + 1):
+            if k < fin and propre[k]:
+                a = k if a is None else a
+            elif a is not None:
+                if (k - a) * 0.5 >= 1.0:
+                    self.segments.append((a * 0.5, k * 0.5))
+                a = None
+        if not self.segments:                               # tout est « sale » : on prend quand même le milieu
+            self.segments = [(min(0.5, self.duree / 4), self.duree - min(0.8, self.duree / 4))]
+        self.propres = sum(b - a for a, b in self.segments)
+        # couleur dominante (pour les fonds)
+        self.couleur = Photo._couleur(self.img[len(self.img) // 2][::8, ::8])
+
+    def image(self, t: float) -> Image.Image:
+        x = min(max(0.0, t * self.FPS_S), len(self.img) - 1.001)
+        i, a = int(x), x - int(x)
+        f = self.img[i] if a < 0.1 or i + 1 >= len(self.img) else (
+            self.img[i].astype(np.float32) * (1 - a) + self.img[i + 1].astype(np.float32) * a).astype(np.uint8)
+        return Image.fromarray(f)
+
+
+class Bobine:
+    """Distribue les passages propres des vidéos, dans l'ordre (la démo du fournisseur se suit)."""
+
+    def __init__(self, sources: list):
+        self.morceaux = [(s, a, b) for s in sources for a, b in s.segments]
+        self.morceaux.sort(key=lambda m: (m[1], sources.index(m[0])))   # alterne les vidéos au fil du temps
+        self.k, self.pos = 0, None
+
+    def prendre(self, duree: float):
+        for _ in range(len(self.morceaux) * 2 + 1):
+            s, a, b = self.morceaux[self.k % len(self.morceaux)]
+            pos = a if self.pos is None else self.pos
+            reste = b - pos
+            if reste >= duree * 0.75:
+                vitesse = min(1.0, reste / duree)
+                self.pos = pos + duree * vitesse
+                if b - self.pos < 0.6:
+                    self.k, self.pos = self.k + 1, None
+                return s, pos, vitesse
+            self.k, self.pos = self.k + 1, None
+        s, a, b = self.morceaux[self.k % len(self.morceaux)]   # passages trop courts : ralenti
+        self.k += 1
+        return s, a, max(0.35, (b - a) / duree)
+
+
+def _arrondi(im: Image.Image, r=38) -> Image.Image:
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), r, fill=255)
+    out = im.convert("RGBA")
+    out.putalpha(m)
+    return out
 
 
 def plans_ia(photos: list, nom: str, d: Path, n: int = 2, log=print) -> list:
@@ -628,10 +751,25 @@ def fabriquer(spec: dict) -> str:
     rnd = random.Random(spec.get("graine"))
     d = Path(tempfile.mkdtemp())
     try:
-        photos = preparer([p for p in spec.get("photos", []) if p and Path(p).exists()])
-        if not photos:
+        sources = []
+        if spec.get("videos"):
+            try:
+                from rapidocr_onnxruntime import RapidOCR
+                ocr = RapidOCR()
+            except Exception:
+                ocr = None
+            for v in spec["videos"]:
+                try:
+                    sources.append(Source(v, ocr))
+                except Exception as e:
+                    print("vidéo écartée :", v, e)
+            sources = [s for s in sources if s.propres >= 2.0] or sources
+            print("vidéos :", [(round(s.duree, 1), round(s.propres, 1), s.w, s.h) for s in sources])
+        photos = preparer([p for p in spec.get("photos", []) if p and Path(p).exists()]) if not sources else []
+        if not photos and not sources:
             raise RuntimeError("aucune photo exploitable")
-        clips = plans_ia(photos, spec.get("nom", ""), d) if spec.get("ia", True) else []
+        bobine = Bobine(sources) if sources else None
+        clips = plans_ia(photos, spec.get("nom", ""), d) if spec.get("ia", True) and not sources else []
         if clips:
             Path(spec["sortie"] + ".ia").write_text("1")        # pour déclarer le contenu IA à TikTok
         cuts = sorted([p for p in photos if p.bon_cut and p.peau < 0.3], key=lambda p: -p.note_vedette)
@@ -639,8 +777,8 @@ def fabriquer(spec: dict) -> str:
         lignes = spec["lignes"]
         # 1) la voix, phrase par phrase
         voix = []
-        for wav, dv in tts.dire_tout([l["voix"] for l in lignes], str(d), spec.get("voix", "piper"),
-                                     hauteur=spec.get("hauteur", 0.0)):
+        for wav, dv in tts.dire_tout([l["voix"] for l in lignes], str(d), spec.get("voix", "naturelle"),
+                                     hauteur=spec.get("hauteur", 0.0), genre=spec.get("genre", "homme")):
             x, sr = _lire_wav(wav)
             voix.append((_vers_44k(x, sr), dv))
         # 2) la musique (tempo connu) et le calage des phrases sur les demi-temps
@@ -664,7 +802,13 @@ def fabriquer(spec: dict) -> str:
             role = l.get("role", "demo")
             t0 = debuts[i] if i else 0.0
             t1 = debuts[i + 1] if i + 1 < len(lignes) else duree
-            if role == "accroche" and clips:
+            if bobine:                                         # vraie vidéo : coupes calées sur les temps
+                if role == "cta":
+                    kinds = [("cta_video", None)]
+                else:
+                    n = 1 if t1 - t0 < 2.0 else 2 if t1 - t0 < 3.6 else 3
+                    kinds = [("video", None)] * n
+            elif role == "accroche" and clips:
                 kinds = [("ugc", clips[0][0])]                 # ouverture : la main qui montre le produit
             elif role == "accroche":
                 if cuts:
@@ -713,6 +857,8 @@ def fabriquer(spec: dict) -> str:
                 a, b = bornes[j], bornes[j + 1]
                 if b - a < 0.25:
                     continue
+                if kind in ("video", "cta_video"):
+                    ph = bobine.prendre(b - a)
                 autres = [x for x in defile if x is not ph][:1]
                 trans = "coupe" if not plans else rnd.choice(["balayage", "zoom", "flash", "balayage", "zoom"])
                 if role in ("prix", "accroche") and j == 0 and plans:
@@ -728,8 +874,11 @@ def fabriquer(spec: dict) -> str:
         i_cta = next((i for i, l in enumerate(lignes) if l.get("role") == "cta"), None)
         prix_img = _texte_img(spec["prix"], 200, JAUNE, contour=14)
         etiquette = _bulle_img("PRIX PÉPITE", 54)
-        cta1 = _texte_img("ÉCRIS-MOI EN DM", 96, contour=11)
-        cta2 = _texte_img("Envoi partout en France", 58, JAUNE, contour=8)
+        def _borne(im, lmax=1000):
+            return im if im.width <= lmax else im.resize((lmax, int(im.height * lmax / im.width)), Image.LANCZOS)
+        cta1 = _borne(_texte_img(spec.get("cta1") or "ÉCRIS-MOI EN DM", 104, contour=11))
+        cta_mot = _borne(_texte_img(spec["cta_mot"], 118, JAUNE, contour=12)) if spec.get("cta_mot") else None
+        cta2 = _borne(_texte_img(spec.get("cta2") or "Envoi partout en France", 62, JAUNE, contour=8))
         compte = _texte_img(COMPTE, 44, contour=6, ombre=False)
         vign = _vignette()
         grains = [np.repeat(np.repeat(np.random.normal(0, 3.5, (H // 2, W // 2)).clip(-14, 14).astype(np.int16), 2, 0), 2, 1)[..., None]
@@ -799,9 +948,14 @@ def fabriquer(spec: dict) -> str:
             if i_cta is not None and t >= debuts[i_cta]:
                 tc = t - debuts[i_cta]
                 _coller_centre(img, cta1, W / 2, 1000, 0.6 + 0.4 * ease_out_back(tc / 0.3), alpha=min(1, tc * 5))
+                dy = 0
+                if cta_mot is not None and tc > 0.2:
+                    _coller_centre(img, cta_mot, W / 2, 1135, (0.6 + 0.4 * ease_out_back((tc - 0.2) / 0.3, 2.2)) * (1 + 0.025 * math.sin(tc * 6)),
+                                   alpha=min(1, (tc - 0.2) * 5))
+                    dy = 140
                 if tc > 0.35:
-                    _coller_centre(img, cta2, W / 2, 1130, alpha=min(1, (tc - 0.35) * 5))
-                fl = 1150 + 18 * math.sin(tc * 6)
+                    _coller_centre(img, cta2, W / 2, 1130 + dy, alpha=min(1, (tc - 0.35) * 5))
+                fl = 1150 + dy + 18 * math.sin(tc * 6)
                 if tc > 0.6:                                  # petite flèche qui rebondit vers le bas
                     d_ = ImageDraw.Draw(img)
                     d_.polygon([(W / 2 - 40, fl + 60), (W / 2 + 40, fl + 60), (W / 2, fl + 120)], fill=(255, 255, 255, 230))

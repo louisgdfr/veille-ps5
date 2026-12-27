@@ -5,6 +5,7 @@ Voix off française gratuite et hors ligne (Piper, open source) : aucune donnée
 La voix est téléchargée une fois depuis le dépôt officiel des voix Piper, puis gardée dans voix/.
 """
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
@@ -126,9 +127,52 @@ def decaler(wav: str, demi_tons: float):
     Path(tmp).replace(wav)
 
 
-def dire_tout(textes: list[str], dossier: str, mode: str = "piper", log=print, hauteur: float = 0.0) -> list[tuple[str, float]]:
-    """Toutes les phrases d'un Reel -> [(wav, durée)]. mode « clone » : ta voix ; sinon (ou en cas d'échec) Piper."""
+# Voix neuronales Microsoft (service de lecture à voix haute d'Edge, gratuit, sans clé) : bien plus
+# naturelles que Piper (souffle, intonation de conversation). Rémy = homme, Vivienne = femme.
+VOIX_NATURELLES = {"homme": "fr-FR-RemyMultilingualNeural", "femme": "fr-FR-VivienneMultilingualNeural"}
+
+
+def dire_naturel(texte: str, sortie: str, voix: str = "homme", vitesse: str = "+7%") -> float:
+    import asyncio
+    import edge_tts
+    mp3 = sortie + ".mp3"
+
+    async def _go():
+        await edge_tts.Communicate(texte, VOIX_NATURELLES.get(voix, voix), rate=vitesse).save(mp3)
+    for essai in range(3):
+        try:
+            asyncio.run(_go())
+            break
+        except Exception:
+            if essai == 2:
+                raise
+            import time
+            time.sleep(2 + 3 * essai)
+    ff = shutil.which("ffmpeg") or "ffmpeg"
+    subprocess.run([ff, "-y", "-loglevel", "error", "-i", mp3, "-af",
+                    "silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
+                    "silenceremove=start_periods=1:start_threshold=-50dB,areverse",
+                    "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", sortie], check=True)
+    Path(mp3).unlink(missing_ok=True)
+    with wave.open(sortie) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def dire_tout(textes: list[str], dossier: str, mode: str = "naturelle", log=print, hauteur: float = 0.0,
+              genre: str = "homme") -> list[tuple[str, float]]:
+    """Toutes les phrases d'un Reel -> [(wav, durée)]. mode « naturelle » (défaut) : voix neuronale
+    Microsoft ; « clone » : ta voix ; « piper » : synthèse hors ligne (secours en cas d'échec)."""
     d = Path(dossier)
+    if mode == "naturelle":
+        try:
+            out = [(str(d / f"n{i}.wav"), dire_naturel(t, str(d / f"n{i}.wav"), genre)) for i, t in enumerate(textes)]
+            if hauteur:
+                for f, _ in out:
+                    decaler(f, hauteur)
+            log(f"Voix naturelle ({genre}) : {len(out)} phrases.")
+            return out
+        except Exception as e:
+            log(f"Voix naturelle impossible, voix de synthèse à la place : {e!r}"[:400])
     if mode == "clone":
         try:
             ref = _reference(d)

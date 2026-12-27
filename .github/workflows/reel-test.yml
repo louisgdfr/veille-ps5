@@ -1,5 +1,8 @@
 name: Test Reel
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      args: { description: "arguments de reel_sec.py", required: false, default: "" }
 permissions:
   contents: write
 jobs:
@@ -24,7 +27,8 @@ jobs:
           TZ: Europe/Paris
           U2NET_HOME: ${{ github.workspace }}/modeles
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python3 -u reel_sec.py
+          ARGS: ${{ inputs.args }}
+        run: python3 -u reel_sec.py $ARGS
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: apercu, path: apercu.mp4, retention-days: 2, if-no-files-found: ignore }
