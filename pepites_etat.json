@@ -176,6 +176,32 @@
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
 "instagram": "https://www.instagram.com/reel/Dhc0t1Ih19V/"
+},
+"9b25bf89": {
+"q": "lampe coucher de soleil projecteur",
+"statut": "fabrication",
+"prix": "19,90 €",
+"photos": [],
+"t": 1798389957.6146388,
+"c": {
+"q": "lampe coucher de soleil projecteur",
+"nom": "Lampe coucher de soleil",
+"categorie": "deco lumiere",
+"prix_achat": 5.0,
+"prix_revente": 19.9,
+"score": 8.4,
+"pourquoi": "Projette un halo doré sur le mur, ultra photogénique pour les photos de chambre.",
+"accroche": "Ta chambre en golden hour à n'importe quelle heure",
+"atouts": [
+"Projette un coucher de soleil sur le mur",
+"Tête orientable à 180 degrés"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+"msg": 69,
+"t_oui": 1798389961.4811883,
+"t_video": 1798389962.2186785
 }
 },
 "jour": "2026-12-26",
@@ -636,7 +662,7 @@
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798311615.4176335,
+"dernier_lot": 1798389957.9176111,
 "jeton_t": 1798339087.076767,
 "ali": {
 "a68567cb": {
@@ -795,16 +821,16 @@
 }
 },
 "theme_ali": 3,
-"dm_t": 1798383587.0956326,
+"dm_t": 1798389862.7828467,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798383587.5784714,
+"dm_compte_t": 1798387263.4993577,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-26",
 "auto_jour": "2026-12-26",
 "bilan_jour": "2026-12-26",
-"com_t": 1798383587.8822644,
+"com_t": 1798389757.1371047,
 "com_vus": {},
 "com_init": true
 }
