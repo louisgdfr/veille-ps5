@@ -1,5 +1,5 @@
 {
-"dernier": 1798387295.9643424,
+"dernier": 1798389160.622808,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1428,
+"max": 1431,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -78,7 +78,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2619,
+"max": 2621,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2373,
+"max": 2377,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -247,7 +247,7 @@
 "connu": true
 },
 "figurine grendizer abystyle studio": {
-"max": 824,
+"max": 826,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -624,14 +624,14 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1116,
+"max": 1121,
 "jours": [
 "2026-12-26",
 "2026-12-27"
 ],
 "dernier": "Casque sans fil à Conduction Osseuse SHOKZ OpenMove - Gris",
 "url": "https://www.dealabs.com/bons-plans/casque-sans-fil-a-conduction-osseuse-shokz-openmove-gris-3493100",
-"connu": false
+"connu": true
 },
 "new balance chaussures": {
 "max": 152,
@@ -1091,7 +1091,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 583,
+"max": 617,
 "jours": [
 "2026-12-27"
 ],
@@ -1190,12 +1190,12 @@
 "connu": false
 },
 "blu ray 4k ultra": {
-"max": 166,
+"max": 177,
 "jours": [
 "2026-12-27"
 ],
-"dernier": "Blu-Ray & 4K Ultra HD Braveheart - Mel Gibson, 2 disques, HDR",
-"url": "https://www.dealabs.com/bons-plans/blu-ray-4k-ultra-hd-braveheart-mel-gibson-2-disques-hdr-3493329",
+"dernier": "Blu-Ray & 4K Ultra HD - Léon de Luc Besson (1994) - Version longue",
+"url": "https://www.dealabs.com/bons-plans/blu-ray-4k-ultra-hd-leon-de-luc-besson-1994-version-longue-3493721",
 "connu": false
 },
 "barbecue electrique fumoir ninja": {
@@ -1334,7 +1334,7 @@
 "connu": false
 },
 "seance film corset": {
-"max": 194,
+"max": 209,
 "jours": [
 "2026-12-27"
 ],
@@ -1343,7 +1343,7 @@
 "connu": false
 },
 "chaussures running asics gel": {
-"max": 154,
+"max": 174,
 "jours": [
 "2026-12-27"
 ],
@@ -1352,7 +1352,7 @@
 "connu": false
 },
 "montre casio mq 24": {
-"max": 165,
+"max": 174,
 "jours": [
 "2026-12-27"
 ],
@@ -1368,6 +1368,15 @@
 "dernier": "Chaussures Nike Air Jordan 3 Retro Laser - Tailles du 40 au 47.5",
 "url": "https://www.dealabs.com/bons-plans/chaussures-nike-air-jordan-3-retro-laser-tailles-du-40-au-475-3493204",
 "connu": true
+},
+"tonnelle pliante east oak": {
+"max": 166,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Tonnelle Pliante East Oak – 1,7x1,7m, pour 2 à 3 Personnes, Protection UPF 50+, Anti-Moustiques, ave",
+"url": "https://www.dealabs.com/bons-plans/tonnelle-pliante-east-oak-17x17m-pour-2-a-3-personnes-protection-upf-50-anti-moustiques-avec-sac-de-transport-3493646",
+"connu": false
 }
 },
 "trends": {
