@@ -1,5 +1,5 @@
 {
-"dernier": 1798372542.1616254,
+"dernier": 1798374345.005879,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -78,7 +78,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2614,
+"max": 2616,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2344,
+"max": 2353,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -227,7 +227,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 934,
+"max": 939,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1090,7 +1090,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 413,
+"max": 436,
 "jours": [
 "2026-12-27"
 ],
@@ -1198,7 +1198,7 @@
 "connu": false
 },
 "barbecue electrique fumoir ninja": {
-"max": 277,
+"max": 284,
 "jours": [
 "2026-12-27"
 ],
@@ -1207,7 +1207,7 @@
 "connu": false
 },
 "etendoir linge songmics bunji": {
-"max": 257,
+"max": 310,
 "jours": [
 "2026-12-27"
 ],
@@ -1216,7 +1216,7 @@
 "connu": false
 },
 "myrtillier giant patriot": {
-"max": 203,
+"max": 216,
 "jours": [
 "2026-12-27"
 ],
@@ -1240,6 +1240,24 @@
 ],
 "dernier": "Lot de 8 bobines de filament 1 kg au choix - eSUN, Anycubic, Creality, CaiLab, SUNLU",
 "url": "https://www.dealabs.com/bons-plans/lot-de-8-bobines-de-filament-1-kg-au-choix-esun-anycubic-creality-cailab-sunlu-8-pour-le-prix-de-6-soit-674eurkg-3479000",
+"connu": true
+},
+"arbre chat multi etages": {
+"max": 171,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Arbre à Chat Multi-étages Hey-brother (Vendeur tiers)",
+"url": "https://www.dealabs.com/bons-plans/hey-brother-arbre-a-chat-multi-etages-3493365",
+"connu": false
+},
+"lego 40825": {
+"max": 152,
+"jours": [
+"2026-12-27"
+],
+"dernier": "LEGO Halloween 40825 - La couronne d’Halloween , 617 pièces",
+"url": "https://www.dealabs.com/bons-plans/lego-halloween-40825-la-couronne-dhalloween-617-pieces-3493501",
 "connu": true
 }
 },
