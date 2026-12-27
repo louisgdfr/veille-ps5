@@ -167,7 +167,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798324295.9888833,
+"decouverte_t": 1798331501.1734643,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -481,6 +481,38 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sf802bd0ddc854d9482adda599bb1cb39t.png",
 "ali_url": "https://fr.aliexpress.com/item/1005013175308007.html",
 "t": 1798324333.4149296
+},
+{
+"q": "petite lampe de table led sans",
+"nom": "Petite lampe de table LED sans fil rechargeable pour la sall",
+"categorie": "luminaires",
+"prix_achat": 10.19,
+"prix_revente": 30.57,
+"score": 6.6,
+"pourquoi": "73° sur Dealabs : les gens se l'arrachent à 10.19 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Petite lampe de table LED sans fil rechargeable pour la"
+],
+"recherche_amazon": "petite lampe de table led sans",
+"image": "https://static-pepper.dealabs.com/threads/raw/L7HaQ/3493492_1/re/1024x1024/qt/80/3493492_1.raw",
+"url": "https://www.dealabs.com/bons-plans/petite-lampe-de-table-led-sans-fil-rechargeable-pour-la-salle-de-bain-ip54-via-coupon-3493492",
+"t": 1798331506.399901
+},
+{
+"q": "reveil numerique alimente par usb",
+"nom": "Reveil numerique alimente par usb",
+"categorie": "horloge led originale",
+"prix_achat": 12.99,
+"prix_revente": 41.568000000000005,
+"score": 6.9,
+"pourquoi": "3 000 ventes sur AliExpress à 12.99 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "reveil numerique alimente par usb",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S89df7ab67ae641d18699044d1ba39f427.png",
+"ali_url": "https://fr.aliexpress.com/item/1005005570224182.html",
+"t": 1798331532.5728629
 }
 ],
 "serie_non": 0,
@@ -576,12 +608,18 @@
 "vendus": 3000,
 "url": "https://fr.aliexpress.com/item/1005013175308007.html",
 "t": 1798324333.4149313
+},
+"e8bcb315": {
+"prix": 12.99,
+"vendus": 3000,
+"url": "https://fr.aliexpress.com/item/1005005570224182.html",
+"t": 1798331532.5728652
 }
 },
-"theme_ali": 14,
-"dm_t": 1798324295.9889624,
+"theme_ali": 16,
+"dm_t": 1798331577.6100821,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798324296.3120186,
+"dm_compte_t": 1798327990.4261732,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
