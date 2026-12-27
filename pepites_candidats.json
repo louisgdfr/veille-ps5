@@ -2653,5 +2653,1669 @@
 "Claviers compacts tendance"
 ],
 "recherche_amazon": "clavier gaming compact 60 rgb"
+},
+{
+"q": "lampe coucher de soleil projecteur",
+"nom": "Lampe coucher de soleil",
+"categorie": "deco lumiere",
+"prix_achat": 5.0,
+"prix_revente": 19.9,
+"score": 8.4,
+"pourquoi": "Projette un halo doré sur le mur, ultra photogénique pour les photos de chambre.",
+"accroche": "Ta chambre en golden hour à n'importe quelle heure",
+"atouts": [
+"Projette un coucher de soleil sur le mur",
+"Tête orientable à 180 degrés"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "humidificateur nuage pluie",
+"nom": "Humidificateur nuage qui pleut",
+"categorie": "deco lumiere",
+"prix_achat": 12.0,
+"prix_revente": 34.9,
+"score": 8.7,
+"pourquoi": "Des gouttes tombent du nuage sur une plante, effet hypnotique et relaxant en vidéo.",
+"accroche": "Un nuage qui fait pleuvoir sur ton bureau",
+"atouts": [
+"Des gouttes tombent vraiment du nuage",
+"Lumière douce et diffuseur d'huiles"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "grattoir fromage rotatif manivelle",
+"nom": "Râpe à fromage à manivelle",
+"categorie": "cuisine",
+"prix_achat": 6.0,
+"prix_revente": 19.9,
+"score": 7.9,
+"pourquoi": "Top ventes TikTok Shop, le fromage tombe en neige en un tour de main.",
+"accroche": "La râpe qui fait de la neige de fromage",
+"atouts": [
+"Une manivelle et c'est râpé",
+"Se démonte et passe au lave-vaisselle"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "brosse electrique rotative nettoyage",
+"nom": "Brosse rotative électrique",
+"categorie": "maison",
+"prix_achat": 9.0,
+"prix_revente": 29.9,
+"score": 8.2,
+"pourquoi": "Fait disparaître le tartre en quelques secondes, avant/après très satisfaisant.",
+"accroche": "Le joint de douche le plus satisfaisant de ta vie",
+"atouts": [
+"Plusieurs têtes pour carrelage et joints",
+"Sans fil, rechargeable en USB"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "clavier mecanique transparent",
+"nom": "Clavier mécanique transparent",
+"categorie": "bureau setup",
+"prix_achat": 25.0,
+"prix_revente": 59.9,
+"score": 7.8,
+"pourquoi": "Look transparent RGB et son de frappe ASMR, très partagé dans les vidéos setup.",
+"accroche": "Le clavier qu'on entend avant de le voir",
+"atouts": [
+"Touches transparentes rétroéclairées",
+"Son de frappe hyper satisfaisant"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "enceinte pixel art bluetooth",
+"nom": "Enceinte pixel art rétro",
+"categorie": "gadget tech",
+"prix_achat": 18.0,
+"prix_revente": 44.9,
+"score": 8.1,
+"pourquoi": "Écran pixel art animé façon console rétro, objet déco geek ultra photogénique.",
+"accroche": "L'enceinte qui ressemble à une console des années 90",
+"atouts": [
+"Écran pixel art avec animations",
+"Réveil et horloge intégrés"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "ouvre bocal electrique automatique",
+"nom": "Ouvre-bocal automatique",
+"categorie": "cuisine",
+"prix_achat": 8.0,
+"prix_revente": 22.9,
+"score": 7.4,
+"pourquoi": "Résout le couvercle coincé d'un simple appui, démonstration immédiate.",
+"accroche": "Plus jamais de bocal impossible à ouvrir",
+"atouts": [
+"S'adapte à toutes les tailles de couvercle",
+"Un bouton et il tourne tout seul"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "mini hachoir electrique ail",
+"nom": "Mini hachoir électrique",
+"categorie": "cuisine",
+"prix_achat": 5.0,
+"prix_revente": 17.9,
+"score": 7.6,
+"pourquoi": "Hache ail et herbes en moins de dix secondes, démonstration rapide.",
+"accroche": "L'ail haché en cinq secondes",
+"atouts": [
+"Rechargeable en USB",
+"Tient dans la main"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "glacon ventilateur turbo portable",
+"nom": "Ventilateur turbo de poche",
+"categorie": "ete",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 7.7,
+"pourquoi": "Puissance de réacteur dans un format de poche, vidéos de vent spectaculaires.",
+"accroche": "Un réacteur d'avion dans ta poche",
+"atouts": [
+"Plusieurs vitesses très puissantes",
+"Écran de batterie"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "robot dessinateur enfant",
+"nom": "Robot qui dessine",
+"categorie": "enfant",
+"prix_achat": 14.0,
+"prix_revente": 34.9,
+"score": 7.9,
+"pourquoi": "Le robot dessine sous les yeux de l'enfant, effet magique et activité sans écran.",
+"accroche": "Un robot qui apprend à dessiner à ton enfant",
+"atouts": [
+"Des dizaines de modèles à dessiner",
+"Activité sans écran"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "peluche crabe qui danse",
+"nom": "Crabe qui danse et fuit",
+"categorie": "enfant",
+"prix_achat": 6.0,
+"prix_revente": 19.9,
+"score": 8.3,
+"pourquoi": "Le crabe s'enfuit en musique quand on le touche, fou rire garanti chez les petits et les chats.",
+"accroche": "Le crabe qui s'enfuit quand tu le touches",
+"atouts": [
+"Il bouge et joue de la musique",
+"Rechargeable en USB"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "tableau dessin magnetique perles",
+"nom": "Tableau magnétique à billes",
+"categorie": "enfant",
+"prix_achat": 5.0,
+"prix_revente": 16.9,
+"score": 7.2,
+"pourquoi": "Dessin avec des billes aimantées, sans encre ni tache, très satisfaisant à filmer.",
+"accroche": "Dessiner avec des billes aimantées",
+"atouts": [
+"Aucune encre, aucune tache",
+"Se transporte partout"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "masseur chauffant genou",
+"nom": "Masseur chauffant genou",
+"categorie": "bien etre",
+"prix_achat": 12.0,
+"prix_revente": 34.9,
+"score": 7.1,
+"pourquoi": "Chaleur et vibration sans fil, très demandé pour la reprise du sport.",
+"accroche": "Pour les genoux qui ont trop couru",
+"atouts": [
+"Chauffe et vibre en même temps",
+"Sans fil"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "masseur cuir chevelu electrique",
+"nom": "Masseur cuir chevelu électrique",
+"categorie": "bien etre",
+"prix_achat": 7.0,
+"prix_revente": 22.9,
+"score": 7.5,
+"pourquoi": "Rituel relaxant très filmé, effet frissons immédiat.",
+"accroche": "Le massage qui donne des frissons",
+"atouts": [
+"Étanche, s'utilise sous la douche",
+"Plusieurs têtes rotatives"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "rouleau glace visage",
+"nom": "Rouleau glacé visage",
+"categorie": "bien etre",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 7.0,
+"pourquoi": "Geste simple du matin, dégonfle les yeux, très visuel en vidéo.",
+"accroche": "Le réveil express pour le visage",
+"atouts": [
+"Se met au congélateur",
+"Petit format, s'emporte partout"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "brosse cheveux autonettoyante",
+"nom": "Brosse autonettoyante",
+"categorie": "bien etre",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 7.6,
+"pourquoi": "Un clic fait tomber les cheveux d'un bloc, démonstration très satisfaisante.",
+"accroche": "La brosse qui se nettoie en un clic",
+"atouts": [
+"Un bouton et les cheveux partent",
+"Picots souples"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "mini projecteur video portable",
+"nom": "Mini vidéoprojecteur portable",
+"categorie": "gadget tech",
+"prix_achat": 35.0,
+"prix_revente": 89.9,
+"score": 7.8,
+"pourquoi": "Transforme n'importe quel mur en écran de cinéma, effet waouh garanti.",
+"accroche": "Ton plafond devient un écran de cinéma",
+"atouts": [
+"Se branche au téléphone",
+"Tête orientable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe tulipe led diy",
+"nom": "Lampe tulipes LED",
+"categorie": "deco lumiere",
+"prix_achat": 5.0,
+"prix_revente": 19.9,
+"score": 8.0,
+"pourquoi": "Bouquet de tulipes lumineuses qui ne fane pas, cadeau Saint-Valentin très visuel.",
+"accroche": "Le bouquet qui ne fane jamais",
+"atouts": [
+"Tulipes qui s'allument le soir",
+"Cadeau Saint-Valentin"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "veilleuse detecteur mouvement placard",
+"nom": "Lumières à détecteur de mouvement",
+"categorie": "maison rangement",
+"prix_achat": 6.0,
+"prix_revente": 17.9,
+"score": 7.0,
+"pourquoi": "S'allume toute seule dans le placard, avant/après très visuel.",
+"accroche": "Ton placard s'allume tout seul",
+"atouts": [
+"Détecteur de mouvement",
+"Rechargeable, se colle sans perçage"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "organiseur canettes frigo roulant",
+"nom": "Distributeur de canettes pour frigo",
+"categorie": "maison rangement",
+"prix_achat": 5.0,
+"prix_revente": 16.9,
+"score": 7.3,
+"pourquoi": "Frigo façon supermarché, très prisé des vidéos de rangement.",
+"accroche": "Ton frigo façon distributeur",
+"atouts": [
+"Les canettes roulent toutes seules",
+"Gain de place énorme"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "distributeur riz cereales bouton",
+"nom": "Distributeur de céréales à bouton",
+"categorie": "cuisine",
+"prix_achat": 10.0,
+"prix_revente": 26.9,
+"score": 7.1,
+"pourquoi": "Garde-manger esthétique, une dose parfaite en un bouton.",
+"accroche": "Une dose parfaite en un bouton",
+"atouts": [
+"Hermétique, garde le croquant",
+"Se fixe au mur"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "tapis chauffant animal autochauffant",
+"nom": "Tapis autochauffant pour animal",
+"categorie": "animaux",
+"prix_achat": 5.0,
+"prix_revente": 17.9,
+"score": 7.2,
+"pourquoi": "Chaleur sans prise ni pile, idéal pour les animaux en hiver.",
+"accroche": "Le coussin qui chauffe sans prise",
+"atouts": [
+"Renvoie la chaleur de l'animal",
+"Lavable en machine"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "gamelle anti glouton",
+"nom": "Gamelle anti-glouton",
+"categorie": "animaux",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 6.8,
+"pourquoi": "Ralentit les chiens qui avalent tout, problème connu de tous les maîtres.",
+"accroche": "Pour les chiens qui avalent tout rond",
+"atouts": [
+"Labyrinthe qui ralentit le repas",
+"Antidérapante"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "traceur bluetooth cles",
+"nom": "Traceur Bluetooth pour clés",
+"categorie": "gadget tech",
+"prix_achat": 5.0,
+"prix_revente": 17.9,
+"score": 7.3,
+"pourquoi": "Retrouve clés et sac depuis le téléphone, cadeau pratique très demandé.",
+"accroche": "Plus jamais de clés perdues",
+"atouts": [
+"Sonne depuis ton téléphone",
+"Pile longue durée"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "emetteur bluetooth avion",
+"nom": "Adaptateur Bluetooth pour avion",
+"categorie": "gadget tech",
+"prix_achat": 7.0,
+"prix_revente": 22.9,
+"score": 7.4,
+"pourquoi": "Connecte les écouteurs sans fil à l'écran de l'avion, astuce voyage virale.",
+"accroche": "L'astuce pour regarder les films de l'avion sans fil",
+"atouts": [
+"Se branche sur la prise jack",
+"Deux casques en même temps"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "cubes compression valise",
+"nom": "Cubes de compression valise",
+"categorie": "plein air",
+"prix_achat": 8.0,
+"prix_revente": 22.9,
+"score": 7.3,
+"pourquoi": "Un deuxième zip compresse les vêtements, gain de place spectaculaire.",
+"accroche": "Une semaine de vêtements en bagage cabine",
+"atouts": [
+"Un zip qui compresse tout",
+"Lot de plusieurs tailles"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "gobelet pliable silicone voyage",
+"nom": "Gobelet pliable de voyage",
+"categorie": "plein air",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 6.5,
+"pourquoi": "Se replie en quelques centimètres et reste étanche.",
+"accroche": "Le gobelet qui se range dans ta poche",
+"atouts": [
+"Se plie à plat",
+"Couvercle étanche"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "porte passeport airtag",
+"nom": "Porte-passeport avec emplacement traceur",
+"categorie": "plein air",
+"prix_achat": 4.0,
+"prix_revente": 14.9,
+"score": 6.6,
+"pourquoi": "Suivi des documents depuis le téléphone, anti-stress de voyage.",
+"accroche": "Ton passeport toujours localisé",
+"atouts": [
+"Emplacement pour traceur",
+"Cartes et billets rangés"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "clip chapeau magnetique sac",
+"nom": "Clip magnétique pour chapeau",
+"categorie": "mode accessoires",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 6.4,
+"pourquoi": "Accroche le chapeau au sac sans l'écraser, petit gadget malin.",
+"accroche": "Ton chapeau accroché au sac, sans l'écraser",
+"atouts": [
+"Tient avec des aimants",
+"S'adapte à tous les sacs"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "mini batterie externe lightning usb c",
+"nom": "Mini batterie qui se branche direct",
+"categorie": "gadget tech",
+"prix_achat": 6.0,
+"prix_revente": 17.9,
+"score": 7.4,
+"pourquoi": "Format plus petit qu'une barre chocolatée qui se branche directement sur le téléphone.",
+"accroche": "La batterie plus petite qu'un briquet",
+"atouts": [
+"Se branche directement au téléphone",
+"Aucun câble à emporter"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "cerceau leste intelligent",
+"nom": "Cerceau lesté connecté",
+"categorie": "sport fitness",
+"prix_achat": 8.0,
+"prix_revente": 24.9,
+"score": 7.5,
+"pourquoi": "Routine fitness de janvier très filmée, le poids tourne autour de la taille.",
+"accroche": "Le cerceau qui ne tombe jamais",
+"atouts": [
+"Maillons amovibles à ta taille",
+"Compteur de tours"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "planche pompes pliable",
+"nom": "Planche à pompes pliable",
+"categorie": "sport fitness",
+"prix_achat": 9.0,
+"prix_revente": 24.9,
+"score": 7.0,
+"pourquoi": "Séance express à la maison, message phare des résolutions de janvier.",
+"accroche": "Les pompes version efficace",
+"atouts": [
+"Codes couleur par muscle",
+"Se plie et se range"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "machine boxe musicale murale",
+"nom": "Machine de boxe musicale",
+"categorie": "sport fitness",
+"prix_achat": 25.0,
+"prix_revente": 69.9,
+"score": 8.0,
+"pourquoi": "Le sport devient un jeu de rythme, vidéos très virales.",
+"accroche": "Boxer en rythme sur ta musique préférée",
+"atouts": [
+"Se connecte en Bluetooth",
+"Se fixe au mur"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "grattoir givre electrique voiture",
+"nom": "Grattoir à givre électrique",
+"categorie": "voiture",
+"prix_achat": 9.0,
+"prix_revente": 24.9,
+"score": 7.3,
+"pourquoi": "Pic de recherches en janvier, dégivre le pare-brise sans effort.",
+"accroche": "Dégivrer le pare-brise sans te geler les mains",
+"atouts": [
+"Rechargeable en USB",
+"Lame qui chauffe"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bache pare brise anti givre",
+"nom": "Bâche pare-brise anti-givre",
+"categorie": "voiture",
+"prix_achat": 4.0,
+"prix_revente": 14.9,
+"score": 6.8,
+"pourquoi": "Évite de gratter la glace le matin, forte demande en hiver.",
+"accroche": "Plus jamais de pare-brise gelé le matin",
+"atouts": [
+"Se pose en dix secondes",
+"Aimants anti-vol"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "organiseur coffre pliable",
+"nom": "Organiseur de coffre pliable",
+"categorie": "voiture",
+"prix_achat": 6.0,
+"prix_revente": 19.9,
+"score": 6.6,
+"pourquoi": "Range le coffre, se replie à plat.",
+"accroche": "Ton coffre enfin rangé",
+"atouts": [
+"Plusieurs compartiments",
+"Se plie à plat"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "masque led visage",
+"nom": "Masque LED visage",
+"categorie": "bien etre",
+"prix_achat": 20.0,
+"prix_revente": 59.9,
+"score": 7.0,
+"pourquoi": "Look futuriste et routine spa à la maison, très visuel.",
+"accroche": "Une séance spa dans ton salon",
+"atouts": [
+"Plusieurs couleurs de lumière",
+"Sans fil"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "gua sha electrique",
+"nom": "Gua sha électrique chauffant",
+"categorie": "bien etre",
+"prix_achat": 6.0,
+"prix_revente": 19.9,
+"score": 7.1,
+"pourquoi": "Rituel skincare relaxant, pic de recherches en janvier.",
+"accroche": "Le gua sha qui chauffe et vibre",
+"atouts": [
+"Chauffe et vibre",
+"Rechargeable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe lave liquide",
+"nom": "Lampe à lave",
+"categorie": "deco lumiere",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 7.6,
+"pourquoi": "Lumière hypnotique, grand retour des années 2000.",
+"accroche": "La déco années 2000 qui revient en force",
+"atouts": [
+"Bulles de cire qui montent et descendent",
+"Plusieurs couleurs"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "miroir ondule deco",
+"nom": "Miroir ondulé déco",
+"categorie": "deco lumiere",
+"prix_achat": 15.0,
+"prix_revente": 39.9,
+"score": 7.2,
+"pourquoi": "Transforme une pièce sans travaux, très présent en déco Instagram.",
+"accroche": "Le miroir que tout Instagram a dans sa chambre",
+"atouts": [
+"Forme ondulée tendance",
+"Se pose ou se fixe"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe chauffe bougie",
+"nom": "Lampe chauffe-bougie",
+"categorie": "deco lumiere",
+"prix_achat": 12.0,
+"prix_revente": 34.9,
+"score": 7.4,
+"pourquoi": "Parfum sans flamme et lumière d'ambiance, objet cosy viral.",
+"accroche": "La bougie sans flamme qui sent quand même",
+"atouts": [
+"Fait fondre la bougie par le haut",
+"Minuterie et variateur"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "couverture lestee",
+"nom": "Couverture lestée",
+"categorie": "maison rangement",
+"prix_achat": 20.0,
+"prix_revente": 49.9,
+"score": 6.9,
+"pourquoi": "Pression apaisante pour mieux dormir, cadeau cosy.",
+"accroche": "La couverture qui fait comme un câlin",
+"atouts": [
+"Répartit le poids sur le corps",
+"Housse lavable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "plaid chauffant usb",
+"nom": "Plaid chauffant USB",
+"categorie": "hiver",
+"prix_achat": 12.0,
+"prix_revente": 34.9,
+"score": 7.3,
+"pourquoi": "Confort d'hiver, se branche sur une batterie.",
+"accroche": "Le plaid qui chauffe tout seul",
+"atouts": [
+"Se branche en USB",
+"Trois niveaux de chaleur"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "reveil simulateur aube",
+"nom": "Réveil simulateur d'aube",
+"categorie": "maison rangement",
+"prix_achat": 12.0,
+"prix_revente": 34.9,
+"score": 7.2,
+"pourquoi": "Réveil doux par la lumière, routine sommeil.",
+"accroche": "Te réveiller avec un lever de soleil",
+"atouts": [
+"Lumière progressive",
+"Sons de nature"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "mini imprimante thermique poche",
+"nom": "Mini imprimante thermique",
+"categorie": "papeterie creatif",
+"prix_achat": 9.0,
+"prix_revente": 26.9,
+"score": 7.8,
+"pourquoi": "Imprime étiquettes et photos sans encre, très présent sur TikTok journaling.",
+"accroche": "Imprimer sans encre, depuis ton téléphone",
+"atouts": [
+"Aucune cartouche",
+"Photos, étiquettes, listes"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "porte livre pouce",
+"nom": "Anneau tourne-page",
+"categorie": "papeterie creatif",
+"prix_achat": 1.0,
+"prix_revente": 7.9,
+"score": 6.9,
+"pourquoi": "Lire d'une main, petit gadget lecteur viral sur BookTok.",
+"accroche": "Lire d'une seule main",
+"atouts": [
+"Tient la page ouverte",
+"Bois ou résine"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "marque page magnetique",
+"nom": "Marque-pages magnétiques",
+"categorie": "papeterie creatif",
+"prix_achat": 1.0,
+"prix_revente": 6.9,
+"score": 6.3,
+"pourquoi": "Petit cadeau lecteur, lot illustré.",
+"accroche": "Le marque-page qui ne tombe jamais",
+"atouts": [
+"S'aimante sur la page",
+"Lot illustré"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "coin lecture book nook",
+"nom": "Book nook coin de rue miniature",
+"categorie": "papeterie creatif",
+"prix_achat": 15.0,
+"prix_revente": 44.9,
+"score": 8.2,
+"pourquoi": "Une ruelle miniature éclairée entre les livres, objet BookTok star.",
+"accroche": "Une ruelle miniature cachée entre tes livres",
+"atouts": [
+"Lumière intégrée",
+"Kit à monter soi-même"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "gobelet verre bambou paille",
+"nom": "Gobelet en verre avec paille",
+"categorie": "accessoires boisson",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 7.0,
+"pourquoi": "Gobelet esthétique des vidéos iced coffee.",
+"accroche": "Le verre de tous les iced coffee TikTok",
+"atouts": [
+"Couvercle en bambou",
+"Paille en verre"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "mini machine glacons",
+"nom": "Machine à glaçons compacte",
+"categorie": "cuisine",
+"prix_achat": 45.0,
+"prix_revente": 99.9,
+"score": 6.5,
+"pourquoi": "Glaçons en neuf minutes, idéal soirées.",
+"accroche": "Des glaçons en neuf minutes",
+"atouts": [
+"Pas besoin de raccordement",
+"Compacte"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "mini gaufrier",
+"nom": "Mini gaufrier",
+"categorie": "cuisine",
+"prix_achat": 7.0,
+"prix_revente": 19.9,
+"score": 6.9,
+"pourquoi": "Petit, mignon, abordable, très filmé au petit-déjeuner.",
+"accroche": "Une gaufre en quatre minutes",
+"atouts": [
+"Antiadhésif",
+"Format mini"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bouilloire col cygne",
+"nom": "Bouilloire col de cygne",
+"categorie": "cuisine",
+"prix_achat": 18.0,
+"prix_revente": 44.9,
+"score": 6.8,
+"pourquoi": "Rituel café filtre esthétique.",
+"accroche": "La bouilloire des cafés de spécialité",
+"atouts": [
+"Bec précis",
+"Design minimaliste"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "moule ice cube boule",
+"nom": "Moule à glaçons en boule",
+"categorie": "cuisine",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 6.7,
+"pourquoi": "Boules de glace transparentes, cocktails stylés.",
+"accroche": "Des glaçons de bar à la maison",
+"atouts": [
+"Boules qui fondent lentement",
+"Silicone souple"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "etagere epices extensible",
+"nom": "Organisateur à épices extensible",
+"categorie": "cuisine",
+"prix_achat": 7.0,
+"prix_revente": 19.9,
+"score": 6.4,
+"pourquoi": "Rangement avant/après simple.",
+"accroche": "Toutes tes épices visibles d'un coup",
+"atouts": [
+"S'agrandit selon ton placard",
+"Bambou"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "boite salade compartiments",
+"nom": "Boîte à salade étanche",
+"categorie": "cuisine",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 6.6,
+"pourquoi": "Lunch box sans sauce qui détrempe, meal prep.",
+"accroche": "La salade qui reste croquante jusqu'à midi",
+"atouts": [
+"Compartiment sauce séparé",
+"Étanche"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "desodorisant voiture astronaute",
+"nom": "Diffuseur voiture astronaute",
+"categorie": "voiture",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 7.1,
+"pourquoi": "Petit astronaute qui flotte sur l'aération, décor voiture viral.",
+"accroche": "L'astronaute qui flotte dans ta voiture",
+"atouts": [
+"Parfum longue durée",
+"Se clipse à l'aération"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lumiere ambiance voiture rgb",
+"nom": "Barres LED d'ambiance voiture",
+"categorie": "voiture",
+"prix_achat": 7.0,
+"prix_revente": 19.9,
+"score": 7.2,
+"pourquoi": "Ambiance néon dans l'habitacle, très présent dans les vidéos voitures.",
+"accroche": "Ta voiture en mode néon",
+"atouts": [
+"Change de couleur avec la musique",
+"Se branche en USB"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "projecteur galaxie astronaute",
+"nom": "Projecteur astronaute galaxie",
+"categorie": "deco lumiere",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 8.3,
+"pourquoi": "L'astronaute projette une galaxie au plafond, classique viral qui continue.",
+"accroche": "Une galaxie au plafond de ta chambre",
+"atouts": [
+"Nébuleuse et étoiles en mouvement",
+"Télécommande et minuterie"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "horloge led mur numerique",
+"nom": "Horloge murale LED géante",
+"categorie": "deco lumiere",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 6.9,
+"pourquoi": "Chiffres lumineux XXL, déco de salon.",
+"accroche": "L'horloge qui fait la déco toute seule",
+"atouts": [
+"Chiffres lumineux XXL",
+"Télécommande"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "ruban led tv retroeclairage",
+"nom": "Rétroéclairage LED pour TV",
+"categorie": "deco lumiere",
+"prix_achat": 8.0,
+"prix_revente": 24.9,
+"score": 7.4,
+"pourquoi": "La lumière suit les couleurs de l'écran, effet immersif spectaculaire.",
+"accroche": "Ta télé déborde de couleurs",
+"atouts": [
+"Suit les couleurs de l'écran",
+"Se colle derrière la TV"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "panneaux led hexagonaux",
+"nom": "Panneaux LED hexagonaux",
+"categorie": "deco lumiere",
+"prix_achat": 20.0,
+"prix_revente": 54.9,
+"score": 7.6,
+"pourquoi": "Mur gaming lumineux modulable, très photogénique.",
+"accroche": "Le mur lumineux des setups gaming",
+"atouts": [
+"Modulables à volonté",
+"Réagissent à la musique"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe coeur cristal veilleuse",
+"nom": "Veilleuse cœur en cristal",
+"categorie": "deco lumiere",
+"prix_achat": 4.0,
+"prix_revente": 16.9,
+"score": 7.2,
+"pourquoi": "Cœur lumineux qui projette des reflets, cadeau Saint-Valentin.",
+"accroche": "Un cœur de lumière pour la Saint-Valentin",
+"atouts": [
+"Reflets au plafond",
+"Tactile"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "boule a neige lumineuse musicale",
+"nom": "Boule à neige lumineuse qui souffle",
+"categorie": "deco lumiere",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 7.6,
+"pourquoi": "La neige tourbillonne toute seule en musique.",
+"accroche": "La boule à neige qui neige toute seule",
+"atouts": [
+"Ventilateur intégré",
+"Lumière et musique"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "jeu empilement couleurs",
+"nom": "Jeu d'empilement de couleurs",
+"categorie": "jeux soiree",
+"prix_achat": 5.0,
+"prix_revente": 16.9,
+"score": 7.4,
+"pourquoi": "Jeu d'ambiance très filmé en famille et entre couples.",
+"accroche": "Le jeu qui fait crier toute la famille",
+"atouts": [
+"Parties rapides",
+"Deux à six joueurs"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "jeu tape taupe portable",
+"nom": "Jeu de réflexe lumineux",
+"categorie": "jeux soiree",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 7.3,
+"pourquoi": "Boutons qui s'allument au hasard, défi de vitesse très filmé.",
+"accroche": "Le jeu de réflexe le plus addictif",
+"atouts": [
+"Plusieurs modes",
+"Tient dans la main"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "jeu balle gravite labyrinthe 3d",
+"nom": "Boule labyrinthe 3D",
+"categorie": "jeux soiree",
+"prix_achat": 5.0,
+"prix_revente": 16.9,
+"score": 7.0,
+"pourquoi": "Labyrinthe dans une sphère, casse-tête satisfaisant.",
+"accroche": "Le casse-tête qui rend fou",
+"atouts": [
+"Cent parcours dans une boule",
+"Pour tous les âges"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "cube magnetique boules 216",
+"nom": "Billes magnétiques 216",
+"categorie": "fidget",
+"prix_achat": 4.0,
+"prix_revente": 14.9,
+"score": 7.0,
+"pourquoi": "Sculptures infinies avec des billes aimantées, vidéos ASMR.",
+"accroche": "Construire n'importe quoi avec des billes",
+"atouts": [
+"Aimants puissants",
+"Boîte de rangement"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "pop it geant",
+"nom": "Pop it géant lumineux",
+"categorie": "fidget",
+"prix_achat": 5.0,
+"prix_revente": 16.9,
+"score": 6.6,
+"pourquoi": "Version lumineuse du pop it, jeu de mémoire.",
+"accroche": "Le pop it qui s'allume",
+"atouts": [
+"Plusieurs jeux",
+"Rechargeable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "balle anti stress mochi",
+"nom": "Squishy mochi géant",
+"categorie": "fidget",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 6.8,
+"pourquoi": "Texture ultra moelleuse filmée en gros plan.",
+"accroche": "La texture la plus satisfaisante du monde",
+"atouts": [
+"Reprend sa forme lentement",
+"Plusieurs couleurs"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "balle chat qui roule seule",
+"nom": "Balle automatique pour chat",
+"categorie": "animaux",
+"prix_achat": 4.0,
+"prix_revente": 14.9,
+"score": 7.6,
+"pourquoi": "La balle roule toute seule et change de direction, chats hypnotisés.",
+"accroche": "La balle qui rend ton chat fou",
+"atouts": [
+"Change de direction toute seule",
+"Rechargeable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "laser chat automatique",
+"nom": "Laser automatique pour chat",
+"categorie": "animaux",
+"prix_achat": 6.0,
+"prix_revente": 17.9,
+"score": 7.1,
+"pourquoi": "Le point rouge bouge tout seul, le chat joue sans toi.",
+"accroche": "Ton chat joue tout seul pendant ton absence",
+"atouts": [
+"Mouvements aléatoires",
+"Minuterie"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lit chat fenetre ventouse",
+"nom": "Hamac de fenêtre pour chat",
+"categorie": "animaux",
+"prix_achat": 8.0,
+"prix_revente": 22.9,
+"score": 7.5,
+"pourquoi": "Le chat dort collé à la vitre, vidéos d'animaux très partagées.",
+"accroche": "Le spot préféré de ton chat",
+"atouts": [
+"Tient avec des ventouses",
+"Supporte quinze kilos"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "ecouteurs conduction osseuse",
+"nom": "Écouteurs à conduction osseuse",
+"categorie": "gadget tech",
+"prix_achat": 14.0,
+"prix_revente": 39.9,
+"score": 6.8,
+"pourquoi": "Musique sans rien dans les oreilles, utile au sport.",
+"accroche": "La musique sans rien dans les oreilles",
+"atouts": [
+"Tu entends ce qui t'entoure",
+"Résistants à la sueur"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lunettes lumiere bleue",
+"nom": "Lunettes anti-lumière bleue",
+"categorie": "gadget tech",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 6.2,
+"pourquoi": "Écran toute la journée, gadget bureau.",
+"accroche": "Pour tes yeux qui fixent l'écran toute la journée",
+"atouts": [
+"Filtre lumière bleue",
+"Monture légère"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "souris ergonomique verticale",
+"nom": "Souris verticale ergonomique",
+"categorie": "bureau setup",
+"prix_achat": 8.0,
+"prix_revente": 22.9,
+"score": 6.7,
+"pourquoi": "Soulage le poignet, très présent en télétravail.",
+"accroche": "Ton poignet va te remercier",
+"atouts": [
+"Position naturelle de la main",
+"Sans fil, rechargeable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "support ordinateur pliable aluminium",
+"nom": "Support d'ordinateur pliable",
+"categorie": "bureau setup",
+"prix_achat": 6.0,
+"prix_revente": 17.9,
+"score": 6.8,
+"pourquoi": "Écran à hauteur des yeux, plat dans le sac.",
+"accroche": "Ton dos va te remercier",
+"atouts": [
+"Se plie à plat",
+"Aluminium"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "tapis bureau cuir double face",
+"nom": "Sous-main de bureau en cuir",
+"categorie": "bureau setup",
+"prix_achat": 5.0,
+"prix_revente": 16.9,
+"score": 6.5,
+"pourquoi": "Setup propre et esthétique.",
+"accroche": "Le setup propre en une seconde",
+"atouts": [
+"Double face",
+"Imperméable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "cable organiseur magnetique",
+"nom": "Range-câbles magnétique",
+"categorie": "bureau setup",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 6.4,
+"pourquoi": "Les câbles se rangent d'un geste, avant/après.",
+"accroche": "Fini les câbles qui tombent derrière le bureau",
+"atouts": [
+"Aimants",
+"Se colle sans perçage"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "tasse auto chauffante",
+"nom": "Tasse qui reste chaude",
+"categorie": "bureau setup",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 7.2,
+"pourquoi": "Socle qui garde le café chaud, gadget bureau.",
+"accroche": "Ton café reste chaud jusqu'à la dernière gorgée",
+"atouts": [
+"Socle chauffant",
+"Arrêt automatique"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe bureau horloge chargeur",
+"nom": "Lampe de bureau avec chargeur sans fil",
+"categorie": "bureau setup",
+"prix_achat": 12.0,
+"prix_revente": 34.9,
+"score": 7.0,
+"pourquoi": "Lampe, réveil et chargeur en un seul objet.",
+"accroche": "Trois objets en un sur ton bureau",
+"atouts": [
+"Recharge sans fil",
+"Réveil intégré"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "trepied telephone telecommande",
+"nom": "Trépied téléphone avec télécommande",
+"categorie": "photo createur",
+"prix_achat": 5.0,
+"prix_revente": 16.9,
+"score": 7.0,
+"pourquoi": "Les créateurs filment, tout le monde en a besoin.",
+"accroche": "Filmer seul sans demander à personne",
+"atouts": [
+"Télécommande Bluetooth",
+"Se déplie en perche"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "micro karaoke bluetooth",
+"nom": "Micro karaoké Bluetooth",
+"categorie": "jeux soiree",
+"prix_achat": 7.0,
+"prix_revente": 19.9,
+"score": 7.6,
+"pourquoi": "Enceinte et micro intégrés, soirées entre amis très filmées.",
+"accroche": "Le karaoké dans ta main",
+"atouts": [
+"Effets de voix",
+"Lumières LED"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "peluche qui respire",
+"nom": "Peluche qui respire",
+"categorie": "enfant",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 7.6,
+"pourquoi": "Peluche apaisante qui imite la respiration, vidéos émotion.",
+"accroche": "La peluche qui aide à s'endormir",
+"atouts": [
+"Imite une respiration lente",
+"Musique douce"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "peluche hamster qui repete",
+"nom": "Hamster qui répète tout",
+"categorie": "enfant",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 7.8,
+"pourquoi": "Répète ce qu'on dit avec une petite voix, fou rire assuré.",
+"accroche": "Le hamster qui répète tout ce que tu dis",
+"atouts": [
+"Voix rigolote",
+"Bouge la tête"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe arc en ciel prisme",
+"nom": "Projecteur arc-en-ciel",
+"categorie": "deco lumiere",
+"prix_achat": 4.0,
+"prix_revente": 14.9,
+"score": 7.1,
+"pourquoi": "Arcs-en-ciel partout dans la pièce, très photogénique au soleil.",
+"accroche": "Ta chambre pleine d'arcs-en-ciel",
+"atouts": [
+"Fonctionne au soleil",
+"Se colle à la fenêtre"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "attrape soleil cristal fenetre",
+"nom": "Attrape-soleil en cristal",
+"categorie": "deco lumiere",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 7.3,
+"pourquoi": "Les cristaux projettent des arcs-en-ciel, déco virale.",
+"accroche": "Des arcs-en-ciel qui dansent dans ton salon",
+"atouts": [
+"Cristaux taillés",
+"Se suspend à la fenêtre"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "diffuseur volcan flamme",
+"nom": "Diffuseur effet volcan",
+"categorie": "deco lumiere",
+"prix_achat": 12.0,
+"prix_revente": 32.9,
+"score": 7.5,
+"pourquoi": "Fait des anneaux de fumée parfumée, effet volcan spectaculaire.",
+"accroche": "Un volcan de vapeur sur ta table",
+"atouts": [
+"Anneaux de fumée",
+"Lumière flamme"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "diffuseur anneaux fumee meduse",
+"nom": "Diffuseur anneaux de fumée",
+"categorie": "deco lumiere",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 7.7,
+"pourquoi": "Les ronds de vapeur montent comme des méduses, très hypnotique.",
+"accroche": "Les ronds de fumée les plus satisfaisants",
+"atouts": [
+"Anneaux qui flottent",
+"Diffuse les huiles essentielles"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe pluie levitation gouttes",
+"nom": "Fontaine gouttes en lévitation",
+"categorie": "deco lumiere",
+"prix_achat": 15.0,
+"prix_revente": 39.9,
+"score": 7.8,
+"pourquoi": "Les gouttes semblent remonter grâce à la lumière stroboscopique, effet magique.",
+"accroche": "L'eau qui remonte… vraiment ?",
+"atouts": [
+"Illusion d'optique",
+"Lumière LED"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "plante levitation magnetique",
+"nom": "Pot de plante en lévitation",
+"categorie": "deco lumiere",
+"prix_achat": 25.0,
+"prix_revente": 59.9,
+"score": 7.7,
+"pourquoi": "La plante flotte et tourne dans les airs, objet déco bluffant.",
+"accroche": "La plante qui flotte dans les airs",
+"atouts": [
+"Lévitation magnétique",
+"Tourne lentement"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "enceinte levitation",
+"nom": "Enceinte en lévitation",
+"categorie": "gadget tech",
+"prix_achat": 20.0,
+"prix_revente": 54.9,
+"score": 7.6,
+"pourquoi": "L'enceinte flotte au-dessus de sa base, effet waouh immédiat.",
+"accroche": "L'enceinte qui flotte",
+"atouts": [
+"Lévitation magnétique",
+"Lumière LED"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "horloge levitation",
+"nom": "Ampoule en lévitation",
+"categorie": "deco lumiere",
+"prix_achat": 20.0,
+"prix_revente": 49.9,
+"score": 7.4,
+"pourquoi": "L'ampoule flotte et s'allume sans fil.",
+"accroche": "L'ampoule qui s'allume en flottant",
+"atouts": [
+"Sans fil",
+"Lévitation magnétique"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "globe terrestre levitation",
+"nom": "Globe en lévitation",
+"categorie": "deco lumiere",
+"prix_achat": 15.0,
+"prix_revente": 39.9,
+"score": 7.3,
+"pourquoi": "La Terre flotte et tourne, objet bureau iconique.",
+"accroche": "La Terre qui tourne dans les airs",
+"atouts": [
+"Lévitation magnétique",
+"Lumière intégrée"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bague anti stress spinner",
+"nom": "Bague anti-stress tournante",
+"categorie": "bijoux",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 6.8,
+"pourquoi": "Bague qui tourne, discret anti-stress.",
+"accroche": "La bague anti-stress qu'on porte tous les jours",
+"atouts": [
+"Anneau qui tourne",
+"Acier"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "pendentif urne photo",
+"nom": "Collier avec photo gravée",
+"categorie": "bijoux",
+"prix_achat": 3.0,
+"prix_revente": 14.9,
+"score": 7.0,
+"pourquoi": "Cadeau personnalisé émotion.",
+"accroche": "La photo qu'on garde près du cœur",
+"atouts": [
+"Gravure",
+"Acier inoxydable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "plateau lit bambou",
+"nom": "Plateau de lit pliable",
+"categorie": "maison rangement",
+"prix_achat": 10.0,
+"prix_revente": 26.9,
+"score": 6.6,
+"pourquoi": "Petit-déjeuner au lit esthétique.",
+"accroche": "Le petit-déjeuner au lit version Pinterest",
+"atouts": [
+"Pieds pliables",
+"Bambou"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "tapis bain diatomite",
+"nom": "Tapis de bain qui sèche en secondes",
+"categorie": "maison rangement",
+"prix_achat": 6.0,
+"prix_revente": 17.9,
+"score": 7.4,
+"pourquoi": "L'eau disparaît en quelques secondes, démo bluffante.",
+"accroche": "Le tapis qui sèche tes pieds en trois secondes",
+"atouts": [
+"Absorbe instantanément",
+"Antidérapant"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "sac vide air pompe",
+"nom": "Sacs sous vide avec pompe",
+"categorie": "maison rangement",
+"prix_achat": 7.0,
+"prix_revente": 19.9,
+"score": 7.0,
+"pourquoi": "Les couettes deviennent plates, avant/après spectaculaire.",
+"accroche": "Ta couette aussi plate qu'un livre",
+"atouts": [
+"Pompe électrique",
+"Lot de plusieurs sacs"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "cintre rotatif 360",
+"nom": "Cintre gain de place rotatif",
+"categorie": "maison rangement",
+"prix_achat": 3.0,
+"prix_revente": 11.9,
+"score": 6.6,
+"pourquoi": "Plusieurs vêtements sur un cintre.",
+"accroche": "Ton placard deux fois plus grand",
+"atouts": [
+"Rotatif",
+"Crochets multiples"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "distributeur dentifrice automatique",
+"nom": "Distributeur de dentifrice mural",
+"categorie": "maison rangement",
+"prix_achat": 4.0,
+"prix_revente": 14.9,
+"score": 6.9,
+"pourquoi": "Une dose de dentifrice sans toucher le tube.",
+"accroche": "Le dentifrice sans toucher le tube",
+"atouts": [
+"Se fixe sans perçage",
+"Range les brosses"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "brosse wc silicone murale",
+"nom": "Brosse WC silicone murale",
+"categorie": "maison rangement",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 6.7,
+"pourquoi": "Hygiène, rangement mural, avant/après.",
+"accroche": "La brosse de WC qui ne garde rien",
+"atouts": [
+"Silicone souple",
+"Se fixe au mur"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "nettoyeur vapeur portable",
+"nom": "Nettoyeur vapeur portable",
+"categorie": "maison rangement",
+"prix_achat": 14.0,
+"prix_revente": 34.9,
+"score": 7.3,
+"pourquoi": "Top ventes TikTok Shop, la crasse fond à la vapeur.",
+"accroche": "La vapeur qui fait fondre la crasse",
+"atouts": [
+"Plusieurs embouts",
+"Chauffe en 30 secondes"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "defroisseur vapeur voyage",
+"nom": "Défroisseur vapeur de voyage",
+"categorie": "mode accessoires",
+"prix_achat": 10.0,
+"prix_revente": 26.9,
+"score": 6.8,
+"pourquoi": "Défroisse en quelques secondes, voyage.",
+"accroche": "Plus besoin de fer à repasser",
+"atouts": [
+"Chauffe en 25 secondes",
+"Format voyage"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "sac banane transparent",
+"nom": "Pochette téléphone bandoulière",
+"categorie": "mode accessoires",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 6.5,
+"pourquoi": "Téléphone accroché en bandoulière, tendance.",
+"accroche": "Ton téléphone toujours à portée de main",
+"atouts": [
+"Bandoulière réglable",
+"Se clipse à toutes les coques"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
 }
 ]
