@@ -646,6 +646,21 @@ def traiter_update(cfg, etat, u: dict, dry=False):
                 pass
             return
         _, choix, pid = data.split(":")
+        if choix == "sans":                      # pas de vidéo : montage avec les photos
+            with VERROU:
+                p = _retrouver(etat, pid)
+                ok = bool(p) and p["statut"] == "video"
+                if ok:
+                    p["statut"] = "fabrication"
+            try:
+                base._telegram(token, "answerCallbackQuery", {"callback_query_id": cq["id"], "text": "⏳ C'est parti" if ok else "Déjà lancé"})
+            except Exception:
+                pass
+            if ok:
+                editer(cfg, msg, boutons=[[{"text": "📸 Montage avec les photos", "callback_data": "pp:x"}]], dry=dry)
+                lancer_reel(cfg, etat, pid, dry)
+            sauver(etat)
+            return
         if choix == "pub":                       # remplacement validé après aperçu
             with VERROU:
                 p = _retrouver(etat, pid)
@@ -692,6 +707,15 @@ def traiter_update(cfg, etat, u: dict, dry=False):
                         dry=dry)
         else:
             editer(cfg, msg, boutons=[[{"text": "✅ Validée — Reel en cours", "callback_data": "pp:x"}]], dry=dry)
+            if not p.get("videos") and not a_une_video(p) and not cq.get("auto"):
+                with VERROU:
+                    p.update(statut="video", t_video=time.time())
+                envoyer(cfg, f"🎞️ « {p['c'].get('nom') or p['q']} » validée ! Pour un Reel vraiment réaliste, envoie-moi une "
+                             f"vidéo du produit (enregistrement d'écran de la vidéo de la fiche Amazon/AliExpress/TikTok). "
+                             f"Sans vidéo d'ici 15 min, je monte avec les photos.",
+                        [[{"text": "📸 Monter avec les photos", "callback_data": f"pp:sans:{pid}"}]], dry=dry)
+                sauver(etat)
+                return
             with VERROU:
                 p["msg_suivi"] = envoyer(cfg, f"🎬 « {p['c'].get('nom') or p['q']} » validée à {p['prix']}. "
                                               f"Je cherche les photos, je monte et je publie (1 à 3 min)…", dry=dry)
@@ -744,18 +768,26 @@ def traiter_update(cfg, etat, u: dict, dry=False):
     if video:                                  # une vraie vidéo du produit : le Reel sera monté dessus
         with VERROU:
             recents = sorted(etat["produits"].values(), key=lambda v: max(v.get("t_oui", 0), v["t"]), reverse=True)
-            cible = next((v for v in recents if v["statut"] in ("photos", "attente", "fabrication")), None) or (
+            cible = next((v for v in recents if v["statut"] in ("video", "photos", "attente", "fabrication")), None) or (
                 recents[0] if recents else None)
+            if t:                                  # légende de la vidéo (« lampe lune ») : le produit qu'elle nomme
+                mots = set(re.findall(r"[a-zà-ÿ0-9]{4,}", t))
+                notes = [(len(mots & set(re.findall(r"[a-zà-ÿ0-9]{4,}", ((v["c"].get("nom") or "") + " " + v["q"]).lower()))), v)
+                         for v in recents]
+                meilleur = max(notes, key=lambda x: x[0], default=(0, None))
+                if meilleur[0]:
+                    cible = meilleur[1]
         if not cible:
             envoyer(cfg, "🎞️ Envoie la vidéo juste après une proposition : elle servira à son Reel.", dry=dry)
         else:
             cible.setdefault("videos", []).append(video)
             nom = cible["c"].get("nom") or cible["q"]
-            if cible["statut"] in ("photos", "reel"):
+            if cible["statut"] in ("photos", "reel", "video"):
+                remplacement = bool(cible.get("liens")) and cible["statut"] == "reel"
                 cible["statut"] = "fabrication"
-                envoyer(cfg, f"🎞️ Vidéo reçue : je refais le Reel de « {nom} » avec (aperçu ici, pas publié"
-                             + (" — c'est un remplacement" if cible.get("liens") else "") + ").", dry=dry)
-                lancer_reel(cfg, etat, _id(cible["q"]), dry, apercu=bool(cible.get("liens")))
+                envoyer(cfg, f"🎞️ Vidéo reçue : je refais le Reel de « {nom} » avec (aperçu ici, pas publié)." if remplacement
+                             else f"🎞️ Vidéo reçue : je monte le Reel de « {nom} » dessus.", dry=dry)
+                lancer_reel(cfg, etat, _id(cible["q"]), dry, apercu=remplacement)
             else:
                 envoyer(cfg, f"🎞️ Vidéo gardée pour le Reel de « {nom} ».", dry=dry)
         sauver(etat)
@@ -832,13 +864,34 @@ def publication_auto(cfg, etat, dry):
     etat["auto_jour"] = jour
     envoyer(cfg, f"⏰ Pas de réponse depuis 2 h : je valide « {p['c'].get('nom') or p['q']} » et je publie.", dry=dry)
     _, owner = _bot(cfg)
-    traiter_update(cfg, etat, {"callback_query": {"id": "", "from": {"id": owner},
+    traiter_update(cfg, etat, {"callback_query": {"id": "", "from": {"id": owner}, "auto": True,
                                                   "message": {"message_id": p.get("msg")},
                                                   "data": f"pp:oui:{pid}"}}, dry)
 
 
+def a_une_video(p: dict) -> bool:
+    """Une vraie vidéo du produit est-elle déjà dans la bibliothèque ?"""
+    try:
+        biblio = json.loads(Path(VIDEOS).read_text())
+    except Exception:
+        return False
+    if biblio.get(_id(p["q"]), {}).get("videos"):
+        return True
+    m = re.search(r"/item/(\d+)\.html", (p.get("ali") or {}).get("url") or p["c"].get("ali_url") or "")
+    return bool(m) and any(m.group(1) in e.get("pids", []) and e.get("videos") for e in biblio.values())
+
+
 def taches(cfg, etat, dry):
     """Travail de fond : découverte Dealabs (toutes les 2 h), lot de 20 h, entretien du jeton Instagram."""
+    with VERROU:
+        en_retard = [pid for pid, p in etat["produits"].items()
+                     if p["statut"] == "video" and time.time() - p.get("t_video", 0) > 15 * 60]
+        for pid in en_retard:
+            etat["produits"][pid]["statut"] = "fabrication"
+    for pid in en_retard:
+        envoyer(cfg, f"⏰ Pas de vidéo reçue : je monte « {etat['produits'][pid]['c'].get('nom') or etat['produits'][pid]['q']} » "
+                     f"avec les photos.", dry=dry)
+        lancer_reel(cfg, etat, pid, dry)
     if time.time() - etat.get("decouverte_t", 0) > 2 * 3600 and not any(
             getattr(f, "nom", "") == "decouverte" and f.is_alive() for f in FILS):
         def dec():
