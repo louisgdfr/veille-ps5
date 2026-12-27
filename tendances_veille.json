@@ -1,5 +1,5 @@
 {
-"dernier": 1798379926.2382784,
+"dernier": 1798381792.278689,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1426,
+"max": 1428,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -217,7 +217,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 946,
+"max": 948,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -297,7 +297,7 @@
 "connu": true
 },
 "lego 10333": {
-"max": 642,
+"max": 645,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1090,7 +1090,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 490,
+"max": 528,
 "jours": [
 "2026-12-27"
 ],
@@ -1198,7 +1198,7 @@
 "connu": false
 },
 "barbecue electrique fumoir ninja": {
-"max": 311,
+"max": 319,
 "jours": [
 "2026-12-27"
 ],
@@ -1207,7 +1207,7 @@
 "connu": false
 },
 "etendoir linge songmics bunji": {
-"max": 435,
+"max": 476,
 "jours": [
 "2026-12-27"
 ],
@@ -1243,7 +1243,7 @@
 "connu": true
 },
 "station electrique portable aferiy": {
-"max": 171,
+"max": 181,
 "jours": [
 "2026-12-27"
 ],
@@ -1252,7 +1252,7 @@
 "connu": false
 },
 "arbre chat multi etages": {
-"max": 219,
+"max": 232,
 "jours": [
 "2026-12-27"
 ],
@@ -1288,7 +1288,7 @@
 "connu": false
 },
 "lego 40825": {
-"max": 172,
+"max": 182,
 "jours": [
 "2026-12-27"
 ],
@@ -1312,6 +1312,24 @@
 ],
 "dernier": "[Abonnés Claude] Quotas d'utilisation doublés",
 "url": "https://www.dealabs.com/bons-plans/abonnes-claude-2-fois-plus-dutilisation-et-une-reinitialisation-gratuite-sur-claudeai-3490871",
+"connu": false
+},
+"bose quietcomfort ultra": {
+"max": 151,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Reconditionné: Casque Bose QuietComfort Ultra",
+"url": "https://www.dealabs.com/bons-plans/casque-bose-quietcomfort-ultra-remis-a-neuf-3487591",
+"connu": true
+},
+"blu ray + dvd": {
+"max": 155,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Blu-ray + DVD : Le Tombeau des Lucioles - Édition Steelbook",
+"url": "https://www.dealabs.com/bons-plans/blu-ray-dvd-le-tombeau-des-lucioles-edition-steelbook-3493195",
 "connu": false
 }
 },
