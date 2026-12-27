@@ -1,5 +1,5 @@
 {
-"dernier": 1798394739.766023,
+"dernier": 1798396572.585155,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -376,7 +376,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 527,
+"max": 536,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -624,7 +624,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1140,
+"max": 1148,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -999,7 +999,7 @@
 "connu": true
 },
 "switch": {
-"max": 6151,
+"max": 6153,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1092,7 +1092,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 742,
+"max": 765,
 "jours": [
 "2026-12-27"
 ],
@@ -1371,7 +1371,7 @@
 "connu": true
 },
 "whey evobasic": {
-"max": 198,
+"max": 212,
 "jours": [
 "2026-12-27"
 ],
@@ -1380,7 +1380,7 @@
 "connu": false
 },
 "tonnelle pliante east oak": {
-"max": 232,
+"max": 265,
 "jours": [
 "2026-12-27"
 ],
@@ -1389,7 +1389,7 @@
 "connu": false
 },
 "4 oliviers sur tige": {
-"max": 213,
+"max": 241,
 "jours": [
 "2026-12-27"
 ],
@@ -1407,7 +1407,7 @@
 "connu": false
 },
 "traceur ugreen finetrack 2": {
-"max": 158,
+"max": 189,
 "jours": [
 "2026-12-27"
 ],
@@ -1416,7 +1416,7 @@
 "connu": false
 },
 "echiquier electronique senserobot mini": {
-"max": 162,
+"max": 193,
 "jours": [
 "2026-12-27"
 ],
@@ -1425,13 +1425,22 @@
 "connu": false
 },
 "gant bonnet": {
-"max": 158,
+"max": 167,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "Pack running Asics Winter - Gant et bonnet, S/M et L/XL",
 "url": "https://www.dealabs.com/bons-plans/asics-pack-running-gant-plus-bonnet-du-xs-au-xl-3493223",
 "connu": true
+},
+"boite 30 gelules dhuile": {
+"max": 157,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Boite de 30 Gélules d’huile de noix de coco et de collagène MyVitamins",
+"url": "https://www.dealabs.com/bons-plans/my-protein-30-gelules-dhuile-de-noix-de-coco-et-de-collagene-3493485",
+"connu": false
 }
 },
 "trends": {
