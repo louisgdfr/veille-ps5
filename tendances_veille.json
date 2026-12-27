@@ -1,5 +1,5 @@
 {
-"dernier": 1798335449.8621504,
+"dernier": 1798337304.1173797,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -1053,7 +1053,7 @@
 "connu": true
 },
 "squelette anatomie": {
-"max": 195,
+"max": 202,
 "jours": [
 "2026-12-27"
 ],
@@ -1062,7 +1062,7 @@
 "connu": false
 },
 "bose quietcomfort": {
-"max": 178,
+"max": 185,
 "jours": [
 "2026-12-27"
 ],
@@ -1080,7 +1080,7 @@
 "connu": false
 },
 "sweat capuche homme dragon": {
-"max": 172,
+"max": 181,
 "jours": [
 "2026-12-27"
 ],
@@ -1089,7 +1089,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 182,
+"max": 190,
 "jours": [
 "2026-12-27"
 ],
@@ -1098,12 +1098,21 @@
 "connu": false
 },
 "4 capteurs porte": {
-"max": 163,
+"max": 165,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "Lot de 4 Capteurs de Porte Sonoff SNZB-04PR2",
 "url": "https://www.dealabs.com/bons-plans/sonoff-lot-de-4-snzb-04pr2-capteur-de-porte-3493138",
+"connu": false
+},
+"degustation gratuite galette rois": {
+"max": 155,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Dégustation gratuite de galette des rois, avec vin chaud, chocolat chaud et fromage de brebis - La C",
+"url": "https://www.dealabs.com/bons-plans/degustation-gratuite-de-galette-des-rois-avec-vin-chaud-chocolat-chaud-et-fromage-de-brebis-la-clusaz-74-3493470",
 "connu": false
 }
 },
