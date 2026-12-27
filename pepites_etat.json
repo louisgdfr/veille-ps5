@@ -180,7 +180,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798383441.3357458,
+"decouverte_t": 1798383587.0955079,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -632,22 +632,7 @@
 "recherche_amazon": "mini projecteur etoiles usb galaxy",
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S40cf6406470242b7962cbac63aaa01aeO.png",
 "ali_url": "https://fr.aliexpress.com/item/1005013158592106.html",
-"t": 1798383480.4129493
-},
-{
-"q": "veilleuse capybara mignonne silicone",
-"nom": "Veilleuse capybara mignonne silicone",
-"categorie": "veilleuse originale",
-"prix_achat": 3.68,
-"prix_revente": 14.9,
-"score": 7.1,
-"pourquoi": "20 000 ventes sur AliExpress à 3.68 € : la demande est prouvée  et peu de gens le connaissent en France.",
-"accroche": "Le gadget que personne ne connaît encore",
-"atouts": [],
-"recherche_amazon": "veilleuse capybara mignonne silicone",
-"image": "https://ae-pic-a1.aliexpress-media.com/kf/S2a4ceac68b254b0eb027656d53760374B.jpg",
-"ali_url": "https://fr.aliexpress.com/item/1005010037017330.html",
-"t": 1798383480.413423
+"t": 1798383626.0613947
 }
 ],
 "serie_non": 0,
@@ -806,26 +791,20 @@
 "prix": 4.19,
 "vendus": 30000,
 "url": "https://fr.aliexpress.com/item/1005013158592106.html",
-"t": 1798383480.4129515
-},
-"9dfe6521": {
-"prix": 3.68,
-"vendus": 20000,
-"url": "https://fr.aliexpress.com/item/1005010037017330.html",
-"t": 1798383480.4134238
+"t": 1798383626.0613968
 }
 },
 "theme_ali": 3,
-"dm_t": 1798383390.4537444,
+"dm_t": 1798383587.0956326,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798379893.8638709,
+"dm_compte_t": 1798383587.5784714,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-26",
 "auto_jour": "2026-12-26",
 "bilan_jour": "2026-12-26",
-"com_t": 1798383310.4482903,
+"com_t": 1798383587.8822644,
 "com_vus": {},
 "com_init": true
 }

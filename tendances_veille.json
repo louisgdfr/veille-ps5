@@ -1,5 +1,5 @@
 {
-"dernier": 1798381792.278689,
+"dernier": 1798383621.0474482,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -1090,7 +1090,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 528,
+"max": 543,
 "jours": [
 "2026-12-27"
 ],
@@ -1198,7 +1198,7 @@
 "connu": false
 },
 "barbecue electrique fumoir ninja": {
-"max": 319,
+"max": 334,
 "jours": [
 "2026-12-27"
 ],
@@ -1243,7 +1243,7 @@
 "connu": true
 },
 "station electrique portable aferiy": {
-"max": 181,
+"max": 182,
 "jours": [
 "2026-12-27"
 ],
@@ -1252,7 +1252,7 @@
 "connu": false
 },
 "arbre chat multi etages": {
-"max": 232,
+"max": 248,
 "jours": [
 "2026-12-27"
 ],
@@ -1261,7 +1261,7 @@
 "connu": false
 },
 "planche decouper bambou": {
-"max": 171,
+"max": 173,
 "jours": [
 "2026-12-27"
 ],
@@ -1279,7 +1279,7 @@
 "connu": false
 },
 "range moto rothewald": {
-"max": 177,
+"max": 186,
 "jours": [
 "2026-12-27"
 ],
@@ -1288,7 +1288,7 @@
 "connu": false
 },
 "lego 40825": {
-"max": 182,
+"max": 189,
 "jours": [
 "2026-12-27"
 ],
@@ -1315,7 +1315,7 @@
 "connu": false
 },
 "bose quietcomfort ultra": {
-"max": 151,
+"max": 152,
 "jours": [
 "2026-12-27"
 ],
@@ -1324,12 +1324,21 @@
 "connu": true
 },
 "blu ray + dvd": {
-"max": 155,
+"max": 159,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "Blu-ray + DVD : Le Tombeau des Lucioles - Édition Steelbook",
 "url": "https://www.dealabs.com/bons-plans/blu-ray-dvd-le-tombeau-des-lucioles-edition-steelbook-3493195",
+"connu": false
+},
+"seance film corset": {
+"max": 167,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Séance du film « Le Corset » pour les adultes et gratuite pour les moins de 15 ans - Cinéma Le Club,",
+"url": "https://www.dealabs.com/bons-plans/seance-du-film-le-corset-a-2-eur-ladulte-et-gratuit-pour-les-moins-de-15-ans-cinema-le-club-douarnenez-29-3493641",
 "connu": false
 }
 },
