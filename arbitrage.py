@@ -43,6 +43,14 @@ PAGES = [
     ("https://www.dealabs.com/groupe/pokemon", "https://www.dealabs.com", None),
     ("https://www.dealabs.com/groupe/lego", "https://www.dealabs.com", None),
 ]
+# rayons high-tech en plus, lus à tour de rôle (2 par passage) pour ne pas charger Dealabs
+ROTATION = [("https://www.dealabs.com/groupe/" + g, "https://www.dealabs.com", None)
+            for g in ("informatique", "ecouteurs", "tablettes", "appareils-photo", "apple", "trottinettes-electriques")]
+
+
+def pages_du_tour() -> list:
+    k = int(time.time() // 600) % len(ROTATION)
+    return PAGES + [ROTATION[k], ROTATION[(k + 1) % len(ROTATION)]]
 
 # Produits spéculatifs : souvent revendus AU-DESSUS du prix neuf (sources dans le rapport).
 # Alerte dès qu'ils sont disponibles chez un marchand fiable, même sans grosse remise.
@@ -311,7 +319,7 @@ def main():
     seen = base.load_json(STATE, {})
     found = {}
     nb_cartes = 0
-    for url, site, hotes in PAGES:
+    for url, site, hotes in pages_du_tour():
         try:
             cs = cards(base.fetch(url))
             nb_cartes += len(cs)
