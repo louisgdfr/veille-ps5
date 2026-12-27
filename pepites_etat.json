@@ -180,7 +180,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798376219.438182,
+"decouverte_t": 1798383441.3357458,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -618,6 +618,36 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S591c4342cdbf4fe3add32dae644335b0C.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005012143333598.html",
 "t": 1798376248.8051088
+},
+{
+"q": "mini projecteur etoiles usb galaxy",
+"nom": "Mini projecteur etoiles usb galaxy",
+"categorie": "veilleuse originale",
+"prix_achat": 4.19,
+"prix_revente": 14.9,
+"score": 7.1,
+"pourquoi": "30 000 ventes sur AliExpress à 4.19 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "mini projecteur etoiles usb galaxy",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S40cf6406470242b7962cbac63aaa01aeO.png",
+"ali_url": "https://fr.aliexpress.com/item/1005013158592106.html",
+"t": 1798383480.4129493
+},
+{
+"q": "veilleuse capybara mignonne silicone",
+"nom": "Veilleuse capybara mignonne silicone",
+"categorie": "veilleuse originale",
+"prix_achat": 3.68,
+"prix_revente": 14.9,
+"score": 7.1,
+"pourquoi": "20 000 ventes sur AliExpress à 3.68 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "veilleuse capybara mignonne silicone",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S2a4ceac68b254b0eb027656d53760374B.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005010037017330.html",
+"t": 1798383480.413423
 }
 ],
 "serie_non": 0,
@@ -771,19 +801,31 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005009890378414.html",
 "t": 1798376294.5599077
+},
+"6f7c1cee": {
+"prix": 4.19,
+"vendus": 30000,
+"url": "https://fr.aliexpress.com/item/1005013158592106.html",
+"t": 1798383480.4129515
+},
+"9dfe6521": {
+"prix": 3.68,
+"vendus": 20000,
+"url": "https://fr.aliexpress.com/item/1005010037017330.html",
+"t": 1798383480.4134238
 }
 },
-"theme_ali": 1,
-"dm_t": 1798376219.4382765,
+"theme_ali": 3,
+"dm_t": 1798383390.4537444,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798376219.954719,
+"dm_compte_t": 1798379893.8638709,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-26",
 "auto_jour": "2026-12-26",
 "bilan_jour": "2026-12-26",
-"com_t": 1798376220.4179523,
+"com_t": 1798383310.4482903,
 "com_vus": {},
 "com_init": true
 }
