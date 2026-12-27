@@ -1,5 +1,5 @@
 {
-"dernier": 1798339124.9498312,
+"dernier": 1798340937.9178166,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2255,
+"max": 2261,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1053,7 +1053,7 @@
 "connu": true
 },
 "squelette anatomie": {
-"max": 202,
+"max": 204,
 "jours": [
 "2026-12-27"
 ],
@@ -1062,7 +1062,7 @@
 "connu": false
 },
 "bose quietcomfort": {
-"max": 185,
+"max": 190,
 "jours": [
 "2026-12-27"
 ],
