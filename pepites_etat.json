@@ -176,48 +176,11 @@
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
 "instagram": "https://www.instagram.com/reel/Dhc0t1Ih19V/"
-},
-"9b25bf89": {
-"q": "lampe coucher de soleil projecteur",
-"statut": "reel",
-"prix": "19,90 €",
-"photos": [],
-"t": 1798389957.6146388,
-"c": {
-"q": "lampe coucher de soleil projecteur",
-"nom": "Lampe coucher de soleil",
-"categorie": "deco lumiere",
-"prix_achat": 5.0,
-"prix_revente": 19.9,
-"score": 8.4,
-"pourquoi": "Projette un halo doré sur le mur, ultra photogénique pour les photos de chambre.",
-"accroche": "Ta chambre en golden hour à n'importe quelle heure",
-"atouts": [
-"Projette un coucher de soleil sur le mur",
-"Tête orientable à 180 degrés"
-],
-"textes_ok": true,
-"source": "veille 27/12/2026"
-},
-"msg": 69,
-"t_oui": 1798389961.4811883,
-"t_video": 1798389962.2186785,
-"ali": {
-"titre": "Lampe de coucher de soleil USB, projecteur de coucher de soleil, lumière d'ambiance, salon, chambre à coucher, veilleuse, décor de salle, Bar, atmosphère, arrière-plan de photographie",
-"prix": 2.27,
-"url": "https://fr.aliexpress.com/item/1005006904692271.html",
-"vendus": 3000
-},
-"liens": {
-"Instagram": "https://www.instagram.com/reel/DhdZe05zlj7/",
-"TikTok": "https://www.tiktok.com/@pepites.drop"
-},
-"instagram": "https://www.instagram.com/reel/DhdZe05zlj7/"
 }
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798390798.7879362,
+"decouverte_t": 1798391025.4227946,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -672,21 +635,6 @@
 "t": 1798383626.0613947
 },
 {
-"q": "fidget stress jouets soulage spinner",
-"nom": "Fidget stress jouets soulage spinner",
-"categorie": "fidget anti stress",
-"prix_achat": 4.28,
-"prix_revente": 14.9,
-"score": 6.9,
-"pourquoi": "4 000 ventes sur AliExpress à 4.28 € : la demande est prouvée  et peu de gens le connaissent en France.",
-"accroche": "Le gadget que personne ne connaît encore",
-"atouts": [],
-"recherche_amazon": "fidget stress jouets soulage spinner",
-"image": "https://ae-pic-a1.aliexpress-media.com/kf/S31def1f591f7492285d9ccedd8e5e197n.png",
-"ali_url": "https://fr.aliexpress.com/item/1005006778353473.html",
-"t": 1798390839.673637
-},
-{
 "q": "fidget d20 roue fortune spinner",
 "nom": "Fidget d20 roue fortune spinner",
 "categorie": "fidget anti stress",
@@ -699,11 +647,26 @@
 "recherche_amazon": "fidget d20 roue fortune spinner",
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sa098542ff4094b0a81632c61af503f11N.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005012146568508.html",
-"t": 1798390839.6745605
+"t": 1798391064.3824303
+},
+{
+"q": "fidget carre arc ciel jouets",
+"nom": "Fidget carre arc ciel jouets",
+"categorie": "fidget anti stress",
+"prix_achat": 4.08,
+"prix_revente": 14.9,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 4.08 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "fidget carre arc ciel jouets",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sf3bc6611c89b405fbe07224d8f95acc0D.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005004183439160.html",
+"t": 1798391064.3829916
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798389957.9176111,
+"dernier_lot": 1798311615.4176335,
 "jeton_t": 1798339087.076767,
 "ali": {
 "a68567cb": {
@@ -860,30 +823,30 @@
 "url": "https://fr.aliexpress.com/item/1005013158592106.html",
 "t": 1798383626.0613968
 },
-"7d137214": {
-"prix": 4.28,
-"vendus": 4000,
-"url": "https://fr.aliexpress.com/item/1005006778353473.html",
-"t": 1798390839.6736386
-},
 "0450042c": {
 "prix": 25.39,
 "vendus": 2000,
 "url": "https://fr.aliexpress.com/item/1005012146568508.html",
-"t": 1798390839.6745617
+"t": 1798391064.3824325
+},
+"4309c4e1": {
+"prix": 4.08,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005004183439160.html",
+"t": 1798391064.3829923
 }
 },
 "theme_ali": 5,
-"dm_t": 1798390771.4963546,
+"dm_t": 1798391025.4228733,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798387263.4993577,
+"dm_compte_t": 1798391025.885708,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-26",
 "auto_jour": "2026-12-26",
 "bilan_jour": "2026-12-26",
-"com_t": 1798390691.579509,
+"com_t": 1798391026.3335996,
 "com_vus": {},
 "com_init": true
 }
