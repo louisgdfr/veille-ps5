@@ -1,5 +1,5 @@
 {
-"dernier": 1798413235.7883697,
+"dernier": 1798415113.6640944,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -136,7 +136,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2411,
+"max": 2413,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -231,7 +231,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 951,
+"max": 953,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -289,7 +289,8 @@
 "max": 700,
 "jours": [
 "2026-12-26",
-"2026-12-27"
+"2026-12-27",
+"2026-12-28"
 ],
 "dernier": "Kit voiture radiocommandée Tamiya VW Golf MK2 GTI 16V Rally",
 "url": "https://www.dealabs.com/bons-plans/kit-voiture-radiocommandee-tamiya-vw-golf-mk2-gti-16v-rally-3440203",
@@ -404,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 678,
+"max": 680,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -534,7 +535,7 @@
 "connu": true
 },
 "lego 72159": {
-"max": 240,
+"max": 243,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -664,7 +665,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1218,
+"max": 1222,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1091,7 +1092,7 @@
 "connu": false
 },
 "2 cables iniu 240w": {
-"max": 1116,
+"max": 1124,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1137,7 +1138,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 933,
+"max": 936,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1571,7 +1572,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 226,
+"max": 250,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1581,7 +1582,7 @@
 "connu": true
 },
 "obtenez statut vip radisson": {
-"max": 223,
+"max": 246,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1611,7 +1612,7 @@
 "connu": false
 },
 "canon r6": {
-"max": 164,
+"max": 175,
 "jours": [
 "2026-12-28"
 ],
@@ -1620,7 +1621,7 @@
 "connu": true
 },
 "2 cables usb c": {
-"max": 158,
+"max": 171,
 "jours": [
 "2026-12-28"
 ],
@@ -1629,7 +1630,7 @@
 "connu": false
 },
 "ecran pc gaming 34": {
-"max": 172,
+"max": 181,
 "jours": [
 "2026-12-28"
 ],
@@ -1638,7 +1639,7 @@
 "connu": false
 },
 "double vinyle justice": {
-"max": 165,
+"max": 173,
 "jours": [
 "2026-12-28"
 ],
@@ -1654,6 +1655,15 @@
 "dernier": "Jouet Lego Botanicals 11504 - Les fleurs de lune",
 "url": "https://www.dealabs.com/bons-plans/jouet-lego-botanicals-11504-les-fleurs-de-lune-3479258",
 "connu": true
+},
+"ecran pc 27 msi": {
+"max": 153,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Écran PC 27\" MSI MAG 272F 200Hz FHD",
+"url": "https://www.dealabs.com/bons-plans/msi-mag-272f-ecran-gaming-27-fhd-3493874",
+"connu": false
 }
 },
 "trends": {
