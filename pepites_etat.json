@@ -167,7 +167,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798339086.34207,
+"decouverte_t": 1798346300.5926983,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -528,6 +528,21 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S4ccb2cc981b34c9d892c3737768b86d8S.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005010285365986.html",
 "t": 1798339114.917859
+},
+{
+"q": "civiere boule magnetique acier inoxydable",
+"nom": "Civiere boule magnetique acier inoxydable",
+"categorie": "jouet magnetique adulte",
+"prix_achat": 14.29,
+"prix_revente": 45.728,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 14.29 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "civiere boule magnetique acier inoxydable",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb40846a52cea4e9cb8895e641b9f7a47r.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005009196488890.html",
+"t": 1798346339.8085136
 }
 ],
 "serie_non": 0,
@@ -635,12 +650,18 @@
 "vendus": 3000,
 "url": "https://fr.aliexpress.com/item/1005010285365986.html",
 "t": 1798339114.9178596
+},
+"48163e46": {
+"prix": 14.29,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005009196488890.html",
+"t": 1798346339.808516
 }
 },
-"theme_ali": 18,
-"dm_t": 1798339086.3421333,
+"theme_ali": 20,
+"dm_t": 1798346351.396914,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798339086.7179751,
+"dm_compte_t": 1798342786.1278133,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
