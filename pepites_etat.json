@@ -107,7 +107,7 @@
 },
 "a349d7f9": {
 "q": "rideaux lumineux etoiles led telecommande",
-"statut": "fabrication",
+"statut": "reel",
 "prix": "14,90 €",
 "photos": [],
 "t": 1798306096.4015262,
@@ -129,20 +129,20 @@
 "msg": 51,
 "t_oui": 1798306119.2842858,
 "ali": {
-"titre": "Rideaux lumineux en forme d'étoiles à LED avec télécommande, pour intérieur, mur, fenêtre, chambre, décoration festive pour les fêtes",
+"titre": "Rideaux lumineux etoiles led telecommande",
 "prix": 2.82,
 "url": "https://fr.aliexpress.com/item/1005010089232181.html",
-"vendus": 30000
+"vendus": 0
 },
 "liens": {
-"Instagram": "https://www.instagram.com/reel/Dha5LghIGSi/",
+"Instagram": "https://www.instagram.com/reel/Dhc7f7YIxRo/",
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
-"instagram": "https://www.instagram.com/reel/Dha5LghIGSi/"
+"instagram": "https://www.instagram.com/reel/Dhc7f7YIxRo/"
 },
 "2e1ca5ba": {
 "q": "lampe lune galaxie chevet led",
-"statut": "fabrication",
+"statut": "reel",
 "prix": "22,90 €",
 "photos": [],
 "t": 1798311614.841944,
@@ -164,16 +164,16 @@
 "msg": 55,
 "t_oui": 1798370924.9926326,
 "ali": {
-"titre": "Lampe de chevet LED unique en forme de boule de cristal 3D, lampe galaxie lumineuse, planètes Saturne, lune, cadeau d'anniversaire, jouet 5 cm",
+"titre": "Lampe lune galaxie chevet led",
 "prix": 7.09,
 "url": "https://fr.aliexpress.com/item/1005008323008233.html",
-"vendus": 20000
+"vendus": 0
 },
 "liens": {
-"Instagram": "https://www.instagram.com/reel/Dhc0t1Ih19V/",
+"Instagram": "https://www.instagram.com/reel/Dhc7fapMxxQ/",
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
-"instagram": "https://www.instagram.com/reel/Dhc0t1Ih19V/"
+"instagram": "https://www.instagram.com/reel/Dhc7fapMxxQ/"
 }
 },
 "jour": "2026-12-26",
@@ -691,7 +691,7 @@
 }
 },
 "theme_ali": 26,
-"dm_t": 1798374313.2385442,
+"dm_t": 1798374585.902607,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798372496.183897,
 "dm_vus": {},
@@ -700,7 +700,7 @@
 "lot_jour": "2026-12-26",
 "auto_jour": "2026-12-26",
 "bilan_jour": "2026-12-26",
-"com_t": 1798374233.0947118,
+"com_t": 1798374555.8171132,
 "com_vus": {},
 "com_init": true
 }
