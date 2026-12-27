@@ -102,6 +102,9 @@ def relever(etat: dict, envoyer, log=print, dry=False):
         del vus[k]
 
 
-if __name__ == "__main__":
-    for c in instagram() + tiktok():
-        print(c["plateforme"], c["qui"], c["texte"][:80])
+if __name__ == "__main__":                   # diagnostic : uniquement des nombres (journaux publics)
+    for nom, f in (("Instagram", instagram), ("TikTok", tiktok)):
+        try:
+            print(nom, ":", len(f()), "commentaire(s) lisible(s)")
+        except Exception as e:
+            print(nom, ": illisible :", str(e)[:160])

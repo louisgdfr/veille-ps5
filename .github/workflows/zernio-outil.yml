@@ -11,4 +11,7 @@ jobs:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           PEPITES_TOKEN: ${{ secrets.PEPITES_TOKEN }}
           PEPITES_CHAT_ID: ${{ secrets.PEPITES_CHAT_ID }}
-        run: python3 -u zernio_outil.py
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_CLE: ${{ secrets.IG_CLE }}
+        run: python3 -u zernio_outil.py && python3 -u commentaires.py
