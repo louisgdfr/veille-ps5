@@ -1,5 +1,5 @@
 {
-"dernier": 1798365231.452514,
+"dernier": 1798367063.6551192,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2325,
+"max": 2330,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -217,7 +217,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 940,
+"max": 943,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -347,7 +347,7 @@
 "connu": true
 },
 "lego 21365": {
-"max": 621,
+"max": 624,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -806,12 +806,13 @@
 "connu": false
 },
 "blu ray 4k": {
-"max": 157,
+"max": 162,
 "jours": [
-"2026-12-26"
+"2026-12-26",
+"2026-12-27"
 ],
-"dernier": "Blu-ray 4K - Apocalypse Now : Final Cut",
-"url": "https://www.dealabs.com/bons-plans/blu-ray-4k-apocalypse-now-final-cut-3493093",
+"dernier": "Blu-Ray 4K - John Wick - Édition Collector Limitée SteelBook",
+"url": "https://www.dealabs.com/bons-plans/blu-ray-4k-blu-ray-john-wick-edition-collector-limitee-steelbook-3493527",
 "connu": false
 },
 "2 lames philips oneblade": {
@@ -1089,7 +1090,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 320,
+"max": 345,
 "jours": [
 "2026-12-27"
 ],
@@ -1161,7 +1162,7 @@
 "connu": false
 },
 "climatiseur reversible split cecotec": {
-"max": 171,
+"max": 176,
 "jours": [
 "2026-12-27"
 ],
@@ -1179,7 +1180,7 @@
 "connu": true
 },
 "degustation galette vin chaud": {
-"max": 160,
+"max": 169,
 "jours": [
 "2026-12-27"
 ],
@@ -1194,6 +1195,42 @@
 ],
 "dernier": "Blu-Ray & 4K Ultra HD Braveheart - Mel Gibson, 2 disques, HDR",
 "url": "https://www.dealabs.com/bons-plans/blu-ray-4k-ultra-hd-braveheart-mel-gibson-2-disques-hdr-3493329",
+"connu": false
+},
+"barbecue electrique fumoir ninja": {
+"max": 254,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Barbecue électrique et fumoir Ninja Woodfire 7-en-1 – 2400 W, Air Fryer, fumage naturel (OG701EU)",
+"url": "https://www.dealabs.com/bons-plans/barbecue-electrique-et-fumoir-ninja-woodfire-7-en-1-2400-w-air-fryer-fumage-naturel-og701eu-3478138",
+"connu": false
+},
+"myrtillier giant patriot": {
+"max": 165,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Myrtillier Giant Patriot - Vaccinium corymbosum - Gros fruits bleus, autofertile, récolte juillet-se",
+"url": "https://www.dealabs.com/bons-plans/myrtillier-giant-patriot-vaccinium-corymbosum-gros-fruits-bleus-autofertile-recolte-juillet-septembre-rusticite-28-c-3493539",
+"connu": false
+},
+"mandoline cuisine joseph joseph": {
+"max": 174,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Mandoline de cuisine Joseph Joseph Multi-Grip - Coupe légumes réglable",
+"url": "https://www.dealabs.com/bons-plans/joseph-joseph-multi-grip-mandoline-de-cuisine-coupe-legumes-reglable-3493440",
+"connu": false
+},
+"8 bobines filament": {
+"max": 1092,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Lot de 8 bobines de filament 1 kg au choix - eSUN, Anycubic, Creality, CaiLab, SUNLU",
+"url": "https://www.dealabs.com/bons-plans/lot-de-8-bobines-de-filament-1-kg-au-choix-esun-anycubic-creality-cailab-sunlu-8-pour-le-prix-de-6-soit-674eurkg-3479000",
 "connu": false
 }
 },
