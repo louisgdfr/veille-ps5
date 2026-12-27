@@ -107,7 +107,7 @@
 },
 "a349d7f9": {
 "q": "rideaux lumineux etoiles led telecommande",
-"statut": "reel",
+"statut": "fabrication",
 "prix": "14,90 €",
 "photos": [],
 "t": 1798306096.4015262,
@@ -128,7 +128,6 @@
 },
 "msg": 51,
 "t_oui": 1798306119.2842858,
-"msg_suivi": 52,
 "ali": {
 "titre": "Rideaux lumineux en forme d'étoiles à LED avec télécommande, pour intérieur, mur, fenêtre, chambre, décoration festive pour les fêtes",
 "prix": 2.82,
@@ -143,7 +142,7 @@
 },
 "2e1ca5ba": {
 "q": "lampe lune galaxie chevet led",
-"statut": "reel",
+"statut": "fabrication",
 "prix": "22,90 €",
 "photos": [],
 "t": 1798311614.841944,
@@ -164,7 +163,6 @@
 },
 "msg": 55,
 "t_oui": 1798370924.9926326,
-"msg_suivi": 56,
 "ali": {
 "titre": "Lampe de chevet LED unique en forme de boule de cristal 3D, lampe galaxie lumineuse, planètes Saturne, lune, cadeau d'anniversaire, jouet 5 cm",
 "prix": 7.09,
@@ -693,7 +691,7 @@
 }
 },
 "theme_ali": 26,
-"dm_t": 1798373665.370611,
+"dm_t": 1798374313.2385442,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798372496.183897,
 "dm_vus": {},
@@ -702,7 +700,7 @@
 "lot_jour": "2026-12-26",
 "auto_jour": "2026-12-26",
 "bilan_jour": "2026-12-26",
-"com_t": 1798373610.5798903,
+"com_t": 1798374233.0947118,
 "com_vus": {},
 "com_init": true
 }
