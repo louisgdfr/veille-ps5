@@ -167,7 +167,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798331654.7297416,
+"decouverte_t": 1798338865.3854704,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -498,11 +498,41 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/L7HaQ/3493492_1/re/1024x1024/qt/80/3493492_1.raw",
 "url": "https://www.dealabs.com/bons-plans/petite-lampe-de-table-led-sans-fil-rechargeable-pour-la-salle-de-bain-ip54-via-coupon-3493492",
 "t": 1798331658.646808
+},
+{
+"q": "lampe projection arc ciel",
+"nom": "Lampe projection arc ciel",
+"categorie": "lampe coucher soleil",
+"prix_achat": 2.58,
+"prix_revente": 14.9,
+"score": 7.0,
+"pourquoi": "8 000 ventes sur AliExpress à 2.58 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "lampe projection arc ciel",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/A0bdc9a91ec164f20a92944a1387eacfay.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005009297930299.html",
+"t": 1798338895.070857
+},
+{
+"q": "lampe projection ambiance usb effet",
+"nom": "Lampe projection ambiance usb effet",
+"categorie": "lampe coucher soleil",
+"prix_achat": 6.39,
+"prix_revente": 20.448,
+"score": 6.9,
+"pourquoi": "3 000 ventes sur AliExpress à 6.39 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "lampe projection ambiance usb effet",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S4ccb2cc981b34c9d892c3737768b86d8S.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005010285365986.html",
+"t": 1798338895.0712993
 }
 ],
 "serie_non": 0,
 "dernier_lot": 1798311615.4176335,
-"jeton_t": 1798250405.2014506,
+"jeton_t": 1798336822.3961494,
 "ali": {
 "a68567cb": {
 "prix": null,
@@ -593,12 +623,24 @@
 "vendus": 3000,
 "url": "https://fr.aliexpress.com/item/1005013175308007.html",
 "t": 1798324333.4149313
+},
+"1efd459e": {
+"prix": 2.58,
+"vendus": 8000,
+"url": "https://fr.aliexpress.com/item/1005009297930299.html",
+"t": 1798338895.070859
+},
+"ed61562e": {
+"prix": 6.39,
+"vendus": 3000,
+"url": "https://fr.aliexpress.com/item/1005010285365986.html",
+"t": 1798338895.0713003
 }
 },
-"theme_ali": 16,
-"dm_t": 1798331654.7298226,
+"theme_ali": 18,
+"dm_t": 1798338839.494889,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798331655.2215357,
+"dm_compte_t": 1798335383.1410096,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
