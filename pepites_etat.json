@@ -178,7 +178,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798368746.8836293,
+"decouverte_t": 1798375963.1973875,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -569,6 +569,53 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S01947e88bc674f43a984f5dcb82a007dM.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005012523892689.html",
 "t": 1798368776.1699367
+},
+{
+"q": "arbre a chat multi etages hey",
+"nom": "Arbre à Chat Multi-étages Hey-brother (Vendeur tiers)",
+"categorie": "hot",
+"prix_achat": 67.88,
+"prix_revente": 203.64,
+"score": 6.9,
+"pourquoi": "179° sur Dealabs : les gens se l'arrachent à 67.88 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Arbre à Chat Multi-étages Hey-brother (Vendeur tiers)"
+],
+"recherche_amazon": "arbre a chat multi etages hey",
+"image": "https://static-pepper.dealabs.com/threads/raw/RjuWh/3493365_1/re/1024x1024/qt/80/3493365_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/hey-brother-arbre-a-chat-multi-etages-3493365",
+"t": 1798375985.5706155
+},
+{
+"q": "jouet squishy fait main pasteque",
+"nom": "Jouet squishy fait main pasteque",
+"categorie": "squishy geant",
+"prix_achat": 7.09,
+"prix_revente": 22.688000000000002,
+"score": 7.0,
+"pourquoi": "10 000 ventes sur AliExpress à 7.09 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "jouet squishy fait main pasteque",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S805b4066a6dc41c98bf4daf22a1be9d57.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005013265734976.html",
+"t": 1798375993.8001926
+},
+{
+"q": "jouet geant fromage presser",
+"nom": "Jouet geant fromage presser",
+"categorie": "squishy geant",
+"prix_achat": 7.93,
+"prix_revente": 25.376,
+"score": 6.9,
+"pourquoi": "6 000 ventes sur AliExpress à 7.93 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "jouet geant fromage presser",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S55316580e84247819ebf7718d8536cf9T.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005011556138945.html",
+"t": 1798375993.8011978
 }
 ],
 "serie_non": 0,
@@ -688,10 +735,44 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005012523892689.html",
 "t": 1798368776.1699383
+},
+"9b090a7e": {
+"prix": 7.09,
+"vendus": 10000,
+"url": "https://fr.aliexpress.com/item/1005013265734976.html",
+"t": 1798375993.8001943
+},
+"2f2f5f38": {
+"prix": 7.93,
+"vendus": 6000,
+"url": "https://fr.aliexpress.com/item/1005011556138945.html",
+"t": 1798375993.801199
+},
+"00a6bea7": {
+"prix": 32.39,
+"vendus": 11,
+"url": "https://fr.aliexpress.com/item/1005007345025457.html",
+"t": 1798376011.787144
+},
+"9b25bf89": {
+"prix": 2.27,
+"vendus": 3000,
+"url": "https://fr.aliexpress.com/item/1005006904692271.html",
+"t": 1798376020.9671
+},
+"e755abe1": {
+"prix": null,
+"t": 1798376029.9627233
+},
+"6c5b234d": {
+"prix": 21.39,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005009890378414.html",
+"t": 1798376039.045913
 }
 },
-"theme_ali": 26,
-"dm_t": 1798374585.902607,
+"theme_ali": 1,
+"dm_t": 1798376014.1253042,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798372496.183897,
 "dm_vus": {},
@@ -700,7 +781,7 @@
 "lot_jour": "2026-12-26",
 "auto_jour": "2026-12-26",
 "bilan_jour": "2026-12-26",
-"com_t": 1798374555.8171132,
+"com_t": 1798375803.7765987,
 "com_vus": {},
 "com_init": true
 }
