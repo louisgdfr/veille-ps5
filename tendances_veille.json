@@ -1,5 +1,5 @@
 {
-"dernier": 1798368775.4263144,
+"dernier": 1798370588.057955,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2332,
+"max": 2340,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -297,7 +297,7 @@
 "connu": true
 },
 "lego 10333": {
-"max": 638,
+"max": 640,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -806,7 +806,7 @@
 "connu": false
 },
 "blu ray 4k": {
-"max": 164,
+"max": 173,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1090,7 +1090,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 370,
+"max": 388,
 "jours": [
 "2026-12-27"
 ],
@@ -1198,7 +1198,7 @@
 "connu": false
 },
 "barbecue electrique fumoir ninja": {
-"max": 268,
+"max": 273,
 "jours": [
 "2026-12-27"
 ],
@@ -1207,7 +1207,7 @@
 "connu": false
 },
 "etendoir linge songmics bunji": {
-"max": 190,
+"max": 226,
 "jours": [
 "2026-12-27"
 ],
@@ -1216,7 +1216,7 @@
 "connu": false
 },
 "myrtillier giant patriot": {
-"max": 180,
+"max": 190,
 "jours": [
 "2026-12-27"
 ],
@@ -1225,7 +1225,7 @@
 "connu": false
 },
 "mandoline cuisine joseph joseph": {
-"max": 183,
+"max": 200,
 "jours": [
 "2026-12-27"
 ],
@@ -1240,12 +1240,13 @@
 ],
 "dernier": "Lot de 8 bobines de filament 1 kg au choix - eSUN, Anycubic, Creality, CaiLab, SUNLU",
 "url": "https://www.dealabs.com/bons-plans/lot-de-8-bobines-de-filament-1-kg-au-choix-esun-anycubic-creality-cailab-sunlu-8-pour-le-prix-de-6-soit-674eurkg-3479000",
-"connu": false
+"connu": true
 }
 },
 "trends": {
 "2026-12-27": [
-"nvidia rtx 6090"
+"nvidia rtx 6090",
+"michael jordan"
 ]
 }
 }
