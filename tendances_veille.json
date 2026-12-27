@@ -1,5 +1,5 @@
 {
-"dernier": 1798353943.46553,
+"dernier": 1798355773.2136037,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -78,7 +78,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2606,
+"max": 2609,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2269,
+"max": 2274,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1053,7 +1053,7 @@
 "connu": true
 },
 "squelette anatomie": {
-"max": 234,
+"max": 246,
 "jours": [
 "2026-12-27"
 ],
@@ -1080,7 +1080,7 @@
 "connu": false
 },
 "sweat capuche homme dragon": {
-"max": 207,
+"max": 211,
 "jours": [
 "2026-12-27"
 ],
@@ -1089,7 +1089,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 211,
+"max": 224,
 "jours": [
 "2026-12-27"
 ],
@@ -1107,7 +1107,7 @@
 "connu": false
 },
 "degustation gratuite galette rois": {
-"max": 167,
+"max": 179,
 "jours": [
 "2026-12-27"
 ],
@@ -1116,12 +1116,21 @@
 "connu": false
 },
 "16 briques d 1l": {
-"max": 155,
+"max": 158,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "Lot de 16 Briques d'1L de Lait Vitaminé Viva Candia (0,86 €/L)",
 "url": "https://www.dealabs.com/bons-plans/lot-de-16-briques-d1l-de-lait-vitamine-viva-candia-086-eurl-3493203",
+"connu": false
+},
+"petite lampe table led": {
+"max": 158,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Petite lampe de table LED sans fil rechargeable pour la salle de bain - IP54 (vendeur tiers, via cou",
+"url": "https://www.dealabs.com/bons-plans/petite-lampe-de-table-led-sans-fil-rechargeable-pour-la-salle-de-bain-ip54-via-coupon-3493492",
 "connu": false
 }
 },
