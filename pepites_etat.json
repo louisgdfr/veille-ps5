@@ -179,7 +179,7 @@
 },
 "9b25bf89": {
 "q": "lampe coucher de soleil projecteur",
-"statut": "attente",
+"statut": "fabrication",
 "prix": "19,90 €",
 "photos": [],
 "t": 1798398025.4208553,
@@ -199,7 +199,9 @@
 "textes_ok": true,
 "source": "veille 27/12/2026"
 },
-"msg": 74
+"msg": 74,
+"t_oui": 1798399380.2403686,
+"t_video": 1798399381.3527389
 }
 },
 "jour": "2026-12-26",
@@ -861,7 +863,7 @@
 }
 },
 "theme_ali": 7,
-"dm_t": 1798398424.850494,
+"dm_t": 1798399338.8795078,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798398425.570026,
 "dm_vus": {},
@@ -870,7 +872,7 @@
 "lot_jour": "2026-12-27",
 "auto_jour": "2026-12-27",
 "bilan_jour": "2026-12-26",
-"com_t": 1798398425.947513,
+"com_t": 1798399364.786459,
 "com_vus": {},
 "com_init": true
 }
