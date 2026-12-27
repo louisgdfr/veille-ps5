@@ -180,7 +180,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798368746.8836293,
+"decouverte_t": 1798376219.438182,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -571,6 +571,53 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S01947e88bc674f43a984f5dcb82a007dM.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005012523892689.html",
 "t": 1798368776.1699367
+},
+{
+"q": "arbre a chat multi etages hey",
+"nom": "Arbre à Chat Multi-étages Hey-brother (Vendeur tiers)",
+"categorie": "hot",
+"prix_achat": 67.88,
+"prix_revente": 203.64,
+"score": 6.9,
+"pourquoi": "178° sur Dealabs : les gens se l'arrachent à 67.88 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Arbre à Chat Multi-étages Hey-brother (Vendeur tiers)"
+],
+"recherche_amazon": "arbre a chat multi etages hey",
+"image": "https://static-pepper.dealabs.com/threads/raw/RjuWh/3493365_1/re/1024x1024/qt/80/3493365_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/hey-brother-arbre-a-chat-multi-etages-3493365",
+"t": 1798376240.8844867
+},
+{
+"q": "jouet geant fromage presser",
+"nom": "Jouet geant fromage presser",
+"categorie": "squishy geant",
+"prix_achat": 7.93,
+"prix_revente": 25.376,
+"score": 6.9,
+"pourquoi": "6 000 ventes sur AliExpress à 7.93 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "jouet geant fromage presser",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S55316580e84247819ebf7718d8536cf9T.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005011556138945.html",
+"t": 1798376248.804349
+},
+{
+"q": "jouet squishy geant fraise",
+"nom": "Jouet squishy geant fraise",
+"categorie": "squishy geant",
+"prix_achat": 6.63,
+"prix_revente": 21.216,
+"score": 6.9,
+"pourquoi": "4 000 ventes sur AliExpress à 6.63 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "jouet squishy geant fraise",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S591c4342cdbf4fe3add32dae644335b0C.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005012143333598.html",
+"t": 1798376248.8051088
 }
 ],
 "serie_non": 0,
@@ -690,19 +737,53 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005012523892689.html",
 "t": 1798368776.1699383
+},
+"2f2f5f38": {
+"prix": 7.93,
+"vendus": 6000,
+"url": "https://fr.aliexpress.com/item/1005011556138945.html",
+"t": 1798376248.8043506
+},
+"582de0a1": {
+"prix": 6.63,
+"vendus": 4000,
+"url": "https://fr.aliexpress.com/item/1005012143333598.html",
+"t": 1798376248.80511
+},
+"00a6bea7": {
+"prix": 32.39,
+"vendus": 11,
+"url": "https://fr.aliexpress.com/item/1005007345025457.html",
+"t": 1798376267.280351
+},
+"9b25bf89": {
+"prix": 2.27,
+"vendus": 3000,
+"url": "https://fr.aliexpress.com/item/1005006904692271.html",
+"t": 1798376276.3995912
+},
+"e755abe1": {
+"prix": null,
+"t": 1798376285.5069053
+},
+"6c5b234d": {
+"prix": 21.39,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005009890378414.html",
+"t": 1798376294.5599077
 }
 },
-"theme_ali": 26,
-"dm_t": 1798373405.809562,
+"theme_ali": 1,
+"dm_t": 1798376219.4382765,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798372496.183897,
+"dm_compte_t": 1798376219.954719,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-26",
 "auto_jour": "2026-12-26",
 "bilan_jour": "2026-12-26",
-"com_t": 1798373298.660377,
+"com_t": 1798376220.4179523,
 "com_vus": {},
 "com_init": true
 }
