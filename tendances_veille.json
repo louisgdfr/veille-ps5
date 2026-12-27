@@ -1,5 +1,5 @@
 {
-"dernier": 1798378118.4411693,
+"dernier": 1798379926.2382784,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1425,
+"max": 1426,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2363,
+"max": 2367,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -217,7 +217,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 944,
+"max": 946,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -277,7 +277,7 @@
 "connu": true
 },
 "lego 77093": {
-"max": 723,
+"max": 725,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1090,7 +1090,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 472,
+"max": 490,
 "jours": [
 "2026-12-27"
 ],
@@ -1198,7 +1198,7 @@
 "connu": false
 },
 "barbecue electrique fumoir ninja": {
-"max": 297,
+"max": 311,
 "jours": [
 "2026-12-27"
 ],
@@ -1207,7 +1207,7 @@
 "connu": false
 },
 "etendoir linge songmics bunji": {
-"max": 392,
+"max": 435,
 "jours": [
 "2026-12-27"
 ],
@@ -1243,7 +1243,7 @@
 "connu": true
 },
 "station electrique portable aferiy": {
-"max": 162,
+"max": 171,
 "jours": [
 "2026-12-27"
 ],
@@ -1252,7 +1252,7 @@
 "connu": false
 },
 "arbre chat multi etages": {
-"max": 200,
+"max": 219,
 "jours": [
 "2026-12-27"
 ],
@@ -1261,7 +1261,7 @@
 "connu": false
 },
 "planche decouper bambou": {
-"max": 166,
+"max": 171,
 "jours": [
 "2026-12-27"
 ],
@@ -1270,7 +1270,7 @@
 "connu": false
 },
 "bouteille rhum pampero aniversario": {
-"max": 155,
+"max": 156,
 "jours": [
 "2026-12-27"
 ],
@@ -1279,7 +1279,7 @@
 "connu": false
 },
 "range moto rothewald": {
-"max": 169,
+"max": 177,
 "jours": [
 "2026-12-27"
 ],
@@ -1288,7 +1288,7 @@
 "connu": false
 },
 "lego 40825": {
-"max": 167,
+"max": 172,
 "jours": [
 "2026-12-27"
 ],
@@ -1297,19 +1297,29 @@
 "connu": true
 },
 "short puma teamgoal 23": {
-"max": 159,
+"max": 155,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "Short Puma Teamgoal 23 Short en Tricot",
 "url": "https://www.dealabs.com/bons-plans/short-puma-en-promo-3493421",
 "connu": false
+},
+"quotas d utilisation doubles": {
+"max": 14261,
+"jours": [
+"2026-12-27"
+],
+"dernier": "[Abonnés Claude] Quotas d'utilisation doublés",
+"url": "https://www.dealabs.com/bons-plans/abonnes-claude-2-fois-plus-dutilisation-et-une-reinitialisation-gratuite-sur-claudeai-3490871",
+"connu": false
 }
 },
 "trends": {
 "2026-12-27": [
 "nvidia rtx 6090",
-"michael jordan"
+"michael jordan",
+"playstation"
 ]
 }
 }
