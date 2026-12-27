@@ -4317,5 +4317,949 @@
 ],
 "textes_ok": true,
 "source": "veille 27/12/2026"
+},
+{
+"q": "lampe flamme simulation ampoule",
+"nom": "Ampoule effet flamme",
+"categorie": "deco lumiere",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 7.0,
+"pourquoi": "Ampoule qui imite une vraie flamme qui danse, ambiance cheminée.",
+"accroche": "L'ampoule qui fait du feu",
+"atouts": [
+"Imite une flamme qui danse",
+"Se visse partout"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "fausse cheminee led",
+"nom": "Cheminée LED décorative",
+"categorie": "deco lumiere",
+"prix_achat": 15.0,
+"prix_revente": 39.9,
+"score": 7.2,
+"pourquoi": "Flammes réalistes sans chaleur, déco cosy d'hiver.",
+"accroche": "Le feu de cheminée sans cheminée",
+"atouts": [
+"Flammes LED réalistes",
+"Sans danger"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe planete saturne",
+"nom": "Lampe Saturne",
+"categorie": "deco lumiere",
+"prix_achat": 6.0,
+"prix_revente": 19.9,
+"score": 7.3,
+"pourquoi": "Saturne lumineuse avec ses anneaux, déco chambre spatiale.",
+"accroche": "Saturne posée sur ta table de nuit",
+"atouts": [
+"Anneaux lumineux",
+"Seize couleurs"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe acrylique illusion 3d",
+"nom": "Lampe acrylique 3D illusion",
+"categorie": "deco lumiere",
+"prix_achat": 4.0,
+"prix_revente": 16.9,
+"score": 7.4,
+"pourquoi": "Plaque plate qui donne l'illusion d'un objet 3D, effet d'optique bluffant.",
+"accroche": "Elle est plate… tu me crois ?",
+"atouts": [
+"Illusion 3D",
+"Plusieurs couleurs"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bouchon lumineux bouteille guirlande",
+"nom": "Bouchon lumineux pour bouteille",
+"categorie": "deco lumiere",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 6.9,
+"pourquoi": "Transforme une bouteille vide en lampe, astuce déco.",
+"accroche": "Ta bouteille vide devient une lampe",
+"atouts": [
+"Guirlande intégrée",
+"Pile longue durée"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "rideau lumineux photo pinces",
+"nom": "Guirlande photo à pinces",
+"categorie": "deco lumiere",
+"prix_achat": 3.0,
+"prix_revente": 12.9,
+"score": 7.2,
+"pourquoi": "Mur de photos lumineux, déco chambre ado virale.",
+"accroche": "Tes photos qui brillent au mur",
+"atouts": [
+"Pinces incluses",
+"Télécommande"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "projecteur logo porte voiture",
+"nom": "Projecteur de bas de portière",
+"categorie": "voiture",
+"prix_achat": 5.0,
+"prix_revente": 16.9,
+"score": 7.0,
+"pourquoi": "Un logo lumineux au sol quand la portière s'ouvre.",
+"accroche": "Un tapis de lumière quand tu ouvres la portière",
+"atouts": [
+"S'installe sans fil",
+"Batterie"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "porte gobelet voiture extensible",
+"nom": "Porte-gobelet voiture extensible",
+"categorie": "voiture",
+"prix_achat": 4.0,
+"prix_revente": 12.9,
+"score": 6.4,
+"pourquoi": "Gros gobelets et gourdes tiennent enfin dans la voiture.",
+"accroche": "Ta gourde XXL tient enfin dans la voiture",
+"atouts": [
+"S'agrandit",
+"Plateau pivotant"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "coussin nuque voiture memoire",
+"nom": "Coussin de nuque voiture",
+"categorie": "voiture",
+"prix_achat": 6.0,
+"prix_revente": 17.9,
+"score": 6.4,
+"pourquoi": "Confort des longs trajets.",
+"accroche": "Les longs trajets sans torticolis",
+"atouts": [
+"Mousse à mémoire",
+"Se fixe à l'appuie-tête"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "eponge magique gomme",
+"nom": "Éponge magique en lot",
+"categorie": "maison rangement",
+"prix_achat": 2.0,
+"prix_revente": 8.9,
+"score": 6.7,
+"pourquoi": "Les traces disparaissent avec de l'eau, avant/après viral.",
+"accroche": "Juste de l'eau, et les traces disparaissent",
+"atouts": [
+"Lot de vingt",
+"Sans produit"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "pastilles nettoyage machine laver",
+"nom": "Pastilles nettoyantes machine à laver",
+"categorie": "maison rangement",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 6.5,
+"pourquoi": "Avant/après tambour, problème universel.",
+"accroche": "Ton lave-linge sent enfin bon",
+"atouts": [
+"Douze pastilles",
+"Anti-odeurs"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "seau pliable silicone",
+"nom": "Seau pliable silicone",
+"categorie": "maison rangement",
+"prix_achat": 4.0,
+"prix_revente": 12.9,
+"score": 6.4,
+"pourquoi": "Se replie à plat, gain de place.",
+"accroche": "Le seau qui se range dans un tiroir",
+"atouts": [
+"Se plie à plat",
+"Silicone solide"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "pince sachet date",
+"nom": "Pinces à sachets avec date",
+"categorie": "cuisine",
+"prix_achat": 2.0,
+"prix_revente": 8.9,
+"score": 6.3,
+"pourquoi": "Garde les sachets fermés, rangement.",
+"accroche": "Plus jamais de céréales ramollies",
+"atouts": [
+"Lot coloré",
+"Molette de date"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "coupe oignon mandoline securite",
+"nom": "Hachoir à oignons à tirette",
+"categorie": "cuisine",
+"prix_achat": 4.0,
+"prix_revente": 12.9,
+"score": 7.0,
+"pourquoi": "Un fil à tirer et l'oignon est haché, sans pleurer.",
+"accroche": "Hacher un oignon sans pleurer",
+"atouts": [
+"Il suffit de tirer",
+"Lames inox"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "presse ail rouleau",
+"nom": "Rouleau presse-ail",
+"categorie": "cuisine",
+"prix_achat": 2.0,
+"prix_revente": 8.9,
+"score": 6.6,
+"pourquoi": "Roule sur l'ail, haché sans odeur sur les doigts.",
+"accroche": "L'ail haché sans toucher l'ail",
+"atouts": [
+"Il suffit de rouler",
+"Inox"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "egouttoir pliable evier",
+"nom": "Égouttoir enroulable",
+"categorie": "cuisine",
+"prix_achat": 4.0,
+"prix_revente": 12.9,
+"score": 6.6,
+"pourquoi": "Se déroule sur l'évier, se range roulé.",
+"accroche": "L'égouttoir qui se range roulé",
+"atouts": [
+"Silicone et inox",
+"S'adapte à l'évier"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "balance cuisine tasse",
+"nom": "Cuillère balance",
+"categorie": "cuisine",
+"prix_achat": 4.0,
+"prix_revente": 12.9,
+"score": 6.7,
+"pourquoi": "Pèse directement dans la cuillère, gadget pâtisserie.",
+"accroche": "La cuillère qui pèse",
+"atouts": [
+"Précise au dixième",
+"Écran digital"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "thermometre cuisson sans fil",
+"nom": "Thermomètre cuisson sans fil",
+"categorie": "cuisine",
+"prix_achat": 12.0,
+"prix_revente": 34.9,
+"score": 7.0,
+"pourquoi": "La viande parfaite suivie depuis le téléphone.",
+"accroche": "La cuisson parfaite depuis ton téléphone",
+"atouts": [
+"Sans fil",
+"Alerte sur le téléphone"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "distributeur boisson pompe",
+"nom": "Pompe électrique pour bouteille d'eau",
+"categorie": "cuisine",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 6.6,
+"pourquoi": "Se pose sur les bonbonnes, une touche et l'eau coule.",
+"accroche": "L'eau qui coule d'un bouton",
+"atouts": [
+"Rechargeable",
+"S'adapte aux bouteilles"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "poele mini oeuf",
+"nom": "Mini poêle à œuf",
+"categorie": "cuisine",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 6.3,
+"pourquoi": "L'œuf parfait pour les tartines.",
+"accroche": "L'œuf parfait pour ton toast",
+"atouts": [
+"Antiadhésif",
+"Cuit en trois minutes"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bocal hermetique levier verre",
+"nom": "Bocal hermétique à levier",
+"categorie": "cuisine",
+"prix_achat": 4.0,
+"prix_revente": 12.9,
+"score": 6.2,
+"pourquoi": "Rangement esthétique du garde-manger.",
+"accroche": "Un garde-manger digne de Pinterest",
+"atouts": [
+"Hermétique",
+"Verre"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "fidget pierre inquietude",
+"nom": "Pierre anti-stress gravée",
+"categorie": "fidget",
+"prix_achat": 1.0,
+"prix_revente": 7.9,
+"score": 6.4,
+"pourquoi": "Petite pierre lisse, anti-stress discret.",
+"accroche": "L'anti-stress qui tient dans la paume",
+"atouts": [
+"Pierre polie",
+"Pochette"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "puzzle cube vitesse aimante",
+"nom": "Rubik's cube magnétique de vitesse",
+"categorie": "fidget",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 7.0,
+"pourquoi": "Cube de compétition aimanté, tutos très vus.",
+"accroche": "Le cube des speedcubers",
+"atouts": [
+"Aimanté",
+"Tourne tout seul"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "jeu cuillere oeuf equilibre",
+"nom": "Jeu d'équilibre empilable",
+"categorie": "jeux soiree",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 6.9,
+"pourquoi": "Empiler sans faire tomber, fous rires filmés.",
+"accroche": "Celui qui fait tomber a perdu",
+"atouts": [
+"Pièces en bois",
+"Pour toute la famille"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bombe a eau reutilisable",
+"nom": "Bombes à eau réutilisables",
+"categorie": "ete",
+"prix_achat": 4.0,
+"prix_revente": 12.9,
+"score": 7.3,
+"pourquoi": "Se remplissent et se ferment toutes seules, sans plastique.",
+"accroche": "Les bombes à eau qui se referment toutes seules",
+"atouts": [
+"Réutilisables",
+"Aimantées"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "pistolet eau electrique",
+"nom": "Pistolet à eau électrique",
+"categorie": "ete",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 7.4,
+"pourquoi": "Jet puissant automatique, vidéos d'été.",
+"accroche": "Le pistolet à eau qui ne s'arrête plus",
+"atouts": [
+"Électrique",
+"Recharge automatique"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "glaciere sac pliable",
+"nom": "Sac isotherme pliable",
+"categorie": "ete",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 6.3,
+"pourquoi": "Pique-nique et plage.",
+"accroche": "Les boissons fraîches toute la journée",
+"atouts": [
+"Se plie à plat",
+"Étanche"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "peluche lapin oreilles qui bougent",
+"nom": "Bonnet lapin aux oreilles qui bougent",
+"categorie": "enfant",
+"prix_achat": 4.0,
+"prix_revente": 12.9,
+"score": 7.4,
+"pourquoi": "On presse la patte et les oreilles se lèvent, très vu en vidéo.",
+"accroche": "Le bonnet aux oreilles qui se lèvent",
+"atouts": [
+"Appuie sur les pattes",
+"Lumière LED"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "voiture telecommande cascade",
+"nom": "Voiture télécommandée cascade",
+"categorie": "enfant",
+"prix_achat": 12.0,
+"prix_revente": 29.9,
+"score": 7.2,
+"pourquoi": "Roule sur les murs, saute et tourne, spectaculaire en vidéo.",
+"accroche": "La voiture qui roule sur les murs",
+"atouts": [
+"Rotation à 360 degrés",
+"Rechargeable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "robot chien interactif",
+"nom": "Chien robot interactif",
+"categorie": "enfant",
+"prix_achat": 15.0,
+"prix_revente": 39.9,
+"score": 7.1,
+"pourquoi": "Répond à la voix et fait des tours.",
+"accroche": "Le chien qui obéit vraiment",
+"atouts": [
+"Commande vocale",
+"Fait des tours"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "tableau lcd ecriture enfant",
+"nom": "Tablette d'écriture LCD",
+"categorie": "enfant",
+"prix_achat": 3.0,
+"prix_revente": 9.9,
+"score": 7.0,
+"pourquoi": "Dessine et efface d'un bouton, sans papier.",
+"accroche": "Le dessin qui s'efface d'un bouton",
+"atouts": [
+"Sans papier",
+"Pile longue durée"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "microscope enfant portable",
+"nom": "Microscope de poche",
+"categorie": "enfant",
+"prix_achat": 6.0,
+"prix_revente": 17.9,
+"score": 6.9,
+"pourquoi": "Explorer le monde en gros plan, cadeau STEM.",
+"accroche": "Le monde invisible dans ta poche",
+"atouts": [
+"Grossissement important",
+"Lumière LED"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe veilleuse dinosaure",
+"nom": "Veilleuse dinosaure",
+"categorie": "enfant",
+"prix_achat": 4.0,
+"prix_revente": 14.9,
+"score": 6.9,
+"pourquoi": "Dinosaure lumineux pour chambre d'enfant.",
+"accroche": "Le dino qui veille sur la chambre",
+"atouts": [
+"Silicone doux",
+"Tactile"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "peluche reversible humeur",
+"nom": "Peluche réversible humeur",
+"categorie": "enfant",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 7.3,
+"pourquoi": "Se retourne pour montrer son humeur, viral chez les ados.",
+"accroche": "La peluche qui montre ton humeur",
+"atouts": [
+"Réversible",
+"Toute douce"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bague lumineuse anneau led doigt",
+"nom": "Bague lumineuse LED",
+"categorie": "bijoux",
+"prix_achat": 2.0,
+"prix_revente": 8.9,
+"score": 6.6,
+"pourquoi": "Bague qui s'allume, soirées.",
+"accroche": "La bague qui s'allume en soirée",
+"atouts": [
+"Plusieurs couleurs",
+"Pile"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "boucles oreilles phosphorescentes",
+"nom": "Boucles d'oreilles phosphorescentes",
+"categorie": "bijoux",
+"prix_achat": 1.0,
+"prix_revente": 7.9,
+"score": 6.6,
+"pourquoi": "Brillent dans le noir, accessoire fun.",
+"accroche": "Les boucles qui brillent dans le noir",
+"atouts": [
+"Phosphorescentes",
+"Légères"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "porte telephone cordon bandouliere",
+"nom": "Cordon de téléphone tressé",
+"categorie": "mode accessoires",
+"prix_achat": 2.0,
+"prix_revente": 9.9,
+"score": 6.6,
+"pourquoi": "Téléphone en bandoulière, accessoire tendance.",
+"accroche": "Le cordon que tout le monde porte",
+"atouts": [
+"Se glisse sous la coque",
+"Réglable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "porte cartes magsafe",
+"nom": "Porte-cartes magnétique pour téléphone",
+"categorie": "mode accessoires",
+"prix_achat": 3.0,
+"prix_revente": 11.9,
+"score": 6.8,
+"pourquoi": "Les cartes collées au dos du téléphone.",
+"accroche": "Tes cartes collées à ton téléphone",
+"atouts": [
+"Magnétique",
+"Support intégré"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "chouchou satin xxl",
+"nom": "Chouchous en satin XXL",
+"categorie": "mode accessoires",
+"prix_achat": 2.0,
+"prix_revente": 8.9,
+"score": 6.3,
+"pourquoi": "Accessoire cheveux tendance.",
+"accroche": "Les chouchous qui ne cassent pas les cheveux",
+"atouts": [
+"Satin",
+"Lot de couleurs"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lunettes soleil pliables",
+"nom": "Lunettes de soleil pliables",
+"categorie": "mode accessoires",
+"prix_achat": 3.0,
+"prix_revente": 11.9,
+"score": 6.2,
+"pourquoi": "Se plient en quatre dans un étui.",
+"accroche": "Les lunettes qui se plient en quatre",
+"atouts": [
+"Pliables",
+"Étui inclus"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "chaussettes chauffantes usb",
+"nom": "Semelles chauffantes rechargeables",
+"categorie": "hiver",
+"prix_achat": 8.0,
+"prix_revente": 24.9,
+"score": 7.0,
+"pourquoi": "Pieds chauds tout l'hiver.",
+"accroche": "Les pieds au chaud tout l'hiver",
+"atouts": [
+"Rechargeables",
+"Trois niveaux"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "chauffe mains rechargeable",
+"nom": "Chauffe-mains rechargeable",
+"categorie": "hiver",
+"prix_achat": 5.0,
+"prix_revente": 16.9,
+"score": 7.4,
+"pourquoi": "Chaleur instantanée et batterie de secours.",
+"accroche": "Chaud en dix secondes",
+"atouts": [
+"Batterie pour téléphone",
+"Deux faces chauffantes"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bouillotte electrique peluche",
+"nom": "Bouillotte électrique peluche",
+"categorie": "hiver",
+"prix_achat": 6.0,
+"prix_revente": 17.9,
+"score": 7.0,
+"pourquoi": "Bouillotte mignonne qui reste chaude des heures.",
+"accroche": "La bouillotte qui reste chaude toute la nuit",
+"atouts": [
+"Recharge en dix minutes",
+"Housse peluche"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "echarpe chauffante usb",
+"nom": "Écharpe chauffante",
+"categorie": "hiver",
+"prix_achat": 8.0,
+"prix_revente": 22.9,
+"score": 6.6,
+"pourquoi": "Chaleur sur la nuque en hiver.",
+"accroche": "L'écharpe qui chauffe toute seule",
+"atouts": [
+"Batterie",
+"Trois niveaux"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe uv sterilisation brosse dents",
+"nom": "Stérilisateur de brosse à dents",
+"categorie": "maison rangement",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 6.4,
+"pourquoi": "Hygiène et rangement mural.",
+"accroche": "Ta brosse à dents toujours propre",
+"atouts": [
+"Lumière UV",
+"Fixation murale"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "balance connectee bluetooth",
+"nom": "Balance connectée",
+"categorie": "bien etre",
+"prix_achat": 9.0,
+"prix_revente": 24.9,
+"score": 6.4,
+"pourquoi": "Suivi complet depuis le téléphone, résolutions.",
+"accroche": "Toutes tes mesures sur ton téléphone",
+"atouts": [
+"Masse musculaire et graisse",
+"Application gratuite"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe luminotherapie",
+"nom": "Lampe de luminothérapie",
+"categorie": "bien etre",
+"prix_achat": 12.0,
+"prix_revente": 34.9,
+"score": 6.9,
+"pourquoi": "Réponse au moral en hiver, pic en janvier.",
+"accroche": "Le soleil en janvier",
+"atouts": [
+"Lumière intense",
+"Trois modes"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "rouleau massage pied",
+"nom": "Rouleau de massage pour pieds",
+"categorie": "bien etre",
+"prix_achat": 3.0,
+"prix_revente": 11.9,
+"score": 6.5,
+"pourquoi": "Soulage la voûte plantaire.",
+"accroche": "Le massage des pieds en deux minutes",
+"atouts": [
+"Picots",
+"Bois"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "pistolet massage mini",
+"nom": "Mini pistolet de massage",
+"categorie": "bien etre",
+"prix_achat": 12.0,
+"prix_revente": 29.9,
+"score": 7.0,
+"pourquoi": "Récupération après le sport, format poche.",
+"accroche": "Le kiné dans ta poche",
+"atouts": [
+"Plusieurs têtes",
+"Silencieux"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "oreiller cervical ergonomique",
+"nom": "Oreiller ergonomique",
+"categorie": "bien etre",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 6.4,
+"pourquoi": "Sommeil et dos.",
+"accroche": "L'oreiller qui change tes matins",
+"atouts": [
+"Mousse à mémoire",
+"Housse lavable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "corde a sauter sans fil",
+"nom": "Corde à sauter compteur sans fil",
+"categorie": "sport fitness",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 6.9,
+"pourquoi": "Sauter sans corde à la maison, compteur intégré.",
+"accroche": "La corde à sauter pour les petits appartements",
+"atouts": [
+"Sans fil",
+"Compteur"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "poignee musculation avant bras",
+"nom": "Pince de musculation avant-bras",
+"categorie": "sport fitness",
+"prix_achat": 3.0,
+"prix_revente": 11.9,
+"score": 6.6,
+"pourquoi": "Défi de force très filmé.",
+"accroche": "Le défi qui détruit les avant-bras",
+"atouts": [
+"Résistance réglable",
+"Compteur"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "roue abdominale retour automatique",
+"nom": "Roue abdominale",
+"categorie": "sport fitness",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 6.7,
+"pourquoi": "Gainage à la maison.",
+"accroche": "Le gainage qui fait mal (mais efficace)",
+"atouts": [
+"Retour assisté",
+"Genouillère incluse"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bouteille proteine shaker electrique",
+"nom": "Shaker électrique",
+"categorie": "sport fitness",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 6.6,
+"pourquoi": "Plus de grumeaux, salle de sport.",
+"accroche": "Fini les grumeaux",
+"atouts": [
+"Électrique",
+"Rechargeable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "support telephone velo",
+"nom": "Support téléphone vélo",
+"categorie": "plein air",
+"prix_achat": 4.0,
+"prix_revente": 12.9,
+"score": 6.4,
+"pourquoi": "GPS sous les yeux à vélo.",
+"accroche": "Ton GPS sous les yeux à vélo",
+"atouts": [
+"Rotation 360 degrés",
+"Étanche"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lampe frontale capteur geste",
+"nom": "Lampe frontale à détection de geste",
+"categorie": "plein air",
+"prix_achat": 5.0,
+"prix_revente": 14.9,
+"score": 6.8,
+"pourquoi": "S'allume d'un geste de la main.",
+"accroche": "La lampe qui s'allume d'un geste",
+"atouts": [
+"Détection de mouvement",
+"Rechargeable"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "hamac portable parachute",
+"nom": "Hamac de voyage",
+"categorie": "plein air",
+"prix_achat": 8.0,
+"prix_revente": 22.9,
+"score": 6.6,
+"pourquoi": "Se plie dans une pochette, plage et parc.",
+"accroche": "Le hamac qui tient dans un sac",
+"atouts": [
+"Toile parachute",
+"Sangles incluses"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "lanterne camping retro",
+"nom": "Lanterne camping vintage",
+"categorie": "plein air",
+"prix_achat": 6.0,
+"prix_revente": 17.9,
+"score": 6.8,
+"pourquoi": "Lumière chaude et look vintage.",
+"accroche": "La lanterne qui fait la déco du camping",
+"atouts": [
+"Rechargeable",
+"Look vintage"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+{
+"q": "bouteille filtrante eau",
+"nom": "Gourde filtrante",
+"categorie": "plein air",
+"prix_achat": 7.0,
+"prix_revente": 19.9,
+"score": 6.4,
+"pourquoi": "Eau potable partout.",
+"accroche": "De l'eau potable partout",
+"atouts": [
+"Filtre intégré",
+"Légère"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
 }
 ]
