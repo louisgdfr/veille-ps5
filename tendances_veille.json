@@ -1,5 +1,5 @@
 {
-"dernier": 1798329872.465392,
+"dernier": 1798331694.3490078,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2230,
+"max": 2240,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1052,7 +1052,7 @@
 "connu": true
 },
 "squelette anatomie": {
-"max": 176,
+"max": 187,
 "jours": [
 "2026-12-27"
 ],
@@ -1061,7 +1061,7 @@
 "connu": false
 },
 "bose quietcomfort": {
-"max": 174,
+"max": 178,
 "jours": [
 "2026-12-27"
 ],
@@ -1079,12 +1079,30 @@
 "connu": false
 },
 "sweat capuche homme dragon": {
-"max": 156,
+"max": 162,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "Sweat à capuche homme Dragon ball Z blanc chine - du XS au 2XL",
 "url": "https://www.dealabs.com/bons-plans/sweat-a-capuche-homme-dragon-ball-z-blanc-chine-du-xs-au-2xl-3493372",
+"connu": false
+},
+"pull noel homme pokemon": {
+"max": 162,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Pull de Noël homme Pokémon - marine Pikachu",
+"url": "https://www.dealabs.com/bons-plans/pokemon-pull-de-noel-homme-marine-pikachu-3493481",
+"connu": false
+},
+"4 capteurs porte": {
+"max": 158,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Lot de 4 Capteurs de Porte Sonoff SNZB-04PR2",
+"url": "https://www.dealabs.com/bons-plans/sonoff-lot-de-4-snzb-04pr2-capteur-de-porte-3493138",
 "connu": false
 }
 },
