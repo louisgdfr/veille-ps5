@@ -1,5 +1,5 @@
 {
-"dernier": 1798385436.258425,
+"dernier": 1798387295.9643424,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -88,7 +88,7 @@
 "connu": true
 },
 "ps4": {
-"max": 1825,
+"max": 1827,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2367,
+"max": 2373,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -624,9 +624,10 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 296,
+"max": 1116,
 "jours": [
-"2026-12-26"
+"2026-12-26",
+"2026-12-27"
 ],
 "dernier": "Casque sans fil à Conduction Osseuse SHOKZ OpenMove - Gris",
 "url": "https://www.dealabs.com/bons-plans/casque-sans-fil-a-conduction-osseuse-shokz-openmove-gris-3493100",
@@ -1090,7 +1091,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 565,
+"max": 583,
 "jours": [
 "2026-12-27"
 ],
@@ -1243,7 +1244,7 @@
 "connu": true
 },
 "station electrique portable aferiy": {
-"max": 182,
+"max": 194,
 "jours": [
 "2026-12-27"
 ],
@@ -1333,13 +1334,40 @@
 "connu": false
 },
 "seance film corset": {
-"max": 184,
+"max": 194,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "Séance du film « Le Corset » pour les adultes et gratuite pour les moins de 15 ans - Cinéma Le Club,",
 "url": "https://www.dealabs.com/bons-plans/seance-du-film-le-corset-a-2-eur-ladulte-et-gratuit-pour-les-moins-de-15-ans-cinema-le-club-douarnenez-29-3493641",
 "connu": false
+},
+"chaussures running asics gel": {
+"max": 154,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Chaussures de running Asics Gel Cumulus 16 - Blanc et Bleu ou Noir",
+"url": "https://www.dealabs.com/bons-plans/asics-gel-cumulus-16-blanc-et-bleu-ou-noire-3493441",
+"connu": false
+},
+"montre casio mq 24": {
+"max": 165,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Montre Casio MQ-24-1BLLEG",
+"url": "https://www.dealabs.com/bons-plans/montre-casio-mq-24-1blleg-3493536",
+"connu": false
+},
+"jordan 3": {
+"max": 152,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Chaussures Nike Air Jordan 3 Retro Laser - Tailles du 40 au 47.5",
+"url": "https://www.dealabs.com/bons-plans/chaussures-nike-air-jordan-3-retro-laser-tailles-du-40-au-475-3493204",
+"connu": true
 }
 },
 "trends": {
