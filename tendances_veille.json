@@ -1,5 +1,5 @@
 {
-"dernier": 1798396572.585155,
+"dernier": 1798398459.3506572,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -78,7 +78,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2621,
+"max": 2624,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -317,7 +317,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 608,
+"max": 611,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -376,7 +376,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 536,
+"max": 550,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -624,7 +624,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1148,
+"max": 1156,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -999,7 +999,7 @@
 "connu": true
 },
 "switch": {
-"max": 6153,
+"max": 6160,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1092,7 +1092,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 765,
+"max": 787,
 "jours": [
 "2026-12-27"
 ],
@@ -1389,7 +1389,7 @@
 "connu": false
 },
 "4 oliviers sur tige": {
-"max": 241,
+"max": 263,
 "jours": [
 "2026-12-27"
 ],
@@ -1407,7 +1407,7 @@
 "connu": false
 },
 "traceur ugreen finetrack 2": {
-"max": 189,
+"max": 205,
 "jours": [
 "2026-12-27"
 ],
@@ -1416,7 +1416,7 @@
 "connu": false
 },
 "echiquier electronique senserobot mini": {
-"max": 193,
+"max": 213,
 "jours": [
 "2026-12-27"
 ],
@@ -1425,7 +1425,7 @@
 "connu": false
 },
 "gant bonnet": {
-"max": 167,
+"max": 175,
 "jours": [
 "2026-12-27"
 ],
@@ -1434,12 +1434,30 @@
 "connu": true
 },
 "boite 30 gelules dhuile": {
-"max": 157,
+"max": 169,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "Boite de 30 Gélules d’huile de noix de coco et de collagène MyVitamins",
 "url": "https://www.dealabs.com/bons-plans/my-protein-30-gelules-dhuile-de-noix-de-coco-et-de-collagene-3493485",
+"connu": false
+},
+"baby foot copa mannoni": {
+"max": 151,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Baby foot Copa Mannoni (via 60€ fidélité)",
+"url": "https://www.dealabs.com/bons-plans/baby-foot-copa-mannoni-remise-de-100-euros-60-euros-en-avantage-carte-3493550",
+"connu": false
+},
+"moteur volkswagen vw 4": {
+"max": 156,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Moteur Volkswagen VW 4 cylindres, 'échelle 1:4. FRANZIS 67308",
+"url": "https://www.dealabs.com/bons-plans/moteur-volkswagen-vw-4-cylindres-echelle-14-franzis-67308-3493499",
 "connu": false
 }
 },
