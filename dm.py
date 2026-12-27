@@ -52,7 +52,9 @@ def relever(etat: dict, envoyer, log=print, dry=False):
             continue
         qui = conv.get("participantUsername") or conv.get("participantName") or "quelqu'un"
         texte = " / ".join((m.get("message") or "[pièce jointe]") for m in reversed(nouveaux))[:600]
-        auto = time.time() - repondus.get(cid, 0) > 86400
+        # tu as écrit toi-même dans cette conversation (le -10 % après un commentaire) : pas de réponse auto
+        a_toi = any(m.get("direction") == "outgoing" and (m.get("message") or "") != REPONSE for m in msgs)
+        auto = time.time() - repondus.get(cid, 0) > 86400 and not a_toi
         if auto and not dry:
             try:
                 tiktok._req("/messages", {"conversationId": cid, "message": REPONSE})
