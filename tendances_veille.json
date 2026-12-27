@@ -1,5 +1,5 @@
 {
-"dernier": 1798374345.005879,
+"dernier": 1798376264.0162232,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -78,7 +78,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2616,
+"max": 2619,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -128,7 +128,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2353,
+"max": 2361,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -861,7 +861,7 @@
 "connu": false
 },
 "5 ventilateurs arctic p12": {
-"max": 1111,
+"max": 1113,
 "jours": [
 "2026-12-26",
 "2026-12-27"
@@ -1045,7 +1045,7 @@
 "connu": false
 },
 "2 cables iniu 240w": {
-"max": 1114,
+"max": 1116,
 "jours": [
 "2026-12-27"
 ],
@@ -1090,7 +1090,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 436,
+"max": 451,
 "jours": [
 "2026-12-27"
 ],
@@ -1198,7 +1198,7 @@
 "connu": false
 },
 "barbecue electrique fumoir ninja": {
-"max": 284,
+"max": 294,
 "jours": [
 "2026-12-27"
 ],
@@ -1207,7 +1207,7 @@
 "connu": false
 },
 "etendoir linge songmics bunji": {
-"max": 310,
+"max": 350,
 "jours": [
 "2026-12-27"
 ],
@@ -1216,7 +1216,7 @@
 "connu": false
 },
 "myrtillier giant patriot": {
-"max": 216,
+"max": 203,
 "jours": [
 "2026-12-27"
 ],
@@ -1242,8 +1242,17 @@
 "url": "https://www.dealabs.com/bons-plans/lot-de-8-bobines-de-filament-1-kg-au-choix-esun-anycubic-creality-cailab-sunlu-8-pour-le-prix-de-6-soit-674eurkg-3479000",
 "connu": true
 },
+"station electrique portable aferiy": {
+"max": 152,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Station électrique portable Aferiy 1800W 1024Wh - Batterie LiFePO4, Charge rapide 1h, UPS <10ms, 9 s",
+"url": "https://www.dealabs.com/bons-plans/station-electrique-portable-aferiy-1800w-1024wh-batterie-lifepo4-charge-rapide-1h-ups-10ms-9-sorties-3493280",
+"connu": false
+},
 "arbre chat multi etages": {
-"max": 171,
+"max": 178,
 "jours": [
 "2026-12-27"
 ],
@@ -1251,14 +1260,50 @@
 "url": "https://www.dealabs.com/bons-plans/hey-brother-arbre-a-chat-multi-etages-3493365",
 "connu": false
 },
+"planche decouper bambou": {
+"max": 154,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Planche à découper en bambou et 4 couteaux en bois d'acacia Mathon",
+"url": "https://www.dealabs.com/bons-plans/lot-planche-a-decouper-bambou-et-4-couteaux-bois-dacacia-mathon-3493495",
+"connu": false
+},
+"bouteille rhum pampero aniversario": {
+"max": 155,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Bouteille de Rhum Pampero Aniversario Reserva Exclusiva Rum - 70 cl",
+"url": "https://www.dealabs.com/bons-plans/pampero-aniversario-reserva-exclusiva-rum-70-cl-3493183",
+"connu": false
+},
+"range moto rothewald": {
+"max": 162,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Range-moto Rothewald - Charge maximale 250 kg, pour béquille centrale",
+"url": "https://www.dealabs.com/bons-plans/range-moto-rothewald-charge-maximale-250-kg-pour-bequille-centrale-3493412",
+"connu": false
+},
 "lego 40825": {
-"max": 152,
+"max": 157,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "LEGO Halloween 40825 - La couronne d’Halloween , 617 pièces",
 "url": "https://www.dealabs.com/bons-plans/lego-halloween-40825-la-couronne-dhalloween-617-pieces-3493501",
 "connu": true
+},
+"short puma teamgoal 23": {
+"max": 155,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Short Puma Teamgoal 23 Short en Tricot",
+"url": "https://www.dealabs.com/bons-plans/short-puma-en-promo-3493421",
+"connu": false
 }
 },
 "trends": {
