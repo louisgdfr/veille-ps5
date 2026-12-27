@@ -1,5 +1,5 @@
 {
-"dernier": 1798352132.5196664,
+"dernier": 1798353943.46553,
 "resume": "2026-12-26",
 "buzz": {
 "matelas ressorts jena": {
@@ -1053,7 +1053,7 @@
 "connu": true
 },
 "squelette anatomie": {
-"max": 219,
+"max": 234,
 "jours": [
 "2026-12-27"
 ],
@@ -1080,7 +1080,7 @@
 "connu": false
 },
 "sweat capuche homme dragon": {
-"max": 202,
+"max": 207,
 "jours": [
 "2026-12-27"
 ],
@@ -1089,7 +1089,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 205,
+"max": 211,
 "jours": [
 "2026-12-27"
 ],
@@ -1098,7 +1098,7 @@
 "connu": false
 },
 "4 capteurs porte": {
-"max": 172,
+"max": 174,
 "jours": [
 "2026-12-27"
 ],
@@ -1107,12 +1107,21 @@
 "connu": false
 },
 "degustation gratuite galette rois": {
-"max": 162,
+"max": 167,
 "jours": [
 "2026-12-27"
 ],
 "dernier": "Dégustation gratuite de galette des rois, avec vin chaud, chocolat chaud et fromage de brebis - La C",
 "url": "https://www.dealabs.com/bons-plans/degustation-gratuite-de-galette-des-rois-avec-vin-chaud-chocolat-chaud-et-fromage-de-brebis-la-clusaz-74-3493470",
+"connu": false
+},
+"16 briques d 1l": {
+"max": 155,
+"jours": [
+"2026-12-27"
+],
+"dernier": "Lot de 16 Briques d'1L de Lait Vitaminé Viva Candia (0,86 €/L)",
+"url": "https://www.dealabs.com/bons-plans/lot-de-16-briques-d1l-de-lait-vitamine-viva-candia-086-eurl-3493203",
 "connu": false
 }
 },
