@@ -179,7 +179,7 @@
 },
 "9b25bf89": {
 "q": "lampe coucher de soleil projecteur",
-"statut": "fabrication",
+"statut": "reel",
 "prix": "19,90 €",
 "photos": [],
 "t": 1798389957.6146388,
@@ -201,7 +201,18 @@
 },
 "msg": 69,
 "t_oui": 1798389961.4811883,
-"t_video": 1798389962.2186785
+"t_video": 1798389962.2186785,
+"ali": {
+"titre": "Lampe de coucher de soleil USB, projecteur de coucher de soleil, lumière d'ambiance, salon, chambre à coucher, veilleuse, décor de salle, Bar, atmosphère, arrière-plan de photographie",
+"prix": 2.27,
+"url": "https://fr.aliexpress.com/item/1005006904692271.html",
+"vendus": 3000
+},
+"liens": {
+"Instagram": "https://www.instagram.com/reel/DhdZe05zlj7/",
+"TikTok": "https://www.tiktok.com/@pepites.drop"
+},
+"instagram": "https://www.instagram.com/reel/DhdZe05zlj7/"
 }
 },
 "jour": "2026-12-26",
@@ -821,7 +832,7 @@
 }
 },
 "theme_ali": 3,
-"dm_t": 1798389862.7828467,
+"dm_t": 1798390254.2260938,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798387263.4993577,
 "dm_vus": {},
@@ -830,7 +841,7 @@
 "lot_jour": "2026-12-26",
 "auto_jour": "2026-12-26",
 "bilan_jour": "2026-12-26",
-"com_t": 1798389757.1371047,
+"com_t": 1798390071.569942,
 "com_vus": {},
 "com_init": true
 }
