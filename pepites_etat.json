@@ -167,7 +167,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798361105.0012987,
+"decouverte_t": 1798361359.3965707,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -543,21 +543,6 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb40846a52cea4e9cb8895e641b9f7a47r.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005009196488890.html",
 "t": 1798346564.6621027
-},
-{
-"q": "lampe nuit led ggbingo",
-"nom": "Lampe nuit led ggbingo",
-"categorie": "lampe cristal tactile",
-"prix_achat": 7.23,
-"prix_revente": 23.136000000000003,
-"score": 6.9,
-"pourquoi": "3 000 ventes sur AliExpress à 7.23 € : la demande est prouvée  et peu de gens le connaissent en France.",
-"accroche": "Le gadget que personne ne connaît encore",
-"atouts": [],
-"recherche_amazon": "lampe nuit led ggbingo",
-"image": "https://ae-pic-a1.aliexpress-media.com/kf/S5da766497ccb412aa7de10707b6c4e28c.png",
-"ali_url": "https://fr.aliexpress.com/item/1005006996510010.html",
-"t": 1798361145.2718875
 }
 ],
 "serie_non": 0,
@@ -671,18 +656,12 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005009196488890.html",
 "t": 1798346564.6621048
-},
-"4ab964f3": {
-"prix": 7.23,
-"vendus": 3000,
-"url": "https://fr.aliexpress.com/item/1005006996510010.html",
-"t": 1798361145.2718892
 }
 },
 "theme_ali": 24,
-"dm_t": 1798361232.8879778,
+"dm_t": 1798361359.3966632,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798357637.105546,
+"dm_compte_t": 1798361359.8359044,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
