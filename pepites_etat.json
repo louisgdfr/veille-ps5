@@ -216,7 +216,7 @@
 },
 "1efd459e": {
 "q": "lampe projection arc ciel",
-"statut": "attente",
+"statut": "fabrication",
 "prix": "14,90 €",
 "photos": [],
 "t": 1798484422.2683861,
@@ -235,7 +235,9 @@
 "ali_url": "https://fr.aliexpress.com/item/1005009297930299.html",
 "t": 1798339114.9175837
 },
-"msg": 79
+"msg": 79,
+"t_oui": 1798491623.5011375,
+"msg_suivi": 81
 }
 },
 "jour": "2026-12-26",
@@ -1049,16 +1051,16 @@
 }
 },
 "theme_ali": 4,
-"dm_t": 1798487096.463597,
+"dm_t": 1798491571.940284,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798487096.8758194,
+"dm_compte_t": 1798490781.350341,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-28",
-"auto_jour": "2026-12-27",
-"bilan_jour": "2026-12-27",
-"com_t": 1798487097.2135587,
+"auto_jour": "2026-12-28",
+"bilan_jour": "2026-12-28",
+"com_t": 1798491406.6432958,
 "com_vus": {},
 "com_init": true
 }
