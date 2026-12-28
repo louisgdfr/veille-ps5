@@ -1,6 +1,6 @@
 {
-"dernier": 1798479795.2835968,
-"resume": "2026-12-27",
+"dernier": 1798481652.9164767,
+"resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
 "max": 183,
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1465,
+"max": 1467,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 836,
+"max": 839,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1139,7 +1139,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1070,
+"max": 1078,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1556,7 +1556,7 @@
 "connu": false
 },
 "sweat homme pokemon": {
-"max": 309,
+"max": 311,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -2056,7 +2056,7 @@
 "connu": false
 },
 "telecabines gratuites 16h30 +": {
-"max": 196,
+"max": 207,
 "jours": [
 "2026-12-28"
 ],
@@ -2110,7 +2110,7 @@
 "connu": false
 },
 "sdd externe 512 go": {
-"max": 1982,
+"max": 2031,
 "jours": [
 "2026-12-28"
 ],
@@ -2119,7 +2119,7 @@
 "connu": true
 },
 "distribution gratuite galette": {
-"max": 187,
+"max": 234,
 "jours": [
 "2026-12-28"
 ],
@@ -2128,7 +2128,7 @@
 "connu": false
 },
 "distribution gratuite brioche": {
-"max": 190,
+"max": 228,
 "jours": [
 "2026-12-28"
 ],
@@ -2137,7 +2137,7 @@
 "connu": false
 },
 "tenaille russe gainee ks": {
-"max": 159,
+"max": 166,
 "jours": [
 "2026-12-28"
 ],
@@ -2146,7 +2146,7 @@
 "connu": false
 },
 "cuissard long velo vtt": {
-"max": 176,
+"max": 188,
 "jours": [
 "2026-12-28"
 ],
@@ -2155,12 +2155,21 @@
 "connu": false
 },
 "oranges dessert filet 2": {
-"max": 191,
+"max": 200,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "[Lidl+] Oranges à dessert filet de 2 kg",
 "url": "https://www.dealabs.com/bons-plans/lidl-oranges-a-dessert-filet-de-2kg-3494301",
+"connu": false
+},
+"compteur electrique 6 canaux": {
+"max": 162,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Compteur Électrique 6 Canaux Wi-Fi Refoss EM06P",
+"url": "https://www.dealabs.com/bons-plans/compteur-electrique-6-canaux-wi-fi-refoss-em06p-3493828",
 "connu": false
 }
 },
