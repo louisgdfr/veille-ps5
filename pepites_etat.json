@@ -217,7 +217,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798465018.7835512,
+"decouverte_t": 1798472240.347072,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -796,6 +796,36 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/Bsciz/3493830_1/re/1024x1024/qt/80/3493830_1.jpg",
 "url": "https://www.dealabs.com/bons-plans/iniu-batterie-externe-ultra-mini-10000mah-45w-charge-rapide-power-bank-3493830",
 "t": 1798450208.4943373
+},
+{
+"q": "jouet squishy fait main pasteque",
+"nom": "Jouet squishy fait main pasteque",
+"categorie": "squishy geant",
+"prix_achat": 5.19,
+"prix_revente": 16.608,
+"score": 7.1,
+"pourquoi": "20 000 ventes sur AliExpress à 5.19 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "jouet squishy fait main pasteque",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S805b4066a6dc41c98bf4daf22a1be9d57.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005013265734976.html",
+"t": 1798472278.9008207
+},
+{
+"q": "peanut squishy crunchy building block",
+"nom": "Peanut squishy crunchy building block",
+"categorie": "squishy geant",
+"prix_achat": 5.99,
+"prix_revente": 19.168000000000003,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 5.99 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "peanut squishy crunchy building block",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S57c7562827b04153999f309003a55a3aK.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005012594472067.html",
+"t": 1798472278.902931
 }
 ],
 "serie_non": 0,
@@ -985,19 +1015,31 @@
 "vendus": 2000,
 "url": "https://fr.aliexpress.com/item/1005006365332906.html",
 "t": 1798435458.1694098
+},
+"9b090a7e": {
+"prix": 5.19,
+"vendus": 20000,
+"url": "https://fr.aliexpress.com/item/1005013265734976.html",
+"t": 1798472278.9008226
+},
+"fa2ec7d3": {
+"prix": 5.99,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005012594472067.html",
+"t": 1798472278.9029322
 }
 },
-"theme_ali": 25,
-"dm_t": 1798465018.7836213,
+"theme_ali": 0,
+"dm_t": 1798472265.6313198,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798465019.2584991,
+"dm_compte_t": 1798468736.4887826,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-27",
 "auto_jour": "2026-12-27",
 "bilan_jour": "2026-12-27",
-"com_t": 1798465019.6988025,
+"com_t": 1798472185.8546846,
 "com_vus": {},
 "com_init": true
 }
