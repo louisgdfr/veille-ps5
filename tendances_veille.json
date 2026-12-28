@@ -1,5 +1,5 @@
 {
-"dernier": 1798440928.9164681,
+"dernier": 1798442878.1500618,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1443,
+"max": 1445,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -103,7 +103,7 @@
 "connu": true
 },
 "doudoune trek synthetique homme": {
-"max": 4837,
+"max": 4838,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -136,7 +136,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2427,
+"max": 2430,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 709,
+"max": 716,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -665,7 +665,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1225,
+"max": 1227,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1138,7 +1138,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 954,
+"max": 962,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1554,7 +1554,7 @@
 "connu": false
 },
 "sweat homme pokemon": {
-"max": 215,
+"max": 218,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1676,7 +1676,7 @@
 "connu": false
 },
 "tv 75 smart xiaomi": {
-"max": 193,
+"max": 222,
 "jours": [
 "2026-12-28"
 ],
@@ -1685,7 +1685,7 @@
 "connu": false
 },
 "rampes d acces bjorn": {
-"max": 161,
+"max": 152,
 "jours": [
 "2026-12-28"
 ],
@@ -1694,7 +1694,7 @@
 "connu": false
 },
 "10 roulements billes": {
-"max": 156,
+"max": 153,
 "jours": [
 "2026-12-28"
 ],
@@ -1703,12 +1703,30 @@
 "connu": false
 },
 "chevaliers baphomet hd": {
-"max": 158,
+"max": 151,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "Les Chevaliers de Baphomet HD",
 "url": "https://www.dealabs.com/bons-plans/google-play-jeu-android-les-chevaliers-de-baphomet-hd-a-290-eur-au-lieu-de-999-eur-71-3493645",
+"connu": false
+},
+"interrupteur differentiel zenitech 63": {
+"max": 158,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Intérrupteur différentiel Zenitech 63/2 30mA Type AC NF",
+"url": "https://www.dealabs.com/bons-plans/zenitech-interrupteur-differentiel-632-30ma-type-ac-nf-3493941",
+"connu": false
+},
+"veste technique gore tex": {
+"max": 166,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Veste Technique Gore-TEX Millet (millet.com)",
+"url": "https://www.dealabs.com/bons-plans/veste-technique-gore-tex-millet-3493982",
 "connu": false
 }
 },
