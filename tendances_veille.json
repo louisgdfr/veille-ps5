@@ -1,5 +1,5 @@
 {
-"dernier": 1798472453.5429997,
+"dernier": 1798474294.990532,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1460,
+"max": 1462,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -59,7 +59,7 @@
 "connu": true
 },
 "iphone 18": {
-"max": 1202,
+"max": 1205,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 822,
+"max": 829,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1139,7 +1139,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1044,
+"max": 1059,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1212,13 +1212,13 @@
 "connu": false
 },
 "climatiseur reversible split cecotec": {
-"max": 171,
+"max": 176,
 "jours": [
 "2026-12-27",
 "2026-12-28"
 ],
-"dernier": "Climatiseur réversible split Cecotec AirClima 12000 SmartFresh - 12 000 BTU, Pompe à chaleur, Invert",
-"url": "https://www.dealabs.com/bons-plans/climatiseur-reversible-split-cecotec-airclima-12000-smartfresh-12-000-btu-pompe-a-chaleur-inverter-aa-gaz-r32-3493463",
+"dernier": "Climatiseur réversible split Cecotec AirClima 12000 Wind Connected - 12 000 BTU, Pompe à chaleur, In",
+"url": "https://www.dealabs.com/bons-plans/climatiseur-reversible-split-cecotec-airclima-12000-wind-connected-12-000-btu-pompe-a-chaleur-inverter-wi-fi-classe-a-5-modes-3493975",
 "connu": false
 },
 "climatiseur reversible monosplit daikin": {
@@ -1556,7 +1556,7 @@
 "connu": false
 },
 "sweat homme pokemon": {
-"max": 292,
+"max": 301,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1867,7 +1867,7 @@
 "connu": false
 },
 "hdd externe 512 go": {
-"max": 1689,
+"max": 1766,
 "jours": [
 "2026-12-28"
 ],
@@ -1984,7 +1984,7 @@
 "connu": false
 },
 "sejour 8j 7n 4": {
-"max": 174,
+"max": 184,
 "jours": [
 "2026-12-28"
 ],
@@ -2011,7 +2011,7 @@
 "connu": false
 },
 "delonghi rivelia": {
-"max": 174,
+"max": 206,
 "jours": [
 "2026-12-28"
 ],
@@ -2020,7 +2020,7 @@
 "connu": true
 },
 "reveillon solidaire repas partage": {
-"max": 168,
+"max": 177,
 "jours": [
 "2026-12-28"
 ],
@@ -2029,7 +2029,7 @@
 "connu": false
 },
 "6 couteaux steak": {
-"max": 155,
+"max": 161,
 "jours": [
 "2026-12-28"
 ],
@@ -2038,7 +2038,7 @@
 "connu": false
 },
 "reveillon partage repas commun": {
-"max": 174,
+"max": 184,
 "jours": [
 "2026-12-28"
 ],
@@ -2053,6 +2053,42 @@
 ],
 "dernier": "Climatiseur mobile Valberg - 9000BTU, pour pièce de 20m2",
 "url": "https://www.dealabs.com/bons-plans/climatiseur-mobile-valberg-9000-btu-3493959",
+"connu": false
+},
+"pantalon straight parfait jules": {
+"max": 160,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Pantalon straight Le Parfait Jules - coton bio, kaki ou blanc, Du 34 au 40",
+"url": "https://www.dealabs.com/bons-plans/pantalon-straight-le-parfait-jules-coton-bio-kaki-ou-blanc-du-34-au-40-3494279",
+"connu": false
+},
+"chaussures randonnee merrell moab": {
+"max": 181,
+"jours": [
+"2026-12-28"
+],
+"dernier": "[Membres] Chaussures de randonnée Merrell Moab 3 - Du 41 au 50",
+"url": "https://www.dealabs.com/bons-plans/chaussures-de-randonnee-merrell-moab-3-tailles-41-a-50-3494271",
+"connu": false
+},
+"velo electrique urbain gravel": {
+"max": 153,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Vélo électrique urbain / Gravel Fiido C21 – 17,5 kg, moteur 250 W, capteur de couple Mivice, freins ",
+"url": "https://www.dealabs.com/bons-plans/velo-electrique-urbain-gravel-fiido-c21-175-kg-moteur-250-w-capteur-de-couple-mivice-freins-hydrauliques-3494146",
+"connu": false
+},
+"projection gratuite dessin anime": {
+"max": 153,
+"jours": [
+"2026-12-28"
+],
+"dernier": "[Sur Inscription] Projection gratuite du Dessin Animé Le Grinch - Saint-Paul-de-Vence (06)",
+"url": "https://www.dealabs.com/bons-plans/gratuit-et-sur-inscription-projection-du-dessin-anime-le-grinch-saint-paul-de-vence-06-3494131",
 "connu": false
 }
 },
