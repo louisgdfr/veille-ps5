@@ -1,5 +1,5 @@
 {
-"dernier": 1798433564.8667252,
+"dernier": 1798435455.7325647,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 690,
+"max": 692,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1573,7 +1573,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 330,
+"max": 327,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1613,7 +1613,7 @@
 "connu": false
 },
 "canon r6": {
-"max": 213,
+"max": 218,
 "jours": [
 "2026-12-28"
 ],
@@ -1622,7 +1622,7 @@
 "connu": true
 },
 "2 cables usb c": {
-"max": 215,
+"max": 220,
 "jours": [
 "2026-12-28"
 ],
@@ -1658,7 +1658,7 @@
 "connu": true
 },
 "ecran pc 27 msi": {
-"max": 199,
+"max": 202,
 "jours": [
 "2026-12-28"
 ],
@@ -1676,7 +1676,7 @@
 "connu": false
 },
 "tv 75 smart xiaomi": {
-"max": 161,
+"max": 165,
 "jours": [
 "2026-12-28"
 ],
@@ -1690,6 +1690,9 @@
 "nvidia rtx 6090",
 "michael jordan",
 "playstation"
+],
+"2026-12-28": [
+"xbox"
 ]
 }
 }
