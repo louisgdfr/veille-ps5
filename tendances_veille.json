@@ -1,5 +1,5 @@
 {
-"dernier": 1798483457.996658,
+"dernier": 1798485311.0562477,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -81,7 +81,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2634,
+"max": 2637,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -406,7 +406,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 839,
+"max": 844,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1140,7 +1140,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1088,
+"max": 1096,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -2111,7 +2111,7 @@
 "connu": false
 },
 "sdd externe 512 go": {
-"max": 2088,
+"max": 2132,
 "jours": [
 "2026-12-28"
 ],
@@ -2120,7 +2120,7 @@
 "connu": true
 },
 "distribution gratuite galette": {
-"max": 260,
+"max": 281,
 "jours": [
 "2026-12-28"
 ],
@@ -2129,7 +2129,7 @@
 "connu": false
 },
 "distribution gratuite brioche": {
-"max": 251,
+"max": 275,
 "jours": [
 "2026-12-28"
 ],
@@ -2165,7 +2165,7 @@
 "connu": false
 },
 "compteur electrique 6 canaux": {
-"max": 166,
+"max": 178,
 "jours": [
 "2026-12-28"
 ],
@@ -2174,12 +2174,48 @@
 "connu": false
 },
 "licence vie adguard bloqueur": {
-"max": 159,
+"max": 179,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "Licence à vie AdGuard bloqueur de publicité - 5 appareils (Windows, macOS, Android, iOS)",
 "url": "https://www.dealabs.com/bons-plans/licence-a-vie-adguard-bloqueur-de-publicite-5-appareils-windows-macos-android-ios-3494397",
+"connu": false
+},
+"doudoune capuche teddy smith": {
+"max": 151,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Doudoune à capuche Teddy Smith Blighter 2 Noir",
+"url": "https://www.dealabs.com/bons-plans/doudoune-a-capuche-teddy-smith-blighter-2-noir-2999eur-au-lieu-de-5999eur-50-3494299",
+"connu": false
+},
+"baskets skechers women s": {
+"max": 159,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Baskets Skechers Women's Gorun400 Slip On Trainers - Tailles 35 & 36",
+"url": "https://www.dealabs.com/bons-plans/skechers-womens-gorun400-slip-on-trainers-taille-35-et-36-3494361",
+"connu": false
+},
+"blu ray 4k grand": {
+"max": 157,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Blu-ray 4K Le Grand Bleu - Version cinéma",
+"url": "https://www.dealabs.com/bons-plans/blu-ray-4k-ultra-hd-le-grand-bleu-version-cinema-3494484",
+"connu": false
+},
+"patron couture gilet ladakh": {
+"max": 152,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Patron Couture du gilet Ladakh de l'Atelier des gourdes (latelierdesgourdes.fr)",
+"url": "https://www.dealabs.com/bons-plans/couture-gilet-ladakh-cours-video-gratuit-patron-inclus-latelier-des-gourdes-3494032",
 "connu": false
 }
 },
