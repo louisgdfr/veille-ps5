@@ -253,7 +253,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798494541.163004,
+"decouverte_t": 1798501745.6753097,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -879,6 +879,23 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6db255c82d96461f98809ae1c612cf05S.png",
 "ali_url": "https://fr.aliexpress.com/item/1005013438084172.html",
 "t": 1798494570.4008274
+},
+{
+"q": "sauce tomate cuisinee a la viande",
+"nom": "Sauce tomate cuisinée à la viande de canard Comtesse du Barr",
+"categorie": "hot",
+"prix_achat": 3.95,
+"prix_revente": 14.9,
+"score": 6.7,
+"pourquoi": "121° sur Dealabs : les gens se l'arrachent à 3.95 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Sauce tomate cuisinée à la viande de canard Comtesse du"
+],
+"recherche_amazon": "sauce tomate cuisinee a la viande",
+"image": "https://static-pepper.dealabs.com/threads/raw/ecJoM/3494485_1/re/1024x1024/qt/80/3494485_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/sauce-tomate-cuisinee-a-la-viande-de-canard-comtesse-du-barry-bocal-170-g-3494485",
+"t": 1798501766.8849647
 }
 ],
 "serie_non": 0,
@@ -1082,17 +1099,17 @@
 "t": 1798494570.400829
 }
 },
-"theme_ali": 6,
-"dm_t": 1798494541.1630933,
+"theme_ali": 8,
+"dm_t": 1798501745.675573,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798494541.6150904,
+"dm_compte_t": 1798498226.7305825,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-28",
 "auto_jour": "2026-12-28",
 "bilan_jour": "2026-12-28",
-"com_t": 1798494541.920672,
+"com_t": 1798501661.6265702,
 "com_vus": {},
 "com_init": true
 }
