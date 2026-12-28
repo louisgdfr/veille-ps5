@@ -1,5 +1,5 @@
 {
-"dernier": 1798461383.8757238,
+"dernier": 1798463244.4017775,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -59,7 +59,7 @@
 "connu": true
 },
 "iphone 18": {
-"max": 1200,
+"max": 1202,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -114,7 +114,7 @@
 "connu": true
 },
 "veste polaire chaude voile": {
-"max": 3296,
+"max": 3299,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -136,7 +136,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2446,
+"max": 2449,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -385,7 +385,7 @@
 "connu": true
 },
 "lego 72306": {
-"max": 551,
+"max": 552,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 787,
+"max": 788,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1138,7 +1138,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1028,
+"max": 1029,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1554,7 +1554,7 @@
 "connu": false
 },
 "sweat homme pokemon": {
-"max": 257,
+"max": 258,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1865,7 +1865,7 @@
 "connu": false
 },
 "hdd externe 512 go": {
-"max": 1467,
+"max": 1492,
 "jours": [
 "2026-12-28"
 ],
@@ -1883,7 +1883,7 @@
 "connu": true
 },
 "philips hue essential": {
-"max": 187,
+"max": 196,
 "jours": [
 "2026-12-28"
 ],
@@ -1901,7 +1901,7 @@
 "connu": false
 },
 "sweat capuche zippe jack": {
-"max": 154,
+"max": 171,
 "jours": [
 "2026-12-28"
 ],
@@ -1910,7 +1910,7 @@
 "connu": false
 },
 "flacon d 1l d": {
-"max": 159,
+"max": 186,
 "jours": [
 "2026-12-28"
 ],
@@ -1919,7 +1919,7 @@
 "connu": false
 },
 "12 piles alcalines duracell": {
-"max": 166,
+"max": 171,
 "jours": [
 "2026-12-28"
 ],
@@ -1928,7 +1928,7 @@
 "connu": false
 },
 "album cd justice": {
-"max": 170,
+"max": 179,
 "jours": [
 "2026-12-28"
 ],
@@ -1946,12 +1946,21 @@
 "connu": true
 },
 "systeme refroidissement liquide cpu": {
-"max": 155,
+"max": 156,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "Système de refroidissement liquide pour CPU Gigabyte Eagle 360 Ice - 3x120mm Ventilo ARGB, Compatibl",
 "url": "https://www.dealabs.com/bons-plans/gigabyte-eagle-360-ice-systeme-de-refroidissement-liquide-pour-cpu-3x120mm-ventilo-argb-ecran-lcd-couleur-compatible-lga-1851-et-am5-3493483",
+"connu": false
+},
+"batterie cuisine 8 pcs": {
+"max": 152,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Batterie de cuisine 8 pcs Tefal Ingenio Emotion - Full inox",
+"url": "https://www.dealabs.com/bons-plans/batterie-de-cuisine-8-pcs-tefal-ingenio-emotion-full-inox-3494039",
 "connu": false
 }
 },
