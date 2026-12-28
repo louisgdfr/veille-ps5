@@ -1,5 +1,5 @@
 {
-"dernier": 1798450414.198977,
+"dernier": 1798452297.9387705,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1445,
+"max": 1448,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -220,7 +220,7 @@
 "connu": true
 },
 "lego 11377": {
-"max": 2034,
+"max": 2036,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 759,
+"max": 762,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1138,7 +1138,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 985,
+"max": 997,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1554,7 +1554,7 @@
 "connu": false
 },
 "sweat homme pokemon": {
-"max": 236,
+"max": 248,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1793,7 +1793,7 @@
 "connu": false
 },
 "enceinte colonne elipson heritage": {
-"max": 204,
+"max": 223,
 "jours": [
 "2026-12-28"
 ],
@@ -1802,7 +1802,7 @@
 "connu": false
 },
 "adidas spezial": {
-"max": 183,
+"max": 193,
 "jours": [
 "2026-12-28"
 ],
@@ -1838,7 +1838,7 @@
 "connu": false
 },
 "poubelle cuisine joyfurnos songmics": {
-"max": 151,
+"max": 318,
 "jours": [
 "2026-12-28"
 ],
@@ -1847,13 +1847,31 @@
 "connu": false
 },
 "lego 40822": {
-"max": 209,
+"max": 245,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "Jeu de construction LEGO (40822) - La camionnette de la citrouille d'Halloween",
 "url": "https://www.dealabs.com/bons-plans/jouet-lego-halloween-40822-la-camionnette-de-la-citrouille-dhalloween-3494051",
 "connu": true
+},
+"montre tissot supersport chrono": {
+"max": 155,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Montre Tissot Supersport Chrono Quartz T125.617.16.051.00 - 45,5mm",
+"url": "https://www.dealabs.com/bons-plans/montre-tissot-supersport-chrono-quartz-homme-455mm-t1256171605100-3493844",
+"connu": false
+},
+"hdd externe 512 go": {
+"max": 1180,
+"jours": [
+"2026-12-28"
+],
+"dernier": "HDD Externe 512 Go",
+"url": "https://www.dealabs.com/bons-plans/ssd-externe-512go-3493854",
+"connu": false
 }
 },
 "trends": {
