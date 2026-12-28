@@ -213,6 +213,29 @@
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
 "instagram": "https://www.instagram.com/reel/DhdrFZYvHN1/"
+},
+"1efd459e": {
+"q": "lampe projection arc ciel",
+"statut": "attente",
+"prix": "14,90 €",
+"photos": [],
+"t": 1798484422.2683861,
+"c": {
+"q": "lampe projection arc ciel",
+"nom": "Lampe projection arc ciel",
+"categorie": "lampe coucher soleil",
+"prix_achat": 2.58,
+"prix_revente": 14.9,
+"score": 7.0,
+"pourquoi": "8 000 ventes sur AliExpress à 2.58 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "lampe projection arc ciel",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/A0bdc9a91ec164f20a92944a1387eacfay.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005009297930299.html",
+"t": 1798339114.9175837
+},
+"msg": 79
 }
 },
 "jour": "2026-12-26",
@@ -831,7 +854,7 @@
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798398029.2978108,
+"dernier_lot": 1798484422.5868032,
 "jeton_t": 1798428057.0913851,
 "ali": {
 "a68567cb": {
@@ -1026,16 +1049,16 @@
 }
 },
 "theme_ali": 2,
-"dm_t": 1798479761.609339,
+"dm_t": 1798484341.7572553,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798479762.0125895,
+"dm_compte_t": 1798483426.032136,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
-"lot_jour": "2026-12-27",
+"lot_jour": "2026-12-28",
 "auto_jour": "2026-12-27",
 "bilan_jour": "2026-12-27",
-"com_t": 1798479762.3270948,
+"com_t": 1798484367.5020688,
 "com_vus": {},
 "com_init": true
 }
