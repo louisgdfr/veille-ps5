@@ -1,5 +1,5 @@
 {
-"dernier": 1798418763.3371775,
+"dernier": 1798420686.1344404,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -1573,7 +1573,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 292,
+"max": 299,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1583,7 +1583,7 @@
 "connu": true
 },
 "obtenez statut vip radisson": {
-"max": 280,
+"max": 290,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1613,7 +1613,7 @@
 "connu": false
 },
 "canon r6": {
-"max": 192,
+"max": 196,
 "jours": [
 "2026-12-28"
 ],
@@ -1622,7 +1622,7 @@
 "connu": true
 },
 "2 cables usb c": {
-"max": 184,
+"max": 187,
 "jours": [
 "2026-12-28"
 ],
@@ -1631,7 +1631,7 @@
 "connu": false
 },
 "ecran pc gaming 34": {
-"max": 203,
+"max": 210,
 "jours": [
 "2026-12-28"
 ],
@@ -1658,12 +1658,21 @@
 "connu": true
 },
 "ecran pc 27 msi": {
-"max": 173,
+"max": 180,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "Écran PC 27\" MSI MAG 272F 200Hz FHD",
 "url": "https://www.dealabs.com/bons-plans/msi-mag-272f-ecran-gaming-27-fhd-3493874",
+"connu": false
+},
+"cadenas master lock lamine": {
+"max": 152,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Cadenas Master Lock Laminé avec Revêtement Thermoplastique - 78 x 40 x 29 mm",
+"url": "https://www.dealabs.com/bons-plans/cadenas-master-lock-lamine-avec-revetement-thermoplastique-78-x-40-x-29-mm-3493936",
 "connu": false
 }
 },
