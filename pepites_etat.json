@@ -988,7 +988,7 @@
 }
 },
 "theme_ali": 25,
-"dm_t": 1798465018.7836213,
+"dm_t": 1798468618.501642,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798465019.2584991,
 "dm_vus": {},
@@ -997,7 +997,8 @@
 "lot_jour": "2026-12-27",
 "auto_jour": "2026-12-27",
 "bilan_jour": "2026-12-27",
-"com_t": 1798465019.6988025,
+"com_t": 1798468413.1963742,
 "com_vus": {},
-"com_init": true
+"com_init": true,
+"com_pause_TikTok": 1798468955.2674942
 }
