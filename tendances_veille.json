@@ -1,5 +1,5 @@
 {
-"dernier": 1798465054.0765023,
+"dernier": 1798466935.2106075,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1448,
+"max": 1450,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 793,
+"max": 798,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1138,7 +1138,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1032,
+"max": 1035,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1554,7 +1554,7 @@
 "connu": false
 },
 "sweat homme pokemon": {
-"max": 270,
+"max": 275,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1865,7 +1865,7 @@
 "connu": false
 },
 "hdd externe 512 go": {
-"max": 1540,
+"max": 1571,
 "jours": [
 "2026-12-28"
 ],
@@ -1955,12 +1955,30 @@
 "connu": false
 },
 "batterie cuisine 8 pcs": {
-"max": 181,
+"max": 218,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "Batterie de cuisine 8 pcs Tefal Ingenio Emotion - Full inox",
 "url": "https://www.dealabs.com/bons-plans/batterie-de-cuisine-8-pcs-tefal-ingenio-emotion-full-inox-3494039",
+"connu": false
+},
+"bouteille 75cl vin rouge": {
+"max": 166,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Bouteille de 75cl de Vin Rouge AOP Pessac-Léognan Château Olivier 2020",
+"url": "https://www.dealabs.com/bons-plans/vin-rouge-aop-pessac-leognan-chateau-olivier-2020-grand-cru-classe-75cl-3494206",
+"connu": false
+},
+"eau parfum jean paul": {
+"max": 163,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Eau de Parfum Jean Paul Gaultier Le Beau Paradise Garden - 75ml",
+"url": "https://www.dealabs.com/bons-plans/eau-de-parfum-jean-paul-gaultier-le-beau-paradise-garden-75ml-3493841",
 "connu": false
 }
 },
