@@ -253,7 +253,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798487096.463495,
+"decouverte_t": 1798494318.3999655,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -864,6 +864,21 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S805b4066a6dc41c98bf4daf22a1be9d57.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005013265734976.html",
 "t": 1798472458.5659873
+},
+{
+"q": "boule savon croustillante presser",
+"nom": "Boule savon croustillante presser",
+"categorie": "fidget anti stress",
+"prix_achat": 7.29,
+"prix_revente": 23.328000000000003,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 7.29 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "boule savon croustillante presser",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S6db255c82d96461f98809ae1c612cf05S.png",
+"ali_url": "https://fr.aliexpress.com/item/1005013438084172.html",
+"t": 1798494349.7475705
 }
 ],
 "serie_non": 0,
@@ -1059,10 +1074,16 @@
 "vendus": 20000,
 "url": "https://fr.aliexpress.com/item/1005013265734976.html",
 "t": 1798472458.565989
+},
+"b7fd514c": {
+"prix": 7.29,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005013438084172.html",
+"t": 1798494349.747573
 }
 },
-"theme_ali": 4,
-"dm_t": 1798491833.6493533,
+"theme_ali": 6,
+"dm_t": 1798494318.4001353,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798490781.350341,
 "dm_vus": {},
@@ -1071,7 +1092,7 @@
 "lot_jour": "2026-12-28",
 "auto_jour": "2026-12-28",
 "bilan_jour": "2026-12-28",
-"com_t": 1798491727.660713,
+"com_t": 1798494236.2989855,
 "com_vus": {},
 "com_init": true
 }
