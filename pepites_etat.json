@@ -217,7 +217,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798442844.2290094,
+"decouverte_t": 1798450062.7814925,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -779,6 +779,23 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sbf47a9f2a2934fba888f8f72bc98b9fae.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005006365332906.html",
 "t": 1798435458.169407
+},
+{
+"q": "batterie externe iniu ultra mini 10000mah",
+"nom": "Batterie externe Iniu Ultra Mini - 10000mAh, 45W, Charge rap",
+"categorie": "hot",
+"prix_achat": 29.99,
+"prix_revente": 89.97,
+"score": 6.9,
+"pourquoi": "196° sur Dealabs : les gens se l'arrachent à 29.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Batterie externe Iniu Ultra Mini - 10000mAh, 45W, Charg"
+],
+"recherche_amazon": "batterie externe iniu ultra mini 10000mah",
+"image": "https://static-pepper.dealabs.com/threads/raw/Bsciz/3493830_1/re/1024x1024/qt/80/3493830_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/iniu-batterie-externe-ultra-mini-10000mah-45w-charge-rapide-power-bank-3493830",
+"t": 1798450085.3704548
 }
 ],
 "serie_non": 0,
@@ -970,17 +987,17 @@
 "t": 1798435458.1694098
 }
 },
-"theme_ali": 19,
-"dm_t": 1798442844.2291377,
+"theme_ali": 21,
+"dm_t": 1798450062.781669,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798442844.5973153,
+"dm_compte_t": 1798446501.2020772,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-27",
 "auto_jour": "2026-12-27",
 "bilan_jour": "2026-12-27",
-"com_t": 1798442844.9036298,
+"com_t": 1798449955.0701282,
 "com_vus": {},
 "com_init": true
 }
