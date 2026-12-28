@@ -217,7 +217,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798428048.5977185,
+"decouverte_t": 1798435256.4663148,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -764,6 +764,21 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/B43oL/3493278_1/re/1024x1024/qt/80/3493278_1.raw",
 "url": "https://www.dealabs.com/bons-plans/mini-panier-de-basket-kipsta-sk100-bleu-rouge-3493278",
 "t": 1798413222.5205436
+},
+{
+"q": "meetoo usb coucher soleil humeur",
+"nom": "Meetoo usb coucher soleil humeur",
+"categorie": "lampe coucher soleil",
+"prix_achat": 2.6,
+"prix_revente": 14.9,
+"score": 6.8,
+"pourquoi": "2 000 ventes sur AliExpress à 2.60 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "meetoo usb coucher soleil humeur",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sbf47a9f2a2934fba888f8f72bc98b9fae.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005006365332906.html",
+"t": 1798435295.2765946
 }
 ],
 "serie_non": 0,
@@ -947,19 +962,25 @@
 "vendus": 3000,
 "url": "https://fr.aliexpress.com/item/1005006996510010.html",
 "t": 1798405849.4861042
+},
+"f3cf7e03": {
+"prix": 2.6,
+"vendus": 2000,
+"url": "https://fr.aliexpress.com/item/1005006365332906.html",
+"t": 1798435295.2765965
 }
 },
-"theme_ali": 15,
-"dm_t": 1798428048.5977867,
+"theme_ali": 17,
+"dm_t": 1798435205.4125643,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798428049.0838745,
+"dm_compte_t": 1798431710.8648098,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-27",
 "auto_jour": "2026-12-27",
 "bilan_jour": "2026-12-27",
-"com_t": 1798428049.4567163,
+"com_t": 1798435124.813299,
 "com_vus": {},
 "com_init": true
 }
