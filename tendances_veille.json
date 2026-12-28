@@ -1,5 +1,5 @@
 {
-"dernier": 1798452297.9387705,
+"dernier": 1798454132.5403953,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -231,7 +231,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 958,
+"max": 960,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 762,
+"max": 769,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1138,7 +1138,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 997,
+"max": 1000,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1838,7 +1838,7 @@
 "connu": false
 },
 "poubelle cuisine joyfurnos songmics": {
-"max": 318,
+"max": 493,
 "jours": [
 "2026-12-28"
 ],
@@ -1847,7 +1847,7 @@
 "connu": false
 },
 "lego 40822": {
-"max": 245,
+"max": 284,
 "jours": [
 "2026-12-28"
 ],
@@ -1865,13 +1865,13 @@
 "connu": false
 },
 "hdd externe 512 go": {
-"max": 1180,
+"max": 1246,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "HDD Externe 512 Go",
 "url": "https://www.dealabs.com/bons-plans/ssd-externe-512go-3493854",
-"connu": false
+"connu": true
 }
 },
 "trends": {
