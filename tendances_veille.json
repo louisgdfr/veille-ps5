@@ -1,5 +1,5 @@
 {
-"dernier": 1798435455.7325647,
+"dernier": 1798437271.5695162,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -231,7 +231,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 953,
+"max": 956,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 692,
+"max": 694,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1622,7 +1622,7 @@
 "connu": true
 },
 "2 cables usb c": {
-"max": 220,
+"max": 223,
 "jours": [
 "2026-12-28"
 ],
@@ -1658,7 +1658,7 @@
 "connu": true
 },
 "ecran pc 27 msi": {
-"max": 202,
+"max": 204,
 "jours": [
 "2026-12-28"
 ],
@@ -1676,12 +1676,21 @@
 "connu": false
 },
 "tv 75 smart xiaomi": {
-"max": 165,
+"max": 177,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "TV 75\" Smart Xiaomi TV F Pro 75 2026",
 "url": "https://www.dealabs.com/bons-plans/smart-xiaomi-tv-f-pro-75-2026-3493981",
+"connu": false
+},
+"10 roulements billes": {
+"max": 150,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Lot de 10 roulements à billes 6900 2RS (vendeur tiers)",
+"url": "https://www.dealabs.com/bons-plans/lot-de-10-roulements-a-billes-6900-2rs-3493889",
 "connu": false
 }
 },
