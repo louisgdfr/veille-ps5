@@ -1,5 +1,5 @@
 {
-"dernier": 1798428082.589237,
+"dernier": 1798429973.1065984,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -1573,7 +1573,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 324,
+"max": 327,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1613,7 +1613,7 @@
 "connu": false
 },
 "canon r6": {
-"max": 205,
+"max": 210,
 "jours": [
 "2026-12-28"
 ],
@@ -1622,7 +1622,7 @@
 "connu": true
 },
 "2 cables usb c": {
-"max": 203,
+"max": 205,
 "jours": [
 "2026-12-28"
 ],
@@ -1631,7 +1631,7 @@
 "connu": false
 },
 "ecran pc gaming 34": {
-"max": 215,
+"max": 220,
 "jours": [
 "2026-12-28"
 ],
@@ -1658,7 +1658,7 @@
 "connu": true
 },
 "ecran pc 27 msi": {
-"max": 190,
+"max": 194,
 "jours": [
 "2026-12-28"
 ],
@@ -1667,12 +1667,21 @@
 "connu": false
 },
 "cadenas master lock lamine": {
-"max": 182,
+"max": 187,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "Cadenas Master Lock Laminé avec Revêtement Thermoplastique - 78 x 40 x 29 mm",
 "url": "https://www.dealabs.com/bons-plans/cadenas-master-lock-lamine-avec-revetement-thermoplastique-78-x-40-x-29-mm-3493936",
+"connu": false
+},
+"tv 75 smart xiaomi": {
+"max": 155,
+"jours": [
+"2026-12-28"
+],
+"dernier": "TV 75\" Smart Xiaomi TV F Pro 75 2026",
+"url": "https://www.dealabs.com/bons-plans/smart-xiaomi-tv-f-pro-75-2026-3493981",
 "connu": false
 }
 },
