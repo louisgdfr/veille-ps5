@@ -1,5 +1,5 @@
 {
-"dernier": 1798496465.1306453,
+"dernier": 1798498364.280637,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -232,7 +232,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 965,
+"max": 968,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -243,7 +243,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 952,
+"max": 955,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -375,7 +375,7 @@
 "connu": true
 },
 "lego 21365": {
-"max": 635,
+"max": 638,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -406,7 +406,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 865,
+"max": 866,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2111,7 +2111,7 @@
 "connu": false
 },
 "sdd externe 512 go": {
-"max": 2299,
+"max": 2319,
 "jours": [
 "2026-12-28"
 ],
@@ -2273,7 +2273,7 @@
 "connu": false
 },
 "degustation gratuite cocktails sans": {
-"max": 218,
+"max": 231,
 "jours": [
 "2026-12-28"
 ],
@@ -2282,7 +2282,7 @@
 "connu": false
 },
 "coffret gel nettoyant serums": {
-"max": 220,
+"max": 237,
 "jours": [
 "2026-12-28"
 ],
@@ -2300,7 +2300,7 @@
 "connu": false
 },
 "aerateur vin electrique rechargeable": {
-"max": 179,
+"max": 182,
 "jours": [
 "2026-12-28"
 ],
@@ -2309,7 +2309,7 @@
 "connu": false
 },
 "jordan 4": {
-"max": 157,
+"max": 165,
 "jours": [
 "2026-12-28"
 ],
@@ -2318,7 +2318,7 @@
 "connu": true
 },
 "jbl charge 6": {
-"max": 165,
+"max": 171,
 "jours": [
 "2026-12-28"
 ],
@@ -2327,7 +2327,7 @@
 "connu": true
 },
 "alimentation pc corsair cx750": {
-"max": 161,
+"max": 166,
 "jours": [
 "2026-12-28"
 ],
@@ -2336,7 +2336,7 @@
 "connu": false
 },
 "appareil photo hybride 4": {
-"max": 153,
+"max": 170,
 "jours": [
 "2026-12-28"
 ],
@@ -2345,7 +2345,7 @@
 "connu": false
 },
 "litchi origine madagascar": {
-"max": 152,
+"max": 168,
 "jours": [
 "2026-12-28"
 ],
@@ -2354,7 +2354,7 @@
 "connu": false
 },
 "distribution gratuite sel deneigement": {
-"max": 153,
+"max": 167,
 "jours": [
 "2026-12-28"
 ],
@@ -2363,7 +2363,7 @@
 "connu": false
 },
 "2 marmottes coffret noel": {
-"max": 161,
+"max": 179,
 "jours": [
 "2026-12-28"
 ],
@@ -2372,13 +2372,22 @@
 "connu": false
 },
 "jean slim fit jack": {
-"max": 152,
+"max": 155,
 "jours": [
 "2026-12-28"
 ],
 "dernier": "Jean Slim Fit Jack & Jones Jjiglenn Jjoriginal - 28w30",
 "url": "https://www.dealabs.com/bons-plans/jack-jones-jjiglenn-jjoriginal-jean-slim-fit-jogging-homme-28w30-3493919",
 "connu": false
+},
+"ninja slushi": {
+"max": 151,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Machine à granités Ninja SLUSHi FS301EU - 2,5 L, sans glaçons",
+"url": "https://www.dealabs.com/bons-plans/machine-a-granites-ninja-slushi-fs301eu-25-l-sans-glacons-15686eur-avec-le-code-dssn8-plus-bas-prix-neuf-sur-1-an-hors-cagnotte-3493613",
+"connu": true
 }
 },
 "trends": {
