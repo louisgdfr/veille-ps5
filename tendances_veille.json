@@ -1,5 +1,5 @@
 {
-"dernier": 1798470578.4655335,
+"dernier": 1798472453.5429997,
 "resume": "2026-12-27",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1455,
+"max": 1460,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -136,7 +136,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2456,
+"max": 2458,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -242,7 +242,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 945,
+"max": 947,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -405,7 +405,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 815,
+"max": 822,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -871,7 +871,8 @@
 "nike chaussures": {
 "max": 193,
 "jours": [
-"2026-12-26"
+"2026-12-26",
+"2026-12-28"
 ],
 "dernier": "Chaussures de running Nike Run Defy homme HM9594-111 - blanc, bleu et orange, du 41 au 47,5",
 "url": "https://www.dealabs.com/bons-plans/chaussures-de-running-nike-run-defy-homme-hm9594-111-blanc-bleu-et-orange-du-41-au-475-3493250",
@@ -1138,7 +1139,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1042,
+"max": 1044,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1213,7 +1214,8 @@
 "climatiseur reversible split cecotec": {
 "max": 171,
 "jours": [
-"2026-12-27"
+"2026-12-27",
+"2026-12-28"
 ],
 "dernier": "Climatiseur réversible split Cecotec AirClima 12000 SmartFresh - 12 000 BTU, Pompe à chaleur, Invert",
 "url": "https://www.dealabs.com/bons-plans/climatiseur-reversible-split-cecotec-airclima-12000-smartfresh-12-000-btu-pompe-a-chaleur-inverter-aa-gaz-r32-3493463",
@@ -1554,7 +1556,7 @@
 "connu": false
 },
 "sweat homme pokemon": {
-"max": 287,
+"max": 292,
 "jours": [
 "2026-12-27",
 "2026-12-28"
@@ -1865,7 +1867,7 @@
 "connu": false
 },
 "hdd externe 512 go": {
-"max": 1644,
+"max": 1689,
 "jours": [
 "2026-12-28"
 ],
@@ -1982,7 +1984,7 @@
 "connu": false
 },
 "sejour 8j 7n 4": {
-"max": 165,
+"max": 174,
 "jours": [
 "2026-12-28"
 ],
@@ -2006,6 +2008,51 @@
 ],
 "dernier": "Repas partagé et soirée du réveillon offerts le 31/12/2026 - Cugnaux (31)",
 "url": "https://www.dealabs.com/bons-plans/repas-partage-et-soiree-du-reveillon-offerts-le-31122026-cugnaux-31-3494274",
+"connu": false
+},
+"delonghi rivelia": {
+"max": 174,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Machine à Café Expresso Broyeur Delonghi Rivelia LatteCrema FEB4435.BG avec Réservoir de Lait - Gris",
+"url": "https://www.dealabs.com/bons-plans/rivelia-lattecrema-pebble-grey-3494306",
+"connu": true
+},
+"reveillon solidaire repas partage": {
+"max": 168,
+"jours": [
+"2026-12-28"
+],
+"dernier": "[Sur inscription] Réveillon solidaire et repas partagé offerts le 31/12/2026 - Valenciennes (59)",
+"url": "https://www.dealabs.com/bons-plans/sur-inscription-reveillon-solidaire-et-repas-partage-offerts-le-31122026-valenciennes-59-3494272",
+"connu": false
+},
+"6 couteaux steak": {
+"max": 155,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Lot de 6 Couteaux à Steak et Tomates Victorinox Swiss Classic - 11 cm",
+"url": "https://www.dealabs.com/bons-plans/victorinox-swiss-classic-lot-de-6-couteaux-a-steak-et-tomates-11-cm-3494020",
+"connu": false
+},
+"reveillon partage repas commun": {
+"max": 174,
+"jours": [
+"2026-12-28"
+],
+"dernier": "[Sur inscription] Réveillon partagé et repas en commun offerts le 31/12/2026 - Saint-Hilarion (78)",
+"url": "https://www.dealabs.com/bons-plans/sur-inscription-reveillon-partage-et-repas-en-commun-offerts-le-31122026-saint-hilarion-78-3494276",
+"connu": false
+},
+"climatiseur mobile valberg": {
+"max": 167,
+"jours": [
+"2026-12-28"
+],
+"dernier": "Climatiseur mobile Valberg - 9000BTU, pour pièce de 20m2",
+"url": "https://www.dealabs.com/bons-plans/climatiseur-mobile-valberg-9000-btu-3493959",
 "connu": false
 }
 },

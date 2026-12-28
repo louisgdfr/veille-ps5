@@ -217,7 +217,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798472240.347072,
+"decouverte_t": 1798472420.6065621,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -798,6 +798,23 @@
 "t": 1798450208.4943373
 },
 {
+"q": "enceinte portable ultimate ears wonderboom 4",
+"nom": "Enceinte portable Ultimate Ears Wonderboom 4",
+"categorie": "hot",
+"prix_achat": 59.99,
+"prix_revente": 179.97,
+"score": 6.7,
+"pourquoi": "100° sur Dealabs : les gens se l'arrachent à 59.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Enceinte portable Ultimate Ears Wonderboom 4"
+],
+"recherche_amazon": "enceinte portable ultimate ears wonderboom 4",
+"image": "https://static-pepper.dealabs.com/threads/raw/jRmQN/3493961_1/re/1024x1024/qt/80/3493961_1.raw",
+"url": "https://www.dealabs.com/bons-plans/ultimate-ears-wonderboom-4-3493961",
+"t": 1798472441.7458925
+},
+{
 "q": "jouet squishy fait main pasteque",
 "nom": "Jouet squishy fait main pasteque",
 "categorie": "squishy geant",
@@ -810,22 +827,7 @@
 "recherche_amazon": "jouet squishy fait main pasteque",
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S805b4066a6dc41c98bf4daf22a1be9d57.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005013265734976.html",
-"t": 1798472278.9008207
-},
-{
-"q": "peanut squishy crunchy building block",
-"nom": "Peanut squishy crunchy building block",
-"categorie": "squishy geant",
-"prix_achat": 5.99,
-"prix_revente": 19.168000000000003,
-"score": 6.8,
-"pourquoi": "1 000 ventes sur AliExpress à 5.99 € : la demande est prouvée  et peu de gens le connaissent en France.",
-"accroche": "Le gadget que personne ne connaît encore",
-"atouts": [],
-"recherche_amazon": "peanut squishy crunchy building block",
-"image": "https://ae-pic-a1.aliexpress-media.com/kf/S57c7562827b04153999f309003a55a3aK.jpg",
-"ali_url": "https://fr.aliexpress.com/item/1005012594472067.html",
-"t": 1798472278.902931
+"t": 1798472458.5659873
 }
 ],
 "serie_non": 0,
@@ -1020,26 +1022,20 @@
 "prix": 5.19,
 "vendus": 20000,
 "url": "https://fr.aliexpress.com/item/1005013265734976.html",
-"t": 1798472278.9008226
-},
-"fa2ec7d3": {
-"prix": 5.99,
-"vendus": 1000,
-"url": "https://fr.aliexpress.com/item/1005012594472067.html",
-"t": 1798472278.9029322
+"t": 1798472458.565989
 }
 },
 "theme_ali": 0,
-"dm_t": 1798472265.6313198,
+"dm_t": 1798472420.6066632,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798468736.4887826,
+"dm_compte_t": 1798472421.4220743,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-27",
 "auto_jour": "2026-12-27",
 "bilan_jour": "2026-12-27",
-"com_t": 1798472185.8546846,
+"com_t": 1798472421.682541,
 "com_vus": {},
 "com_init": true
 }
