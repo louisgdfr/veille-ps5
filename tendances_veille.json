@@ -1,5 +1,5 @@
 {
-"dernier": 1798545563.1880455,
+"dernier": 1798547372.3804142,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -306,7 +306,7 @@
 "connu": true
 },
 "kit voiture radiocommandee tamiya": {
-"max": 759,
+"max": 762,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1771,7 +1771,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1223,
+"max": 1225,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2116,7 +2116,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1231,
+"max": 1242,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2567,7 +2567,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 416,
+"max": 458,
 "jours": [
 "2026-12-29"
 ],
@@ -2585,7 +2585,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 406,
+"max": 440,
 "jours": [
 "2026-12-29"
 ],
@@ -2594,7 +2594,7 @@
 "connu": true
 },
 "kit vmc simple flux": {
-"max": 215,
+"max": 239,
 "jours": [
 "2026-12-29"
 ],
@@ -2603,7 +2603,7 @@
 "connu": false
 },
 "traceur bluetooth ugreen finetrack": {
-"max": 249,
+"max": 269,
 "jours": [
 "2026-12-29"
 ],
@@ -2612,7 +2612,7 @@
 "connu": false
 },
 "jerrican 20 l hydrocarbures": {
-"max": 185,
+"max": 194,
 "jours": [
 "2026-12-29"
 ],
@@ -2630,7 +2630,7 @@
 "connu": false
 },
 "lampe lecture rechargeable pince": {
-"max": 305,
+"max": 350,
 "jours": [
 "2026-12-29"
 ],
@@ -2639,7 +2639,7 @@
 "connu": false
 },
 "memoire pc ram 8": {
-"max": 237,
+"max": 256,
 "jours": [
 "2026-12-29"
 ],
@@ -2648,7 +2648,7 @@
 "connu": false
 },
 "2 barquettes truite": {
-"max": 183,
+"max": 193,
 "jours": [
 "2026-12-29"
 ],
@@ -2663,6 +2663,15 @@
 ],
 "dernier": "Set de Tournevis Wera Kraftform Kompakt VDE 17",
 "url": "https://www.dealabs.com/bons-plans/wera-kraftform-kompakt-vde-17-3494191",
+"connu": false
+},
+"camera surveillance exterieure eufy": {
+"max": 151,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Caméra de surveillance extérieure Eufy SoloCam E30 (Vendeur tiers)",
+"url": "https://www.dealabs.com/bons-plans/eufy-solocam-e30-3494197",
 "connu": false
 }
 },
