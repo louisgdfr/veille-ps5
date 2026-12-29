@@ -322,7 +322,7 @@
 },
 "fdaeb558": {
 "q": "lampe chevet led unique boule",
-"statut": "fabrication",
+"statut": "reel",
 "prix": "22,90 €",
 "photos": [],
 "t": 1798530864.1704469,
@@ -343,7 +343,18 @@
 },
 "msg": 88,
 "t_oui": 1798530866.6679745,
-"msg_suivi": 89
+"msg_suivi": 89,
+"ali": {
+"titre": "Lampe chevet led unique boule",
+"prix": 7.09,
+"url": "https://fr.aliexpress.com/item/1005008323008233.html",
+"vendus": 0
+},
+"liens": {
+"Instagram": "https://www.instagram.com/reel/DhhlyKoS38G/",
+"TikTok": "https://www.tiktok.com/@pepites.drop"
+},
+"instagram": "https://www.instagram.com/reel/DhhlyKoS38G/"
 }
 },
 "jour": "2026-12-26",
@@ -1271,7 +1282,7 @@
 }
 },
 "theme_ali": 16,
-"dm_t": 1798530845.1509507,
+"dm_t": 1798530968.9664106,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798530711.7080672,
 "dm_vus": {},
