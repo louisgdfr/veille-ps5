@@ -359,7 +359,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798538140.8397236,
+"decouverte_t": 1798545352.181476,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1066,6 +1066,21 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/hsXRW/3494733_1/re/1024x1024/qt/80/3494733_1.raw",
 "url": "https://www.dealabs.com/bons-plans/lampe-de-lecture-rechargeable-a-pince-3494733",
 "t": 1798530773.6863525
+},
+{
+"q": "ensemble bracelets couple celebrites y2k",
+"nom": "Ensemble bracelets couple celebrites y2k",
+"categorie": "cadeau couple original",
+"prix_achat": 1.73,
+"prix_revente": 14.9,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 1.73 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "ensemble bracelets couple celebrites y2k",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S26a3e1c4cbad40e59462084916f4ebed4.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005010572800334.html",
+"t": 1798545381.3410895
 }
 ],
 "serie_non": 0,
@@ -1279,19 +1294,25 @@
 "vendus": 2000,
 "url": "https://fr.aliexpress.com/item/1005013483979677.html",
 "t": 1798516387.0857806
+},
+"c75500bc": {
+"prix": 1.73,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005010572800334.html",
+"t": 1798545381.3410914
 }
 },
-"theme_ali": 18,
-"dm_t": 1798538140.8398154,
+"theme_ali": 20,
+"dm_t": 1798545377.4566848,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798538141.2259889,
+"dm_compte_t": 1798541849.7769077,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-28",
 "auto_jour": "2026-12-28",
 "bilan_jour": "2026-12-28",
-"com_t": 1798538141.4917378,
+"com_t": 1798545294.0794573,
 "com_vus": {},
 "com_init": true
 }
