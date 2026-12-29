@@ -1,5 +1,5 @@
 {
-"dernier": 1798549298.5864282,
+"dernier": 1798551127.2383482,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -1183,7 +1183,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1134,
+"max": 1137,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -1771,7 +1771,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1227,
+"max": 1235,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2116,7 +2116,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1249,
+"max": 1272,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2585,7 +2585,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 470,
+"max": 507,
 "jours": [
 "2026-12-29"
 ],
@@ -2673,6 +2673,15 @@
 "dernier": "Caméra de surveillance extérieure Eufy SoloCam E30 (Vendeur tiers)",
 "url": "https://www.dealabs.com/bons-plans/eufy-solocam-e30-3494197",
 "connu": false
+},
+"cafetiere italienne jata odin": {
+"max": 152,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Cafetière Italienne Jata Odin CAX104 - Acier Inoxydable, 4 Tasses",
+"url": "https://www.dealabs.com/bons-plans/cafetiere-italienne-jata-3494823",
+"connu": false
 }
 },
 "trends": {
@@ -2683,6 +2692,9 @@
 ],
 "2026-12-28": [
 "xbox"
+],
+"2026-12-29": [
+"xbox game pass"
 ]
 }
 }
