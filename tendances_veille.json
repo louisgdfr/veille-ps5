@@ -1,5 +1,5 @@
 {
-"dernier": 1798532551.0320704,
+"dernier": 1798534481.1278186,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1501,
+"max": 1503,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -84,7 +84,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2641,
+"max": 2644,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -258,7 +258,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 957,
+"max": 959,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -306,7 +306,7 @@
 "connu": true
 },
 "kit voiture radiocommandee tamiya": {
-"max": 747,
+"max": 750,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1771,7 +1771,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1195,
+"max": 1202,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2529,7 +2529,7 @@
 "connu": false
 },
 "chaussures running route trail": {
-"max": 158,
+"max": 173,
 "jours": [
 "2026-12-29"
 ],
@@ -2553,6 +2553,15 @@
 ],
 "dernier": "Mini Lampe de Poche Brennenstuhl MTL 600 A - 600lm, rechargeable",
 "url": "https://www.dealabs.com/bons-plans/mini-lampe-de-poche-brennenstuhl-mtl-600-a-600-lm-rechargeable-3494103",
+"connu": false
+},
+"filament pla esun": {
+"max": 163,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Filament PLA eSun - différents couleurs disponibles",
+"url": "https://www.dealabs.com/bons-plans/filament-pla-esun-differents-couleurs-disponibles-3494373",
 "connu": false
 }
 },
