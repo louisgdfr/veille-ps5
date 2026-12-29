@@ -1,5 +1,5 @@
 {
-"dernier": 1798551127.2383482,
+"dernier": 1798552969.0524802,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -108,7 +108,7 @@
 "connu": true
 },
 "doudoune trek synthetique homme": {
-"max": 4853,
+"max": 4856,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -144,7 +144,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2508,
+"max": 2510,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1771,7 +1771,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1235,
+"max": 1239,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2116,7 +2116,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1272,
+"max": 1284,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2585,7 +2585,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 507,
+"max": 553,
 "jours": [
 "2026-12-29"
 ],
@@ -2674,8 +2674,26 @@
 "url": "https://www.dealabs.com/bons-plans/eufy-solocam-e30-3494197",
 "connu": false
 },
+"entree gratuite au chateau": {
+"max": 166,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Entrée gratuite au Chateau d’Angers - Maine-et-Loire (49)",
+"url": "https://www.dealabs.com/bons-plans/entree-gratuite-chateau-dangers-49-maine-et-loire-3495049",
+"connu": false
+},
+"uniqlo pantalon": {
+"max": 158,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Pantalon doublé chaud Uniqlo - Marron, Tailles du XS au 3XL",
+"url": "https://www.dealabs.com/bons-plans/pantalon-double-chaud-uniqlo-marron-tailles-du-xs-au-3xl-3486164",
+"connu": true
+},
 "cafetiere italienne jata odin": {
-"max": 152,
+"max": 180,
 "jours": [
 "2026-12-29"
 ],
