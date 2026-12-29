@@ -1,5 +1,5 @@
 {
-"dernier": 1798577845.145795,
+"dernier": 1798579729.7725725,
 "resume": "2026-12-29",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1525,
+"max": 1527,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -144,7 +144,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2515,
+"max": 2517,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -365,7 +365,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 642,
+"max": 653,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1772,7 +1772,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1297,
+"max": 1299,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -1820,7 +1820,8 @@
 "delonghi eletta": {
 "max": 210,
 "jours": [
-"2026-12-28"
+"2026-12-28",
+"2026-12-29"
 ],
 "dernier": "Machine à Café expresso broyeur Delonghi Eletta Explore ECAM452.57.G - Gris",
 "url": "https://www.dealabs.com/bons-plans/machine-a-cafe-expresso-broyeur-delonghi-eletta-explore-ecam45257g-gris-3494033",
@@ -1927,7 +1928,7 @@
 "connu": true
 },
 "adidas chaussures": {
-"max": 1380,
+"max": 1394,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2117,7 +2118,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1395,
+"max": 1403,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2317,14 +2318,14 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1097,
+"max": 1102,
 "jours": [
 "2026-12-28",
 "2026-12-29"
 ],
 "dernier": "Ecran PC 27\" Alienware AW2726DM - QD Oled, QHD, 240 Hz, 2560x1440",
 "url": "https://www.dealabs.com/bons-plans/ecran-qd-oled-alienware-27-pouces-qhd-3494510",
-"connu": false
+"connu": true
 },
 "degustation gratuite cocktails sans": {
 "max": 231,
@@ -2569,7 +2570,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 1458,
+"max": 1516,
 "jours": [
 "2026-12-29"
 ],
@@ -2587,7 +2588,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 1860,
+"max": 1950,
 "jours": [
 "2026-12-29"
 ],
@@ -2632,7 +2633,7 @@
 "connu": false
 },
 "lampe lecture rechargeable pince": {
-"max": 370,
+"max": 1145,
 "jours": [
 "2026-12-29"
 ],
@@ -2704,7 +2705,7 @@
 "connu": false
 },
 "25 gousses vanille": {
-"max": 169,
+"max": 235,
 "jours": [
 "2026-12-29"
 ],
@@ -2713,7 +2714,7 @@
 "connu": false
 },
 "distribution gratuite vin chaud": {
-"max": 176,
+"max": 215,
 "jours": [
 "2026-12-29"
 ],
@@ -2722,7 +2723,7 @@
 "connu": false
 },
 "tournevis electronicien wera 05118010001": {
-"max": 159,
+"max": 173,
 "jours": [
 "2026-12-29"
 ],
@@ -2755,6 +2756,33 @@
 ],
 "dernier": "Bidon de 5 litres de vinaigre ménager 14° Phebus fabriqué en France",
 "url": "https://www.dealabs.com/bons-plans/bidon-de-5-litres-de-vinaigre-menager-14-phebus-fabrique-en-france-3495206",
+"connu": false
+},
+"oakley meta vanguard": {
+"max": 164,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Lunettes connectées IA Meta Oakley Vanguard Black Prizm Road",
+"url": "https://www.dealabs.com/bons-plans/lunettes-connectees-ia-meta-oakley-vanguard-black-prizm-road-3495241",
+"connu": true
+},
+"distribution gratuites pieges frelons": {
+"max": 161,
+"jours": [
+"2026-12-29"
+],
+"dernier": "[Habitants et sur inscription] Distribution gratuites de pièges à frelons asiatiques Saint-Palais-su",
+"url": "https://www.dealabs.com/bons-plans/habitants-et-sur-inscription-distribution-gratuites-de-pieges-a-frelons-asiatiques-saint-palais-sur-mer-17-3495205",
+"connu": false
+},
+"lit coffre modernluxe 160": {
+"max": 166,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Lit coffre Modernluxe 160 × 200 cm gris (Vendeur tiers)",
+"url": "https://www.dealabs.com/bons-plans/lit-coffre-modernluxe-160-200-cm-gris-vendeur-tiers-3494960",
 "connu": false
 }
 },
