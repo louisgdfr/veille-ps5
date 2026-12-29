@@ -1,5 +1,5 @@
 {
-"dernier": 1798539995.3451078,
+"dernier": 1798541884.4955218,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -1771,7 +1771,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1211,
+"max": 1218,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2116,9 +2116,10 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 278,
+"max": 1188,
 "jours": [
-"2026-12-28"
+"2026-12-28",
+"2026-12-29"
 ],
 "dernier": "Pantalon straight Le Parfait Jules - coton bio, kaki ou blanc, Du 34 au 40",
 "url": "https://www.dealabs.com/bons-plans/pantalon-straight-le-parfait-jules-coton-bio-kaki-ou-blanc-du-34-au-40-3494279",
@@ -2557,7 +2558,7 @@
 "connu": false
 },
 "filament pla esun": {
-"max": 229,
+"max": 248,
 "jours": [
 "2026-12-29"
 ],
@@ -2566,7 +2567,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 291,
+"max": 326,
 "jours": [
 "2026-12-29"
 ],
@@ -2575,7 +2576,7 @@
 "connu": true
 },
 "5 credites sur votre": {
-"max": 253,
+"max": 299,
 "jours": [
 "2026-12-29"
 ],
@@ -2584,7 +2585,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 289,
+"max": 329,
 "jours": [
 "2026-12-29"
 ],
@@ -2593,7 +2594,7 @@
 "connu": true
 },
 "kit vmc simple flux": {
-"max": 179,
+"max": 189,
 "jours": [
 "2026-12-29"
 ],
@@ -2602,7 +2603,7 @@
 "connu": false
 },
 "traceur bluetooth ugreen finetrack": {
-"max": 195,
+"max": 212,
 "jours": [
 "2026-12-29"
 ],
@@ -2611,7 +2612,7 @@
 "connu": false
 },
 "jerrican 20 l hydrocarbures": {
-"max": 160,
+"max": 172,
 "jours": [
 "2026-12-29"
 ],
@@ -2620,7 +2621,7 @@
 "connu": false
 },
 "nettoyeur sol tineco floor": {
-"max": 177,
+"max": 189,
 "jours": [
 "2026-12-29"
 ],
@@ -2629,7 +2630,7 @@
 "connu": false
 },
 "lampe lecture rechargeable pince": {
-"max": 188,
+"max": 227,
 "jours": [
 "2026-12-29"
 ],
@@ -2638,12 +2639,30 @@
 "connu": false
 },
 "memoire pc ram 8": {
-"max": 173,
+"max": 195,
 "jours": [
 "2026-12-29"
 ],
 "dernier": "Mémoire PC RAM 8 Go G.Skill Aegis - DDR4, 3200MHz, Noir",
 "url": "https://www.dealabs.com/bons-plans/module-memoire-8-gb-gskill-ddr4-3200-mhz-noir-3494798",
+"connu": false
+},
+"2 barquettes truite": {
+"max": 168,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Lot de 2 barquettes de truite fumée d'Aquitaine Ovive - 2 × 100 g, 22,10€/kg",
+"url": "https://www.dealabs.com/bons-plans/truite-fumee-ovive-100g-22eurkg-2eme-50-3494238",
+"connu": false
+},
+"set tournevis wera kraftform": {
+"max": 159,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Set de Tournevis Wera Kraftform Kompakt VDE 17",
+"url": "https://www.dealabs.com/bons-plans/wera-kraftform-kompakt-vde-17-3494191",
 "connu": false
 }
 },
