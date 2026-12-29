@@ -355,11 +355,34 @@
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
 "instagram": "https://www.instagram.com/reel/DhhlyKoS38G/"
+},
+"9b090a7e": {
+"q": "jouet squishy fait main pasteque",
+"statut": "attente",
+"prix": "16,90 €",
+"photos": [],
+"t": 1798577811.2006907,
+"c": {
+"q": "jouet squishy fait main pasteque",
+"nom": "Jouet squishy fait main pasteque",
+"categorie": "squishy geant",
+"prix_achat": 5.19,
+"prix_revente": 16.608,
+"score": 7.1,
+"pourquoi": "20 000 ventes sur AliExpress à 5.19 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "jouet squishy fait main pasteque",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S805b4066a6dc41c98bf4daf22a1be9d57.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005013265734976.html",
+"t": 1798472458.5659873
+},
+"msg": 92
 }
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798552922.0579722,
+"decouverte_t": 1798577810.664856,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1098,10 +1121,27 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/wRPUA/3494811_1/re/1024x1024/qt/80/3494811_1.jpg",
 "url": "https://www.dealabs.com/bons-plans/levis-tee-shirt-homme-3494811",
 "t": 1798552942.7042658
+},
+{
+"q": "visseuse sans fil hychika 6 nm",
+"nom": "Visseuse sans fil Hychika - 6 Nm, 2000mAh 3.6V avec 20 Acces",
+"categorie": "luminaires",
+"prix_achat": 15.36,
+"prix_revente": 46.08,
+"score": 6.6,
+"pourquoi": "71° sur Dealabs : les gens se l'arrachent à 15.36 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Visseuse sans fil Hychika - 6 Nm, 2000mAh 3.6V avec 20 "
+],
+"recherche_amazon": "visseuse sans fil hychika 6 nm",
+"image": "https://static-pepper.dealabs.com/threads/raw/piVCl/3495035_1/re/1024x1024/qt/80/3495035_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/visseuse-hychika-sans-fil-6-nm-2000mah-36v-avec-20-accessoires-lampe-led-3495035",
+"t": 1798577815.4996524
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798530852.5906513,
+"dernier_lot": 1798577811.738388,
 "jeton_t": 1798514467.6881084,
 "ali": {
 "a68567cb": {
@@ -1319,17 +1359,17 @@
 "t": 1798545559.4627736
 }
 },
-"theme_ali": 22,
-"dm_t": 1798556450.9055028,
+"theme_ali": 24,
+"dm_t": 1798577811.7432368,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798552922.4422088,
+"dm_compte_t": 1798577812.3300035,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
-"lot_jour": "2026-12-28",
-"auto_jour": "2026-12-28",
-"bilan_jour": "2026-12-28",
-"com_t": 1798556365.8629885,
+"lot_jour": "2026-12-29",
+"auto_jour": "2026-12-29",
+"bilan_jour": "2026-12-29",
+"com_t": 1798577812.735008,
 "com_vus": {},
 "com_init": true
 }
