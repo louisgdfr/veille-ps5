@@ -1,5 +1,5 @@
 {
-"dernier": 1798527585.3954892,
+"dernier": 1798530743.182352,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1498,
+"max": 1501,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -108,7 +108,7 @@
 "connu": true
 },
 "doudoune trek synthetique homme": {
-"max": 4851,
+"max": 4853,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -144,7 +144,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2483,
+"max": 2486,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -246,7 +246,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 972,
+"max": 975,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -306,7 +306,7 @@
 "connu": true
 },
 "kit voiture radiocommandee tamiya": {
-"max": 735,
+"max": 742,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -434,7 +434,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 874,
+"max": 876,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1771,7 +1771,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1171,
+"max": 1181,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -1927,7 +1927,8 @@
 "adidas chaussures": {
 "max": 367,
 "jours": [
-"2026-12-28"
+"2026-12-28",
+"2026-12-29"
 ],
 "dernier": "[Membres] Baskets Homme Adidas VS Pace 2.0 - 3 coloris, du 38 ⅔ au 49 ⅓",
 "url": "https://www.dealabs.com/bons-plans/membres-baskets-adidas-vs-pace-20-pour-homme-3-coloris-du-38-au-49-3494410",
@@ -2501,7 +2502,7 @@
 "connu": false
 },
 "4 draps douche": {
-"max": 205,
+"max": 225,
 "jours": [
 "2026-12-29"
 ],
@@ -2510,7 +2511,7 @@
 "connu": false
 },
 "lampe retro led livarno": {
-"max": 167,
+"max": 183,
 "jours": [
 "2026-12-29"
 ],
@@ -2519,12 +2520,39 @@
 "connu": false
 },
 "tableau schneider 2 rangees": {
-"max": 156,
+"max": 177,
 "jours": [
 "2026-12-29"
 ],
 "dernier": "Tableau Schneider 2 Rangées Pré-Équipé & Précâblé Auto Resi9 XE",
 "url": "https://www.dealabs.com/bons-plans/tableau-schneider-2-rangees-pre-equipe-et-precable-auto-resi9-xe-3494366",
+"connu": false
+},
+"chaussures running route trail": {
+"max": 151,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Chaussures de running route et trail homme Decathlon JF 190 Grip - bleu du 39 au 47",
+"url": "https://www.dealabs.com/bons-plans/decathlon-chaussures-de-running-route-et-trail-homme-jf-190-grip-bleu-du-39-au-47-3494021",
+"connu": false
+},
+"3 panneaux perfores tectake": {
+"max": 186,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Lot de 3 Panneaux perforés Tectake en acier - 120 x 60 cm (Vendeur tiers)",
+"url": "https://www.dealabs.com/bons-plans/3-panneaux-perfores-acier-120-x-60-cm-pour-etabli-3494416",
+"connu": false
+},
+"mini lampe poche brennenstuhl": {
+"max": 158,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Mini Lampe de Poche Brennenstuhl MTL 600 A - 600lm, rechargeable",
+"url": "https://www.dealabs.com/bons-plans/mini-lampe-de-poche-brennenstuhl-mtl-600-a-600-lm-rechargeable-3494103",
 "connu": false
 }
 },
