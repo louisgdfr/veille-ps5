@@ -253,7 +253,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798501918.5296452,
+"decouverte_t": 1798509132.695422,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -896,6 +896,38 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/ecJoM/3494485_1/re/1024x1024/qt/80/3494485_1.jpg",
 "url": "https://www.dealabs.com/bons-plans/sauce-tomate-cuisinee-a-la-viande-de-canard-comtesse-du-barry-bocal-170-g-3494485",
 "t": 1798501939.489962
+},
+{
+"q": "mini lampe de poche brennenstuhl mtl",
+"nom": "Mini Lampe de Poche Brennenstuhl MTL 600 A - 600lm, recharge",
+"categorie": "hot",
+"prix_achat": 11.1,
+"prix_revente": 33.3,
+"score": 6.7,
+"pourquoi": "108° sur Dealabs : les gens se l'arrachent à 11.10 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Mini Lampe de Poche Brennenstuhl MTL 600 A - 600lm, rec"
+],
+"recherche_amazon": "mini lampe de poche brennenstuhl mtl",
+"image": "https://static-pepper.dealabs.com/threads/raw/Y3kSI/3494103_1/re/1024x1024/qt/80/3494103_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/mini-lampe-de-poche-brennenstuhl-mtl-600-a-600-lm-rechargeable-3494103",
+"t": 1798509154.2979686
+},
+{
+"q": "mini imprimante thermique etiquettes portable",
+"nom": "Mini imprimante thermique etiquettes portable",
+"categorie": "mini imprimante thermique",
+"prix_achat": 21.99,
+"prix_revente": 70.368,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 21.99 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "mini imprimante thermique etiquettes portable",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S42aac45589e74fba8812a7f51ec40e258.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005007013779903.html",
+"t": 1798509172.6997967
 }
 ],
 "serie_non": 0,
@@ -1097,19 +1129,25 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005013438084172.html",
 "t": 1798494570.400829
+},
+"2438162d": {
+"prix": 21.99,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005007013779903.html",
+"t": 1798509172.6997986
 }
 },
-"theme_ali": 8,
-"dm_t": 1798501918.5297241,
+"theme_ali": 10,
+"dm_t": 1798509106.7687235,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798501919.0623915,
+"dm_compte_t": 1798505685.0724893,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-28",
 "auto_jour": "2026-12-28",
 "bilan_jour": "2026-12-28",
-"com_t": 1798501919.51029,
+"com_t": 1798508868.2847831,
 "com_vus": {},
 "com_init": true
 }
