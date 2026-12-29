@@ -1,5 +1,5 @@
 {
-"dernier": 1798503950.7903278,
+"dernier": 1798505817.0273318,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -1771,14 +1771,14 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1149,
+"max": 1154,
 "jours": [
 "2026-12-28",
 "2026-12-29"
 ],
 "dernier": "Veste Technique Gore-TEX Millet (millet.com)",
 "url": "https://www.dealabs.com/bons-plans/veste-technique-gore-tex-millet-3493982",
-"connu": false
+"connu": true
 },
 "100 clous acier": {
 "max": 181,
@@ -2447,7 +2447,7 @@
 "connu": true
 },
 "nes": {
-"max": 163,
+"max": 164,
 "jours": [
 "2026-12-29"
 ],
@@ -2456,12 +2456,21 @@
 "connu": true
 },
 "whisky hibiki japanese harmony": {
-"max": 151,
+"max": 156,
 "jours": [
 "2026-12-29"
 ],
 "dernier": "Whisky Hibiki Japanese Harmony Master's Select",
 "url": "https://www.dealabs.com/bons-plans/whisky-hibiki-japanese-harmony-masters-select-3494626",
+"connu": false
+},
+"32 energizer alkaline power": {
+"max": 153,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Lot de 32 Energizer Alkaline Power Piles AA - 1,5V, Énergie Longue durée (Via Prévoyez & Économisez)",
+"url": "https://www.dealabs.com/bons-plans/energizer-alkaline-power-piles-aa-lot-de-32-15v-energie-longue-duree-via-prevoyez-et-economisez-3494084",
 "connu": false
 }
 },
