@@ -249,11 +249,58 @@
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
 "instagram": "https://www.instagram.com/reel/DhgbR_phq7I/"
+},
+"3da819f4": {
+"q": "porte cles patte chat pelucheux",
+"statut": "non",
+"prix": "14,90 €",
+"photos": [],
+"t": 1798530852.2759585,
+"c": {
+"q": "porte cles patte chat pelucheux",
+"nom": "Porte cles patte chat pelucheux",
+"categorie": "bijou de sac peluche",
+"prix_achat": 2.08,
+"prix_revente": 14.9,
+"score": 6.9,
+"pourquoi": "5 000 ventes sur AliExpress à 2.08 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "porte cles patte chat pelucheux",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S888bfdb16dbd4f268e6be57e8818d9ccg.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005013255195838.html",
+"t": 1798324324.433608
+},
+"msg": 85
+},
+"6c5b234d": {
+"q": "projecteur galaxie astronaute",
+"statut": "attente",
+"prix": "36,90 €",
+"photos": [],
+"t": 1798530857.5406861,
+"c": {
+"q": "projecteur galaxie astronaute",
+"nom": "Projecteur astronaute galaxie",
+"categorie": "deco lumiere",
+"prix_achat": 10.0,
+"prix_revente": 29.9,
+"score": 8.3,
+"pourquoi": "L'astronaute projette une galaxie au plafond, classique viral qui continue.",
+"accroche": "Une galaxie au plafond de ta chambre",
+"atouts": [
+"Nébuleuse et étoiles en mouvement",
+"Télécommande et minuterie"
+],
+"textes_ok": true,
+"source": "veille 27/12/2026"
+},
+"msg": 86
 }
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798523550.366461,
+"decouverte_t": 1798530769.3345263,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -943,10 +990,27 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S016c2d927a90496186c1e4dc0d5faba3i.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005013483979677.html",
 "t": 1798516387.0857787
+},
+{
+"q": "lampe de lecture rechargeable a pince",
+"nom": "Lampe de Lecture Rechargeable à Pince (Vendeur Tiers)",
+"categorie": "luminaires",
+"prix_achat": 6.99,
+"prix_revente": 20.97,
+"score": 6.6,
+"pourquoi": "63° sur Dealabs : les gens se l'arrachent à 6.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Lampe de Lecture Rechargeable à Pince (Vendeur Tiers)"
+],
+"recherche_amazon": "lampe de lecture rechargeable a pince",
+"image": "https://static-pepper.dealabs.com/threads/raw/hsXRW/3494733_1/re/1024x1024/qt/80/3494733_1.raw",
+"url": "https://www.dealabs.com/bons-plans/lampe-de-lecture-rechargeable-a-pince-3494733",
+"t": 1798530773.6863525
 }
 ],
-"serie_non": 0,
-"dernier_lot": 1798484422.5868032,
+"serie_non": 1,
+"dernier_lot": 1798530852.5906513,
 "jeton_t": 1798514467.6881084,
 "ali": {
 "a68567cb": {
@@ -1158,17 +1222,17 @@
 "t": 1798516387.0857806
 }
 },
-"theme_ali": 14,
-"dm_t": 1798529223.2389205,
+"theme_ali": 16,
+"dm_t": 1798530845.1509507,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798525678.4063232,
+"dm_compte_t": 1798530711.7080672,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-28",
 "auto_jour": "2026-12-28",
 "bilan_jour": "2026-12-28",
-"com_t": 1798529140.1130898,
+"com_t": 1798530712.1124403,
 "com_vus": {},
 "com_init": true
 }
