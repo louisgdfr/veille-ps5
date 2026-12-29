@@ -359,7 +359,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798545531.5240865,
+"decouverte_t": 1798552754.5438554,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1081,6 +1081,23 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S26a3e1c4cbad40e59462084916f4ebed4.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005010572800334.html",
 "t": 1798545559.4627714
+},
+{
+"q": "t shirt levi s ss original",
+"nom": "T-Shirt Levi's SS Original Housemark - Noir, Tailles du XS a",
+"categorie": "hot",
+"prix_achat": 9.99,
+"prix_revente": 29.97,
+"score": 6.9,
+"pourquoi": "202° sur Dealabs : les gens se l'arrachent à 9.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"T-Shirt Levi's SS Original Housemark - Noir, Tailles du"
+],
+"recherche_amazon": "t shirt levi s ss original",
+"image": "https://static-pepper.dealabs.com/threads/raw/wRPUA/3494811_1/re/1024x1024/qt/80/3494811_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/levis-tee-shirt-homme-3494811",
+"t": 1798552777.3280034
 }
 ],
 "serie_non": 0,
@@ -1302,17 +1319,17 @@
 "t": 1798545559.4627736
 }
 },
-"theme_ali": 20,
-"dm_t": 1798545531.5241694,
+"theme_ali": 22,
+"dm_t": 1798552864.445882,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798545532.1937592,
+"dm_compte_t": 1798549265.6056085,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-28",
 "auto_jour": "2026-12-28",
 "bilan_jour": "2026-12-28",
-"com_t": 1798545532.4838064,
+"com_t": 1798552754.5439813,
 "com_vus": {},
 "com_init": true
 }
