@@ -1,5 +1,5 @@
 {
-"dernier": 1798520495.6275275,
+"dernier": 1798522325.4747853,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -2447,7 +2447,7 @@
 "connu": true
 },
 "nes": {
-"max": 172,
+"max": 173,
 "jours": [
 "2026-12-29"
 ],
@@ -2474,7 +2474,7 @@
 "connu": false
 },
 "2 treteaux toughbuilt sh60": {
-"max": 158,
+"max": 161,
 "jours": [
 "2026-12-29"
 ],
@@ -2492,12 +2492,21 @@
 "connu": false
 },
 "valise cabine american tourister": {
-"max": 160,
+"max": 161,
 "jours": [
 "2026-12-29"
 ],
 "dernier": "Valise cabine American Tourister Urban Track compatible Ryanair - 25 x 20 x 40 cm, 24,5 L, 0,5 kg",
 "url": "https://www.dealabs.com/bons-plans/american-tourister-urban-track-valise-cabine-ryanair-25-x-20-x-40-cm-245-l-05-kg-bagage-cabine-sac-a-dos-davion-s-underseater-3494542",
+"connu": false
+},
+"4 draps douche": {
+"max": 162,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Lot de 4 draps de Douche NatureMark (vendeur tiers)",
+"url": "https://www.dealabs.com/bons-plans/naturemark-lot-de-4-draps-de-douche-draps-de-douche-doux-et-absorbants-en-100-coton-adaptes-a-un-usage-quotidien-blanc-70x140-cm-3494429",
 "connu": false
 }
 },
