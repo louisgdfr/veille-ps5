@@ -1,5 +1,5 @@
 {
-"dernier": 1798538173.8166566,
+"dernier": 1798539995.3451078,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -144,7 +144,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2501,
+"max": 2505,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1771,7 +1771,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1207,
+"max": 1211,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -1828,7 +1828,8 @@
 "sonos arc": {
 "max": 219,
 "jours": [
-"2026-12-28"
+"2026-12-28",
+"2026-12-29"
 ],
 "dernier": "Barre de Son Sonos Arc Ultra",
 "url": "https://www.dealabs.com/bons-plans/sonos-arc-ultra-3494010",
@@ -2556,7 +2557,7 @@
 "connu": false
 },
 "filament pla esun": {
-"max": 214,
+"max": 229,
 "jours": [
 "2026-12-29"
 ],
@@ -2565,7 +2566,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 243,
+"max": 291,
 "jours": [
 "2026-12-29"
 ],
@@ -2574,7 +2575,7 @@
 "connu": true
 },
 "5 credites sur votre": {
-"max": 218,
+"max": 253,
 "jours": [
 "2026-12-29"
 ],
@@ -2583,7 +2584,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 250,
+"max": 289,
 "jours": [
 "2026-12-29"
 ],
@@ -2592,7 +2593,7 @@
 "connu": true
 },
 "kit vmc simple flux": {
-"max": 164,
+"max": 179,
 "jours": [
 "2026-12-29"
 ],
@@ -2601,7 +2602,7 @@
 "connu": false
 },
 "traceur bluetooth ugreen finetrack": {
-"max": 176,
+"max": 195,
 "jours": [
 "2026-12-29"
 ],
@@ -2610,7 +2611,7 @@
 "connu": false
 },
 "jerrican 20 l hydrocarbures": {
-"max": 152,
+"max": 160,
 "jours": [
 "2026-12-29"
 ],
@@ -2619,12 +2620,30 @@
 "connu": false
 },
 "nettoyeur sol tineco floor": {
-"max": 165,
+"max": 177,
 "jours": [
 "2026-12-29"
 ],
 "dernier": "Nettoyeur de sol Tineco Floor One S9 Master - Technologie ThermoBlast, Eau Chaude, Ultra-Mince, Flas",
 "url": "https://www.dealabs.com/bons-plans/tineco-floor-one-s9-master-aspirateur-laveur-3493991",
+"connu": false
+},
+"lampe lecture rechargeable pince": {
+"max": 188,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Lampe de Lecture Rechargeable à Pince (Vendeur Tiers)",
+"url": "https://www.dealabs.com/bons-plans/lampe-de-lecture-rechargeable-a-pince-3494733",
+"connu": false
+},
+"memoire pc ram 8": {
+"max": 173,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Mémoire PC RAM 8 Go G.Skill Aegis - DDR4, 3200MHz, Noir",
+"url": "https://www.dealabs.com/bons-plans/module-memoire-8-gb-gskill-ddr4-3200-mhz-noir-3494798",
 "connu": false
 }
 },
