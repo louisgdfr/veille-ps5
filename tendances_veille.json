@@ -1,5 +1,5 @@
 {
-"dernier": 1798505817.0273318,
+"dernier": 1798507689.204429,
 "resume": "2026-12-28",
 "buzz": {
 "matelas ressorts jena": {
@@ -108,7 +108,7 @@
 "connu": true
 },
 "doudoune trek synthetique homme": {
-"max": 4844,
+"max": 4846,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -144,7 +144,7 @@
 "connu": true
 },
 "uniqlo pull": {
-"max": 2478,
+"max": 2483,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1771,7 +1771,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1154,
+"max": 1157,
 "jours": [
 "2026-12-28",
 "2026-12-29"
@@ -2456,7 +2456,7 @@
 "connu": true
 },
 "whisky hibiki japanese harmony": {
-"max": 156,
+"max": 161,
 "jours": [
 "2026-12-29"
 ],
@@ -2465,12 +2465,21 @@
 "connu": false
 },
 "32 energizer alkaline power": {
-"max": 153,
+"max": 155,
 "jours": [
 "2026-12-29"
 ],
 "dernier": "Lot de 32 Energizer Alkaline Power Piles AA - 1,5V, Énergie Longue durée (Via Prévoyez & Économisez)",
 "url": "https://www.dealabs.com/bons-plans/energizer-alkaline-power-piles-aa-lot-de-32-15v-energie-longue-duree-via-prevoyez-et-economisez-3494084",
+"connu": false
+},
+"2 treteaux toughbuilt sh60": {
+"max": 157,
+"jours": [
+"2026-12-29"
+],
+"dernier": "Lot de 2 Tréteaux ToughBuilt SH60 - Charge 1178 Kg",
+"url": "https://www.dealabs.com/bons-plans/2-x-treteau-toughbuilt-charge-1178kg-3494115",
 "connu": false
 }
 },
