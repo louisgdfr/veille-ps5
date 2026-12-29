@@ -275,7 +275,7 @@
 },
 "6c5b234d": {
 "q": "projecteur galaxie astronaute",
-"statut": "attente",
+"statut": "non",
 "prix": "36,90 €",
 "photos": [],
 "t": 1798530857.5406861,
@@ -296,6 +296,54 @@
 "source": "veille 27/12/2026"
 },
 "msg": 86
+},
+"6f7c1cee": {
+"q": "mini projecteur etoiles usb galaxy",
+"statut": "non",
+"prix": "14,90 €",
+"photos": [],
+"t": 1798530860.9029858,
+"c": {
+"q": "mini projecteur etoiles usb galaxy",
+"nom": "Mini projecteur etoiles usb galaxy",
+"categorie": "veilleuse originale",
+"prix_achat": 4.19,
+"prix_revente": 14.9,
+"score": 7.1,
+"pourquoi": "30 000 ventes sur AliExpress à 4.19 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "mini projecteur etoiles usb galaxy",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S40cf6406470242b7962cbac63aaa01aeO.png",
+"ali_url": "https://fr.aliexpress.com/item/1005013158592106.html",
+"t": 1798383626.0613947
+},
+"msg": 87
+},
+"fdaeb558": {
+"q": "lampe chevet led unique boule",
+"statut": "fabrication",
+"prix": "22,90 €",
+"photos": [],
+"t": 1798530864.1704469,
+"c": {
+"q": "lampe chevet led unique boule",
+"nom": "Lampe chevet led unique boule",
+"categorie": "lampe lune 3d",
+"prix_achat": 7.09,
+"prix_revente": 22.688000000000002,
+"score": 7.1,
+"pourquoi": "20 000 ventes sur AliExpress à 7.09 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "lampe chevet led unique boule",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S770c78f1a15d40f197331a86c2d07f8a7.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005008323008233.html",
+"t": 1798405849.485603
+},
+"msg": 88,
+"t_oui": 1798530866.6679745,
+"msg_suivi": 89
 }
 },
 "jour": "2026-12-26",
@@ -1009,7 +1057,7 @@
 "t": 1798530773.6863525
 }
 ],
-"serie_non": 1,
+"serie_non": 0,
 "dernier_lot": 1798530852.5906513,
 "jeton_t": 1798514467.6881084,
 "ali": {
