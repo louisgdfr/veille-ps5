@@ -1,6 +1,6 @@
 {
-"dernier": 1798650780.8712401,
-"resume": "2026-12-29",
+"dernier": 1798669605.4376686,
+"resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
 "max": 183,
@@ -100,7 +100,7 @@
 "connu": true
 },
 "ps4": {
-"max": 1832,
+"max": 1834,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -113,7 +113,7 @@
 "connu": true
 },
 "doudoune trek synthetique homme": {
-"max": 4859,
+"max": 4862,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -178,7 +178,7 @@
 "connu": true
 },
 "parka north face urban": {
-"max": 1348,
+"max": 1351,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -259,7 +259,7 @@
 "connu": true
 },
 "lego 21367": {
-"max": 981,
+"max": 985,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -272,7 +272,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 959,
+"max": 960,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -387,7 +387,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 905,
+"max": 952,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -461,7 +461,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 896,
+"max": 901,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -744,7 +744,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1254,
+"max": 1261,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1227,7 +1227,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1159,
+"max": 1165,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -1450,7 +1450,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14385,
+"max": 14405,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -1671,7 +1671,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 1204,
+"max": 1214,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -1821,7 +1821,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1320,
+"max": 1327,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -1978,7 +1978,7 @@
 "connu": true
 },
 "adidas chaussures": {
-"max": 1555,
+"max": 1572,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2169,7 +2169,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1474,
+"max": 1479,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2370,7 +2370,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1217,
+"max": 1235,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2623,7 +2623,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 1902,
+"max": 2188,
 "jours": [
 "2026-12-29",
 "2026-12-30"
@@ -2642,7 +2642,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2838,
+"max": 2933,
 "jours": [
 "2026-12-29",
 "2026-12-30"
@@ -2698,7 +2698,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1762,
+"max": 1881,
 "jours": [
 "2026-12-29",
 "2026-12-30"
@@ -2897,7 +2897,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 247,
+"max": 1548,
 "jours": [
 "2026-12-30"
 ],
@@ -2969,7 +2969,7 @@
 "connu": false
 },
 "casio vintage": {
-"max": 188,
+"max": 359,
 "jours": [
 "2026-12-30"
 ],
@@ -3032,7 +3032,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 304,
+"max": 519,
 "jours": [
 "2026-12-30"
 ],
@@ -3057,6 +3057,15 @@
 "dernier": "Haribo Banane - 1.05 Kg",
 "url": "https://www.dealabs.com/bons-plans/haribo-banane-105-kg-3495300",
 "connu": false
+},
+"levis pantalon": {
+"max": 2010,
+"jours": [
+"2026-12-30"
+],
+"dernier": "[Membres] pantalon Chino Authentic Relaxed Levi’s - tailles 28 à 36",
+"url": "https://www.dealabs.com/bons-plans/membres-pantalon-chino-authentic-relaxed-levis-tailles-28-a-36-3495578",
+"connu": true
 }
 },
 "trends": {

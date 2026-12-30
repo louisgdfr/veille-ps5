@@ -216,7 +216,7 @@
 },
 "1efd459e": {
 "q": "lampe projection arc ciel",
-"statut": "reel",
+"statut": "fabrication",
 "prix": "14,90 €",
 "photos": [],
 "t": 1798484422.2683861,
@@ -237,7 +237,6 @@
 },
 "msg": 79,
 "t_oui": 1798491623.5011375,
-"msg_suivi": 81,
 "ali": {
 "titre": "Lampe projection arc ciel",
 "prix": 2.58,
@@ -378,11 +377,36 @@
 "t": 1798472458.5659873
 },
 "msg": 92
+},
+"f3cf7e03": {
+"q": "meetoo usb coucher soleil humeur",
+"statut": "video",
+"prix": "14,90 €",
+"photos": [],
+"t": 1798669571.4796324,
+"c": {
+"q": "meetoo usb coucher soleil humeur",
+"nom": "Meetoo usb coucher soleil humeur",
+"categorie": "lampe coucher soleil",
+"prix_achat": 2.6,
+"prix_revente": 14.9,
+"score": 6.8,
+"pourquoi": "2 000 ventes sur AliExpress à 2.60 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "meetoo usb coucher soleil humeur",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sbf47a9f2a2934fba888f8f72bc98b9fae.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005006365332906.html",
+"t": 1798435458.169407
+},
+"msg": 99,
+"t_oui": 1798669589.7867064,
+"t_video": 1798669590.6025584
 }
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798648862.7625391,
+"decouverte_t": 1798669571.032958,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1232,10 +1256,57 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S4a5413e469604991ba70701c1bd6836fk.png",
 "ali_url": "https://fr.aliexpress.com/item/1005012671368731.html",
 "t": 1798620608.7452471
+},
+{
+"q": "projecteur led exterieur osram endura 10w",
+"nom": "Projecteur LED Extérieur Osram Endura 10W – 3 000 K, gris, 1",
+"categorie": "hot",
+"prix_achat": 10.02,
+"prix_revente": 30.06,
+"score": 6.8,
+"pourquoi": "134° sur Dealabs : les gens se l'arrachent à 10.02 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Projecteur LED Extérieur Osram Endura 10W – 3 000 K, gr"
+],
+"recherche_amazon": "projecteur led exterieur osram endura 10w",
+"image": "https://static-pepper.dealabs.com/threads/raw/EEyeO/3495286_1/re/1024x1024/qt/80/3495286_1.raw",
+"url": "https://www.dealabs.com/bons-plans/projecteur-led-exterieur-osram-endura-10w-3-000-k-gris-1-piece-3495286",
+"t": 1798669594.957816
+},
+{
+"q": "squishies nee doh meduse",
+"nom": "Squishies nee doh meduse",
+"categorie": "fidget anti stress",
+"prix_achat": 5.69,
+"prix_revente": 18.208000000000002,
+"score": 7.0,
+"pourquoi": "10 000 ventes sur AliExpress à 5.69 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "squishies nee doh meduse",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S1de95a9546754e6ea443d60d6839cabaX.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005012830592707.html",
+"t": 1798669612.5220692
+},
+{
+"q": "jouets sensoriels anti stress tofu",
+"nom": "Jouets sensoriels anti stress tofu",
+"categorie": "fidget anti stress",
+"prix_achat": 3.49,
+"prix_revente": 14.9,
+"score": 7.0,
+"pourquoi": "10 000 ventes sur AliExpress à 3.49 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "jouets sensoriels anti stress tofu",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S10a199ed7bc44f8486efa23e2ae05d49i.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005012739821856.html",
+"t": 1798669612.5229197
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798577811.738388,
+"dernier_lot": 1798669571.8637798,
 "jeton_t": 1798620588.6441028,
 "ali": {
 "a68567cb": {
@@ -1475,19 +1546,31 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005012671368731.html",
 "t": 1798620608.745248
+},
+"e1bf0bd5": {
+"prix": 5.69,
+"vendus": 10000,
+"url": "https://fr.aliexpress.com/item/1005012830592707.html",
+"t": 1798669612.5220714
+},
+"0ef38303": {
+"prix": 3.49,
+"vendus": 10000,
+"url": "https://fr.aliexpress.com/item/1005012739821856.html",
+"t": 1798669612.5229206
 }
 },
-"theme_ali": 3,
-"dm_t": 1798652393.0721483,
+"theme_ali": 5,
+"dm_t": 1798669571.8660488,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798648863.244836,
+"dm_compte_t": 1798669572.3186924,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
-"lot_jour": "2026-12-29",
-"auto_jour": "2026-12-29",
-"bilan_jour": "2026-12-29",
-"com_t": 1798652310.852567,
+"lot_jour": "2026-12-30",
+"auto_jour": "2026-12-30",
+"bilan_jour": "2026-12-30",
+"com_t": 1798669572.6536973,
 "com_vus": {},
 "com_init": true
 }
