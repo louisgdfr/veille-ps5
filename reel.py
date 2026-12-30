@@ -330,9 +330,18 @@ GENERIQUES = {"mini", "petit", "petite", "set", "kit", "lot", "porte", "bag", "l
               "3d", "home", "retro", "vintage", "bluetooth", "portable", "original", "sans", "tourne", "table", "le", "la", "les", "un", "une", "de", "du", "des", "en", "a", "pour", "avec", "et"}
 
 
+OBJETS = {"lampe", "enceinte", "platine", "vinyle", "projecteur", "veilleuse", "casque", "montre", "miroir", "tasse", "mug", "gourde",
+          "sac", "clavier", "manette", "console", "horloge", "réveil", "diffuseur", "humidificateur", "parfum", "bague", "collier",
+          "bracelet", "guirlande", "néon", "aquarium", "sablier", "tableau", "chargeur", "support", "coussin", "plaid", "figurine",
+          "brosse", "lunette", "appareil", "caméra", "drone", "robot", "ventilateur", "cafetière", "mixeur", "blender", "jeu", "puzzle"}
+
+
 def mot_cle(nom: str) -> str:
     """Le mot à commenter (« LAMPE », « PROJECTEUR »…) : premier mot parlant du nom du produit."""
     mots = re.findall(r"[A-Za-zÀ-ÿ'’-]+", nom or "")
+    for m in mots:                                         # d'abord un vrai nom d'objet
+        if re.sub(r"s$", "", accents(m).lower()) in OBJETS:
+            return re.sub(r"[sS]$", "", accents(m)).upper()
     for m in mots:
         if len(m) >= 4 and m.lower() not in GENERIQUES:
             return m.upper()

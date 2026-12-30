@@ -149,6 +149,9 @@ def nom_ali(titre: str) -> str:
     t = MOTS_VIDES.sub(" ", re.sub(r"[^a-z0-9 ]", " ", t))
     mots = []
     for m in t.split():
+        if m in ("directe", "direct", "impression", "usine", "gros", "vente", "chaude", "nouveau", "nouvelle", "nouveaute", "arrivee",
+                 "livraison", "gratuite", "qualite", "haute", "original", "2024", "2025", "2026", "2027", "style", "double", "table"):
+            continue                                # remplissage des titres AliExpress
         if re.fullmatch(r"\d+(w|v|ml|cm|mm|mah|pcs|pieces)?|[a-z]{1,3}\d{2,}[a-z]?", m):
             continue                                # référence ou mesure (« h01 », « 20w ») : imprononçable
         if m not in mots and m not in ("gadget", "gadgets", "d", "l", "s", "anti") or (m == "anti" and "anti" not in mots):
