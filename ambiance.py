@@ -19,10 +19,10 @@ SITE = "https://mixkit.co"
 # objet (motif sur le nom sans accents) -> [(recherche, mots dont un au moins doit être dans le titre de la vidéo)]
 THEMES = [
     (r"platine|vinyl|tourne.?disque|\bdj\b", [("vinyl", "vinyl record turntable dj"), ("record player", "vinyl record turntable")]),
-    (r"enceinte|haut.?parleur|speaker|karaoke|micro", [("speaker", "speaker music dancing party"), ("friends party", "party dancing friends music")]),
+    (r"enceinte|haut.?parleur|speaker|karaoke|micro", [("dancing", "dancing dance"), ("party", "party dancing")]),
     (r"casque|ecouteur|airpods", [("headphones", "headphones music listening")]),
     (r"projecteur|galax|etoile|aurore|lune", [("starry sky", "stars starry sky galaxy"), ("bedroom night", "bedroom bed night")]),
-    (r"lamp|veilleuse|neon|\bled\b|lumi|guirlande", [("neon", "neon light lights lamp"), ("bedroom", "bedroom bed room")]),
+    (r"lamp|veilleuse|neon|\bled\b|lumi|guirlande", [("bedroom", "bedroom bed"), ("string lights", "string fairy lights")]),
     (r"parfum|brume|diffuseur|humidificateur|bougie", [("perfume", "perfume scent spray"), ("candle", "candle candles")]),
     (r"maquillage|beaute|miroir|cheveu|lisseur|brosse|ongle|skincare", [("makeup", "makeup make-up mirror beauty lipstick"), ("skincare", "skin skincare face cream")]),
     (r"sneaker|basket|chaussure", [("sneakers", "sneakers shoes sneaker")]),
@@ -33,7 +33,7 @@ THEMES = [
     (r"sable|sablier|aquarium|fluide|liquide", [("sand", "sand hourglass"), ("ink water", "ink water liquid")]),
     (r"sport|muscu|fitness|massage", [("fitness", "fitness gym workout exercise")]),
 ]
-INTERDITS = re.compile(r"police|gun|weapon|blood|cemetery|funeral|bikini|lingerie|child|baby|kid|girl-posing|smoking|cigarette")
+INTERDITS = re.compile(r"police|gun|weapon|blood|cemetery|funeral|bikini|lingerie|child|baby|kid|girl-posing|wedding|speaker|desert|hospital|sick|sad|depress|naked|shower|smoking|cigarette")
 
 
 def _norm(t):
