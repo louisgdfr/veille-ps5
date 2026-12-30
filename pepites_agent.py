@@ -24,6 +24,7 @@ import tempfile
 import threading
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 import uuid
 from datetime import datetime
@@ -263,8 +264,18 @@ def envoyer_video(cfg, chemin: str, legende: str, boutons: list | None = None):
               f"Content-Type: video/mp4\r\n\r\n").encode() + Path(chemin).read_bytes() + f"\r\n--{limite}--\r\n".encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendVideo", data=bytes(corps),
                                  headers={"Content-Type": f"multipart/form-data; boundary={limite}"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        json.loads(r.read())
+    for essai in range(3):                     # l'envoi de 15-20 Mo expire parfois : on recommence
+        try:
+            with urllib.request.urlopen(req, timeout=240) as r:
+                json.loads(r.read())
+            return
+        except urllib.error.HTTPError:
+            raise                              # refus de Telegram : réessayer ne changerait rien
+        except OSError as e:
+            if essai == 2:
+                raise
+            base.log(f"Pépites : envoi vidéo interrompu, nouvel essai : {e!r}")
+            time.sleep(5)
 
 
 def telecharger_photo(cfg, file_id: str, dossier: Path) -> str | None:
@@ -475,7 +486,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
                        videos=videos, genre=etat.get("voix_genre", "homme"))
         etapes[-1] = "✅ Vidéo montée"
         cat = next((k for k in HASHTAGS if k and k in (c.get("categorie") or "")), "")
-        legende = (f"{reel.accents(accroche)} 👀\n{reel.accents(nom)} — {prix}\n"
+        legende = ((f"{reel.accents(accroche)} 👀\n" if accroche else "") + f"{reel.accents(nom)} — {prix}\n"
                    f"💬 Commente « {reel.mot_cle(nom)} » et je t'envoie -10 % en DM · envoi partout en France\n"
                    f"{HASHTAGS[cat]}")
         if apercu and not dry:                 # remplacement : d'abord un aperçu, publication sur ton feu vert
