@@ -879,7 +879,7 @@ def fabriquer(spec: dict) -> str:
                 if amb_bobine:                                 # ouverture filmée, puis le produit aussitôt
                     kinds = [("ambiance", None), kinds[0]]
             elif role == "prix":
-                kinds = [("prix", cuts[0])] if cuts else [("plein", defile[-1] if defile else None)]
+                kinds = [("prix", cuts[0])] if cuts else [("plein", defile[0] if defile else None)]
             elif role == "cta":
                 kinds = [("plein", defile[0])]
             elif k_demo == 0 and len(clips) > 1:
