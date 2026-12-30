@@ -24,7 +24,10 @@ jobs:
         with: { path: voix, key: piper-fr_FR-siwis-medium }
       - name: Séquences d'ambiance (cache)
         uses: actions/cache@v4
-        with: { path: ambiances, key: ambiances-v1-${{ github.run_id }}, restore-keys: ambiances-v1- }
+        with:
+          path: ambiances
+          key: ambiances-v2-${{ github.run_id }}
+          restore-keys: ambiances-v2-
       - name: Modèle de détourage (cache)
         uses: actions/cache@v4
         with: { path: modeles, key: rembg-isnet-general-use }
