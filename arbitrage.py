@@ -73,7 +73,7 @@ EXCLU_SPECULATIF = r"\b(jeu|switch|ps5|xbox|t-shirt|peluche|coloriage|pyjama|swe
 
 # Règles (modifiables) ---------------------------------------------------------
 PRIX_MIN, PRIX_MAX = 15, 500          # budget par article
-MARGE_MIN_EUR, MARGE_MIN_PCT = 15, 0.25          # choix de l utilisateur (26/12) : 15 € et 25 %
+MARGE_MIN_EUR, MARGE_MIN_PCT = 20, 0.25          # choix de l'utilisateur (30/12) : 20 € et 25 %
 
 GROUPES_EXCLUS = {"voyages", "epicerie-courses-supermarches", "services-divers", "gratuit",
                   "sante-et-cosmetiques"}

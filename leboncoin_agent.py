@@ -32,7 +32,7 @@ import ps5_watcher as base
 STATE = base.BASE / "leboncoin_stats.json"
 SEUIL = 0.75          # alerte si prix <= 75 % du prix habituel de la recherche
 MIN_HISTO = 8         # nombre d'annonces nécessaires avant de juger un prix
-MARGE_MIN = 15        # € d'écart minimum avec le prix habituel (choix du 26/12)
+MARGE_MIN = 20        # € d'écart minimum avec le prix habituel (choix du 26/12)
 JOURS = 3             # e-mails des 3 derniers jours
 
 # Annonces écartées : accessoires, pièces, objets en panne, demandes d'achat (« recherche PS5 »)...

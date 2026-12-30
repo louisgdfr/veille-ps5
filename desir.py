@@ -27,6 +27,8 @@ FAMILLES = [
     ("Lunettes connectées", r"\bray ?ban (x )?meta\b", 3),
     ("LEGO de collection", r"\blego\b.*\b(star wars|icons|ideas|ucs|technic|harry potter|botanicals?|botanique|"
                            r"marvel|speed champions)\b", 2),
+    ("Platine / DJ", r"\b(platine vinyle|tourne disque|pioneer dj|ddj|audio technica (at )?lp|numark|crosley|controleur dj)\b", 2),
+    ("Coffret cadeau", r"\b(smartbox|wonderbox|dakotabox|vivabox)\b", 2),
     ("Setup gaming", r"\b(superlight|wooting|dualsense|stream ?deck|razer viper|arctis nova)\b", 2),
 ]
 _RX = [(nom, re.compile(p), note) for nom, p, note in FAMILLES]
@@ -64,7 +66,7 @@ def reste_du_quota() -> int:
 if __name__ == "__main__":            # vérification rapide : python3 desir.py
     oui = ["Apple AirPods Pro 2 USB-C", "Nike Dunk Low Panda", "Console PS5 Slim", "Dyson Airwrap Complete",
            "Pokémon coffret dresseur d'élite EV10", "LEGO Star Wars 75192 Faucon Millenium", "Fujifilm Instax Mini 12",
-           "Doudoune The North Face Nuptse 1996", "Nintendo Switch 2", "Ray-Ban Meta Wayfarer", "iPhone 13 128 Go"]
+           "Doudoune The North Face Nuptse 1996", "Nintendo Switch 2", "Ray-Ban Meta Wayfarer", "iPhone 13 128 Go", "Platine vinyle Audio-Technica AT-LP60X", "Pioneer DJ DDJ-FLX4", "Coffret Smartbox Week-end"]
     non = ["Michelin 255/40 ZR21 105Y XL Sommerreifen Reifen", "SUNLU 3D Druck Filament 1kg Easy PA",
            "Batterie externe Anker 20000 mAh", "Coffret Kit Dessin Artiste Crayola Pokémon - Malette de Dessin",
            "The Force of Creativity - Standard Edition (Lego Star Wars)", "Coque iPhone 13", "Batterie Bosch 12V 70Ah",
