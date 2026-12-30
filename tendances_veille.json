@@ -1,5 +1,5 @@
 {
-"dernier": 1798620644.387694,
+"dernier": 1798622471.2490406,
 "resume": "2026-12-29",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1546,
+"max": 1549,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1449,7 +1449,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14360,
+"max": 14363,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -1976,7 +1976,7 @@
 "connu": true
 },
 "adidas chaussures": {
-"max": 1484,
+"max": 1487,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2167,7 +2167,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1459,
+"max": 1461,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2368,7 +2368,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1153,
+"max": 1155,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2621,7 +2621,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 1701,
+"max": 1715,
 "jours": [
 "2026-12-29",
 "2026-12-30"
@@ -2640,7 +2640,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2692,
+"max": 2706,
 "jours": [
 "2026-12-29",
 "2026-12-30"
@@ -2696,7 +2696,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1555,
+"max": 1567,
 "jours": [
 "2026-12-29",
 "2026-12-30"
@@ -2895,7 +2895,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 184,
+"max": 247,
 "jours": [
 "2026-12-30"
 ],
@@ -2904,7 +2904,7 @@
 "connu": true
 },
 "partybox haribo starmix 50": {
-"max": 177,
+"max": 189,
 "jours": [
 "2026-12-30"
 ],
@@ -2913,7 +2913,7 @@
 "connu": false
 },
 "sweats capuche zippe mixte": {
-"max": 177,
+"max": 190,
 "jours": [
 "2026-12-30"
 ],
@@ -2922,7 +2922,7 @@
 "connu": false
 },
 "double vinyle blanc argent": {
-"max": 162,
+"max": 167,
 "jours": [
 "2026-12-30"
 ],
@@ -2931,7 +2931,7 @@
 "connu": false
 },
 "distribution gratuite d ethylotests": {
-"max": 254,
+"max": 288,
 "jours": [
 "2026-12-30"
 ],
@@ -2946,6 +2946,24 @@
 ],
 "dernier": "Galette des Rois feuilletée à la frangipane - 6 parts, 400g",
 "url": "https://www.dealabs.com/bons-plans/galette-des-rois-feuilletee-a-la-frangipane-6-parts-400g-3495187",
+"connu": false
+},
+"6 verres picardie duralex": {
+"max": 156,
+"jours": [
+"2026-12-30"
+],
+"dernier": "Lot de 6 Verres Picardie Duralex - Teintés, 25cl",
+"url": "https://www.dealabs.com/bons-plans/lot-de-6-verres-picardie-duralex-teintes-25cl-3495478",
+"connu": false
+},
+"chaussures vtt cube gty": {
+"max": 171,
+"jours": [
+"2026-12-30"
+],
+"dernier": "Chaussures de VTT Cube GTY STRIX 37-48",
+"url": "https://www.dealabs.com/bons-plans/chaussures-de-vtt-cube-gty-strix-37-48-3495151",
 "connu": false
 }
 },
