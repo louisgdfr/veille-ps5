@@ -33,7 +33,7 @@ THEMES = [
     (r"sable|sablier|aquarium|fluide|liquide", [("sand", "sand hourglass"), ("ink water", "ink water liquid")]),
     (r"sport|muscu|fitness|massage", [("fitness", "fitness gym workout exercise")]),
 ]
-INTERDITS = re.compile(r"police|gun|weapon|blood|cemetery|funeral|bikini|lingerie|child|baby|kid|girl-posing|wedding|speaker|desert|hospital|sick|sad|depress|naked|shower|smoking|cigarette")
+INTERDITS = re.compile(r"police|gun|weapon|blood|cemetery|funeral|bikini|lingerie|child|baby|kid|girl-posing|wedding|bride|ballerina|ballet|monster|halloween|zombie|clown|mask|poker|casino|cards|restless|speaker|desert|hospital|sick|sad|depress|naked|shower|smoking|cigarette")
 
 
 def _norm(t):
