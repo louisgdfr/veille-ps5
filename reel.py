@@ -305,7 +305,9 @@ def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
     for a in bons[:2]:
         a = a.strip().rstrip(".")
         lignes.append({"role": "demo", "voix": a[0].upper() + a[1:] + "."})
-    lignes.append({"role": "demo", "voix": random.choice(AVIS)})
+    m = re.match(r"\s*(\d+)", prix or "")
+    cher = bool(m) and int(m.group(1)) >= 40                 # « c'est cadeau » seulement pour un petit prix
+    lignes.append({"role": "demo", "voix": random.choice([a for a in AVIS if not (cher and "pour le prix" in a)])})
     pv = prix_parle(prix)
     lignes.append({"role": "prix", "voix": random.choice([f"Et c'est {pv}.", f"Le prix ? {pv}.", f"Tout ça pour {pv}."])})
     mot = mot_cle(nom_c).lower()

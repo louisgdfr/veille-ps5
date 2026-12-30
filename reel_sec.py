@@ -20,6 +20,6 @@ with tempfile.TemporaryDirectory() as d:
     photos, ali = pa.trouver_photos(c, Path(d), [], {})
     out = str(Path(d) / "r.mp4")
     reel.fabriquer(out, c["nom"], "", reel.atouts_du_titre(r["titre"]), pa._cible_prix(r["prix"], "24,90 €"), photos,
-                   ambiances=ambiance.telecharger(c["nom"], Path(d)))
+                   ambiances=ambiance.telecharger(c["nom"]))
     shutil.copy(out, "apercu.mp4")
     pa.envoyer_video(cfg, out, f"🎬 Aperçu (pas publié) : {c['nom']}")

@@ -486,7 +486,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
         ambiances = []
         if not videos and not dry:
             import ambiance
-            ambiances = ambiance.telecharger(nom, Path(d))
+            ambiances = ambiance.telecharger(nom)
         sortie = str(Path(d) / "reel.mp4")
         mode_voix = etat.get("voix") or "naturelle"
         reel.fabriquer(sortie, nom, accroche, atouts, prix, photos, voix=mode_voix,

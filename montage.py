@@ -850,6 +850,11 @@ def fabriquer(spec: dict) -> str:
         defile = [p for p in photos if p.blanc < 0.5 and p.textes < 6]
         if len(defile) < 3:
             defile = [p for p in photos if p.blanc < 0.5] or photos
+        nettes = [p for p in defile if p.textes < 3]
+        if len(nettes) >= 2:                                   # assez de photos sans texte : on ne montre que celles-là
+            defile = nettes
+        if cuts and cuts[0].textes >= 3 and nettes:
+            cuts = [p for p in cuts if p.textes < 3]           # vue éclatée, bandeau promo : jamais en vedette
         for i, l in enumerate(lignes):
             role = l.get("role", "demo")
             t0 = debuts[i] if i else 0.0
@@ -866,14 +871,14 @@ def fabriquer(spec: dict) -> str:
                 if cuts:
                     kinds = [("hero", cuts[0])]
                 else:
-                    kinds = [("plein", photos[0] if photos else None)]
+                    kinds = [("plein", defile[0] if defile else None)]
                 if t1 - t0 > 1.9 and len(defile) > 1:
                     ph2 = defile[1 % len(defile)]
                     kinds.append(("detail" if ph2.textes >= 3 else "plein", ph2))
                 if amb_bobine:                                 # ouverture filmée, puis le produit aussitôt
                     kinds = [("ambiance", None), kinds[0]]
             elif role == "prix":
-                kinds = [("prix", cuts[0])] if cuts else [("plein", photos[0] if photos else None)]
+                kinds = [("prix", cuts[0])] if cuts else [("plein", defile[-1] if defile else None)]
             elif role == "cta":
                 kinds = [("plein", defile[0])] if defile and defile[0].textes < 3 else [("cta", cuts[0] if cuts else (photos[0] if photos else None))]
             elif k_demo == 0 and len(clips) > 1:
