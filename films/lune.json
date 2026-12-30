@@ -1,0 +1,75 @@
+{
+ "source": "https://video.aliexpress-media.com/play/u/ae_sg_item/3000909960016/p/1/e/6/t/10301/5000239800990.mp4",
+ "voix": "lune.wav",
+ "style": "lofi",
+ "graine": 5,
+ "texte": "Regarde ce qu'il y a dans cette boule. C'est du verre… et dedans, t'as une galaxie. Tu la poses sur le petit socle, et elle s'allume. Y'a aussi la lune, et Saturne. Ça se branche en USB, et la nuit, ça fait une veilleuse trop belle. Écris « lune » en commentaire, je t'envoie le lien.",
+ "plans": [
+  {
+   "mot": "Regarde",
+   "t": 10.3,
+   "x": 0.33,
+   "vitesse": 0.7
+  },
+  {
+   "mot": "C'est",
+   "t": 2.4,
+   "x": 0.55,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "et",
+   "t": 8.2,
+   "x": 0.2,
+   "vitesse": 0.7
+  },
+  {
+   "mot": "Tu",
+   "t": 7.1,
+   "x": 0.3,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "et",
+   "t": 9.5,
+   "x": 0.35,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Y'a",
+   "t": 13.6,
+   "x": 0.25,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "et",
+   "t": 10.4,
+   "x": 0.35,
+   "vitesse": 0.7
+  },
+  {
+   "mot": "Ça",
+   "t": 3.8,
+   "x": 0.5,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "et",
+   "t": 17.4,
+   "x": 0.35,
+   "vitesse": 0.7
+  },
+  {
+   "mot": "ça",
+   "t": 4.6,
+   "x": 0.5,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Écris",
+   "t": 15.9,
+   "x": 0.35,
+   "vitesse": 0.7
+  }
+ ]
+}

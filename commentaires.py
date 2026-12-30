@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Commentaires des Reels @pepites.drop -> bot Pépites, pour que tu envoies le -10 % en DM.
+Commentaires des Reels @pepites.drop -> bot Pépites, pour que tu envoies le lien en DM.
 
-Le Reel dit « Commente « LAMPE » et je t'envoie -10 % en DM » : chaque nouveau commentaire t'arrive
+Le Reel dit « Commente « LAMPE » et je t'envoie le lien » : chaque nouveau commentaire t'arrive
 sur Telegram avec le pseudo, le texte et un bouton qui ouvre directement la conversation Instagram.
   • Instagram : API Graph (jeton du compte pepites.drop déjà utilisé pour publier) ;
   • TikTok : via Zernio (si le compte TikTok est relié en mode Business), sinon ignoré sans bruit.
@@ -90,7 +90,7 @@ def relever(etat: dict, envoyer, log=print, dry=False):
                 continue
             titre = (c["titre"] or [""])[0][:60]
             texte = (f"💬 {c['plateforme']} · @{c['qui']} a commenté{(' « ' + titre + ' »') if titre else ''} :\n"
-                     f"« {c['texte'][:300]} »\n→ envoie-lui le -10 % en DM")
+                     f"« {c['texte'][:300]} »\n→ envoie-lui le lien en DM")
             boutons = [[b for b in ([{"text": "✉️ Lui écrire", "url": c["dm"]}] if c.get("dm") else []) +
                         ([{"text": "👀 Le post", "url": c["post"]}] if c.get("post") else [])]]
             if not dry:

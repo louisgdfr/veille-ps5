@@ -1,0 +1,65 @@
+{
+ "source": "https://video.aliexpress-media.com/play/u/ae_sg_item/3001905977118/p/1/e/6/t/10301/5000601428684.mp4",
+ "voix": "flamme.wav",
+ "style": "lofi",
+ "texte": "Attends, regarde bien… Ça, c'est pas du feu. C'est de l'eau. Juste de la vapeur, avec une lumière en dessous. Tu verses un peu d'eau, deux gouttes d'huile essentielle, et t'as une cheminée… sur ta table basse. Et si l'orange te lasse, tu changes la couleur à la télécommande. Écris « flamme » en commentaire, je t'envoie le lien.",
+ "plans": [
+  {
+   "mot": "Attends,",
+   "t": 10.0,
+   "x": 0.47
+  },
+  {
+   "mot": "Ça,",
+   "t": 22.1,
+   "x": 0.5
+  },
+  {
+   "mot": "de",
+   "t": 15.0,
+   "x": 0.58
+  },
+  {
+   "mot": "Juste",
+   "t": 18.9,
+   "x": 0.52
+  },
+  {
+   "mot": "avec",
+   "t": 35.6,
+   "x": 0.62
+  },
+  {
+   "mot": "Tu",
+   "t": 13.2,
+   "x": 0.5
+  },
+  {
+   "mot": "deux",
+   "t": 32.0,
+   "x": 0.5,
+   "h": 0.86
+  },
+  {
+   "mot": "et",
+   "t": 3.0,
+   "x": 0.42,
+   "h": 0.86
+  },
+  {
+   "mot": "sur",
+   "t": 40.0,
+   "x": 0.45
+  },
+  {
+   "mot": "Et",
+   "t": 26.2,
+   "x": 0.6
+  },
+  {
+   "mot": "Écris",
+   "t": 20.0,
+   "x": 0.42
+  }
+ ]
+}

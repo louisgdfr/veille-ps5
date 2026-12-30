@@ -1,0 +1,75 @@
+{
+ "source": "https://video.aliexpress-media.com/play/u/ae_sg_item/2562110464/p/1/e/6/t/10301/1100190070547.mp4",
+ "voix": "divoom.wav",
+ "style": "lofi",
+ "graine": 11,
+ "texte": "T'as vu ce petit écran ? En fait, c'est une enceinte. Une vraie enceinte Bluetooth, avec un écran en pixels. Tu mets l'heure, la musique qui bouge, ou ton propre dessin, depuis ton téléphone. Franchement, sur un bureau, c'est trop mignon. Écris « pixel » en commentaire, je t'envoie le lien.",
+ "plans": [
+  {
+   "mot": "T'as",
+   "t": 18.7,
+   "x": 0.45,
+   "vitesse": 0.6
+  },
+  {
+   "mot": "En",
+   "t": 9.3,
+   "x": 0.5,
+   "vitesse": 0.7
+  },
+  {
+   "mot": "Une",
+   "t": 20.0,
+   "x": 0.5,
+   "vitesse": 0.6
+  },
+  {
+   "mot": "avec",
+   "t": 6.5,
+   "x": 0.53,
+   "vitesse": 0.35
+  },
+  {
+   "mot": "Tu",
+   "t": 28.7,
+   "x": 0.45,
+   "vitesse": 1
+  },
+  {
+   "mot": "la",
+   "t": 31.6,
+   "x": 0.33,
+   "vitesse": 1
+  },
+  {
+   "mot": "ou",
+   "t": 16.9,
+   "x": 0.3,
+   "vitesse": 1
+  },
+  {
+   "mot": "depuis",
+   "t": 19.0,
+   "x": 0.46,
+   "vitesse": 0.5
+  },
+  {
+   "mot": "Franchement",
+   "t": 33.4,
+   "x": 0.47,
+   "vitesse": 0.6
+  },
+  {
+   "mot": "sur",
+   "t": 9.3,
+   "x": 0.5,
+   "vitesse": 0.7
+  },
+  {
+   "mot": "Écris",
+   "t": 18.8,
+   "x": 0.45,
+   "vitesse": 0.45
+  }
+ ]
+}

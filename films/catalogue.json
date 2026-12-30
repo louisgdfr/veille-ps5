@@ -1,0 +1,50 @@
+[
+ {
+  "q": "film flamme",
+  "nom": "Cheminée à vapeur",
+  "mot": "FLAMME",
+  "film": "flamme.mp4",
+  "prix_achat": 30.61,
+  "prix_revente": 54.9,
+  "vendus": 261,
+  "ali_url": "https://fr.aliexpress.com/item/1005013010231099.html",
+  "accroche": "C'est pas du feu, c'est de l'eau",
+  "pourquoi": "Fausse cheminée qui fait diffuseur : de vraies « flammes » de vapeur, couleurs à la télécommande, très filmable."
+ },
+ {
+  "q": "film sable",
+  "nom": "Tableau de sable mouvant",
+  "mot": "SABLE",
+  "film": "sable.mp4",
+  "prix_achat": 10.79,
+  "prix_revente": 29.9,
+  "vendus": 399,
+  "ali_url": "https://fr.aliexpress.com/item/1005006547350284.html",
+  "accroche": "Tu vas rester bloqué dessus",
+  "pourquoi": "Hypnotisant à regarder, petit prix, cadeau facile."
+ },
+ {
+  "q": "film lune",
+  "nom": "Boule galaxie lumineuse",
+  "mot": "LUNE",
+  "film": "lune.mp4",
+  "prix_achat": 7.19,
+  "prix_revente": 24.9,
+  "vendus": 20000,
+  "ali_url": "https://fr.aliexpress.com/item/1005008323008233.html",
+  "accroche": "Regarde ce qu'il y a dedans",
+  "pourquoi": "Plus de 20 000 ventes, petite veilleuse en verre, pas chère à envoyer."
+ },
+ {
+  "q": "film pixel",
+  "nom": "Enceinte rétro pixel",
+  "mot": "PIXEL",
+  "film": "divoom.mp4",
+  "prix_achat": 78.39,
+  "prix_revente": 109.9,
+  "vendus": 586,
+  "ali_url": "https://fr.aliexpress.com/item/4000291895584.html",
+  "accroche": "C'est une enceinte",
+  "pourquoi": "Écran en pixels à personnaliser. Produit de marque (Divoom) : cher à l'achat, compare bien le prix avant de commander."
+ }
+]

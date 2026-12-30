@@ -298,13 +298,16 @@ def telecharger_photo(cfg, file_id: str, dossier: Path) -> str | None:
 
 def soumettre(cfg, etat, cands, dry):
     deja = set(etat["produits"])
-    for c in cands:
+    for c in films():                          # seulement des produits filmés : plus de diaporama de photos
         if _id(c["q"]) in deja:
             continue
         pid = _id(c["q"])
         prix = prix_psycho(float(c.get("prix_revente") or (c.get("prix_achat") or 10) * 3))
         ali = etat.get("ali", {}).get(pid) or {}
-        if ali.get("prix"):
+        if c.get("film"):
+            ali = {"prix": c["prix_achat"], "vendus": c["vendus"], "url": c["ali_url"], "titre": c["nom"]}
+            etat.setdefault("ali", {})[pid] = {**ali, "t": time.time()}
+        elif ali.get("prix"):
             prix = _cible_prix(ali["prix"], prix)
         etat["produits"][pid] = {"q": c["q"], "statut": "attente", "prix": prix, "photos": [], "t": time.time(),
                                  "c": c}
@@ -320,7 +323,7 @@ def soumettre(cfg, etat, cands, dry):
             (lambda a: f"📦 Vérifié sur AliExpress : {a['vendus']:,} vendus".replace(",", " ") if a and a.get("prix")
              else "")(etat.get("ali", {}).get(pid)),
             f"⭐ Potentiel : {score_reel(c, etat.get('ali', {}).get(pid)):.1f}/10",
-            "✅ = je trouve les photos, monte le Reel et le publie · ❌ = une autre",
+            "🎞️ Film déjà prêt. ✅ = je le publie · ❌ = une autre",
         ] if x)
         if not dry:
             __import__("recap").noter("pepites_prop")
@@ -338,10 +341,15 @@ def envoyer_lot(cfg, etat, cands, dry):
     """Le résultat des recherches depuis la dernière fois, puis UNE pépite (chaque « Non » en amène une autre)."""
     depuis = etat.get("dernier_lot", 0)
     neuves = [d for d in etat.get("decouvertes", []) if d.get("t", 0) > depuis]
-    restantes = sum(1 for c in cands if _id(c["q"]) not in etat["produits"])
+    restantes = sum(1 for c in films() if _id(c["q"]) not in etat["produits"])
+    if not restantes:
+        envoyer(cfg, "🎞️ Plus de film prêt. Je préfère ne rien publier plutôt qu'un diaporama : "
+                     "demande de nouveaux films à Claude sur ton Mac.", dry=dry)
+        etat["dernier_lot"] = time.time()
+        return
     envoyer(cfg, f"🔎 Recherche continue — {datetime.now():%d/%m %H:%M}\n"
                  f"• {len(neuves)} gadget(s) repéré(s) sur Dealabs depuis la dernière fois\n"
-                 f"• {restantes} pépite(s) en réserve, triées par potentiel\n"
+                 f"• {restantes} film(s) prêt(s) à publier\n"
                  f"Voici la meilleure. ❌ = je t'en propose une autre (jusqu'à {MAX_NON}).", dry=dry)
     etat["serie_non"] = 0
     pid = soumettre(cfg, etat, cands, dry)
@@ -460,9 +468,13 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
         etapes.append(t)
         editer(cfg, suivi, f"🎬 « {nom} »\n" + "\n".join(etapes), dry=dry)
 
+    film = FILMS / c["film"] if c.get("film") and not p.get("videos") else None
     with tempfile.TemporaryDirectory() as d:
-        photos, ali = trouver_photos(c, Path(d), p.get("photos", []), cfg) if not dry else ([], None)
-        videos = trouver_videos(c, p, Path(d), cfg) if not dry else []
+        if film:
+            photos, ali = [], {"titre": nom, "prix": c["prix_achat"], "url": c["ali_url"], "vendus": c["vendus"]}
+        else:
+            photos, ali = trouver_photos(c, Path(d), p.get("photos", []), cfg) if not dry else ([], None)
+        videos = [str(film)] if film else trouver_videos(c, p, Path(d), cfg) if not dry else []
         if videos:
             etape(f"🎞️ {len(videos)} vraie(s) vidéo(s) du produit : le Reel est monté dessus")
         if not photos and not videos and not dry:
@@ -475,30 +487,36 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
         with VERROU:
             if ali:
                 p["ali"] = {k: ali[k] for k in ("titre", "prix", "url", "vendus")}
-                p["prix"] = _cible_prix(ali["prix"], p["prix"])
+                p["prix"] = p["prix"] if film else _cible_prix(ali["prix"], p["prix"])
             prix = p["prix"]
-        etape(f"✅ {len(photos)} photo(s) trouvée(s)" + (f" · achat AliExpress {ali['prix']:.2f} €" if ali else ""))
-        etape("⏳ Montage : détourage du produit, voix, musique, effets ("
-              + ("6-8 min avec ta voix" if etat.get("voix") == "clone" else "2-4 min") + ")…")
-        accroche = c.get("accroche") or ""
-        atouts = [a for a in (c.get("atouts") or []) if a and a.lower()[:25] not in nom.lower()]
-        if c.get("url") and not c.get("idee_reel") and not c.get("textes_ok"):   # découverte Dealabs : pas d'atout rédigé
-            atouts = []
-        if len(atouts) < 2:                                   # atouts tirés de la fiche produit
-            atouts += reel.atouts_du_titre(" ".join([c.get("nom") or "", (ali or {}).get("titre") or ""]))
-        ambiances = []
-        if not videos and not dry:
-            import ambiance
-            ambiances = ambiance.telecharger(nom)
         sortie = str(Path(d) / "reel.mp4")
-        mode_voix = etat.get("voix") or "naturelle"
-        reel.fabriquer(sortie, nom, accroche, atouts, prix, photos, voix=mode_voix,
-                       hauteur=etat.get("voix_hauteur", -1.5) if mode_voix == "clone" else 0.0,
-                       videos=videos, ambiances=ambiances, genre=etat.get("voix_genre", "homme"))
+        accroche = c.get("accroche") or ""
+        if film:
+            etape("🎞️ Film déjà monté")
+            shutil.copy(film, sortie)
+            Path(sortie + ".ia").touch()           # voix de synthèse : signalée à TikTok
+        else:
+            etape(f"✅ {len(photos)} photo(s) trouvée(s)" + (f" · achat AliExpress {ali['prix']:.2f} €" if ali else ""))
+            etape("⏳ Montage : détourage du produit, voix, musique, effets ("
+                  + ("6-8 min avec ta voix" if etat.get("voix") == "clone" else "2-4 min") + ")…")
+            atouts = [a for a in (c.get("atouts") or []) if a and a.lower()[:25] not in nom.lower()]
+            if c.get("url") and not c.get("idee_reel") and not c.get("textes_ok"):   # découverte Dealabs : pas d'atout rédigé
+                atouts = []
+            if len(atouts) < 2:                                   # atouts tirés de la fiche produit
+                atouts += reel.atouts_du_titre(" ".join([c.get("nom") or "", (ali or {}).get("titre") or ""]))
+            ambiances = []
+            if not videos and not dry:
+                import ambiance
+                ambiances = ambiance.telecharger(nom)
+            mode_voix = etat.get("voix") or "naturelle"
+            reel.fabriquer(sortie, nom, accroche, atouts, prix, photos, voix=mode_voix,
+                           hauteur=etat.get("voix_hauteur", -1.5) if mode_voix == "clone" else 0.0,
+                           videos=videos, ambiances=ambiances, genre=etat.get("voix_genre", "homme"))
         etapes[-1] = "✅ Vidéo montée"
         cat = next((k for k in HASHTAGS if k and k in (c.get("categorie") or "")), "")
         legende = ((f"{reel.accents(accroche)} 👀\n" if accroche else "") + f"{reel.accents(nom)} — {prix}\n"
-                   f"💬 Commente « {reel.mot_cle(nom)} » et je t'envoie -10 % en DM · envoi partout en France\n"
+                   f"💬 Commente « {c.get('mot') or reel.mot_cle(nom)} » et je t'envoie le lien · envoi partout en France\n"
+                   + ("Voix générée par IA · images du fabricant\n" if film else "") +
                    f"{HASHTAGS[cat]}")
         if apercu and not dry:                 # remplacement : d'abord un aperçu, publication sur ton feu vert
             envoyer_video(cfg, sortie, f"🎬 Nouvelle version de « {nom} » (pas publiée).\nSi elle te plaît : supprime "
@@ -629,6 +647,15 @@ def enrichir(etat: dict, n: int = 10):
 
 
 TEXTES = base.BASE / "pepites_textes.json"     # noms et accroches réécrits chaque jour par une tâche Claude
+
+
+FILMS = base.BASE / "films"
+
+
+def films() -> list:
+    """Produits qui ont un vrai film prêt (fabriqué sur le Mac avec film.py), dans l'ordre du catalogue."""
+    return [{**c, "categorie": "deco", "score": 10, "textes_ok": True} for c in base.load_json(FILMS / "catalogue.json", [])
+            if (FILMS / c["film"]).exists()]
 
 
 def candidats(etat) -> list:
@@ -897,7 +924,7 @@ def a_une_video(p: dict) -> bool:
         biblio = json.loads(Path(VIDEOS).read_text())
     except Exception:
         return False
-    if biblio.get(_id(p["q"]), {}).get("videos"):
+    if p["c"].get("film") or biblio.get(_id(p["q"]), {}).get("videos"):
         return True
     m = re.search(r"/item/(\d+)\.html", (p.get("ali") or {}).get("url") or p["c"].get("ali_url") or "")
     return bool(m) and any(m.group(1) in e.get("pids", []) and e.get("videos") for e in biblio.values())
@@ -994,7 +1021,7 @@ def bilan_videos(cfg, etat):
 def _signature_code() -> str:
     """Empreinte du contenu du code (la date des fichiers change à chaque synchronisation git)."""
     h = hashlib.sha256()
-    for f in ("pepites_agent.py", "dm.py", "commentaires.py", "videos_produits.json", "ugc.py", "ambiance.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
+    for f in ("pepites_agent.py", "dm.py", "commentaires.py", "videos_produits.json", "films/catalogue.json", "ugc.py", "ambiance.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
         try:
             h.update((base.BASE / f).read_bytes())
         except OSError:
