@@ -382,7 +382,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798620579.6138852,
+"decouverte_t": 1798648862.7625391,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1477,17 +1477,17 @@
 "t": 1798620608.745248
 }
 },
-"theme_ali": 1,
-"dm_t": 1798624077.5812864,
+"theme_ali": 3,
+"dm_t": 1798648862.762629,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798620580.011137,
+"dm_compte_t": 1798648863.244836,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-29",
 "auto_jour": "2026-12-29",
 "bilan_jour": "2026-12-29",
-"com_t": 1798623996.6856575,
+"com_t": 1798648863.6066725,
 "com_vus": {},
 "com_init": true
 }
