@@ -382,7 +382,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798577810.664856,
+"decouverte_t": 1798595417.8515587,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1138,6 +1138,53 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/piVCl/3495035_1/re/1024x1024/qt/80/3495035_1.jpg",
 "url": "https://www.dealabs.com/bons-plans/visseuse-hychika-sans-fil-6-nm-2000mah-36v-avec-20-accessoires-lampe-led-3495035",
 "t": 1798577815.4996524
+},
+{
+"q": "rideau deconovo occultant thermique galon fronceur",
+"nom": "Rideau Deconovo Occultant Thermique Galon Fronceur Salon Cha",
+"categorie": "hot",
+"prix_achat": 16.15,
+"prix_revente": 48.449999999999996,
+"score": 6.8,
+"pourquoi": "144° sur Dealabs : les gens se l'arrachent à 16.15 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Rideau Deconovo Occultant Thermique Galon Fronceur Salo"
+],
+"recherche_amazon": "rideau deconovo occultant thermique galon fronceur",
+"image": "https://static-pepper.dealabs.com/threads/raw/KO81c/3495273_1/re/1024x1024/qt/80/3495273_1.raw",
+"url": "https://www.dealabs.com/bons-plans/deconovo-rideau-occultant-thermique-galon-fronceur-salon-chambre-vert-olive-2-panneaux-l140-x-h200-cm-3495273",
+"t": 1798595440.2819693
+},
+{
+"q": "jouet interactif chat souris couineuse",
+"nom": "Jouet interactif chat souris couineuse",
+"categorie": "gadget animaux chat",
+"prix_achat": 9.59,
+"prix_revente": 30.688000000000002,
+"score": 6.9,
+"pourquoi": "5 000 ventes sur AliExpress à 9.59 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "jouet interactif chat souris couineuse",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S8f45e7e81839498ea53496094bd7237eZ.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005011717805580.html",
+"t": 1798595448.6847572
+},
+{
+"q": "tapis griffer chat",
+"nom": "Tapis griffer chat",
+"categorie": "gadget animaux chat",
+"prix_achat": 12.91,
+"prix_revente": 41.312000000000005,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 12.91 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "tapis griffer chat",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S3f7995d8aeed4de2ac59211478507d12M.png",
+"ali_url": "https://fr.aliexpress.com/item/1005012176994808.html",
+"t": 1798595448.6853762
 }
 ],
 "serie_non": 0,
@@ -1357,19 +1404,31 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005010572800334.html",
 "t": 1798545559.4627736
+},
+"982e8394": {
+"prix": 9.59,
+"vendus": 5000,
+"url": "https://fr.aliexpress.com/item/1005011717805580.html",
+"t": 1798595448.6847584
+},
+"a93d0d80": {
+"prix": 12.91,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005012176994808.html",
+"t": 1798595448.685377
 }
 },
-"theme_ali": 24,
-"dm_t": 1798581355.5686665,
+"theme_ali": 26,
+"dm_t": 1798595417.8516412,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798577812.3300035,
+"dm_compte_t": 1798595418.2506988,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-29",
 "auto_jour": "2026-12-29",
 "bilan_jour": "2026-12-29",
-"com_t": 1798581298.2383966,
+"com_t": 1798595418.5306911,
 "com_vus": {},
 "com_init": true
 }
