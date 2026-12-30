@@ -1,5 +1,5 @@
 {
-"dernier": 1798669605.4376686,
+"dernier": 1798671447.6508136,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -178,7 +178,7 @@
 "connu": true
 },
 "parka north face urban": {
-"max": 1351,
+"max": 1354,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -387,7 +387,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 952,
+"max": 960,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -744,7 +744,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1261,
+"max": 1264,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -774,7 +774,7 @@
 "connu": false
 },
 "lego 31401": {
-"max": 407,
+"max": 409,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1450,7 +1450,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14405,
+"max": 14406,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -2370,7 +2370,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1235,
+"max": 1237,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2623,7 +2623,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2188,
+"max": 2220,
 "jours": [
 "2026-12-29",
 "2026-12-30"
@@ -2642,7 +2642,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2933,
+"max": 2936,
 "jours": [
 "2026-12-29",
 "2026-12-30"
@@ -2698,7 +2698,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1881,
+"max": 1889,
 "jours": [
 "2026-12-29",
 "2026-12-30"
@@ -2897,7 +2897,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1548,
+"max": 1607,
 "jours": [
 "2026-12-30"
 ],
@@ -2969,7 +2969,7 @@
 "connu": false
 },
 "casio vintage": {
-"max": 359,
+"max": 391,
 "jours": [
 "2026-12-30"
 ],
@@ -3032,7 +3032,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 519,
+"max": 539,
 "jours": [
 "2026-12-30"
 ],
@@ -3059,13 +3059,22 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 2010,
+"max": 2161,
 "jours": [
 "2026-12-30"
 ],
 "dernier": "[Membres] pantalon Chino Authentic Relaxed Levi’s - tailles 28 à 36",
 "url": "https://www.dealabs.com/bons-plans/membres-pantalon-chino-authentic-relaxed-levis-tailles-28-a-36-3495578",
 "connu": true
+},
+"jeu tournevis wera kraftform": {
+"max": 150,
+"jours": [
+"2026-12-30"
+],
+"dernier": "Jeu de tournevis Wera Kraftform Kompakt VDE 16 extra slim 1",
+"url": "https://www.dealabs.com/bons-plans/jeu-de-tournevis-wera-kraftform-kompakt-vde-16-extra-slim-1-3495704",
+"connu": false
 }
 },
 "trends": {
