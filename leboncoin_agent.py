@@ -26,6 +26,7 @@ import time
 from email.header import decode_header
 
 import comparables as comp
+import desir
 import ps5_watcher as base
 
 STATE = base.BASE / "leboncoin_stats.json"
@@ -324,7 +325,7 @@ def main():
     except Exception as e:
         base.log(f"Leboncoin : lecture Gmail impossible : {e!r}")
         return
-    nouvelles = 0
+    nouvelles, a_envoyer = 0, []
     sigs = stats.setdefault("sig", {})
     for rech, ads in alertes:
         cle = h(rech.lower())
@@ -363,20 +364,28 @@ def main():
             rv = min(vt["ref"], ref["mediane"]) if ref else vt["ref"]
             bonne = (rv - ad["prix"] >= MARGE_MIN and ad["prix"] <= 0.80 * rv
                      and ad["prix"] <= vt["p10"]                # moins cher que 90 % des annonces Vinted
-                     and ad["prix"] > 0.2 * rv)                 # sous 20 % : souvent une arnaque ou une pièce
-            if not bonne:
+                     and ad["prix"] >= desir.PLANCHER * rv)     # trop beau pour être vrai : arnaque, copie ou pièce
+            fam = desir.famille(ad["titre"]) or (desir.famille(rech) if mod and mod == comp.modele(rech) else None)
+            if not bonne or not fam:
                 continue
-            msg = message(rech, ad, ref, sig, mod, vt)
-            if dry or not base.telegram_ok(cfg, "revente"):
-                print(msg, "\n")
-                continue
-            try:
-                base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", lien(ad))], canal="revente")
-                __import__("recap").noter("leboncoin")
-                base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{med:.0f} € "
-                         + ("sur Vinted)" if vt else f"pour {ref['n']} similaires)"))
-            except Exception as e:
-                base.log(f"Leboncoin : alerte non envoyée : {e!r}")
+            marge = rv - ad["prix"]
+            a_envoyer.append((desir.interet(marge, ad["prix"], fam[1]), marge, med, ad,
+                              message(rech, ad, ref, sig, mod, vt)))
+    # les meilleures d'abord, dans la limite du quota du jour
+    reste = 99 if dry else desir.reste_du_quota()
+    for _, marge, med, ad, msg in sorted(a_envoyer, key=lambda x: -x[0]):
+        if reste <= 0 and marge < desir.EXCEPTION:
+            continue
+        if dry or not base.telegram_ok(cfg, "revente"):
+            print(msg, "\n")
+            continue
+        try:
+            base.send_telegram(cfg, msg, [("🛒 Ouvrir l'annonce", lien(ad))], canal="revente")
+            __import__("recap").noter("leboncoin")
+            reste -= 1
+            base.log(f"Leboncoin : bonne affaire signalée ({ad['prix']:.0f} € vs ~{med:.0f} € sur Vinted)")
+        except Exception as e:
+            base.log(f"Leboncoin : alerte non envoyée : {e!r}")
     base.log(f"Leboncoin : {len(alertes)} alerte(s) lue(s), {nouvelles} nouvelle(s) annonce(s).")
     if alertes:
         __import__("recap").noter("leboncoin_lues", len(alertes))

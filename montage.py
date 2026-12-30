@@ -290,6 +290,23 @@ def _texte_img(txt: str, taille: int, couleur=(255, 255, 255), contour=10, ombre
     return im
 
 
+def _titre_img(txt: str) -> Image.Image:
+    """Accroche en haut de l'écran, sur 1 à 3 lignes, comme le texte natif d'Instagram / TikTok."""
+    lignes, cour = [], ""
+    for m in txt.split():
+        if cour and len(cour) + len(m) + 1 > 20:
+            lignes.append(cour)
+            cour = m
+        else:
+            cour = (cour + " " + m).strip()
+    ims = [_texte_img(x, 74, contour=8) for x in (lignes + [cour])[:4]]
+    pas = 92
+    img = Image.new("RGBA", (max(i.width for i in ims), pas * (len(ims) - 1) + ims[-1].height), (0, 0, 0, 0))
+    for k, i in enumerate(ims):
+        img.alpha_composite(i, ((img.width - i.width) // 2, k * pas))
+    return img if img.width <= 1000 else img.resize((1000, int(img.height * 1000 / img.width)), Image.LANCZOS)
+
+
 def _bulle_img(txt: str, taille=58, largeur_max=900):
     """Texte natif TikTok/Instagram : bulle blanche arrondie, texte noir, plusieurs lignes."""
     f = police(taille)
@@ -407,7 +424,8 @@ class Plan:
         elif kind in ("video", "cta_video"):
             self.src, self.t0, self.vit = photo                # (Source, début, vitesse)
             self.ph = None
-            self.plein = 0.5 <= self.src.ratio <= 0.62          # vidéo verticale : plein écran
+            self.plein = self.src.ratio <= 1.05                 # verticale ou carrée : recadrée en plein écran
+            self.derive = r.choice([-1, 1]) * r.uniform(0.01, 0.03)
             self.zoom0 = r.uniform(1.04, 1.09)
         elif kind == "cta":
             self.flou = _cadrer(photo.im if photo else Image.new("RGB", (W, H), c)).filter(ImageFilter.GaussianBlur(30))
@@ -454,26 +472,15 @@ class Plan:
         if k in ("video", "cta_video"):
             p = t / max(0.1, self.duree)
             im = self.src.image(self.t0 + t * self.vit)
-            if k == "cta_video" or not self.plein:
+            if not self.plein:                                  # paysage : image large en 4:5, fond sombre discret
                 petit = im.copy()
                 petit.thumbnail((240, 240))
-                fond = _cadrer(petit, 1.15, 0.5, 0.5, 270, 480).filter(ImageFilter.GaussianBlur(9))
-                fond = fond.resize((W, H), Image.BILINEAR)
-                fond = Image.eval(fond, lambda v: int(v * (0.38 if k == "cta_video" else 0.62)))
-                img = fond.convert("RGBA")
-                if k == "cta_video":
-                    return img
-                e = min(1000 / im.width, 1240 / im.height) * (1.0 + 0.04 * p)
-                av = _arrondi(im.resize((int(im.width * e), int(im.height * e)), Image.BICUBIC))
-                ombre = Image.new("RGBA", (av.width + 80, av.height + 80), (0, 0, 0, 0))
-                ImageDraw.Draw(ombre).rounded_rectangle((40, 50, av.width + 40, av.height + 50), 44, fill=(0, 0, 0, 150))
-                ombre = ombre.filter(ImageFilter.GaussianBlur(22))
-                cy = H * 0.47
-                img.alpha_composite(ombre, (int(W / 2 - ombre.width / 2), int(cy - ombre.height / 2)))
-                img.alpha_composite(av, (int(W / 2 - av.width / 2), int(cy - av.height / 2)))
+                fond = _cadrer(petit, 1.3, 0.5, 0.5, 270, 480).filter(ImageFilter.GaussianBlur(12)).resize((W, H), Image.BILINEAR)
+                img = Image.eval(fond, lambda v: int(v * 0.35)).convert("RGBA")
+                img.paste(_cadrer(im, 1.02 + 0.05 * p, 0.5 + self.derive * (p - 0.5), 0.5, W, 1350), (0, (H - 1350) // 2 - 60))
                 return img
             z = self.zoom0 + 0.04 * p                           # légère poussée (cache aussi les logos dans les coins)
-            return _cadrer(im, z, 0.5, 0.5).convert("RGBA")
+            return _cadrer(im, z, 0.5 + self.derive * (p - 0.5), 0.5).convert("RGBA")
         if k == "ugc":                                     # main qui montre le produit (vidéo IA, ancrée sur la photo)
             im = self.clip.image(t)
             z = 1.0 + 0.03 * t / max(1, self.duree)
@@ -595,7 +602,10 @@ class Source:
                 try:
                     petit = np.asarray(Image.fromarray(f).resize((self.w // 2, self.h // 2)))
                     boites, _ = ocr(petit[:, :, ::-1], use_cls=False, use_rec=False)
-                    ok = len(boites or []) < 3
+                    # surface de texte incrusté par le fournisseur : au-delà de 1 % de l'image, passage écarté
+                    aire = sum((max(p[0] for p in b) - min(p[0] for p in b)) * (max(p[1] for p in b) - min(p[1] for p in b))
+                               for b in (boites or []))
+                    ok = len(boites or []) < 3 and aire < 0.01 * petit.shape[0] * petit.shape[1]
                 except Exception:
                     pass
             propre.append(ok)
@@ -738,6 +748,22 @@ def _ecrire_wav(chemin, x):
 
 
 # ------------------------------------------------------------------ montage complet
+def _part_blanche(cut: Image.Image) -> float:
+    """Part de blanc pur dans la silhouette : élevée quand le détourage a gardé un disque ou un cadre blanc."""
+    a = np.asarray(cut.convert("RGBA").resize((96, 96)))
+    dedans = a[..., 3] > 128
+    return float((a[..., :3].min(-1)[dedans] > 236).mean()) if dedans.any() else 1.0
+
+
+def _voile() -> Image.Image:
+    """Dégradé sombre en haut et en bas : le texte reste lisible sans masquer le produit."""
+    y = np.linspace(0, 1, H, dtype=np.float32)
+    a = np.clip((0.24 - y) / 0.24, 0, 1) * 120 + np.clip((y - 0.58) / 0.42, 0, 1) ** 0.8 * 165
+    m = np.zeros((H, W, 4), np.uint8)
+    m[..., 3] = a[:, None]
+    return Image.fromarray(m, "RGBA")
+
+
 def _choisir_style(spec) -> str:
     if spec.get("style"):
         return spec["style"]
@@ -772,7 +798,7 @@ def fabriquer(spec: dict) -> str:
         clips = plans_ia(photos, spec.get("nom", ""), d) if spec.get("ia", True) and not sources else []
         if clips:
             Path(spec["sortie"] + ".ia").write_text("1")        # pour déclarer le contenu IA à TikTok
-        cuts = sorted([p for p in photos if p.bon_cut and p.peau < 0.3], key=lambda p: -p.note_vedette)
+        cuts = sorted([p for p in photos if p.bon_cut and p.peau < 0.3 and _part_blanche(p.cut) < 0.35], key=lambda p: -p.note_vedette)
         print("photos :", [(p.idx, round(p.note_vedette, 2), p.textes, round(p.peau, 2)) for p in photos])
         lignes = spec["lignes"]
         # 1) la voix, phrase par phrase
@@ -860,25 +886,24 @@ def fabriquer(spec: dict) -> str:
                 if kind in ("video", "cta_video"):
                     ph = bobine.prendre(b - a)
                 autres = [x for x in defile if x is not ph][:1]
-                trans = "coupe" if not plans else rnd.choice(["balayage", "zoom", "flash", "balayage", "zoom"])
-                if role in ("prix", "accroche") and j == 0 and plans:
-                    trans = "flash"
+                # coupes franches sur le temps, comme un montage fait main ; un seul effet, à l'arrivée du prix
+                trans = "zoom" if plans and role == "prix" and j == 0 else "coupe"
                 plans.append((a, b, Plan(kind, b - a, ph, autres, rnd.randrange(1 << 20)), trans, i))
         # 4) textes
         sous = [SousTitres(l["voix"], debuts[i], voix[i][1])
-                for i, l in enumerate(lignes) if l.get("role") not in ("cta", "prix")]
+                for i, l in enumerate(lignes) if l.get("role") not in ("cta", "prix") and not (l.get("role") == "accroche" and l.get("titre") == l["voix"])]
         acc = next((l for l in lignes if l.get("role") == "accroche"), None)
-        bulle = _bulle_img(acc.get("titre") or acc["voix"], 66) if acc else None
+        bulle = _titre_img(acc.get("titre") or acc["voix"]) if acc else None
         fin_acc = debuts[1] if len(debuts) > 1 else 2.0
         i_prix = next((i for i, l in enumerate(lignes) if l.get("role") == "prix"), None)
         i_cta = next((i for i, l in enumerate(lignes) if l.get("role") == "cta"), None)
-        prix_img = _texte_img(spec["prix"], 200, JAUNE, contour=14)
-        etiquette = _bulle_img("PRIX PÉPITE", 54)
+        prix_img = _texte_img(spec["prix"], 170, contour=10)
+        voile = _voile()
         def _borne(im, lmax=1000):
             return im if im.width <= lmax else im.resize((lmax, int(im.height * lmax / im.width)), Image.LANCZOS)
-        cta1 = _borne(_texte_img(spec.get("cta1") or "ÉCRIS-MOI EN DM", 104, contour=11))
-        cta_mot = _borne(_texte_img(spec["cta_mot"], 118, JAUNE, contour=12)) if spec.get("cta_mot") else None
-        cta2 = _borne(_texte_img(spec.get("cta2") or "Envoi partout en France", 62, JAUNE, contour=8))
+        cta1 = _borne(_texte_img(spec.get("cta1") or "ÉCRIS-MOI EN DM", 72, contour=8))
+        cta_mot = _borne(_texte_img(spec["cta_mot"], 118, JAUNE, contour=9)) if spec.get("cta_mot") else None
+        cta2 = _borne(_texte_img(spec.get("cta2") or "Envoi partout en France", 54, contour=7))
         compte = _texte_img(COMPTE, 44, contour=6, ombre=False)
         vign = _vignette()
         grains = [np.repeat(np.repeat(np.random.normal(0, 3.5, (H // 2, W // 2)).clip(-14, 14).astype(np.int16), 2, 0), 2, 1)[..., None]
@@ -896,9 +921,8 @@ def fabriquer(spec: dict) -> str:
                 effets.append((a - 0.12, "whoosh"))
             elif j and trans == "zoom":
                 effets.append((a - 0.05, "whoosh"))
-        effets.append((0.0, "boum"))
         if i_prix is not None:
-            effets += [(debuts[i_prix] - 0.9, "montee"), (debuts[i_prix] + voix[i_prix][1] * 0.45, "ding")]
+            effets.append((debuts[i_prix] + voix[i_prix][1] * 0.45, "ding"))
         if i_cta is not None:
             effets.append((debuts[i_cta] + 0.05, "pop"))
         for f in range(n_img):
@@ -933,34 +957,26 @@ def fabriquer(spec: dict) -> str:
                 oy = int(8 * choc * math.cos(f * 3.1))
                 img = img.transform(img.size, Image.AFFINE, (1, 0, ox, 0, 1, oy))
             # textes
+            img.alpha_composite(voile)
             if bulle is not None and t < fin_acc:
                 pb_ = t / 0.25
-                _coller_centre(img, bulle, W / 2, 300, 0.85 + 0.15 * ease_out_back(pb_), alpha=min(1, pb_ * 2 + 0.2))
+                _coller_centre(img, bulle, W / 2, 250 + bulle.height / 2, 0.94 + 0.06 * ease_out(min(1, pb_)), alpha=min(1, pb_ * 2 + 0.4))
             for s in sous:
                 s.dessiner(img, t)
             if i_prix is not None and debuts[i_prix] <= t < (debuts[i_cta] if i_cta is not None else duree):
                 tp = t - debuts[i_prix]
-                _coller_centre(img, etiquette, W / 2, 290, 0.9 + 0.1 * ease_out_back(tp / 0.25))
                 ta = tp - voix[i_prix][1] * 0.45
                 if ta > 0:
-                    _coller_centre(img, prix_img, W / 2, 1420, (0.4 + 0.6 * ease_out_back(ta / 0.3, 2.4)) * (1 + 0.03 * math.sin(ta * 7)),
-                                   angle=-6 + 3 * math.sin(ta * 3) * max(0, 1 - ta))
+                    _coller_centre(img, prix_img, W / 2, 1340, 0.7 + 0.3 * ease_out_back(ta / 0.25, 1.6), alpha=min(1, ta * 8))
             if i_cta is not None and t >= debuts[i_cta]:
                 tc = t - debuts[i_cta]
-                _coller_centre(img, cta1, W / 2, 1000, 0.6 + 0.4 * ease_out_back(tc / 0.3), alpha=min(1, tc * 5))
-                dy = 0
-                if cta_mot is not None and tc > 0.2:
-                    _coller_centre(img, cta_mot, W / 2, 1135, (0.6 + 0.4 * ease_out_back((tc - 0.2) / 0.3, 2.2)) * (1 + 0.025 * math.sin(tc * 6)),
-                                   alpha=min(1, (tc - 0.2) * 5))
-                    dy = 140
-                if tc > 0.35:
-                    _coller_centre(img, cta2, W / 2, 1130 + dy, alpha=min(1, (tc - 0.35) * 5))
-                fl = 1150 + dy + 18 * math.sin(tc * 6)
-                if tc > 0.6:                                  # petite flèche qui rebondit vers le bas
-                    d_ = ImageDraw.Draw(img)
-                    d_.polygon([(W / 2 - 40, fl + 60), (W / 2 + 40, fl + 60), (W / 2, fl + 120)], fill=(255, 255, 255, 230))
+                _coller_centre(img, cta1, W / 2, 1215, alpha=min(1, tc * 6))
+                if cta_mot is not None:
+                    _coller_centre(img, cta_mot, W / 2, 1335, 0.8 + 0.2 * ease_out_back(tc / 0.3), alpha=min(1, tc * 6))
+                if tc > 0.3:
+                    _coller_centre(img, cta2, W / 2, 1450, alpha=min(1, (tc - 0.3) * 5))
             if t < fin_acc or (i_cta is not None and t >= debuts[i_cta]):
-                _coller_centre(img, compte, W / 2, H - 290, alpha=0.9)
+                _coller_centre(img, compte, W / 2, H - 370, alpha=0.8)
             # flash blanc
             if j and trans == "flash" and tl < 0.12:
                 blanc = Image.new("RGBA", (W, H), (255, 255, 255, int(255 * (1 - tl / 0.12) * 0.85)))

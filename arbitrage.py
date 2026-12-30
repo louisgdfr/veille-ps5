@@ -24,6 +24,7 @@ from pathlib import Path
 
 import ps5_watcher as base   # fetch, log, Telegram, config, marchands fiables
 import comparables as comp
+import desir
 from leboncoin_agent import h
 
 STATE = base.BASE / "arbitrage_seen.json"
@@ -74,20 +75,6 @@ EXCLU_SPECULATIF = r"\b(jeu|switch|ps5|xbox|t-shirt|peluche|coloriage|pyjama|swe
 PRIX_MIN, PRIX_MAX = 15, 500          # budget par article
 MARGE_MIN_EUR, MARGE_MIN_PCT = 15, 0.25          # choix de l utilisateur (26/12) : 15 € et 25 %
 
-# Part du prix habituel qu'on récupère en revendant NEUF sur Leboncoin/Vinted,
-# par catégorie Dealabs (estimations prudentes : un acheteur d'occasion veut une remise).
-COEF = {
-    "consoles-jeux-video": 0.75, "high-tech": 0.72, "famille-enfants": 0.72,
-    "jardin-bricolage": 0.70, "maison-habitat": 0.60, "sports-plein-air": 0.60,
-    "culture-divertissement": 0.60, "auto-moto": 0.60, "mode-accessoires": 0.50,
-}
-COEF_DEFAUT = 0.55
-BONUS_MARQUES = {   # marques qui se revendent bien et vite
-    "lego": 0.85, "apple": 0.82, "airpods": 0.82, "ipad": 0.82, "nintendo": 0.80,
-    "playstation": 0.78, "dualsense": 0.78, "makita": 0.78, "dewalt": 0.78, "milwaukee": 0.78,
-    "bosch pro": 0.75, "dyson": 0.75, "sony wh": 0.75, "sony wf": 0.75, "garmin": 0.75,
-    "gopro": 0.75, "kitchenaid": 0.72, "pokemon": 0.80, "pokémon": 0.80, "steam deck": 0.80,
-}
 GROUPES_EXCLUS = {"voyages", "epicerie-courses-supermarches", "services-divers", "gratuit",
                   "sante-et-cosmetiques"}
 HOTES_DEMAT = ("store.playstation.com", "xbox.com", "nintendo.com", "steampowered.com",
@@ -135,7 +122,7 @@ def speculatif(t: dict, tn: str) -> tuple | None:
     if re.search(r"precommande|pre-commande", tn):
         return None
     for nom, marque, produit, prix_max, min_remise, note in SPECULATIFS:
-        if re.search(marque, tn) and re.search(produit, tn) and prix <= prix_max and remise >= min_remise:
+        if re.search(marque, tn) and re.search(produit, tn) and desir.famille(t.get("title", "")) and prix <= prix_max and remise >= min_remise:
             return nom, note
     return None
 
@@ -161,6 +148,9 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
             "url": f"{site}/{'bons-plans' if 'dealabs' in site else 'deals'}/{t.get('titleSlug', 'deal')}-{t['threadId']}",
             "site": "mydealz 🇩🇪" if "mydealz" in site else "Dealabs",
         }
+    fam = desir.famille(titre)
+    if not fam:
+        return None                               # personne ne cherche ce produit : pas d'alerte, même à -80 %
     if not prix or not ref or not (PRIX_MIN <= prix <= PRIX_MAX) or ref <= prix:
         return None
     hote = (t.get("linkHost") or "").lower()
@@ -178,10 +168,10 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
     # faisaient passer des produits qu'on trouve encore moins cher sur Vinted).
     vt = comp.prix_vinted(titre, neuf=True)
     if not vt:
-        return remise_extreme(t, titre, tn, prix, ref, groupe, hote, site)
+        return None
     port = 0 if (t.get("shipping") or {}).get("isFree") else float((t.get("shipping") or {}).get("price") or 0)
     cout = prix + port
-    if cout > vt["p10"] or cout < 0.3 * vt["ref"]:   # sous 30 % : sûrement un accessoire, pas le produit
+    if cout > vt["p10"] or cout < desir.PLANCHER * vt["ref"]:   # sous 35 % : sûrement un accessoire, pas le produit
         return None                              # Vinted en a déjà de moins chers : rien à gagner
     revente = vt["ref"]
     if not re.search(COLLECTION, tn):
@@ -195,48 +185,13 @@ def evaluer(t: dict, site: str = "https://www.dealabs.com", hotes: tuple | None 
         return None
     return {
         "id": ("md-" if "mydealz" in site else "") + str(t["threadId"]), "titre": titre, "prix": prix, "ref": ref, "port": port,
-        "revente": revente, "marge": marge, "roi": marge / (prix + port), "vt": vt,
+        "revente": revente, "marge": marge, "roi": marge / (prix + port), "vt": vt, "famille": fam,
         "remise": 1 - prix / ref, "temp": t.get("temperature") or 0, "source": source,
         "marchand": (t.get("merchant") or {}).get("merchantName") or hote,
         "local": bool(t.get("isLocal")), "groupe": groupe,
         "url": f"{site}/{'bons-plans' if 'dealabs' in site else 'deals'}/{t.get('titleSlug', 'deal')}-{t['threadId']}",
         "site": "mydealz 🇩🇪" if "mydealz" in site else "Dealabs",
     }
-
-# Remises extrêmes (souvent des erreurs de prix) : sans cote Vinted, on estime prudemment
-# la revente avec la part du prix habituel qu'un acheteur d'occasion paie pour du neuf.
-REMISE_EXTREME, TEMP_EXTREME = 0.55, 30
-
-
-def remise_extreme(t, titre, tn, prix, ref, groupe, hote, site) -> dict | None:
-    remise = 1 - prix / ref
-    if remise < REMISE_EXTREME or (t.get("temperature") or 0) < TEMP_EXTREME:
-        return None
-    if re.search(r"\b(via|odr|remboursement|coupon|code|carte|fidelite|cagnotte|reprise|lot de|pack de)\b", tn):
-        return None                       # la remise n'est pas un vrai prix en caisse
-    if re.search(r"\b(echo|fire tv|kindle|ring|blink|alexa|google nest|chromecast)\b", tn):
-        return None                       # appareils bradés en permanence : revente faible
-    coef = COEF.get(groupe, COEF_DEFAUT)
-    for marque, c in BONUS_MARQUES.items():
-        if marque in tn:
-            coef = max(coef, c)
-    port = 0 if (t.get("shipping") or {}).get("isFree") else float((t.get("shipping") or {}).get("price") or 0)
-    cout = prix + port
-    revente = coef * ref * 0.9            # 10 % de marge de sécurité en plus
-    marge = revente - cout
-    if marge < MARGE_MIN_EUR or marge / cout < MARGE_MIN_PCT:
-        return None
-    return {
-        "id": ("md-" if "mydealz" in site else "") + str(t["threadId"]), "titre": titre, "prix": prix, "ref": ref,
-        "port": port, "revente": revente, "marge": marge, "roi": marge / cout, "vt": None, "estime": True,
-        "remise": remise, "temp": t.get("temperature") or 0,
-        "source": f"estimation : ~{coef * 90:.0f} % du prix habituel, sans cote Vinted pour ce modèle",
-        "marchand": (t.get("merchant") or {}).get("merchantName") or hote,
-        "local": bool(t.get("isLocal")), "groupe": groupe,
-        "url": f"{site}/{'bons-plans' if 'dealabs' in site else 'deals'}/{t.get('titleSlug', 'deal')}-{t['threadId']}",
-        "site": "mydealz 🇩🇪" if "mydealz" in site else "Dealabs",
-    }
-
 
 _REVENTES = None
 _SIGS = None
@@ -294,14 +249,13 @@ def message(o: dict) -> str:
     q = urllib.parse.quote(recherche(o["titre"]))
     alerte = "🚨 ERREUR DE PRIX probable ! " if o["remise"] >= 0.70 else ""
     lignes = [
-        f"💰 {alerte}Revente possible : +{o['marge']:.0f} € estimés (+{o['roi'] * 100:.0f} %)",
+        f"💰 {alerte}{o['famille'][0]} · revente possible : +{o['marge']:.0f} € estimés (+{o['roi'] * 100:.0f} %)",
         o["titre"][:110],
         f"🏷️ {o['prix']:.2f} € chez {o['marchand']}"
         + (f" + {o['port']:.2f} € de port" if o["port"] else "")
         + f" (habituel {o['ref']:.0f} €, −{o['remise'] * 100:.0f} %)",
         f"📈 Revente : ~{o['revente']:.0f} € ({o['source']})",
-        (f"🟢 Moins cher que 90 % des annonces Vinted de ce modèle (les 10 % les moins chères partent dès {o['vt']['p10']:.0f} €)"
-         if o.get("vt") else "⚠️ Revente estimée, pas mesurée : vérifie les prix Vinted (bouton) avant d'acheter"),
+        f"🟢 Moins cher que 90 % des annonces Vinted de ce modèle (les 10 % les moins chères partent dès {o['vt']['p10']:.0f} €)",
         f"🔥 Popularité {o['site']} : {o['temp']:.0f}°" + (" · offre en magasin" if o["local"] else ""),
     ]
     return "\n".join(lignes)
@@ -331,7 +285,12 @@ def main():
             base.log(f"Arbitrage : lecture {url} impossible : {e!r}")
         time.sleep(2)
     new = [o for o in found.values() if o["id"] not in seen]
-    for o in sorted(new, key=lambda o: (not o.get("spec"), -o["marge"])):
+    reste = 99 if dry else desir.reste_du_quota()
+    def note(o):
+        return desir.interet(o["marge"], o["prix"] + o["port"], o["famille"][1]) if o.get("famille") else 0
+    for o in sorted(new, key=lambda o: (not o.get("spec"), -note(o))):
+        if reste <= 0 and o["marge"] < desir.EXCEPTION:
+            continue                     # quota du jour atteint : on ne garde que l'exceptionnel
         msg = message(o)
         if dry or not base.telegram_ok(cfg, "revente"):
             print(msg, "\n")
@@ -339,6 +298,7 @@ def main():
         try:
             base.send_telegram(cfg, msg, boutons(o), canal="revente")
             seen[o["id"]] = time.time()
+            reste -= 1
             base.log(f"Arbitrage signalé : +{o['marge']:.0f} € · {o['titre'][:60]}")
             __import__("recap").noter("revente")
         except Exception as e:

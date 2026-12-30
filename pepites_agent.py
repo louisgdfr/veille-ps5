@@ -462,7 +462,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
         etape(f"✅ {len(photos)} photo(s) trouvée(s)" + (f" · achat AliExpress {ali['prix']:.2f} €" if ali else ""))
         etape("⏳ Montage : détourage du produit, voix, musique, effets ("
               + ("6-8 min avec ta voix" if etat.get("voix") == "clone" else "2-4 min") + ")…")
-        accroche = c.get("accroche") or "Le gadget que personne ne connaît encore"
+        accroche = c.get("accroche") or ""
         atouts = [a for a in (c.get("atouts") or []) if a and a.lower()[:25] not in nom.lower()]
         if c.get("url") and not c.get("idee_reel") and not c.get("textes_ok"):   # découverte Dealabs : pas d'atout rédigé
             atouts = []

@@ -291,7 +291,8 @@ def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
     choix = next((h for motif, h in ACCROCHES if re.search(motif, brut)), None) or ACCROCHES_TOUS
     if random.random() < 0.3:
         choix = ACCROCHES_TOUS
-    lignes = [{"role": "accroche", "voix": random.choice(choix), "titre": acc or nom_c}]
+    phrase = random.choice(choix)
+    lignes = [{"role": "accroche", "voix": phrase, "titre": acc or phrase}]   # sans accroche rédigée : on lit ce qui est écrit
     pres = random.choice(PRESENTATIONS)
     lignes.append({"role": "demo", "voix": pres.format(nom=nom_c.lower(), Nom=nom_c[:1].upper() + nom_c[1:].lower())})
     bons = [x for x in atouts if x and not re.search(r"[%+]|\d{3,}|\bpost\b", x) and len(x) < 90]
@@ -303,9 +304,8 @@ def script(nom: str, accroche: str, atouts: list[str], prix: str) -> list[dict]:
     lignes.append({"role": "prix", "voix": random.choice([f"Et c'est {pv}.", f"Le prix ? {pv}.", f"Tout ça pour {pv}."])})
     mot = mot_cle(nom_c).lower()
     lignes.append({"role": "cta", "voix": random.choice([
-        f"Commente « {mot} », et je t'envoie moins dix pour cent en DM.",
-        f"Tu le veux ? Commente « {mot} », je t'envoie moins dix pour cent en DM.",
-        f"Commente « {mot} » et je t'envoie le lien avec moins dix pour cent en DM."])})
+        f"Commente « {mot} », je t'envoie moins dix pour cent.",
+        f"Tu le veux ? Commente « {mot} »."])})
     return lignes
 
 
