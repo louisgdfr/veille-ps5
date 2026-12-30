@@ -143,12 +143,14 @@ MOTS_VIDES = re.compile(r"\b(nouveau|nouvelle|neuf|2024|2025|2026|pour|avec|de|d
 def nom_ali(titre: str) -> str:
     """« Lampe de nuit LED 3D en forme de lune, veilleuse USB… » -> « lampe nuit led 3d lune »."""
     debut = re.split(r"[,|/(\[]", titre)[0].split()
-    while debut and re.fullmatch(r"[A-Z0-9]{3,}", debut[0]) and debut[0] not in ("LED", "USB", "RGB", "RVB"):
+    while debut and re.fullmatch(r"[A-Z0-9-]{2,}", debut[0]) and debut[0] not in ("LED", "USB", "RGB", "RVB", "3D", "DJ", "TV"):
         debut = debut[1:]                       # marque en capitales (« PZSUNLY ») : sans intérêt
     t = base.norm(" ".join(debut))
     t = MOTS_VIDES.sub(" ", re.sub(r"[^a-z0-9 ]", " ", t))
     mots = []
     for m in t.split():
+        if re.fullmatch(r"\d+(w|v|ml|cm|mm|mah|pcs|pieces)?|[a-z]{1,3}\d{2,}[a-z]?", m):
+            continue                                # référence ou mesure (« h01 », « 20w ») : imprononçable
         if m not in mots and m not in ("gadget", "gadgets", "d", "l", "s", "anti") or (m == "anti" and "anti" not in mots):
             mots.append(m)
     return " ".join(mots[:5])
@@ -375,6 +377,8 @@ def trouver_photos(c: dict, dossier: Path, file_ids: list, cfg) -> tuple[list[st
             aliexpress.trouver(c["recherche_amazon"], prix_attendu=attendu) if c.get("recherche_amazon") else None)
         if ali:
             urls += ali["images"]
+        if not urls and m:                      # fiche sans photos : au moins la vignette de CE produit dans la recherche
+            urls += [x["image"] for x in aliexpress.chercher(c["q"]) if x["id"] == m.group(1)][:1]
     except Exception as e:
         base.log(f"Pépites : AliExpress illisible : {e!r}")
     for k, u in enumerate(urls[:6]):
@@ -479,11 +483,15 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
             atouts = []
         if len(atouts) < 2:                                   # atouts tirés de la fiche produit
             atouts += reel.atouts_du_titre(" ".join([c.get("nom") or "", (ali or {}).get("titre") or ""]))
+        ambiances = []
+        if not videos and not dry:
+            import ambiance
+            ambiances = ambiance.telecharger(nom, Path(d))
         sortie = str(Path(d) / "reel.mp4")
         mode_voix = etat.get("voix") or "naturelle"
         reel.fabriquer(sortie, nom, accroche, atouts, prix, photos, voix=mode_voix,
                        hauteur=etat.get("voix_hauteur", -1.5) if mode_voix == "clone" else 0.0,
-                       videos=videos, genre=etat.get("voix_genre", "homme"))
+                       videos=videos, ambiances=ambiances, genre=etat.get("voix_genre", "homme"))
         etapes[-1] = "✅ Vidéo montée"
         cat = next((k for k in HASHTAGS if k and k in (c.get("categorie") or "")), "")
         legende = ((f"{reel.accents(accroche)} 👀\n" if accroche else "") + f"{reel.accents(nom)} — {prix}\n"
@@ -983,7 +991,7 @@ def bilan_videos(cfg, etat):
 def _signature_code() -> str:
     """Empreinte du contenu du code (la date des fichiers change à chaque synchronisation git)."""
     h = hashlib.sha256()
-    for f in ("pepites_agent.py", "dm.py", "commentaires.py", "videos_produits.json", "ugc.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
+    for f in ("pepites_agent.py", "dm.py", "commentaires.py", "videos_produits.json", "ugc.py", "ambiance.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
         try:
             h.update((base.BASE / f).read_bytes())
         except OSError:

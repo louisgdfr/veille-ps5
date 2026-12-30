@@ -88,11 +88,31 @@ class Photo:
                 self.textes = len(boites or [])
             except Exception:
                 pass
+        if self._mosaique(np.asarray(im.convert("L"))):
+            self.textes += 6         # planche de plusieurs photos : jamais en plein écran
         if session is not None:
             try:
                 self._detourer(session)
             except Exception as e:                       # le détourage est un bonus, jamais bloquant
                 print("détourage impossible :", e)
+
+    @staticmethod
+    def _mosaique(g) -> bool:
+        """Bande blanche (ou noire) étroite qui traverse toute l'image, avec du contenu des deux côtés."""
+        for m in (g, g.T):
+            n = m.shape[1]
+            uni = ((m > 236).mean(0) > 0.96) | ((m < 8).mean(0) > 0.985)
+            a = None
+            for x in range(int(n * 0.12), int(n * 0.88)):
+                if uni[x]:
+                    a = x if a is None else a
+                elif a is not None:
+                    larg = x - a
+                    cote = lambda i, j: m[:, max(0, i):j].std() if j > i else 0
+                    if 2 <= larg < n * 0.08 and cote(a - n // 10, a) > 22 and cote(x, x + n // 10) > 22:
+                        return True
+                    a = None
+        return False
 
     @staticmethod
     def _couleur(a):
@@ -407,10 +427,12 @@ class Plan:
         self.phase = r.uniform(0, 6.28)
         c = getattr(photo, "couleur", None) or (90, 70, 160)
         if kind in ("hero", "prix", "spin"):
-            self.fond = _degrade(c, (int(W * 1.1), int(H * 1.1)))
-            self.rayons = _rayons(c)
+            # fond : le décor réel du produit, flouté et assombri (plus de rayons ni de particules)
+            base_ = _cadrer(photo.decor or photo.im, 1.1, w=270, h=480).filter(ImageFilter.GaussianBlur(14))
+            if np.asarray(base_.convert("L")).mean() > 170:            # photo sur fond blanc : dégradé sobre à la couleur du produit
+                base_ = _degrade(c, (270, 480)).convert("RGB")
+            self.fond = Image.eval(base_.resize((int(W * 1.1), int(H * 1.1)), Image.BICUBIC), lambda v: int(v * 0.6))
             self.halo = _halo(c)
-            self.parts = Particules(22, graine, c)
             cut = photo.cut
             ech = min(860 / cut.width, 900 / cut.height) * (0.82 if kind == "prix" else 1)
             self.cut = cut.resize((max(1, int(cut.width * ech)), max(1, int(cut.height * ech))), Image.LANCZOS)
@@ -421,10 +443,10 @@ class Plan:
             self.fond_flou = None
         elif kind == "ugc":
             self.clip = photo                                  # ici : objet Clip (images de la vidéo IA)
-        elif kind in ("video", "cta_video"):
+        elif kind in ("video", "cta_video", "ambiance"):
             self.src, self.t0, self.vit = photo                # (Source, début, vitesse)
             self.ph = None
-            self.plein = self.src.ratio <= 1.05                 # verticale ou carrée : recadrée en plein écran
+            self.plein = self.src.ratio <= 1.05 or kind == "ambiance"   # verticale ou carrée : recadrée en plein écran
             self.derive = r.choice([-1, 1]) * r.uniform(0.01, 0.03)
             self.zoom0 = r.uniform(1.04, 1.09)
         elif kind == "cta":
@@ -464,12 +486,9 @@ class Plan:
         if k in ("hero", "prix", "spin"):
             dx = 30 * math.sin(t * 0.8 + self.phase)
             img = self.fond.crop((int(W * 0.05 + dx), int(H * 0.05), int(W * 1.05 + dx), int(H * 1.05))).convert("RGBA")
-            ray = self.rayons.rotate((t * 14 * self.sens) % 360, Image.BILINEAR)
-            _coller_centre(img, ray, W / 2, H * 0.44, 1.5)
-            self.parts.dessiner(img, t)
             self._produit(img, t, W / 2, H * (0.40 if k == "prix" else 0.45), entree=k != "spin")
             return img
-        if k in ("video", "cta_video"):
+        if k in ("video", "cta_video", "ambiance"):
             p = t / max(0.1, self.duree)
             im = self.src.image(self.t0 + t * self.vit)
             if not self.plein:                                  # paysage : image large en 4:5, fond sombre discret
@@ -795,6 +814,13 @@ def fabriquer(spec: dict) -> str:
         if not photos and not sources:
             raise RuntimeError("aucune photo exploitable")
         bobine = Bobine(sources) if sources else None
+        amb = []
+        for v in spec.get("ambiances", []) if not sources else []:
+            try:
+                amb.append(Source(v, max_s=12))
+            except Exception as e:
+                print("ambiance écartée :", v, e)
+        amb_bobine = Bobine(amb) if amb else None
         clips = plans_ia(photos, spec.get("nom", ""), d) if spec.get("ia", True) and not sources else []
         if clips:
             Path(spec["sortie"] + ".ia").write_text("1")        # pour déclarer le contenu IA à TikTok
@@ -844,10 +870,12 @@ def fabriquer(spec: dict) -> str:
                 if t1 - t0 > 1.9 and len(defile) > 1:
                     ph2 = defile[1 % len(defile)]
                     kinds.append(("detail" if ph2.textes >= 3 else "plein", ph2))
+                if amb_bobine:                                 # ouverture filmée, puis le produit aussitôt
+                    kinds = [("ambiance", None), kinds[0]]
             elif role == "prix":
                 kinds = [("prix", cuts[0])] if cuts else [("plein", photos[0] if photos else None)]
             elif role == "cta":
-                kinds = [("cta", cuts[0] if cuts else (photos[0] if photos else None))]
+                kinds = [("plein", defile[0])] if defile and defile[0].textes < 3 else [("cta", cuts[0] if cuts else (photos[0] if photos else None))]
             elif k_demo == 0 and len(clips) > 1:
                 kinds = [("ugc", clips[1][0])]
                 if t1 - t0 > 3.0 and cuts:
@@ -873,6 +901,8 @@ def fabriquer(spec: dict) -> str:
                         kind = rnd.choice([m for m in menu if m != kind])
                     kinds.append((kind, ph))
                     k_demo += 1
+            if amb_bobine and role == "demo" and i % 2 == 0 and len(kinds) > 1:
+                kinds[-1] = ("ambiance", None)                 # une respiration filmée, une phrase sur deux
             # sous-coupes calées sur les temps
             bornes = [t0]
             for j in range(1, len(kinds)):
@@ -885,6 +915,9 @@ def fabriquer(spec: dict) -> str:
                     continue
                 if kind in ("video", "cta_video"):
                     ph = bobine.prendre(b - a)
+                elif kind == "ambiance":
+                    ph = amb_bobine.prendre(b - a)
+                    amb_bobine.k, amb_bobine.pos = amb_bobine.k + 1, None      # jamais deux fois de suite la même séquence
                 autres = [x for x in defile if x is not ph][:1]
                 # coupes franches sur le temps, comme un montage fait main ; un seul effet, à l'arrivée du prix
                 trans = "zoom" if plans and role == "prix" and j == 0 else "coupe"
@@ -904,6 +937,7 @@ def fabriquer(spec: dict) -> str:
         cta1 = _borne(_texte_img(spec.get("cta1") or "ÉCRIS-MOI EN DM", 72, contour=8))
         cta_mot = _borne(_texte_img(spec["cta_mot"], 118, JAUNE, contour=9)) if spec.get("cta_mot") else None
         cta2 = _borne(_texte_img(spec.get("cta2") or "Envoi partout en France", 54, contour=7))
+        illus = _texte_img("Images d'illustration", 30, contour=4, ombre=False)
         compte = _texte_img(COMPTE, 44, contour=6, ombre=False)
         vign = _vignette()
         grains = [np.repeat(np.repeat(np.random.normal(0, 3.5, (H // 2, W // 2)).clip(-14, 14).astype(np.int16), 2, 0), 2, 1)[..., None]
@@ -977,6 +1011,8 @@ def fabriquer(spec: dict) -> str:
                     _coller_centre(img, cta2, W / 2, 1450, alpha=min(1, (tc - 0.3) * 5))
             if t < fin_acc or (i_cta is not None and t >= debuts[i_cta]):
                 _coller_centre(img, compte, W / 2, H - 370, alpha=0.8)
+            if p.kind == "ambiance":
+                _coller_centre(img, illus, W / 2, H - 300, alpha=0.7)
             # flash blanc
             if j and trans == "flash" and tl < 0.12:
                 blanc = Image.new("RGBA", (W, H), (255, 255, 255, int(255 * (1 - tl / 0.12) * 0.85)))

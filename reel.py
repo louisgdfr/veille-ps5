@@ -230,8 +230,9 @@ def accents(t: str) -> str:
 TRAITS = [
     (r"\b(16|256) ?(couleurs|colors|rgb|rvb)|\brgb\b|\brvb\b|multicolore", "Ça change de couleur comme tu veux."),
     (r"\b(\d{1,2}) ?(couleurs|colors)\b", "{0} couleurs au choix, selon ton humeur."),
-    (r"telecommande|remote|bluetooth|application|app\b", "Tu contrôles tout depuis ton canapé."),
-    (r"tactile|touch", "Une simple touche et ça s'allume."),
+    (r"telecommande|remote", "Tu contrôles tout depuis ton canapé."),
+    (r"bluetooth", "Ça se connecte à ton téléphone en Bluetooth."),
+    (r"tactile", "Et tout se fait du bout des doigts."),
     (r"rechargeable|batterie|sans fil|usb.?c", "Sans fil, ça se recharge en USB."),
     (r"minuterie|timer|arret automatique", "Ça s'éteint tout seul, parfait pour s'endormir."),
     (r"magnetique|aimant", "Ça tient tout seul grâce aux aimants."),
@@ -249,8 +250,11 @@ def atouts_du_titre(titre: str) -> list[str]:
     import unicodedata
     t = unicodedata.normalize("NFKD", titre or "").encode("ascii", "ignore").decode().lower()
     out = []
+    audio = re.search(r"enceinte|platine|tourne.?disque|casque|ecouteur|haut.?parleur", t)
     for motif, phrase in TRAITS:
         m = re.search(motif, t)
+        if m and audio and ("enceinte" in phrase or "projette" in phrase):
+            continue                                       # « en plus ça fait enceinte » n'a pas de sens pour une enceinte
         if m:
             try:
                 p = phrase.format(*[g for g in m.groups() if g])
@@ -262,6 +266,8 @@ def atouts_du_titre(titre: str) -> list[str]:
 
 
 ACCROCHES = [
+    (r"platine|vinyl|tourne.?disque|enceinte|casque|ecouteur|speaker", [
+        "Monte le son, et regarde ça.", "Ta chambre mérite un vrai coin musique.", "Le petit coin musique dont tu rêves."]),
     (r"lamp|lumi|veilleuse|projecteur|galax|etoile|néon|neon|led|aurore|lune", [
         "Regarde ce que ça donne quand tu éteins la lumière.", "Ta chambre va plus jamais être la même.",
         "Le genre de lumière qui calme direct.", "Éteins la lumière, et regarde."]),
@@ -319,7 +325,7 @@ def prix_parle(prix: str) -> str:
 
 
 GENERIQUES = {"mini", "petit", "petite", "set", "kit", "lot", "porte", "bag", "led", "new", "super", "smart", "pack",
-              "3d", "le", "la", "les", "un", "une", "de", "du", "des", "en", "a", "pour", "avec", "et"}
+              "3d", "home", "retro", "vintage", "bluetooth", "portable", "original", "sans", "tourne", "table", "le", "la", "les", "un", "une", "de", "du", "des", "en", "a", "pour", "avec", "et"}
 
 
 def mot_cle(nom: str) -> str:
@@ -331,12 +337,14 @@ def mot_cle(nom: str) -> str:
     return (mots[0] if mots else "PÉPITE").upper()
 
 
-def fabriquer(sortie, nom, accroche, atouts, prix, photos, voix="naturelle", hauteur=0.0, videos=None, genre="homme") -> str:
+def fabriquer(sortie, nom, accroche, atouts, prix, photos, voix="naturelle", hauteur=0.0, videos=None, genre="homme", ambiances=None) -> str:
     """Montage v3 (vraie vidéo : détourage, parallaxe, transitions, musique) ; ancien montage en secours.
     voix : « piper » (synthèse) ou « clone » (ta voix, depuis ton message vocal)."""
+    if not [p for p in photos or [] if p and Path(p).exists()] and not videos:
+        raise RuntimeError("aucune image du produit : pas de Reel vide")
     spec = {"sortie": sortie, "nom": nom, "prix": prix, "photos": photos, "lignes": script(nom, accroche, atouts, prix),
             "voix": voix, "hauteur": hauteur, "videos": videos or [], "genre": genre,
-            "cta1": "COMMENTE", "cta_mot": f"« {mot_cle(nom)} »", "cta2": "-10 % pour toi en DM"}
+            "ambiances": ambiances or [], "cta1": "COMMENTE", "cta_mot": f"« {mot_cle(nom)} »", "cta2": "-10 % pour toi en DM"}
     try:
         import montage
         return montage.fabriquer(spec)
