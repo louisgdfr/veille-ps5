@@ -853,8 +853,9 @@ def fabriquer(spec: dict) -> str:
         nettes = [p for p in defile if p.textes < 3]
         if len(nettes) >= 2:                                   # assez de photos sans texte : on ne montre que celles-là
             defile = nettes
-        if cuts and cuts[0].textes >= 3 and nettes:
-            cuts = [p for p in cuts if p.textes < 3]           # vue éclatée, bandeau promo : jamais en vedette
+        # plus d'objet découpé posé sur un fond : le détourage prend parfois autre chose que le produit (une personne, une mosaïque)
+        cuts = []
+        defile = sorted(defile, key=lambda p: (p.textes >= 3, p.idx))
         for i, l in enumerate(lignes):
             role = l.get("role", "demo")
             t0 = debuts[i] if i else 0.0
@@ -880,7 +881,7 @@ def fabriquer(spec: dict) -> str:
             elif role == "prix":
                 kinds = [("prix", cuts[0])] if cuts else [("plein", defile[-1] if defile else None)]
             elif role == "cta":
-                kinds = [("plein", defile[0])] if defile and defile[0].textes < 3 else [("cta", cuts[0] if cuts else (photos[0] if photos else None))]
+                kinds = [("plein", defile[0])]
             elif k_demo == 0 and len(clips) > 1:
                 kinds = [("ugc", clips[1][0])]
                 if t1 - t0 > 3.0 and cuts:
@@ -892,8 +893,6 @@ def fabriquer(spec: dict) -> str:
                 for _ in range(n):
                     ph = defile[(k_demo + 1) % len(defile)] if defile else None
                     menu = ["plein", "detail"]
-                    if ph and ph.bon_cut and ph.decor is not None:
-                        menu += ["parallaxe", "parallaxe"]
                     if len(defile) > 2:
                         menu.append("duo")
                     if cuts and k_demo % 4 == 3:

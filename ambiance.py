@@ -19,7 +19,7 @@ CACHE = Path(__file__).resolve().parent / "ambiances"
 # motif sur le nom (sans accents) -> (numéro Mixkit, position horizontale du sujet pour le recadrage vertical)
 BIBLIO = [
     (r"platine|vinyl|tourne.?disque", [(48459, 0.45)]),
-    (r"enceinte|haut.?parleur|karaoke|boule disco|\bdj\b", [(3922, 0.5), (48459, 0.45)]),
+    (r"enceinte|haut.?parleur|karaoke|boule disco|\bdj\b", [(48459, 0.45)]),
     (r"projecteur|galax|etoile|aurore|\blune\b|planete|astronaute", [(10416, 0.5), (3111, 0.6)]),
     (r"parfum", [(20766, 0.78), (21694, 0.35)]),
     (r"cafe|tasse|mug|moka|expresso", [(43268, 0.5)]),
