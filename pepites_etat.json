@@ -382,7 +382,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798595417.8515587,
+"decouverte_t": 1798620579.6138852,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1185,11 +1185,58 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3f7995d8aeed4de2ac59211478507d12M.png",
 "ali_url": "https://fr.aliexpress.com/item/1005012176994808.html",
 "t": 1798595448.6853762
+},
+{
+"q": "enceinte bluetooth portable jbl go 4",
+"nom": "Enceinte Bluetooth Portable JBL Go 4 Noir ou Bleu (via 4,17€",
+"categorie": "hot",
+"prix_achat": 20.82,
+"prix_revente": 62.46,
+"score": 6.9,
+"pourquoi": "181° sur Dealabs : les gens se l'arrachent à 20.82 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Enceinte Bluetooth Portable JBL Go 4 Noir ou Bleu (via "
+],
+"recherche_amazon": "enceinte bluetooth portable jbl go 4",
+"image": "https://static-pepper.dealabs.com/threads/raw/HaeXs/3495450_1/re/1024x1024/qt/80/3495450_1.raw",
+"url": "https://www.dealabs.com/bons-plans/enceinte-bluetooth-portable-jbl-go-4-noir-ou-bleu-via-417eur-en-bon-dachat-3495450",
+"t": 1798620600.8090873
+},
+{
+"q": "needoh knittens cube anti stress",
+"nom": "Needoh knittens cube anti stress",
+"categorie": "squishy geant",
+"prix_achat": 6.29,
+"prix_revente": 20.128,
+"score": 6.9,
+"pourquoi": "4 000 ventes sur AliExpress à 6.29 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "needoh knittens cube anti stress",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sbac4794f0e494799b14610beb53337e5P.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005013550949209.html",
+"t": 1798620608.7441099
+},
+{
+"q": "beurre croustillant jouet baton",
+"nom": "Beurre croustillant jouet baton",
+"categorie": "squishy geant",
+"prix_achat": 10.85,
+"prix_revente": 34.72,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 10.85 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "beurre croustillant jouet baton",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S4a5413e469604991ba70701c1bd6836fk.png",
+"ali_url": "https://fr.aliexpress.com/item/1005012671368731.html",
+"t": 1798620608.7452471
 }
 ],
 "serie_non": 0,
 "dernier_lot": 1798577811.738388,
-"jeton_t": 1798514467.6881084,
+"jeton_t": 1798620588.6441028,
 "ali": {
 "a68567cb": {
 "prix": null,
@@ -1416,19 +1463,31 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005012176994808.html",
 "t": 1798595448.685377
+},
+"b0bd1f49": {
+"prix": 6.29,
+"vendus": 4000,
+"url": "https://fr.aliexpress.com/item/1005013550949209.html",
+"t": 1798620608.7441115
+},
+"ca3f3827": {
+"prix": 10.85,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005012671368731.html",
+"t": 1798620608.745248
 }
 },
-"theme_ali": 26,
-"dm_t": 1798598921.5302231,
+"theme_ali": 1,
+"dm_t": 1798620579.613973,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798595418.2506988,
+"dm_compte_t": 1798620580.011137,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-29",
 "auto_jour": "2026-12-29",
 "bilan_jour": "2026-12-29",
-"com_t": 1798598841.302871,
+"com_t": 1798620580.3052807,
 "com_vus": {},
 "com_init": true
 }
