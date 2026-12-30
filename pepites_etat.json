@@ -416,7 +416,7 @@
 },
 "0ef38303": {
 "q": "jouets sensoriels anti stress tofu",
-"statut": "attente",
+"statut": "video",
 "prix": "14,90 €",
 "photos": [],
 "t": 1798670863.1553671,
@@ -435,7 +435,9 @@
 "ali_url": "https://fr.aliexpress.com/item/1005012739821856.html",
 "t": 1798669612.5229197
 },
-"msg": 112
+"msg": 112,
+"t_oui": 1798670882.6842048,
+"t_video": 1798670883.4343348
 }
 },
 "jour": "2026-12-26",
