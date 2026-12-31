@@ -60,6 +60,7 @@ jobs:
         # GitHub ne lance ce workflow qu'environ toutes les heures :
         # chaque lancement vérifie donc toutes les minutes pendant ~60 minutes.
         run: |
+          set +e        # un agent en échec est noté par sante.py, il n'arrête pas les autres
           if [ "${{ inputs.test_email }}" = "true" ]; then python3 ps5_watcher.py --test-sms; exit 0; fi
           fin=$(( $(date +%s) + 60*60 ))
           jeton="$JETON_IA"; unset JETON_IA            # réservé au bot Pépites : les autres agents ne le voient pas
@@ -87,8 +88,10 @@ jobs:
     needs: veille
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     permissions: { actions: write }
     steps:
-      - run: gh workflow run veille.yml -R "$GITHUB_REPOSITORY" --ref main
+      - run: |
+          [ "${{ needs.veille.result }}" = success ] || sleep 300      # panne : pas de relance en boucle serrée
+          gh workflow run veille.yml -R "$GITHUB_REPOSITORY" --ref main
         env: { GH_TOKEN: "${{ github.token }}" }

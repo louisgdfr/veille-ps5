@@ -570,7 +570,8 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
                 base.log(f"Pépites : TikTok impossible : {e!r}")
                 p["erreur_tiktok"] = str(e)[:200]
         with VERROU:
-            p.update(statut="reel", liens=liens, instagram=liens.get("Instagram"))
+            rate = not liens and (all(instagram.config()) or tiktok.actif())       # refusé partout : à refaire, pas « publié »
+            p.update(statut="erreur" if rate else "reel", liens=liens, instagram=liens.get("Instagram"))
             __import__("recap").noter("pepites_reel")
             sauver(etat)
         boutons = [[{"text": f"👀 {k}", "url": v} for k, v in liens.items()]]
@@ -583,6 +584,9 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
                                        if ali else "")
         envoyer_video(cfg, sortie, texte, [b for b in boutons if b])
         editer(cfg, suivi, f"🎬 « {nom} »\n" + "\n".join(etapes))
+        if rate:
+            envoyer(cfg, "⚠️ Rien n'est en ligne. Vérifie tes comptes, puis réessaie.",
+                    [[{"text": "✅ Réessayer", "callback_data": f"pp:oui:{pid}"}]])
         if "TikTok" not in liens:
             envoyer(cfg, "📝 Légende pour TikTok :\n\n" + legende)
         base.log(f"Pépites : Reel « {p['q']} » terminé ({', '.join(liens) or 'non publié'}).")
@@ -885,6 +889,11 @@ QUESTIONS: queue.Queue = queue.Queue()
 
 def demander_ia(cfg, etat, texte, dry=False):
     """Un seul fil réfléchit à la fois : boutons et publications continuent pendant ce temps."""
+    with VERROU:                 # Louis a répondu : la proposition en attente ne part plus sans son ✅
+        for p in etat["produits"].values():
+            if p["statut"] == "attente":
+                p["sans_auto"] = True
+        sauver(etat)
     QUESTIONS.put(texte)
     if dry:
         return _ia(cfg, etat, dry)
@@ -916,7 +925,7 @@ def _ia(cfg, etat, dry):
             with VERROU:
                 faits, apres = appliquer_ia(cfg, etat, r["actions"], dry)
                 sauver(etat)
-            message = "\n".join(x for x in [r["reponse"] if not r["actions"] else "", *faits] if x) or ("" if apres else r["reponse"] or "Je n'ai rien changé.")
+            message = "\n".join(x for x in [r["reponse"] if not r["actions"] else "", *faits] if x) or ("" if apres else "Je n'ai rien changé.")
             cerveau.retenir(texte, message or "(film proposé)")
             if message:
                 envoyer(cfg, message, dry=dry)
@@ -955,19 +964,21 @@ def appliquer_ia(cfg, etat, actions, dry):
                 apres.append(lambda c=c, pid=pid: envoyer(cfg, f"Je publie « {c['nom']} » ? Appuie pour confirmer.",
                                                           [[{"text": "✅ Oui, publie", "callback_data": f"pp:oui:{pid}"}]], dry=dry))
         elif n == "ecarter":
-            if p and p["statut"] in ("attente", "erreur"):
+            p = p or (_fiche_film(etat, c) if c else None)
+            if p and p["statut"] != "non":
                 p["statut"] = "non"
                 faits.append(f"❌ « {c['nom']} » écarté.")
         elif n in ("prix", "legende"):
             if not p:
                 p = _fiche_film(etat, c)
+                apres.append(lambda pid=pid: soumettre(cfg, etat, [], dry, pid))   # montré avec sa modification
             p["sans_auto"] = True                    # modifié par la conversation : ne part plus sans un ✅
             if n == "prix":
                 p["prix"] = f"{a['nombre']:.2f} €".replace(".", ",")
                 marge = a["nombre"] - c["prix_achat"]
                 faits.append(f"💶 « {c['nom']} » : {p['prix']}, soit {marge:.2f} € de marge.".replace(f"{marge:.2f}", f"{marge:.2f}".replace(".", ",")))
                 if marge < 5:
-                    faits.append("⚠️ C'est peu : l'achat coûte " + f"{c['prix_achat']:.2f} €.".replace(".", ","))
+                    faits.append("⚠️ C'est peu : l'achat coûte " + f"{c['prix_achat']:.2f}".replace(".", ",") + " €.")
             else:
                 p["legende"] = a["texte"]
                 faits.append(f"📝 Nouvelle légende de « {c['nom']} » :\n\n{a['texte']}\n\n(J'ajoute dessous le mot à commenter et les hashtags.)")
@@ -1107,12 +1118,19 @@ def taches(cfg, etat, dry):
             envoyer_lot(cfg, etat, candidats(etat), dry)
             sauver(etat)
     publication_auto(cfg, etat, dry)
-    prets = [c for c in films() if c.get("demande") in etat.get("idees", [])]
-    for c in prets:                                  # un film que Louis avait demandé vient d'arriver
+    essais = base.load_json(FILMS / "deja_vus.json", {})
+    for i in list(etat.get("idees", [])):            # les films que Louis a demandés : prêts, déjà faits, ou introuvables
+        c = next((c for c in reversed(films()) if c.get("demande") == i), None)
+        if not c and essais.get(f"demande {i}", 0) < 3:
+            continue
         with VERROU:
-            etat["idees"].remove(c["demande"])
-            if _id(c["q"]) not in etat["produits"]:
-                envoyer(cfg, f"🎬 Ton film « {c['demande']} » est prêt :", dry=dry)
+            etat["idees"].remove(i)
+            if not c:
+                envoyer(cfg, f"🎬 « {i} » : trois essais, aucun film assez beau. Propose-moi un autre objet.", dry=dry)
+            elif _id(c["q"]) in etat["produits"]:
+                envoyer(cfg, f"🎬 Le film « {i} » existe déjà : « {c['nom']} ». Écris « montre {c['mot'].lower()} ».", dry=dry)
+            else:
+                envoyer(cfg, f"🎬 Ton film « {i} » est prêt :", dry=dry)
                 soumettre(cfg, etat, [], dry, _id(c["q"]))
             sauver(etat)
     if not dry and time.time() - etat.get("dm_t", 0) > 120:        # messages privés Instagram (si reliés à Zernio)

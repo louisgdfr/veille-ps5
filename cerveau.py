@@ -113,7 +113,8 @@ def raccourci(message, films, attente):
     if h and re.search(r"propos|envo|soir|message|pépite|pepite", m) and 8 <= int(h[1]) <= 23 and "?" not in m:
         return [A("heure", nombre=float(h[1]))]
     v = re.search(r"\b(?:à|a|prix)\s*:?\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|euros?|balles)?\s*$", m)
-    if v and (cite or attente) and re.match(r"(mets|met|passe|prix|vends|baisse|monte|change)", m) and " h" not in m:
+    if v and (cite or attente) and re.match(r"(mets|met|passe|prix|vends|baisse|monte|change)", m) and not (
+            re.search(r"heure|propos|soir", m) and not re.search(r"€|euro|balles", m)):
         return [A("prix", mot=cite or attente, nombre=float(v[1].replace(",", ".")))]
     f = re.search(r"(?:film|vid[ée]o|reel) (?:sur|avec|de|d'|pour) ?(?:une?|des|les?|la|l')? ?([a-zà-ÿ' -]{4,40})[ !.]*$", m)
     if f and re.match(r"(fais|fait|je veux|je voudrais|j'aimerais|trouve|cherche|prépare)", m) and not cite:

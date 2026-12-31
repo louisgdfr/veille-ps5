@@ -101,7 +101,10 @@ def publier_reel(video_url: str, legende: str) -> str:
     else:
         raise RuntimeError("Instagram n'a pas fini de traiter la vidéo à temps")
     mid = _req(f"{GRAPH}/{uid}/media_publish", {"creation_id": c, "access_token": token})["id"]
-    lien = _req(f"{GRAPH}/{mid}?fields=permalink&access_token={token}").get("permalink", "")
+    try:
+        lien = _req(f"{GRAPH}/{mid}?fields=permalink&access_token={token}").get("permalink", "")
+    except Exception:
+        lien = ""                                     # publié, mais lien illisible : surtout ne pas republier
     return lien
 
 

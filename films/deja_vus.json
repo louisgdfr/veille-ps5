@@ -42,5 +42,10 @@
  "1005008144694943": "ValueError : plans hors limites",
  "demande lampe boule plasma": 1,
  "1005010572700720": "vidéo trop courte ou trop petite (6 s, 1280x720)",
- "demande lampe méduse": 1
+ "demande lampe méduse": 1,
+ "demande lampe arbre bonsaï": 1,
+ "1005009762045220": "pas de vidéo",
+ "1005009127894263": "Un seul plan fixe pendant 31 s : une main appuie sur le boîtier, la guirlande reste enroulée sur une table bleue, avec l'emballage plastique et la notice visibles. On ne la voit jamais déroulée ni installée dehors, dans un arbre ou un jardin. Moins de 5 plans différents, effet peu visible et objet banal.",
+ "1005007345428058": "pas de vidéo",
+ "1005006919269878": "Les images sont propres et chaleureuses, mais la source ne contient que trois prises : la main qui touche le socle, une descente le long de l'arbre et un gros plan des fleurs. L'arbre n'est jamais montré en entier, et le haut est coupé dès le premier plan. Le seul effet est une lampe qui s'allume et s'éteint au doigt, avec un cadre à texte et un magazine à titre lisible dans le champ. Le reste montre toujours les mêmes fleurs : 7 plans se répéteraient. L'objet est joli mais courant, sans vraie surprise, donc le film serait moyen."
 }

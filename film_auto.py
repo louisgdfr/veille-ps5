@@ -277,12 +277,15 @@ def reserve():
 
 
 def main():
+    debut = time.time()
     voulu = next((int(a) for a in sys.argv[1:2] if a.isdigit()), 1)
     if "--reserve" in sys.argv:              # la nuit : ne fabrique que s'il manque des films
         r, but = reserve(), int(sys.argv[sys.argv.index("--reserve") + 1])
         voulu = min(voulu, but - r)
         print(f"{datetime.now():%d/%m %H:%M} : {r} film(s) en réserve, objectif {but}")
-        if voulu <= 0 and not lire(ICI / "pepites_etat.json", {}).get("idees"):
+        faites, essais = {c.get("demande") for c in lire(FILMS / "catalogue.json", [])}, lire(VUS, {})
+        if voulu <= 0 and not any(i not in faites and essais.get(f"demande {i}", 0) < 3
+                                  for i in lire(ICI / "pepites_etat.json", {}).get("idees", [])):
             return
         voulu = max(voulu, 1)
     vus = lire(VUS, {})
@@ -297,7 +300,7 @@ def main():
     faits = []
     with tempfile.TemporaryDirectory() as t:
         for c in candidats(q, vus):
-            if len(faits) >= voulu:
+            if len(faits) >= voulu or time.time() - debut > 35 * 60:      # garde le temps d'enregistrer
                 break
             print(f"- {c['titre'][:70]} ({c['prix']} €, {c['vendus']} vendus)", flush=True)
             try:
