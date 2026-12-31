@@ -1,5 +1,5 @@
 {
-"dernier": 1798725112.3003128,
+"dernier": 1798726942.4007502,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -406,7 +406,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 976,
+"max": 979,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2748,7 +2748,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1950,
+"max": 1952,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2948,7 +2948,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1968,
+"max": 1987,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3031,7 +3031,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 830,
+"max": 845,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3050,7 +3050,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3127,
+"max": 3161,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3087,7 +3087,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 822,
+"max": 832,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3115,7 +3115,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3312,
+"max": 3334,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3296,13 +3296,31 @@
 "connu": false
 },
 "ryzen 7 9700x": {
-"max": 175,
+"max": 199,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Processeur AMD Ryzen 7 9700X – 8 cœurs / 16 threads, 3,8 à 5,5 GHz, 32 Mo de cache L3, DDR5, 65 W, s",
 "url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-7-9700x-8-coeurs-16-threads-38-a-55-ghz-32-mo-de-cache-l3-ddr5-65-w-socket-am5-3496354",
 "connu": true
+},
+"the north face veste": {
+"max": 166,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Veste en Duvet The North Face Erebus Mineral - Taille XXL",
+"url": "https://www.dealabs.com/bons-plans/veste-en-duvet-the-north-face-erebus-mineral-taille-xl-et-xxl-3496326",
+"connu": true
+},
+"4 capteurs porte fenetre": {
+"max": 160,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Lot de 4 capteurs de porte/fenêtre SONOFF SNZB-04PR2 SenseGuard DW Gen2 - Zigbee, alertes sabotage, ",
+"url": "https://www.dealabs.com/bons-plans/lot-de-4-capteurs-de-portefenetre-sonoff-snzb-04pr2-senseguard-dw-gen2-zigbee-alertes-sabotage-piles-aaa-home-assistant-3496308",
+"connu": false
 }
 },
 "trends": {
