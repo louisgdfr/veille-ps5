@@ -1,5 +1,5 @@
 {
-"dernier": 1798681048.6101503,
+"dernier": 1798682879.6257908,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -118,7 +118,7 @@
 "connu": true
 },
 "doudoune trek synthetique homme": {
-"max": 4864,
+"max": 4866,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1712,7 +1712,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 1216,
+"max": 1219,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -2669,7 +2669,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2264,
+"max": 2267,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2689,7 +2689,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2945,
+"max": 2947,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2946,7 +2946,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1761,
+"max": 1768,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3019,7 +3019,7 @@
 "connu": false
 },
 "casio vintage": {
-"max": 437,
+"max": 440,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3047,7 +3047,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 1162,
+"max": 1170,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3084,14 +3084,14 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 607,
+"max": 609,
 "jours": [
 "2026-12-30",
 "2026-12-31"
 ],
 "dernier": "Galette des rois Frangipane Pokémon 5/6 parts",
 "url": "https://www.dealabs.com/bons-plans/galette-frangipane-pokemon-56-parts-3495551",
-"connu": false
+"connu": true
 },
 "6 bouteilles bieres": {
 "max": 163,
@@ -3112,7 +3112,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 2396,
+"max": 2412,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3122,7 +3122,7 @@
 "connu": true
 },
 "caisson basses sans fil": {
-"max": 157,
+"max": 159,
 "jours": [
 "2026-12-31"
 ],
@@ -3140,7 +3140,7 @@
 "connu": false
 },
 "baskets puma caven iii": {
-"max": 174,
+"max": 176,
 "jours": [
 "2026-12-31"
 ],
@@ -3149,7 +3149,7 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 164,
+"max": 178,
 "jours": [
 "2026-12-31"
 ],
@@ -3158,12 +3158,21 @@
 "connu": true
 },
 "2 boites 42": {
-"max": 166,
+"max": 173,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Lot de 2 boîtes de 42 pièces de Ferrero Rocher (via bon d'achat de 10€)",
 "url": "https://www.dealabs.com/bons-plans/lot-de-2-boites-de-40-pieces-de-ferrero-rocher-chocolat-enrobees-de-chocolat-au-lait-et-noisette-via-bon-dachat-de-20eur-3496021",
+"connu": false
+},
+"souris verticale ugreen sans": {
+"max": 151,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Souris Verticale Ugreen Sans Fil 2,4 GHz - Ergonomique 57°, Silencieuse, 4 000 DPI (Vendeur tiers)",
+"url": "https://www.dealabs.com/bons-plans/souris-verticale-ugreen-sans-fil-24-ghz-ergonomique-57-silencieuse-4-000-dpi-vendeur-tiers-3495106",
 "connu": false
 }
 },
