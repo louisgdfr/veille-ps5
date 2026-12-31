@@ -107,5 +107,19 @@
   "accroche": "Cette toupie ne touche rien",
   "pourquoi": "On comprend en une seconde que la toupie flotte, et la plaque qui passe autour montre qu'il n'y a pas de fil. Noté 4.9/5.",
   "auto": "2026-12-31"
+ },
+ {
+  "q": "film plasma",
+  "nom": "Lampe plasma tactile en verre",
+  "mot": "PLASMA",
+  "film": "plasma.mp4",
+  "prix_achat": 16.13,
+  "prix_revente": 39.9,
+  "vendus": 477,
+  "ali_url": "https://fr.aliexpress.com/item/1005007634978867.html",
+  "accroche": "Cet éclair suit ton doigt",
+  "pourquoi": "On comprend l'effet dès la première seconde : le doigt touche le verre et l'éclair vient dessous, en rose et violet sur fond noir. Noté 4.9/5.",
+  "auto": "2026-12-31",
+  "demande": "lampe boule plasma"
  }
 ]

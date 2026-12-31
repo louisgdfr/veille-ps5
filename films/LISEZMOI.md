@@ -1,5 +1,13 @@
 # Faire un nouveau film
 
+## Tout seul, sans ordinateur (GitHub, « Atelier films »)
+
+Quatre fois par jour, `film_auto.py` cherche un objet, choisit les plans, écrit, enregistre la voix, monte et juge.
+Le bot propose ensuite le film sur Telegram. Il faut le secret `CLAUDE_CODE_OAUTH_TOKEN` ; sans lui, l'atelier attend.
+Demander un objet : « fais un film sur une lampe méduse » au bot, ou lancer « Atelier films » avec le champ `objet`.
+
+## À la main, sur le Mac
+
 Atelier installé sur le Mac dans `~/.films_voix` (voix Qwen3-TTS et Whisper, en local).
 
 1. Ouvrir la fiche dans le navigateur, relever l'adresse de la vidéo, regarder tous les plans.
