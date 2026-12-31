@@ -308,7 +308,7 @@ def main():
     print("Recherches :", ", ".join(q))
     if not demande:                          # la prochaine série cherchera autre chose
         vus["recherches"] = (vus.get("recherches", []) + [x for x in q if x not in vus.get("recherches", [])])[-60:]
-    faits, vides = [], 0
+    faits, vides, lues = [], 0, 0
     with tempfile.TemporaryDirectory() as t:
         for c in candidats(q, vus):
             if len(faits) >= voulu or time.time() - debut > 35 * 60:      # garde le temps d'enregistrer
@@ -316,7 +316,7 @@ def main():
             print(f"- {c['titre'][:70]} ({c['prix']} €, {c['vendus']} vendus)", flush=True)
             try:
                 nom, raison = fabriquer(c, Path(t), demande)
-                vides = 0
+                vides, lues = 0, lues + 1
             except Incomplete as e:
                 print("  ", e)
                 vides += 1
@@ -334,6 +334,8 @@ def main():
             VUS.write_text(json.dumps(vus, ensure_ascii=False, indent=1))
             faits += [nom] if nom else []
             time.sleep(4)
+    if demande and vides and not lues:       # AliExpress fermé ce coup-ci : cet essai ne compte pas
+        vus[f"demande {demande}"] -= 1
     VUS.write_text(json.dumps(vus, ensure_ascii=False, indent=1))
     print(f"{len(faits)} film(s) prêt(s) : {', '.join(faits) or 'aucun'}")
     if "--publier" in sys.argv and subprocess.run(["git", "status", "--porcelain", "films"], cwd=ICI, capture_output=True, text=True).stdout:
