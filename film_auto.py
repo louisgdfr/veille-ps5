@@ -77,6 +77,10 @@ def lire(p, defaut):
     return json.loads(p.read_text()) if p.exists() else defaut
 
 
+class Incomplete(Exception):
+    pass
+
+
 def fiche(url):
     """Vidéo, note et ventes lues sur la page publique, dans un Chrome à part (sans compte ni cookies de Louis)."""
     with tempfile.TemporaryDirectory() as d:
@@ -92,6 +96,8 @@ def fiche(url):
         raise Bloque("AliExpress demande une vérification : on s'arrête là, sans insister")
     v = re.search(r"https://video\.aliexpress-media\.com/play/[^\"'?\s<]+\.mp4", h)
     n = re.search(r'"ratingValue":"?(\d(?:\.\d)?)', h)
+    if not v and not n:                      # page allégée, sans note ni vidéo : on ne sait rien, à revoir un autre jour
+        raise Incomplete("page incomplète, fiche gardée pour plus tard")
     return {"video": v and v.group(0), "note": float(n.group(1)) if n else None}
 
 
@@ -299,7 +305,7 @@ def main():
         vus[f"demande {demande}"] = vus.get(f"demande {demande}", 0) + 1
     q = [demande] if demande else idees(len(vus))
     print("Recherches :", ", ".join(q))
-    faits = []
+    faits, vides = [], 0
     with tempfile.TemporaryDirectory() as t:
         for c in candidats(q, vus):
             if len(faits) >= voulu or time.time() - debut > 35 * 60:      # garde le temps d'enregistrer
@@ -307,6 +313,14 @@ def main():
             print(f"- {c['titre'][:70]} ({c['prix']} €, {c['vendus']} vendus)", flush=True)
             try:
                 nom, raison = fabriquer(c, Path(t), demande)
+                vides = 0
+            except Incomplete as e:
+                print("  ", e)
+                vides += 1
+                if vides == 4:               # AliExpress se ferme : on n'insiste pas
+                    break
+                time.sleep(15)
+                continue
             except Bloque as e:
                 print("  ", e)
                 break
