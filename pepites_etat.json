@@ -453,7 +453,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798748957.3940263,
+"decouverte_t": 1798756167.2435348,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1474,6 +1474,38 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sef6a9fa7551c432a90106242624ce4b8W.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005013709870238.html",
 "t": 1798748995.5893257
+},
+{
+"q": "mini microphone bluetooth sans fil dji",
+"nom": "Mini Microphone Bluetooth sans fil DJI Mic - 2x émetteurs + ",
+"categorie": "hot",
+"prix_achat": 77.9,
+"prix_revente": 233.70000000000002,
+"score": 6.7,
+"pourquoi": "116° sur Dealabs : les gens se l'arrachent à 77.90 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Mini Microphone Bluetooth sans fil DJI Mic - 2x émetteu"
+],
+"recherche_amazon": "mini microphone bluetooth sans fil dji",
+"image": "https://static-pepper.dealabs.com/threads/raw/1LrnN/3495389_1/re/1024x1024/qt/80/3495389_1.raw",
+"url": "https://www.dealabs.com/bons-plans/dji-mic-mini-microphone-bluetooth-sans-fil-2x-emetteurs-1x-recepteur-etui-de-chargement-3495389",
+"t": 1798756189.4633667
+},
+{
+"q": "lampe chambre led projecteur ondulation",
+"nom": "Lampe chambre led projecteur ondulation",
+"categorie": "lampe ambiance chambre",
+"prix_achat": 10.59,
+"prix_revente": 33.888,
+"score": 6.9,
+"pourquoi": "4 000 ventes sur AliExpress à 10.59 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "lampe chambre led projecteur ondulation",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sfa894fa2224c42a6b7b8e133c9e3f0488.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005009627622084.html",
+"t": 1798756207.3645082
 }
 ],
 "serie_non": 0,
@@ -1772,19 +1804,25 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005013709870238.html",
 "t": 1798748995.5893264
+},
+"775472dc": {
+"prix": 10.59,
+"vendus": 4000,
+"url": "https://fr.aliexpress.com/item/1005009627622084.html",
+"t": 1798756207.364511
 }
 },
-"theme_ali": 0,
-"dm_t": 1798753014.947471,
+"theme_ali": 2,
+"dm_t": 1798756167.2438745,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798749480.2772222,
+"dm_compte_t": 1798753155.475317,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798753040.526913,
+"com_t": 1798756192.9736207,
 "com_vus": {},
 "com_init": true
 }
