@@ -417,7 +417,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798734523.3308403,
+"decouverte_t": 1798741732.1812496,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1361,6 +1361,53 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S1027660567ca4336a6f375ee898cdc92I.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005006862248805.html",
 "t": 1798734553.4877555
+},
+{
+"q": "enceinte portable tronsmart bang 2 90",
+"nom": "Enceinte portable Tronsmart Bang 2 - 90 W, canaux 2.1, IPX6,",
+"categorie": "hot",
+"prix_achat": 64.79,
+"prix_revente": 194.37,
+"score": 6.7,
+"pourquoi": "122° sur Dealabs : les gens se l'arrachent à 64.79 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Enceinte portable Tronsmart Bang 2 - 90 W, canaux 2.1, "
+],
+"recherche_amazon": "enceinte portable tronsmart bang 2 90",
+"image": "https://static-pepper.dealabs.com/threads/raw/OSfAK/3495837_1/re/1024x1024/qt/80/3495837_1.raw",
+"url": "https://www.dealabs.com/bons-plans/enceinte-portable-tronsmart-bang-2-90-w-canaux-21-ipx6-bluetooth-53-batterie-18000-mah-led-rgb-entrepot-eu-3495837",
+"t": 1798741754.6508603
+},
+{
+"q": "confort sommeil profond hiver lit",
+"nom": "Confort sommeil profond hiver lit",
+"categorie": "gadget animaux chat",
+"prix_achat": 11.79,
+"prix_revente": 37.728,
+"score": 7.0,
+"pourquoi": "10 000 ventes sur AliExpress à 11.79 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "confort sommeil profond hiver lit",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/H560d700a79bf43dcb351331fc6a7ec26T.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005006967503445.html",
+"t": 1798741771.6459053
+},
+{
+"q": "jouet face porte chat",
+"nom": "Jouet face porte chat",
+"categorie": "gadget animaux chat",
+"prix_achat": 2.9,
+"prix_revente": 14.9,
+"score": 7.0,
+"pourquoi": "8 000 ventes sur AliExpress à 2.90 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "jouet face porte chat",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S62eb00b5e16e4c8e88cf2febbebc2d6cQ.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005007736915169.html",
+"t": 1798741771.6473277
 }
 ],
 "serie_non": 0,
@@ -1628,19 +1675,31 @@
 "vendus": 30000,
 "url": "https://fr.aliexpress.com/item/1005006862248805.html",
 "t": 1798734553.487758
+},
+"5029aa5e": {
+"prix": 11.79,
+"vendus": 10000,
+"url": "https://fr.aliexpress.com/item/1005006967503445.html",
+"t": 1798741771.6459079
+},
+"577fdb8e": {
+"prix": 2.9,
+"vendus": 8000,
+"url": "https://fr.aliexpress.com/item/1005007736915169.html",
+"t": 1798741771.6473293
 }
 },
-"theme_ali": 23,
-"dm_t": 1798738019.4507573,
+"theme_ali": 25,
+"dm_t": 1798741789.1891713,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798734463.4494128,
+"dm_compte_t": 1798738189.759377,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-30",
 "auto_jour": "2026-12-30",
 "bilan_jour": "2026-12-30",
-"com_t": 1798737949.597521,
+"com_t": 1798741757.6205552,
 "com_vus": {},
 "com_init": true
 }
