@@ -897,7 +897,7 @@ def enregistrer_voix(cfg, etat, file_id: str, duree: float, dry=False):
 def publication_auto(cfg, etat, dry):
     """« Publie toujours la meilleure idée » : si la proposition du soir reste sans réponse AUTO_DELAI,
     elle est validée toute seule (une fois par jour, jamais après une série de refus terminée)."""
-    if not etat.get("auto_publication"):       # coupé par défaut : rien ne part sans le ✅ de Louis
+    if not etat.get("auto_publication", True):   # choix de Louis (26/12) ; il peut le couper en le disant au bot
         return
     jour = datetime.now().strftime("%Y-%m-%d")
     if etat.get("auto_jour") == jour or etat.get("lot_jour") != jour:
