@@ -279,6 +279,15 @@
 "score": 4,
 "emergent": true,
 "ajoute": "2026-12-31"
+},
+{
+"q": "kit ram 32 go",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2027-01-01"
 }
 ]
 }
