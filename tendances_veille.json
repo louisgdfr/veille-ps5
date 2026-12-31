@@ -1,5 +1,5 @@
 {
-"dernier": 1798697284.5094903,
+"dernier": 1798699159.1635032,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -406,7 +406,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 967,
+"max": 969,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2213,7 +2213,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1479,
+"max": 1480,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2669,7 +2669,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2273,
+"max": 2278,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2689,7 +2689,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2972,
+"max": 2973,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2746,7 +2746,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1927,
+"max": 1932,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2946,7 +2946,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1838,
+"max": 1856,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3019,7 +3019,7 @@
 "connu": false
 },
 "casio vintage": {
-"max": 457,
+"max": 465,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3029,7 +3029,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 625,
+"max": 633,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3048,7 +3048,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 1262,
+"max": 1283,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3085,7 +3085,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 633,
+"max": 642,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3113,7 +3113,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 2525,
+"max": 2577,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3123,7 +3123,7 @@
 "connu": true
 },
 "caisson basses sans fil": {
-"max": 169,
+"max": 176,
 "jours": [
 "2026-12-31"
 ],
@@ -3141,7 +3141,7 @@
 "connu": false
 },
 "baskets puma caven iii": {
-"max": 202,
+"max": 210,
 "jours": [
 "2026-12-31"
 ],
@@ -3150,7 +3150,7 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 225,
+"max": 232,
 "jours": [
 "2026-12-31"
 ],
@@ -3159,7 +3159,7 @@
 "connu": true
 },
 "2 boites 42": {
-"max": 281,
+"max": 310,
 "jours": [
 "2026-12-31"
 ],
@@ -3195,12 +3195,21 @@
 "connu": false
 },
 "machine cafe grains krups": {
-"max": 162,
+"max": 183,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Machine à café à grains Krups Essential EA2004E0 (buse vapeur, 15 bars)",
 "url": "https://www.dealabs.com/bons-plans/machine-a-cafe-a-grains-krups-essential-ea2004e0-buse-vapeur-15-bars-en-magasin-3495999",
+"connu": false
+},
+"velo route carbone colnago": {
+"max": 156,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Vélo route carbone Colnago V4 Ultegra Di2 12v noir ou rouge - 485/510/530 mm, roues carbone Vision S",
+"url": "https://www.dealabs.com/bons-plans/elo-route-carbone-colnago-v4-ultegra-di2-12v-noir-ou-rouge-485510530-mm-roues-carbone-vision-sc-45-t47-disques-160140-mm-3495707",
 "connu": false
 }
 },
