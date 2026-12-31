@@ -154,6 +154,8 @@ def candidats(recherches, vus):
         print(f"  « {q} » : {len(bons)} fiches possibles sur {len(res)}")
         out.update({r["id"]: r for r in sorted(bons, key=lambda r: -r["vendus"])[:6]})
         time.sleep(2)
+    if len(recherches) == 1:                 # objet précis demandé : toutes ses fiches, de la plus vendue à la moins vendue
+        return list(out.values())
     if not out:
         return []
     liste = "\n".join(f"{r['id']} | {r['titre'][:110]} | {r['prix']} € | {r['vendus']} vendus" for r in out.values())
@@ -184,6 +186,12 @@ sur les plans utiles, images de synthèse, montage photo, effet peu visible, obj
                   objet(ok=OUI, raison=TXT, nom=TXT, cle=TXT, texte=TXT, accroche=TXT, pourquoi=TXT, plans={"type": "array", "items": plan}), d)
 
 
+def borner(plans, L):
+    """Un réglage à peine hors limites se corrige, il ne condamne pas le film."""
+    k = lambda v, a, b: max(a, min(b, float(v)))
+    return [{"mot": p["mot"], "t": k(p["t"], 0, max(0, L - 1.5)), "x": k(p["x"], 0, 1), "h": k(p["h"] or 1, .6, 1), "vitesse": k(p["vitesse"] or 1, .35, 1.2)} for p in plans]
+
+
 def controle_texte(s, L):
     t, n = s["texte"], len(s["texte"].split())
     if not 34 <= n <= 62:
@@ -192,7 +200,7 @@ def controle_texte(s, L):
         raise ValueError("fin de texte non conforme")
     if re.search(r"€|euros?|http|gratuit|garanti|soigne|guéri|stress en moins", t, re.I):
         raise ValueError("prix ou promesse dans le texte")
-    if not 5 <= len(s["plans"]) <= 12 or any(not (0 <= p["t"] < L - .6 and 0 <= p["x"] <= 1 and .6 <= p["h"] <= 1 and .3 <= p["vitesse"] <= 1.2) for p in s["plans"]):
+    if not 5 <= len(s["plans"]) <= 14 or any(not (0 <= p["t"] < L - .6 and 0 <= p["x"] <= 1 and .6 <= p["h"] <= 1 and .3 <= p["vitesse"] <= 1.2) for p in s["plans"]):
         raise ValueError("plans hors limites")
 
 
@@ -222,6 +230,7 @@ def fabriquer(c, travail, demande=None):
     s = ecrire_film(c, src, d)
     if not s["ok"]:
         return None, s["raison"]
+    s["plans"] = borner(s["plans"], L)
     controle_texte(s, L)
     nom = s["cle"].lower()
     if (FILMS / f"{nom}.json").exists():
@@ -243,6 +252,7 @@ def fabriquer(c, travail, demande=None):
             break
         if essai or v["plans"] == spec["plans"]:
             return None, f"film noté {v['note']}/10 : {v['defauts'][:160]}"
+        v["plans"] = borner(v["plans"], L)
         controle_texte({**s, "plans": v["plans"]}, L)
         spec["plans"] = v["plans"]
     (FILMS / f"{nom}.wav").write_bytes(wav.read_bytes())

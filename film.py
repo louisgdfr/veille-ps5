@@ -99,7 +99,8 @@ def entendre(wav):
         import mlx_whisper
     except ImportError:                                # hors Mac : même modèle, sur processeur
         from faster_whisper import WhisperModel
-        seg, _ = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8").transcribe(str(wav), language="fr", word_timestamps=True)
+        brut = subprocess.run([_ff(), "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        seg, _ = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8").transcribe(np.frombuffer(brut, np.float32), language="fr", word_timestamps=True)
         return [{"word": m.word, "start": m.start, "end": m.end} for s in seg for m in s.words]
     r = mlx_whisper.transcribe(str(wav), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="fr", word_timestamps=True)
     return [m for s in r["segments"] for m in s["words"]]
