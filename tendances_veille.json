@@ -1,5 +1,5 @@
 {
-"dernier": 1798706557.2686098,
+"dernier": 1798708437.1992643,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -780,7 +780,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1269,
+"max": 1272,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1093,9 +1093,10 @@
 "connu": false
 },
 "lego 71052": {
-"max": 174,
+"max": 380,
 "jours": [
-"2026-12-26"
+"2026-12-26",
+"2026-12-31"
 ],
 "dernier": "LEGO Minifigures 71052 Série 29 OU 71051 Série 28",
 "url": "https://www.dealabs.com/bons-plans/lego-minifigures-71052-serie-29-ou-71051-serie-28-3493181",
@@ -1489,7 +1490,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14410,
+"max": 14411,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -2669,7 +2670,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2307,
+"max": 2316,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2689,7 +2690,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2993,
+"max": 2996,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2746,7 +2747,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1942,
+"max": 1944,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2946,7 +2947,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1893,
+"max": 1895,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3029,7 +3030,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 673,
+"max": 675,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3048,7 +3049,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 1521,
+"max": 1611,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3085,7 +3086,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 692,
+"max": 718,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3113,7 +3114,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 2870,
+"max": 2982,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3159,13 +3160,13 @@
 "connu": true
 },
 "2 boites 42": {
-"max": 633,
+"max": 732,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Lot de 2 boîtes de 42 pièces de Ferrero Rocher (via bon d'achat de 10€)",
 "url": "https://www.dealabs.com/bons-plans/lot-de-2-boites-de-40-pieces-de-ferrero-rocher-chocolat-enrobees-de-chocolat-au-lait-et-noisette-via-bon-dachat-de-20eur-3496021",
-"connu": false
+"connu": true
 },
 "souris verticale ugreen sans": {
 "max": 151,
@@ -3195,7 +3196,7 @@
 "connu": false
 },
 "machine cafe grains krups": {
-"max": 277,
+"max": 302,
 "jours": [
 "2026-12-31"
 ],
@@ -3213,7 +3214,7 @@
 "connu": false
 },
 "blu ray 4k dune": {
-"max": 179,
+"max": 187,
 "jours": [
 "2026-12-31"
 ],
@@ -3222,7 +3223,7 @@
 "connu": false
 },
 "ecran pc 27 tcl": {
-"max": 168,
+"max": 179,
 "jours": [
 "2026-12-31"
 ],
@@ -3240,7 +3241,7 @@
 "connu": false
 },
 "table pliante multi usage": {
-"max": 154,
+"max": 158,
 "jours": [
 "2026-12-31"
 ],
