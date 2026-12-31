@@ -1,5 +1,5 @@
 {
-"dernier": 1798749512.4050817,
+"dernier": 1798751322.7778435,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -780,7 +780,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1291,
+"max": 1293,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2949,7 +2949,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 2451,
+"max": 2474,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3051,7 +3051,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3735,
+"max": 3750,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3088,7 +3088,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 947,
+"max": 957,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3116,7 +3116,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3614,
+"max": 3621,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3450,7 +3450,7 @@
 "connu": false
 },
 "processeur amd ryzen 5": {
-"max": 163,
+"max": 169,
 "jours": [
 "2026-12-31"
 ],
@@ -3459,7 +3459,7 @@
 "connu": false
 },
 "kit voiture rc electrique": {
-"max": 150,
+"max": 158,
 "jours": [
 "2026-12-31"
 ],
@@ -3468,13 +3468,31 @@
 "connu": false
 },
 "velo route carbone giant": {
-"max": 151,
+"max": 160,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Vélo Route Carbone Giant TCR Advanced 1 Purple Haze - Shimano 105 Di2 12v, pneus tubeless 28 mm, tig",
 "url": "https://www.dealabs.com/bons-plans/velo-route-carbone-giant-tcr-advanced-1-purple-haze-shimano-105-di2-12v-pneus-tubeless-28-mm-tige-carbone-82-kg-3496242",
 "connu": false
+},
+"smartphone motorola signature 27": {
+"max": 157,
+"jours": [
+"2026-12-31"
+],
+"dernier": "[Clients Sosh] Smartphone Motorola Signature 27 - RAM 12 Go, 512 Go (Via 100€ de Bonus Reprise)",
+"url": "https://www.dealabs.com/bons-plans/motorola-signature-27-noir-512-go-3495819",
+"connu": false
+},
+"ryzen 7 9800x3d": {
+"max": 167,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Processeur AMD Ryzen 7 9800X3D - 8 cœurs / 16 threads, 96 Mo 3D V-Cache 2e gen, socket AM5, version ",
+"url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-7-9800x3d-8-coeurs-16-threads-96-mo-3d-v-cache-2e-gen-socket-am5-version-tray-sans-ventirad-3496282",
+"connu": true
 }
 },
 "trends": {
