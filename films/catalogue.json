@@ -94,5 +94,18 @@
   "ali_url": "https://fr.aliexpress.com/item/4000291895584.html",
   "accroche": "C'est une enceinte",
   "pourquoi": "Écran en pixels à personnaliser. Produit de marque (Divoom) : cher à l'achat, compare bien le prix avant de commander."
+ },
+ {
+  "q": "film toupie",
+  "nom": "Toupie magnétique en lévitation",
+  "mot": "TOUPIE",
+  "film": "toupie.mp4",
+  "prix_achat": 21.51,
+  "prix_revente": 49.9,
+  "vendus": 372,
+  "ali_url": "https://fr.aliexpress.com/item/1005010487481062.html",
+  "accroche": "Cette toupie ne touche rien",
+  "pourquoi": "On comprend en une seconde que la toupie flotte, et la plaque qui passe autour montre qu'il n'y a pas de fil. Noté 4.9/5.",
+  "auto": "2026-12-31"
  }
 ]

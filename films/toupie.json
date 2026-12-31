@@ -1,0 +1,79 @@
+{
+ "source": "https://video.aliexpress-media.com/play/u/ae_sg_item/3000004200160/p/1/e/6/t/10301/5000537966701.mp4",
+ "texte": "Regarde bien cette toupie… Elle touche rien. Elle flotte. Tu la soulèves avec une petite plaque, tout doucement… tu lâches, et elle reste en l'air. Tu cherches le fil ? Repasse la plaque autour. Y'a rien. C'est juste des aimants, et elle tourne au-dessus du socle. Écris « toupie » en commentaire, je t'envoie le lien.",
+ "voix": "toupie.wav",
+ "style": "lofi",
+ "graine": 65,
+ "plans": [
+  {
+   "mot": "Regarde",
+   "t": 27.6,
+   "x": 0.6,
+   "h": 1,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Elle",
+   "t": 24,
+   "x": 0.61,
+   "h": 1,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Tu",
+   "t": 0.6,
+   "x": 0.57,
+   "h": 1,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "tu",
+   "t": 3.3,
+   "x": 0.57,
+   "h": 1,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "et",
+   "t": 7.2,
+   "x": 0.57,
+   "h": 1,
+   "vitesse": 1
+  },
+  {
+   "mot": "Tu",
+   "t": 11.4,
+   "x": 0.57,
+   "h": 1,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "Repasse",
+   "t": 16.3,
+   "x": 0.57,
+   "h": 1,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "Y'a",
+   "t": 21.2,
+   "x": 0.59,
+   "h": 1,
+   "vitesse": 1
+  },
+  {
+   "mot": "C'est",
+   "t": 39.6,
+   "x": 0.6,
+   "h": 1,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "Écris",
+   "t": 32.8,
+   "x": 0.58,
+   "h": 1,
+   "vitesse": 0.8
+  }
+ ]
+}

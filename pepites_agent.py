@@ -343,8 +343,8 @@ def envoyer_lot(cfg, etat, cands, dry):
     neuves = [d for d in etat.get("decouvertes", []) if d.get("t", 0) > depuis]
     restantes = sum(1 for c in films() if _id(c["q"]) not in etat["produits"])
     if not restantes:
-        envoyer(cfg, "🎞️ Plus de film prêt. Je préfère ne rien publier plutôt qu'un diaporama : "
-                     "demande de nouveaux films à Claude sur ton Mac.", dry=dry)
+        envoyer(cfg, "🎞️ Plus de film prêt. Je préfère ne rien publier plutôt qu'un diaporama. "
+                     "Ton Mac en fabrique la nuit : laisse-le allumé et branché.", dry=dry)
         etat["dernier_lot"] = time.time()
         return
     envoyer(cfg, f"🔎 Recherche continue — {datetime.now():%d/%m %H:%M}\n"
