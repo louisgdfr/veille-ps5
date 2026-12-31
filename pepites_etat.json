@@ -440,7 +440,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798741732.1812496,
+"decouverte_t": 1798748957.3940263,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1431,6 +1431,36 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S62eb00b5e16e4c8e88cf2febbebc2d6cQ.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005007736915169.html",
 "t": 1798741771.6473277
+},
+{
+"q": "squishy boule pate modeler jouet",
+"nom": "Squishy boule pate modeler jouet",
+"categorie": "squishy geant",
+"prix_achat": 7.76,
+"prix_revente": 24.832,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 7.76 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "squishy boule pate modeler jouet",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Scea1f1a9962840869e7b15123265d5efQ.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005013037133294.html",
+"t": 1798748995.588736
+},
+{
+"q": "super needoh",
+"nom": "Super needoh",
+"categorie": "squishy geant",
+"prix_achat": 13.49,
+"prix_revente": 43.168000000000006,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 13.49 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "super needoh",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sef6a9fa7551c432a90106242624ce4b8W.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005013709870238.html",
+"t": 1798748995.5893257
 }
 ],
 "serie_non": 0,
@@ -1717,19 +1747,31 @@
 "url": "https://fr.aliexpress.com/item/1005013010231099.html",
 "titre": "Cheminée à vapeur",
 "t": 1798743620.0983396
+},
+"4e8ed41b": {
+"prix": 7.76,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005013037133294.html",
+"t": 1798748995.5887377
+},
+"06478fc5": {
+"prix": 13.49,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005013709870238.html",
+"t": 1798748995.5893264
 }
 },
-"theme_ali": 25,
-"dm_t": 1798745492.5350077,
+"theme_ali": 0,
+"dm_t": 1798748989.1720457,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798741971.5358274,
+"dm_compte_t": 1798745734.6226888,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-30",
-"bilan_jour": "2026-12-30",
-"com_t": 1798745518.487731,
+"bilan_jour": "2026-12-31",
+"com_t": 1798748957.394279,
 "com_vus": {},
 "com_init": true
 }
