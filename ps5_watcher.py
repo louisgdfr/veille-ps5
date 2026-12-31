@@ -563,7 +563,7 @@ def listen(cfg: dict, seconds: float):
                          else answer(cfg))
                 _telegram(token, "sendMessage", {"chat_id": owner, "text": reply,
                                                  "disable_web_page_preview": "true"})
-                log(f"Réponse Telegram à « {text[:40]} »")
+                log("Réponse Telegram envoyée")
             except Exception as e:
                 log(f"Réponse Telegram impossible : {e!r}")
     if offset:   # confirme les messages traités

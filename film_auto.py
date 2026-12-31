@@ -1,6 +1,6 @@
 """Atelier automatique : trouve un objet, regarde sa vraie vidéo, écrit, monte et rejuge le film.
 
-À lancer sur le Mac (la voix et Claude y tournent) :
+Tourne sur les serveurs de GitHub (.github/workflows/films.yml, secret CLAUDE_CODE_OAUTH_TOKEN) ou sur le Mac :
   PATH=~/.films_voix/bin:$PATH ~/.films_voix/bin/python film_auto.py 2             fabrique jusqu'à 2 films
   ... film_auto.py 1 --objet "lampe méduse"                                        à partir d'une idée
   ... film_auto.py 2 --publier                                                     les envoie aussi au bot (git push)
@@ -10,7 +10,9 @@ Règle : mieux vaut aucun film qu'un film moyen. Un film n'entre au catalogue qu
 et rien ne part sur Instagram sans le ✅ de Louis sur Telegram."""
 import io
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,14 +30,15 @@ import film
 ICI = Path(__file__).resolve().parent
 FILMS = ICI / "films"
 VUS = FILMS / "deja_vus.json"            # fiches déjà regardées, avec la raison du refus
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-CLAUDE = Path.home() / ".local/bin/claude"
+CHROME = next((c for c in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", shutil.which("google-chrome") or "") if c and Path(c).exists()), "google-chrome")
+CLAUDE = shutil.which("claude") or Path.home() / ".local/bin/claude"
 ADULTE = re.compile(r"sex|erotiq|vibr|couple|lingerie|clitor|penis|gode|tabac|cigar|couteau|arme|pistolet", re.I)
 MARQUES = re.compile(r"lego|disney|marvel|pokemon|nintendo|mario|harry|star wars|minecraft|sanrio|kitty|stitch|naruto|one piece|apple|sony", re.I)
 
 REGLES = """Règles des films validés par Louis (compte Instagram pepites.drop) :
 - 40 à 55 mots, français parlé, tutoiement, comme un pote de 22 ans qui montre un truc cool. Phrases courtes.
-- La première phrase fait regarder l'image tout de suite. Pas de « découvrez », « incroyable », « révolutionnaire ».
+- La première phrase dit la surprise elle-même, en 7 mots au plus (« Cette toupie touche rien. »). Pas de « Regarde » ni « Attends » au début.
+- Deux informations utiles que l'image seule ne donne pas (taille, matière, alimentation, montage, limite), prises dans la fiche ou visibles. Pas de « découvrez », « incroyable », « révolutionnaire ».
 - On décrit seulement ce qu'on VOIT ou ce que dit la fiche. Aucune promesse, aucun effet santé, aucun faux souvenir d'achat.
 - Aucun prix. Dernière phrase, exactement : Écris « mot » en commentaire, je t'envoie le lien.
 Exemples validés :
@@ -53,7 +56,8 @@ def claude(consigne, schema, dossier=None):
     """Claude ne reçoit que la lecture des images du dossier de travail : ni commandes, ni réseau, ni écriture."""
     r = subprocess.run([str(CLAUDE), "-p", consigne, "--output-format", "json", "--json-schema", json.dumps(schema),
                         "--tools", "Read" if dossier else "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence"],
-                       cwd=dossier or tempfile.gettempdir(), capture_output=True, text=True, timeout=400)
+                       cwd=dossier or tempfile.gettempdir(), capture_output=True, text=True, timeout=400,
+                       env={k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "TMPDIR", "USER", "LOGNAME", "CLAUDE_CODE_OAUTH_TOKEN")})
     try:
         d = json.loads(r.stdout)
         out = d.get("structured_output")
@@ -92,7 +96,7 @@ def fiche(url):
 
 
 def images(src, pas, h, debut=0.0):
-    r = subprocess.run([film._ff(), "-v", "error", "-ss", str(debut), "-i", str(src), "-vf", f"fps=1/{pas},scale=-2:{h}", "-frames:v", "44",
+    r = subprocess.run([film._ff(), "-v", "error", "-ss", str(debut), "-i", str(src), "-vf", f"fps=1/{pas},scale=-2:{h}", "-frames:v", "70",
                         "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True).stdout
     return [Image.open(io.BytesIO(b"\x89PNG" + c)).convert("RGB") for c in r.split(b"\x89PNG")[1:]]
 
@@ -118,12 +122,22 @@ def planche(src, sortie, pas, h=300, cadre=False):
     o.save(sortie, quality=88)
 
 
+def gouts():
+    """Ce que Louis a dit aimer au bot (chiffré dans l'état ; lisible seulement là où le jeton du bot existe)."""
+    try:
+        import cerveau
+        g = cerveau.gouts(lire(ICI / "pepites_etat.json", {}))
+    except Exception:
+        g = []
+    return f" Louis aime : {' ; '.join(g)}." if g else ""
+
+
 def idees(n_vues):
     cat = [c["nom"] for c in lire(FILMS / "catalogue.json", [])]
     r = claude(f"""Donne 8 recherches AliExpress en français (2 à 4 mots chacune) pour trouver de petits objets à moins de 20 €, dont le MOUVEMENT ou l'effet
 visuel surprend en deux secondes de vidéo, sans explication. Des objets précis, pas des catégories. Pas de marque, personnage, produit pour bébé, cosmétique, santé,
 arme, kit électronique. Ce qui a donné les meilleurs films : objets d'ambiance et de décoration bien filmés (lampes, sabliers, maquettes, petits objets à toucher).
-Les jouets scientifiques ont souvent du texte chinois sur la vidéo : deux recherches de ce genre au plus. Déjà faits : {', '.join(cat)}. Varie : c'est la série numéro {n_vues}.""", objet(recherches={"type": "array", "items": TXT}))
+Les jouets scientifiques ont souvent du texte chinois sur la vidéo : deux recherches de ce genre au plus. Déjà faits : {', '.join(cat)}. Varie : c'est la série numéro {n_vues}.{gouts()}""", objet(recherches={"type": "array", "items": TXT}))
     return r["recherches"][:8]
 
 
@@ -184,7 +198,7 @@ def controle_texte(s, L):
 
 def juger(d, texte, plans, L):
     """Un regard neuf sur le film terminé (film.jpg), avec la source sous les yeux pour corriger les plans."""
-    return claude(f"""Regarde film.jpg : un film vertical terminé, une vignette toutes les 0,75 s. Texte dit : « {texte} »
+    return claude(f"""Regarde film.jpg : un film vertical terminé, une vignette toutes les 0,5 s. Texte dit : « {texte} »
 Tu es un inconnu qui fait défiler Instagram, exigeant. note sur 10 : 8 = tu t'arrêtes et tu regardes jusqu'au bout. Défauts à chercher : objet coupé ou hors cadre, texte du vendeur,
 marque, visage reconnaissable, image qui contredit la phrase, plan répété, fondu ou image floue, affirmation que l'image ne montre pas.
 Si un défaut se corrige en changeant des plans, regarde aussi source.jpg (la vidéo d'origine, instants en jaune, {L:.1f} s) et rends la liste complète des plans corrigée ; sinon rends la même.
@@ -192,7 +206,7 @@ Plans actuels : {json.dumps(plans, ensure_ascii=False)}""",
                   objet(note=NB, grave=OUI, defauts=TXT, plans={"type": "array", "items": objet(mot=TXT, t=NB, x=NB, h=NB, vitesse=NB)}), d)
 
 
-def fabriquer(c, travail):
+def fabriquer(c, travail, demande=None):
     d = travail / c["id"]
     d.mkdir()
     f = fiche(c["url"])
@@ -222,7 +236,7 @@ def fabriquer(c, travail):
     mp4 = d / f"{nom}.mp4"
     for essai in range(2):
         film.monter(spec, mp4)
-        planche(mp4, d / "film.jpg", .75, 420)
+        planche(mp4, d / "film.jpg", .5, 380)
         v = juger(d, s['texte'], spec['plans'], L)
         print(f"    jugement {essai + 1} : {v['note']}/10, {v['defauts'][:200]}")
         if v["note"] >= SEUIL and not v["grave"]:
@@ -239,7 +253,7 @@ def fabriquer(c, travail):
     revente = max(9.9, round(c["prix"] * (3 if c["prix"] < 9 else 2.4) / 5) * 5 - .1)
     cat.append({"q": f"film {nom}", "nom": s["nom"], "mot": s["cle"].upper(), "film": f"{nom}.mp4", "prix_achat": c["prix"], "prix_revente": revente,
                 "vendus": c["vendus"], "ali_url": c["url"], "accroche": s["accroche"],
-                "pourquoi": s["pourquoi"] + (f" Noté {f['note']}/5." if f["note"] else ""), "auto": f"{datetime.now():%Y-%m-%d}"})
+                "pourquoi": s["pourquoi"] + (f" Noté {f['note']}/5." if f["note"] else ""), "auto": f"{datetime.now():%Y-%m-%d}", **({"demande": demande} if demande else {})})
     (FILMS / "catalogue.json").write_text(json.dumps(cat, ensure_ascii=False, indent=1))
     return nom, f"{v['note']}/10"
 
@@ -258,11 +272,17 @@ def main():
         r, but = reserve(), int(sys.argv[sys.argv.index("--reserve") + 1])
         voulu = min(voulu, but - r)
         print(f"{datetime.now():%d/%m %H:%M} : {r} film(s) en réserve, objectif {but}")
-        if voulu <= 0:
+        if voulu <= 0 and not lire(ICI / "pepites_etat.json", {}).get("idees"):
             return
+        voulu = max(voulu, 1)
     vus = lire(VUS, {})
     vus.update({m.group(1): "déjà en film" for c in lire(FILMS / "catalogue.json", []) if (m := re.search(r"/item/(\d+)", c["ali_url"]))})
-    q = [sys.argv[sys.argv.index("--objet") + 1]] if "--objet" in sys.argv else idees(len(vus))
+    faites = {c.get("demande") for c in lire(FILMS / "catalogue.json", [])}
+    demande = sys.argv[sys.argv.index("--objet") + 1] if "--objet" in sys.argv else next(
+        (i for i in lire(ICI / "pepites_etat.json", {}).get("idees", []) if i not in faites and vus.get(f"demande {i}", 0) < 3), None)
+    if demande:                              # Louis l'a demandé au bot : essayé en premier, trois passages au plus
+        vus[f"demande {demande}"] = vus.get(f"demande {demande}", 0) + 1
+    q = [demande] if demande else idees(len(vus))
     print("Recherches :", ", ".join(q))
     faits = []
     with tempfile.TemporaryDirectory() as t:
@@ -271,7 +291,7 @@ def main():
                 break
             print(f"- {c['titre'][:70]} ({c['prix']} €, {c['vendus']} vendus)", flush=True)
             try:
-                nom, raison = fabriquer(c, Path(t))
+                nom, raison = fabriquer(c, Path(t), demande)
             except Bloque as e:
                 print("  ", e)
                 break
@@ -282,11 +302,12 @@ def main():
             VUS.write_text(json.dumps(vus, ensure_ascii=False, indent=1))
             faits += [nom] if nom else []
             time.sleep(4)
+    VUS.write_text(json.dumps(vus, ensure_ascii=False, indent=1))
     print(f"{len(faits)} film(s) prêt(s) : {', '.join(faits) or 'aucun'}")
-    if faits and "--publier" in sys.argv:
+    if "--publier" in sys.argv and subprocess.run(["git", "status", "--porcelain", "films"], cwd=ICI, capture_output=True, text=True).stdout:
         g = lambda *a: subprocess.run(["git", *a], cwd=ICI, check=True)
         g("add", "films")
-        g("commit", "-qm", "Nouveaux films : " + ", ".join(faits) + "\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>")
+        g("commit", "-qm", ("Nouveaux films : " + ", ".join(faits) if faits else "Atelier : fiches regardées") + "\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>")
         g("pull", "-q", "--rebase", "--autostash")
         g("push", "-q")
 

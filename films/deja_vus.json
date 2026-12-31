@@ -29,5 +29,13 @@
  "1005007462431527": "pas de vidéo",
  "1005009436436592": "Objet banal (anneaux de musculation en silicone) et effet peu visible : une main serre un anneau, en changeant seulement de couleur. Toute la vidéo garde le même cadrage vu de dessus, sur fond blanc, sans décor ni ambiance. Les images sont propres, mais il n'y a ni surprise ni assez de plans différents pour un film au niveau des exemples.",
  "1005003976586344": "note 3.8",
- "1005008097811614": "pas de vidéo"
+ "1005008097811614": "pas de vidéo",
+ "1005013550983141": "ValueError : plans hors limites",
+ "1005013423926260": "Un seul cadrage fixe pendant 43 s : le même coin de mur et de plafond, seule la couleur change. On ne voit jamais la lampe, la télécommande, une chambre ni un geste. L'image est sombre, avec des étagères en désordre à droite. Impossible d'en tirer 7 plans vraiment différents : le film serait répétitif et moyen.",
+ "1005013092602458": "pas de vidéo",
+ "1005012895351046": "Effet trop peu visible : le ferrofluide n'est qu'une petite tache noire au centre de l'image, souvent cachée par de gros gants de travail blancs. Fond gris terne, même cadrage tout du long, aucun gros plan ni mise en situation. Le début montre les boîtes avec la marque du vendeur. Il n'y a pas assez de plans forts et variés pour égaler les exemples.",
+ "1005007617487213": "Hello Kitty est visible sur une grande partie des plans (1.8-2.6 s, 4.2-6.2 s, 9.4-10.2 s), et la marque des piles se lit de 6.6 à 9.0 s. Les tulipes allumées, seul moment fort, durent moins de 2 s en tout : le premier plan porte un gros texte chinois puis part en fondu, et les deux derniers font environ 0.6 à 0.8 s chacun, avec des particules ajoutées au montage. Il reste moins de 5 plans propres, et pas de quoi tenir une ouverture et une fin fortes.",
+ "1005012523425914": "pas de vidéo",
+ "1005008667096185": "Objet banal (une réglette LED blanche) filmé en un seul plan fixe, sur un fond sombre et terne. Seul moment fort : l'allumage et le changement de teinte, de 8 à 11,5 s, avec une image surexposée. On ne voit ni miroir, ni pièce éclairée, ni ambiance. Il n'y a pas 5 plans propres vraiment différents, et la barre horizontale est coupée en 9:16.",
+ "1005007791000038": "Le logo « SEVEN MASTER® » est posé dans l'aquarium sur presque tous les beaux plans (19 à 32 s et 36 à 39 s), avec en plus des bandeaux « Red+Green+Blue », « White+Blue » et « White ». Sans eux, il ne reste que la barre LED sur fond blanc et la pose de la ventouse (33 à 35 s) : moins de 5 plans propres et forts. Le produit reste aussi un simple tube lumineux, assez banal."
 }

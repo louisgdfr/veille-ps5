@@ -1,0 +1,47 @@
+name: Atelier films
+# Fabrique les films du bot Pépites sans ordinateur allumé : recherche, choix des plans, voix, montage, jugement.
+# Rien n'est publié ici : le bot propose ensuite chaque film sur Telegram.
+on:
+  schedule:
+    - cron: "20 1,7,13,19 * * *"
+  workflow_dispatch:
+    inputs:
+      objet: { description: "Objet voulu (facultatif)", type: string, default: "" }
+permissions:
+  contents: write
+concurrency: films
+jobs:
+  films:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - name: Claude est-il branché ?
+        id: ia
+        run: |
+          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Pas de secret CLAUDE_CODE_OAUTH_TOKEN : l'atelier en ligne attend."; fi
+      - uses: actions/checkout@v4
+        if: steps.ia.outputs.ok
+      - uses: actions/setup-python@v5
+        if: steps.ia.outputs.ok
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        if: steps.ia.outputs.ok
+        with: { path: ~/.cache/huggingface, key: voix-qwen3-1.7b-whisper-turbo }
+      - name: Outils
+        if: steps.ia.outputs.ok
+        run: |
+          sudo apt-get install -y -qq ffmpeg sox >/dev/null || true
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements-films.txt
+          npm install -g --silent @anthropic-ai/claude-code
+      - name: Fabriquer
+        if: steps.ia.outputs.ok
+        env:
+          PEPITES_TOKEN: ${{ secrets.PEPITES_TOKEN }}
+          OBJET: ${{ inputs.objet }}
+          TZ: Europe/Paris
+        run: |
+          git config user.name veille-ps5; git config user.email actions@users.noreply.github.com
+          if [ -n "$OBJET" ]; then python -u film_auto.py 1 --objet "$OBJET" --publier; else python -u film_auto.py 1 --reserve 6 --publier; fi

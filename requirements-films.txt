@@ -1,0 +1,5 @@
+numpy
+pillow
+soundfile
+qwen-tts
+faster-whisper

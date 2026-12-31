@@ -70,8 +70,11 @@ def groupes(mots):
     """Sous-titres : 1 à 4 mots, coupés à la ponctuation."""
     out, cour = [], []
     for m, (a, b) in mots:
+        if cour and sum(len(x[0]) + 1 for x in cour) + len(m) > 19:      # trop long pour tenir en grand : on coupe avant
+            out.append(cour)
+            cour = []
         cour.append((m, a, b))
-        if len(cour) >= 4 or re.search(r"[.,…?!:]\W*$", m) or sum(len(x[0]) + 1 for x in cour) > 19:
+        if len(cour) >= 4 or re.search(r"[.,…?!:]\W*$", m):
             out.append(cour)
             cour = []
     return out + ([cour] if cour else [])
@@ -92,7 +95,12 @@ def sous_titre(txt, police):
 
 
 def entendre(wav):
-    import mlx_whisper
+    try:
+        import mlx_whisper
+    except ImportError:                                # hors Mac : même modèle, sur processeur
+        from faster_whisper import WhisperModel
+        seg, _ = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8").transcribe(str(wav), language="fr", word_timestamps=True)
+        return [{"word": m.word, "start": m.start, "end": m.end} for s in seg for m in s.words]
     r = mlx_whisper.transcribe(str(wav), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="fr", word_timestamps=True)
     return [m for s in r["segments"] for m in s["words"]]
 
@@ -178,21 +186,33 @@ def hauteur(a, sr):
     return float(np.median(out))
 
 
+def _moteur_voix():
+    """La même voix partout : mlx sur le Mac, PyTorch sur processeur ailleurs (environ 5 s de calcul par seconde de voix)."""
+    try:
+        from mlx_audio.tts.utils import load
+        m = load("mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit")
+        return lambda t: np.concatenate([np.array(r.audio) for r in m.generate(text=t, instruct=VOIX, lang_code="french", temperature=0.8)]), m.sample_rate
+    except ImportError:
+        import torch
+        from qwen_tts import Qwen3TTSModel
+        m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
+        return lambda t: np.asarray(m.generate_voice_design(text=t, language="French", instruct=VOIX, temperature=0.8)[0][0], dtype=np.float32), 24000
+
+
 def dire(texte, wav, prises=8):
     """Plusieurs prises d'un seul souffle ; on garde celle dont la hauteur est la plus proche de la voix validée."""
     import soundfile as sf
-    from mlx_audio.tts.utils import load
-    m = load("mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit")
+    generer, sr = _moteur_voix()
     essais = []
     for _ in range(prises):
-        a = np.concatenate([np.array(r.audio) for r in m.generate(text=texte, instruct=VOIX, lang_code="french", temperature=0.8)])
-        essais.append((abs(hauteur(a, m.sample_rate) - HAUTEUR), a))
-        print(f"  prise : {hauteur(a, m.sample_rate):.0f} Hz, {len(a) / m.sample_rate:.1f} s", flush=True)
+        a = generer(texte)
+        essais.append((abs(hauteur(a, sr) - HAUTEUR), a))
+        print(f"  prise : {hauteur(a, sr):.0f} Hz, {len(a) / sr:.1f} s", flush=True)
         if essais[-1][0] < 10:
             break
     a = min(essais, key=lambda e: e[0])[1]
     fort = np.flatnonzero(np.abs(a) > 0.006)
-    sf.write(str(wav), a[max(0, fort[0] - 1200):fort[-1] + 2400], m.sample_rate, subtype="PCM_16")
+    sf.write(str(wav), a[max(0, fort[0] - 1200):fort[-1] + 2400], sr, subtype="PCM_16")
 
 
 if __name__ == "__main__":

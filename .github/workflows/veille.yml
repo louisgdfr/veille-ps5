@@ -35,6 +35,9 @@ jobs:
         run: |
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat >/dev/null || true
           pip install -q -r requirements-reel.txt || pip install -q piper-tts || true
+      - name: IA du bot Pépites (en arrière-plan, le bot n'attend pas)
+        run: |
+          nohup bash ia_locale.sh > /tmp/ia.log 2>&1 &
       - name: Vérification
         env:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
@@ -50,6 +53,7 @@ jobs:
           IG_CLE: ${{ secrets.IG_CLE }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          JETON_IA: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           TZ: Europe/Paris
           U2NET_HOME: ${{ github.workspace }}/modeles
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -58,9 +62,10 @@ jobs:
         run: |
           if [ "${{ inputs.test_email }}" = "true" ]; then python3 ps5_watcher.py --test-sms; exit 0; fi
           fin=$(( $(date +%s) + 60*60 ))
+          jeton="$JETON_IA"; unset JETON_IA            # réservé au bot Pépites : les autres agents ne le voient pas
           # bot Pépites branché en continu sur Telegram : réponse à la seconde (redémarre seul si le code change)
           ( while [ $(date +%s) -lt $fin ]; do
-              timeout $(( fin - $(date +%s) + 300 )) python3 pepites_agent.py --ecoute $(( fin - $(date +%s) )); c=$?; python3 sante.py pepites $c || true; [ $c -eq 0 ] || sleep 5
+              CLAUDE_CODE_OAUTH_TOKEN="$jeton" timeout $(( fin - $(date +%s) + 300 )) python3 pepites_agent.py --ecoute $(( fin - $(date +%s) )); c=$?; python3 sante.py pepites $c || true; [ $c -eq 0 ] || sleep 5
             done ) &
           ECOUTE=$!
           while [ $(date +%s) -lt $fin ]; do

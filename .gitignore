@@ -4,3 +4,4 @@ __pycache__/
 voix/
 modeles/
 ambiances/
+telegram_boite*.json

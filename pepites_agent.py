@@ -27,10 +27,10 @@ import urllib.parse
 import urllib.error
 import urllib.request
 import uuid
+import queue
 from datetime import datetime
 from pathlib import Path
 
-import boite
 import ps5_watcher as base
 
 CANDIDATS = base.BASE / "pepites_candidats.json"
@@ -296,12 +296,18 @@ def telecharger_photo(cfg, file_id: str, dossier: Path) -> str | None:
         return None
 
 
-def soumettre(cfg, etat, cands, dry):
-    deja = set(etat["produits"])
+SANS_FILM = ("🎞️ Plus de film prêt. Je préfère ne rien publier plutôt qu'un film moyen. L'atelier en cherche de nouveaux ; "
+             "tu peux aussi me dire un objet : « fais un film sur une lampe méduse ».")
+
+
+def soumettre(cfg, etat, cands, dry, voulu=None):
+    """Propose le prochain film prêt, ou celui demandé (voulu), dont le prix et la légende déjà choisis sont gardés."""
+    deja = {} if voulu else etat["produits"]
     for c in films():                          # seulement des produits filmés : plus de diaporama de photos
-        if _id(c["q"]) in deja:
-            continue
         pid = _id(c["q"])
+        if pid in deja or (voulu and pid != voulu):
+            continue
+        ancien = etat["produits"].get(pid, {})
         prix = prix_psycho(float(c.get("prix_revente") or (c.get("prix_achat") or 10) * 3))
         ali = etat.get("ali", {}).get(pid) or {}
         if c.get("film"):
@@ -309,8 +315,9 @@ def soumettre(cfg, etat, cands, dry):
             etat.setdefault("ali", {})[pid] = {**ali, "t": time.time()}
         elif ali.get("prix"):
             prix = _cible_prix(ali["prix"], prix)
-        etat["produits"][pid] = {"q": c["q"], "statut": "attente", "prix": prix, "photos": [], "t": time.time(),
-                                 "c": c}
+        etat["produits"][pid] = {"q": c["q"], "statut": "attente", "prix": ancien.get("prix") or prix, "photos": [], "t": time.time(),
+                                 "c": c, **{k: ancien[k] for k in ("legende", "sans_auto") if k in ancien}}
+        prix = etat["produits"][pid]["prix"]
         achat = ali.get("prix") or c.get("prix_achat")
         amazon = "https://www.amazon.fr/s?k=" + urllib.parse.quote_plus(c.get("recherche_amazon") or c["q"])
         texte = "\n".join(x for x in [
@@ -343,8 +350,7 @@ def envoyer_lot(cfg, etat, cands, dry):
     neuves = [d for d in etat.get("decouvertes", []) if d.get("t", 0) > depuis]
     restantes = sum(1 for c in films() if _id(c["q"]) not in etat["produits"])
     if not restantes:
-        envoyer(cfg, "🎞️ Plus de film prêt. Je préfère ne rien publier plutôt qu'un diaporama. "
-                     "Ton Mac en fabrique la nuit : laisse-le allumé et branché.", dry=dry)
+        envoyer(cfg, SANS_FILM, dry=dry)
         etat["dernier_lot"] = time.time()
         return
     envoyer(cfg, f"🔎 Recherche continue — {datetime.now():%d/%m %H:%M}\n"
@@ -518,6 +524,8 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
                    f"💬 Commente « {c.get('mot') or reel.mot_cle(nom)} » et je t'envoie le lien · envoi partout en France\n"
                    + ("Voix générée par IA · images du fabricant\n" if film else "") +
                    f"{HASHTAGS[cat]}")
+        if p.get("legende"):
+            legende = "\n".join([p["legende"], *legende.split("\n")[1 if not accroche else 2:]])
         if apercu and not dry:                 # remplacement : d'abord un aperçu, publication sur ton feu vert
             envoyer_video(cfg, sortie, f"🎬 Nouvelle version de « {nom} » (pas publiée).\nSi elle te plaît : supprime "
                                        f"l'ancienne dans Instagram/TikTok, puis appuie ici 👇",
@@ -530,7 +538,7 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
         if dry:
             print("Reel :", sortie, "\n", legende)
             return
-        liens = {}
+        liens = dict(p.get("liens") or {})         # déjà en ligne quelque part (passage interrompu) : on ne republie pas
         try:
             etape("⏳ Mise en ligne…")
             url = heberger(sortie, p)
@@ -541,19 +549,21 @@ def fabriquer_reel(cfg, etat, pid: str, dry: bool, apercu: bool = False):
             base.log(f"Pépites : hébergement impossible : {e!r}")
         import instagram
         import tiktok
-        if url and all(instagram.config()):
+        if url and "Instagram" not in liens and all(instagram.config()):
             etape("⏳ Publication Instagram…")
             try:
                 liens["Instagram"] = instagram.publier_reel(url, legende) or "https://www.instagram.com/pepites.drop/"
+                _noter_liens(etat, p, liens)
                 etapes[-1] = "✅ Publié sur Instagram"
             except Exception as e:
                 etapes[-1] = "⚠️ Instagram a refusé (détail dans le journal)"
                 base.log(f"Pépites : Instagram impossible : {e!r}")
                 p["erreur_ig"] = str(e)[:200]
-        if tiktok.actif():
+        if "TikTok" not in liens and tiktok.actif():
             etape("⏳ Publication TikTok…")
             try:
                 liens["TikTok"] = tiktok.publier(sortie, legende, ia=Path(sortie + ".ia").exists())
+                _noter_liens(etat, p, liens)
                 etapes[-1] = "✅ Publié sur TikTok"
             except Exception as e:
                 etapes[-1] = "⚠️ TikTok a refusé (détail dans le journal)"
@@ -590,6 +600,12 @@ def sauver(etat):
         os.replace(tmp, ETAT)
 
 
+def _noter_liens(etat, p, liens):
+    with VERROU:
+        p["liens"] = dict(liens)
+        sauver(etat)
+
+
 def lancer_reel(cfg, etat, pid, dry, apercu=False):
     def travail():
         try:
@@ -597,8 +613,11 @@ def lancer_reel(cfg, etat, pid, dry, apercu=False):
         except Exception as e:
             base.log(f"Pépites : Reel impossible : {e!r}")
             with VERROU:
-                etat["produits"][pid]["statut"] = "erreur"
+                en_ligne = bool(etat["produits"][pid].get("liens")) and not apercu
+                etat["produits"][pid]["statut"] = "reel" if en_ligne else "erreur"
                 sauver(etat)
+            if en_ligne:
+                return
             envoyer(cfg, f"⚠️ Le Reel a échoué ({str(e)[:150]}). Réappuie sur ✅ ou écris « pépites ».", dry=dry)
     t = threading.Thread(target=travail, daemon=False)
     t.start()
@@ -653,7 +672,7 @@ FILMS = base.BASE / "films"
 
 
 def films() -> list:
-    """Produits qui ont un vrai film prêt (fabriqué sur le Mac avec film.py), dans l'ordre du catalogue."""
+    """Produits qui ont un vrai film prêt (atelier film_auto.py), dans l'ordre du catalogue."""
     return [{**c, "categorie": "deco", "score": 10, "textes_ok": True} for c in base.load_json(FILMS / "catalogue.json", [])
             if (FILMS / c["film"]).exists()]
 
@@ -713,9 +732,10 @@ def traiter_update(cfg, etat, u: dict, dry=False):
         if choix == "pub":                       # remplacement validé après aperçu
             with VERROU:
                 p = _retrouver(etat, pid)
-                ok = bool(p) and p["statut"] != "fabrication"
+                ok = bool(p) and p["statut"] != "fabrication" and not (p["c"].get("film") and p.get("liens") and not p.get("videos"))
                 if ok:
-                    p["statut"] = "fabrication"
+                    p.update(statut="fabrication", t_oui=time.time())
+                    p.pop("liens", None)             # nouvelle version voulue : elle part sur tous les comptes
                     p.pop("msg_suivi", None)
             try:
                 base._telegram(token, "answerCallbackQuery", {"callback_query_id": cq["id"],
@@ -851,20 +871,135 @@ def traiter_update(cfg, etat, u: dict, dry=False):
             cible["photos"].append(photo)
             cible["statut"] = "fabrication"
             lancer_reel(cfg, etat, _id(cible["q"]), dry)
-    elif DEMANDE.match(t):
+    elif DEMANDE.match(t) and len(t.split()) == 1:
         with VERROU:
             envoyer_lot(cfg, etat, candidats(etat), dry)
-    elif t.startswith("prix") and actifs and re.search(r"[\d.,]+", t):
-        v = float(re.search(r"\d+(?:[.,]\d+)?", t).group().replace(",", "."))
-        actifs[0]["prix"] = f"{v:.2f} €".replace(".", ",")
-        envoyer(cfg, f"💶 Prix de « {actifs[0]['q']} » : {actifs[0]['prix']}", dry=dry)
-    elif t in ("oui", "non") and actifs and actifs[0]["statut"] == "attente":
-        traiter_update(cfg, etat, {"callback_query": {"id": "", "from": {"id": owner}, "message": {},
-                                                      "data": f"pp:{t}:{_id(actifs[0]['q'])}"}}, dry)
-    elif t:                                    # n'importe quel autre message : une proposition tout de suite
-        with VERROU:
-            envoyer_lot(cfg, etat, candidats(etat), dry)
+    elif t:                                    # tout le reste : une vraie conversation (cerveau.py), hors du fil d'écoute
+        demander_ia(cfg, etat, texte, dry)
+        return
     sauver(etat)
+
+
+QUESTIONS: queue.Queue = queue.Queue()
+
+
+def demander_ia(cfg, etat, texte, dry=False):
+    """Un seul fil réfléchit à la fois : boutons et publications continuent pendant ce temps."""
+    QUESTIONS.put(texte)
+    if dry:
+        return _ia(cfg, etat, dry)
+    if not any(getattr(f, "nom", "") == "ia" and f.is_alive() for f in FILS):
+        f = threading.Thread(target=_ia, args=(cfg, etat, dry), daemon=True)
+        f.nom = "ia"
+        f.start()
+        FILS.append(f)
+
+
+def _ia(cfg, etat, dry):
+    import cerveau
+    while True:
+        try:
+            texte = QUESTIONS.get(timeout=0 if dry else 20)
+        except queue.Empty:
+            return
+        try:
+            token, chat = _bot(cfg)
+            if not dry:
+                base._telegram(token, "sendChatAction", {"chat_id": chat, "action": "typing"})
+            with VERROU:
+                copie = json.loads(json.dumps(etat))
+            r = cerveau.penser(copie, films(), _id, texte, base.log)       # hors verrou : peut durer
+            if not r:
+                envoyer(cfg, "🤔 Je n'arrive pas à réfléchir là, tout de suite. Réessaie dans deux minutes, ou écris « pépites » "
+                             "pour voir un film.", dry=dry)
+                continue
+            with VERROU:
+                faits, apres = appliquer_ia(cfg, etat, r["actions"], dry)
+                sauver(etat)
+            message = "\n".join(x for x in [r["reponse"] if not r["actions"] else "", *faits] if x) or ("" if apres else r["reponse"] or "Je n'ai rien changé.")
+            cerveau.retenir(texte, message or "(film proposé)")
+            if message:
+                envoyer(cfg, message, dry=dry)
+            with VERROU:
+                for f in apres:
+                    f()
+                sauver(etat)
+        except Exception as e:
+            base.log(f"Pépites : conversation impossible : {type(e).__name__}")       # journal public : pas de contenu
+
+
+def appliquer_ia(cfg, etat, actions, dry):
+    """Applique les demandes vérifiées. Les confirmations sont écrites ici, d'après ce qui a vraiment changé."""
+    import cerveau
+    cat = {c["mot"].upper(): c for c in films()}
+    faits, apres = [], []
+    for a in actions:
+        n, c = a["nom"], cat.get(a["mot"])
+        pid = _id(c["q"]) if c else None
+        p = etat["produits"].get(pid) if pid else None
+        libre = p is None or p["statut"] in ("attente", "erreur", "non")
+        if c and not libre and n != "proposer":
+            faits.append(f"⚠️ « {c['nom']} » est déjà {'publié' if p['statut'] == 'reel' else 'en cours'} : je n'y touche plus.")
+        elif n == "proposer":
+            if c and not libre:
+                faits.append(f"« {c['nom']} » est déjà {'publié' if p['statut'] == 'reel' else 'en cours de publication'}.")
+            elif c:
+                apres.append(lambda pid=pid: soumettre(cfg, etat, [], dry, pid))
+            else:
+                apres.append(lambda: soumettre(cfg, etat, [], dry) or envoyer(cfg, SANS_FILM, dry=dry))
+        elif n == "publier":
+            if not p or p["statut"] == "non":
+                apres.append(lambda pid=pid: soumettre(cfg, etat, [], dry, pid))
+            else:
+                p["sans_auto"] = True
+                apres.append(lambda c=c, pid=pid: envoyer(cfg, f"Je publie « {c['nom']} » ? Appuie pour confirmer.",
+                                                          [[{"text": "✅ Oui, publie", "callback_data": f"pp:oui:{pid}"}]], dry=dry))
+        elif n == "ecarter":
+            if p and p["statut"] in ("attente", "erreur"):
+                p["statut"] = "non"
+                faits.append(f"❌ « {c['nom']} » écarté.")
+        elif n in ("prix", "legende"):
+            if not p:
+                p = _fiche_film(etat, c)
+            p["sans_auto"] = True                    # modifié par la conversation : ne part plus sans un ✅
+            if n == "prix":
+                p["prix"] = f"{a['nombre']:.2f} €".replace(".", ",")
+                marge = a["nombre"] - c["prix_achat"]
+                faits.append(f"💶 « {c['nom']} » : {p['prix']}, soit {marge:.2f} € de marge.".replace(f"{marge:.2f}", f"{marge:.2f}".replace(".", ",")))
+                if marge < 5:
+                    faits.append("⚠️ C'est peu : l'achat coûte " + f"{c['prix_achat']:.2f} €.".replace(".", ","))
+            else:
+                p["legende"] = a["texte"]
+                faits.append(f"📝 Nouvelle légende de « {c['nom']} » :\n\n{a['texte']}\n\n(J'ajoute dessous le mot à commenter et les hashtags.)")
+        elif n == "auto":
+            etat["auto_publication"] = a["oui"]
+            faits.append("⏰ OK : sans réponse de ta part après 2 h, je publie la proposition du soir." if a["oui"]
+                         else "🔒 OK : plus rien ne part sans ton ✅.")
+        elif n == "heure":
+            etat["heure_soir"] = int(a["nombre"])
+            faits.append(f"🕗 OK : la proposition du soir arrive à {int(a['nombre'])} h.")
+        elif n == "pause":
+            etat["pause"] = a["oui"]
+            faits.append("⏸️ OK, je ne propose et ne publie plus rien tout seul. Écris « reprends » quand tu veux." if a["oui"] else "▶️ C'est reparti.")
+        elif n == "idee":
+            L = etat.setdefault("idees", [])
+            if a["texte"] not in L:
+                etat["idees"] = (L + [a["texte"]])[-8:]
+            faits.append(f"🎬 Noté : un film sur « {a['texte']} ». Je te le propose ici dès qu'il est prêt, s'il est assez beau.")
+        elif n == "gout":
+            G = cerveau.gouts(etat)
+            cerveau.garder_gouts(etat, (G + [a["texte"]])[-10:])
+            faits.append(f"👍 Je retiens : {a['texte']}.")
+        elif n == "oublier_gouts":
+            etat.pop("gouts_enc", None)
+            faits.append("🧹 J'ai tout oublié de tes préférences.")
+    return faits, apres
+
+
+def _fiche_film(etat, c):
+    prix = prix_psycho(float(c.get("prix_revente") or c["prix_achat"] * 3))
+    p = etat["produits"][_id(c["q"])] = {"q": c["q"], "statut": "attente", "prix": prix, "photos": [], "t": time.time(), "c": c}
+    return p
 
 
 TEXTE_VOIX = ("Lis ce texte naturellement, comme si tu parlais à un pote (15-20 s, endroit calme) :\n\n"
@@ -897,7 +1032,7 @@ def enregistrer_voix(cfg, etat, file_id: str, duree: float, dry=False):
 def publication_auto(cfg, etat, dry):
     """« Publie toujours la meilleure idée » : si la proposition du soir reste sans réponse AUTO_DELAI,
     elle est validée toute seule (une fois par jour, jamais après une série de refus terminée)."""
-    if not etat.get("auto_publication", True):   # choix de Louis (26/12) ; il peut le couper en le disant au bot
+    if etat.get("pause") or not etat.get("auto_publication", True):   # choix de Louis (26/12) ; il peut le couper en le disant au bot
         return
     jour = datetime.now().strftime("%Y-%m-%d")
     if etat.get("auto_jour") == jour or etat.get("lot_jour") != jour:
@@ -907,7 +1042,7 @@ def publication_auto(cfg, etat, dry):
     if any(p.get("t_oui", 0) > debut_jour for _, p in produits):      # déjà un ✅ aujourd'hui
         etat["auto_jour"] = jour
         return
-    attente = sorted(((pid, p) for pid, p in produits if p["statut"] == "attente" and p["t"] > debut_jour),
+    attente = sorted(((pid, p) for pid, p in produits if p["statut"] == "attente" and p["t"] > debut_jour and not p.get("sans_auto")),
                      key=lambda x: -x[1]["t"])
     if not attente or time.time() - attente[0][1]["t"] < AUTO_DELAI:
         return
@@ -966,12 +1101,20 @@ def taches(cfg, etat, dry):
         f.start()
         FILS.append(f)
     jour = datetime.now().strftime("%Y-%m-%d")
-    if datetime.now().hour >= HEURE_SOIR and etat.get("lot_jour") != jour:
+    if not etat.get("pause") and datetime.now().hour >= etat.get("heure_soir", HEURE_SOIR) and etat.get("lot_jour") != jour:
         with VERROU:
             etat["lot_jour"] = jour
             envoyer_lot(cfg, etat, candidats(etat), dry)
             sauver(etat)
     publication_auto(cfg, etat, dry)
+    prets = [c for c in films() if c.get("demande") in etat.get("idees", [])]
+    for c in prets:                                  # un film que Louis avait demandé vient d'arriver
+        with VERROU:
+            etat["idees"].remove(c["demande"])
+            if _id(c["q"]) not in etat["produits"]:
+                envoyer(cfg, f"🎬 Ton film « {c['demande']} » est prêt :", dry=dry)
+                soumettre(cfg, etat, [], dry, _id(c["q"]))
+            sauver(etat)
     if not dry and time.time() - etat.get("dm_t", 0) > 120:        # messages privés Instagram (si reliés à Zernio)
         etat["dm_t"] = time.time()
         try:
@@ -1023,7 +1166,7 @@ def bilan_videos(cfg, etat):
 def _signature_code() -> str:
     """Empreinte du contenu du code (la date des fichiers change à chaque synchronisation git)."""
     h = hashlib.sha256()
-    for f in ("pepites_agent.py", "dm.py", "commentaires.py", "videos_produits.json", "films/catalogue.json", "ugc.py", "ambiance.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
+    for f in ("pepites_agent.py", "cerveau.py", "dm.py", "commentaires.py", "videos_produits.json", "films/catalogue.json", "ugc.py", "ambiance.py", "reel.py", "montage.py", "musique.py", "tts.py", "aliexpress.py", "instagram.py", "tiktok.py"):
         try:
             h.update((base.BASE / f).read_bytes())
         except OSError:
@@ -1049,17 +1192,17 @@ def ecouter(cfg, etat, duree: float, dry=False):
             base.log(f"Pépites : Telegram injoignable : {e!r}")
             time.sleep(5)
             continue
+        if ups:      # confirmé à Telegram avant d'agir : rien n'est traité deux fois après un redémarrage
+            offset = ups[-1]["update_id"] + 1
+            try:
+                base._telegram(token, "getUpdates", {"offset": offset, "timeout": 0, "limit": 1})
+            except Exception:
+                pass
         for u in ups:
-            offset = u["update_id"] + 1
             try:
                 traiter_update(cfg, etat, u, dry)
             except Exception as e:
                 base.log(f"Pépites : message non traité : {e!r}")
-        if ups:      # confirme tout de suite à Telegram (rien n'est traité deux fois après un redémarrage)
-            try:
-                base._telegram(token, "getUpdates", {"offset": offset, "timeout": 0})
-            except Exception:
-                pass
         if _signature_code() != code and not any(f.is_alive() for f in FILS):   # recherche ou Reel en cours : on attend
             base.log("Pépites : nouveau code reçu, redémarrage de l'écoute.")
             break
@@ -1080,6 +1223,8 @@ def main():
     for pid, p in etat["produits"].items():
         if p.get("statut") == "fabrication" and time.time() - p.get("t_oui", 0) < 3600:
             lancer_reel(cfg, etat, pid, dry)
+        elif p.get("statut") == "fabrication":       # abandonné depuis plus d'une heure : on le libère
+            p["statut"] = "reel" if p.get("liens") else "erreur"
     if "--soumettre" in sys.argv:
         envoyer_lot(cfg, etat, candidats(etat), dry)
     if "--ecoute" in sys.argv:
