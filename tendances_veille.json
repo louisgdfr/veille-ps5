@@ -1,5 +1,5 @@
 {
-"dernier": 1798740120.003899,
+"dernier": 1798742004.5850163,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -284,7 +284,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 965,
+"max": 968,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -406,7 +406,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 984,
+"max": 986,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -780,7 +780,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1289,
+"max": 1291,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2671,7 +2671,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2375,
+"max": 2381,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2748,7 +2748,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1964,
+"max": 1971,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2786,7 +2786,7 @@
 "connu": false
 },
 "entree gratuite au chateau": {
-"max": 284,
+"max": 309,
 "jours": [
 "2026-12-29",
 "2026-12-31"
@@ -2949,7 +2949,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 2308,
+"max": 2358,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3032,7 +3032,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 903,
+"max": 905,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3051,7 +3051,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3618,
+"max": 3646,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3088,7 +3088,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 898,
+"max": 911,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3116,7 +3116,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3539,
+"max": 3555,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3387,7 +3387,7 @@
 "connu": false
 },
 "machine cafe automatique ninja": {
-"max": 233,
+"max": 241,
 "jours": [
 "2026-12-31"
 ],
@@ -3405,7 +3405,7 @@
 "connu": false
 },
 "etabli pliable stanley fatmax": {
-"max": 187,
+"max": 192,
 "jours": [
 "2026-12-31"
 ],
@@ -3414,7 +3414,7 @@
 "connu": false
 },
 "bache transparente impermeable 0": {
-"max": 152,
+"max": 154,
 "jours": [
 "2026-12-31"
 ],
@@ -3423,7 +3423,7 @@
 "connu": false
 },
 "degustation gratuite tire d": {
-"max": 158,
+"max": 165,
 "jours": [
 "2026-12-31"
 ],
@@ -3438,6 +3438,15 @@
 ],
 "dernier": "Écran PC 27\" Gigabyte GS27FA - LED SS-IPS, Full-HD, 180 Hz, FreeSync",
 "url": "https://www.dealabs.com/bons-plans/ecran-pc-gigabyte-gs27fa-27-led-ss-ips-fullhd-180-hz-freesync-3495195",
+"connu": false
+},
+"flacon 760ml gel douche": {
+"max": 151,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Flacon de 760ml Gel Douche Sanex Pure - Comfort, Nourishing ou Respect",
+"url": "https://www.dealabs.com/bons-plans/gel-douche-sanex-760ml-pure-comfort-nourishing-ou-respect-3495635",
 "connu": false
 }
 },
