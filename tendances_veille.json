@@ -1,5 +1,5 @@
 {
-"dernier": 1798721400.6130757,
+"dernier": 1798723271.4257386,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -132,7 +132,7 @@
 "connu": true
 },
 "veste polaire chaude voile": {
-"max": 3302,
+"max": 3305,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -353,7 +353,7 @@
 "connu": true
 },
 "lego 77093": {
-"max": 741,
+"max": 743,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1375,7 +1375,8 @@
 "blu ray 4k ultra": {
 "max": 207,
 "jours": [
-"2026-12-27"
+"2026-12-27",
+"2026-12-31"
 ],
 "dernier": "Blu-Ray & 4K Ultra HD - Léon de Luc Besson (1994) - Version longue",
 "url": "https://www.dealabs.com/bons-plans/blu-ray-4k-ultra-hd-leon-de-luc-besson-1994-version-longue-3493721",
@@ -1490,7 +1491,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14419,
+"max": 14421,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -2670,7 +2671,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2356,
+"max": 2360,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2690,7 +2691,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3009,
+"max": 3011,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2947,7 +2948,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1957,
+"max": 1964,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3030,7 +3031,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 781,
+"max": 796,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3049,7 +3050,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 2939,
+"max": 3086,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3086,7 +3087,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 810,
+"max": 820,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3114,7 +3115,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3259,
+"max": 3300,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3268,7 +3269,7 @@
 "connu": false
 },
 "wc poser sans bride": {
-"max": 179,
+"max": 193,
 "jours": [
 "2026-12-31"
 ],
@@ -3277,7 +3278,7 @@
 "connu": false
 },
 "refroidissement pc watercooling 360mm": {
-"max": 176,
+"max": 198,
 "jours": [
 "2026-12-31"
 ],
@@ -3293,6 +3294,15 @@
 "dernier": "Blu-ray 4K + Blu-ray - La Planète des Singes : Le Nouveau Royaume",
 "url": "https://www.dealabs.com/bons-plans/blu-ray-4k-blu-ray-la-planete-des-singes-le-nouveau-royaume-3495861",
 "connu": false
+},
+"ryzen 7 9700x": {
+"max": 165,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Processeur AMD Ryzen 7 9700X – 8 cœurs / 16 threads, 3,8 à 5,5 GHz, 32 Mo de cache L3, DDR5, 65 W, s",
+"url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-7-9700x-8-coeurs-16-threads-38-a-55-ghz-32-mo-de-cache-l3-ddr5-65-w-socket-am5-3496354",
+"connu": true
 }
 },
 "trends": {
