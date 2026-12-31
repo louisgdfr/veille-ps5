@@ -417,7 +417,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798691220.3992958,
+"decouverte_t": 1798698441.2738712,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1314,6 +1314,21 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S10a199ed7bc44f8486efa23e2ae05d49i.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005012739821856.html",
 "t": 1798669612.5229197
+},
+{
+"q": "porte cles poupee death note",
+"nom": "Porte cles poupee death note",
+"categorie": "porte cle original",
+"prix_achat": 5.99,
+"prix_revente": 19.168000000000003,
+"score": 6.9,
+"pourquoi": "3 000 ventes sur AliExpress à 5.99 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "porte cles poupee death note",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S9aa28546f8e14c29b48c7fe529431bc56.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005012675649514.html",
+"t": 1798698470.9062908
 }
 ],
 "serie_non": 0,
@@ -1569,19 +1584,25 @@
 "vendus": 10000,
 "url": "https://fr.aliexpress.com/item/1005012739821856.html",
 "t": 1798669612.5229206
+},
+"e14438da": {
+"prix": 5.99,
+"vendus": 3000,
+"url": "https://fr.aliexpress.com/item/1005012675649514.html",
+"t": 1798698470.9062924
 }
 },
-"theme_ali": 11,
-"dm_t": 1798696921.831324,
+"theme_ali": 13,
+"dm_t": 1798698441.2742066,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798693398.6734314,
+"dm_compte_t": 1798697250.2829154,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-30",
 "auto_jour": "2026-12-30",
 "bilan_jour": "2026-12-30",
-"com_t": 1798696839.7235498,
+"com_t": 1798698203.3463962,
 "com_vus": {},
 "com_init": true
 }
