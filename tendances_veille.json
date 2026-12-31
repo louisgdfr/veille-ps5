@@ -1,5 +1,5 @@
 {
-"dernier": 1798728806.1488342,
+"dernier": 1798730734.218355,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1568,
+"max": 1570,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -780,7 +780,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1281,
+"max": 1284,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1491,7 +1491,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14423,
+"max": 14426,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -2417,7 +2417,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1261,
+"max": 1263,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2671,7 +2671,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2367,
+"max": 2370,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2948,7 +2948,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1991,
+"max": 1992,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3031,7 +3031,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 857,
+"max": 869,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3050,7 +3050,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3195,
+"max": 3227,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3087,7 +3087,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 836,
+"max": 838,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3115,7 +3115,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3377,
+"max": 3405,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3305,7 +3305,7 @@
 "connu": true
 },
 "the north face veste": {
-"max": 189,
+"max": 201,
 "jours": [
 "2026-12-31"
 ],
@@ -3314,7 +3314,7 @@
 "connu": true
 },
 "4 capteurs porte fenetre": {
-"max": 170,
+"max": 184,
 "jours": [
 "2026-12-31"
 ],
@@ -3323,13 +3323,40 @@
 "connu": false
 },
 "10 steaks haches pur": {
-"max": 159,
+"max": 177,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Lot de 10 Steaks Hachés Pur Bœuf 15%MG CHARAL de 100g (via 7.79€ en 2 Bons d'Achats)",
 "url": "https://www.dealabs.com/bons-plans/lot-de-10-steaks-haches-pur-boeuf-15mg-charal-de-100g-via-779eur-en-bons-dachats-3496011",
 "connu": false
+},
+"plaque bacacier gris anthracite": {
+"max": 156,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Plaque Bacacier Gris Anthracite 7016 en Acier Galvanisé - 3 x 0,9 m (soit 9.9€/m2)",
+"url": "https://www.dealabs.com/bons-plans/plaque-bacacier-gris-anthracite-7016-en-acier-galvanise-3-x-09-m-soit-99eurm2-3496079",
+"connu": false
+},
+"50 prises legrand dooxie": {
+"max": 159,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Lot de 50 Prises Legrand Dooxie 2P+T - 16 A, Bornes Automatiques, Blanc",
+"url": "https://www.dealabs.com/bons-plans/lot-de-50-prises-legrand-dooxie-2pt-16-a-bornes-automatiques-blanc-3496390",
+"connu": false
+},
+"fairphone 6": {
+"max": 153,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Smartphone Fairphone 6+ bleu cobalt 256 Go",
+"url": "https://www.dealabs.com/bons-plans/smartphone-fairphone-6-bleu-cobalt-256-go-3496253",
+"connu": true
 }
 },
 "trends": {
