@@ -416,7 +416,7 @@
 },
 "7ec54b1b": {
 "q": "film flamme",
-"statut": "attente",
+"statut": "fabrication",
 "prix": "54,90 €",
 "photos": [],
 "t": 1798743620.0983417,
@@ -435,7 +435,9 @@
 "score": 10,
 "textes_ok": true
 },
-"msg": 131
+"msg": 131,
+"t_oui": 1798750836.6649873,
+"msg_suivi": 133
 }
 },
 "jour": "2026-12-26",
@@ -1762,16 +1764,16 @@
 }
 },
 "theme_ali": 0,
-"dm_t": 1798749242.3048062,
+"dm_t": 1798750785.3743093,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798745734.6226888,
+"dm_compte_t": 1798749480.2772222,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
-"auto_jour": "2026-12-30",
+"auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798749267.8897066,
+"com_t": 1798750520.2444978,
 "com_vus": {},
 "com_init": true
 }
