@@ -1,5 +1,5 @@
 {
-"dernier": 1798704731.5647125,
+"dernier": 1798706557.2686098,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -780,7 +780,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1268,
+"max": 1269,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2415,7 +2415,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1244,
+"max": 1247,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2669,7 +2669,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2300,
+"max": 2307,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2689,7 +2689,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2988,
+"max": 2993,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2946,7 +2946,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1885,
+"max": 1893,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3029,7 +3029,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 661,
+"max": 673,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3048,7 +3048,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 1451,
+"max": 1521,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3085,7 +3085,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 674,
+"max": 692,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3113,7 +3113,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 2794,
+"max": 2870,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3141,7 +3141,7 @@
 "connu": false
 },
 "baskets puma caven iii": {
-"max": 276,
+"max": 290,
 "jours": [
 "2026-12-31"
 ],
@@ -3150,7 +3150,7 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 289,
+"max": 314,
 "jours": [
 "2026-12-31"
 ],
@@ -3159,7 +3159,7 @@
 "connu": true
 },
 "2 boites 42": {
-"max": 497,
+"max": 633,
 "jours": [
 "2026-12-31"
 ],
@@ -3195,7 +3195,7 @@
 "connu": false
 },
 "machine cafe grains krups": {
-"max": 258,
+"max": 277,
 "jours": [
 "2026-12-31"
 ],
@@ -3204,7 +3204,7 @@
 "connu": false
 },
 "velo route carbone colnago": {
-"max": 176,
+"max": 177,
 "jours": [
 "2026-12-31"
 ],
@@ -3213,7 +3213,7 @@
 "connu": false
 },
 "blu ray 4k dune": {
-"max": 167,
+"max": 179,
 "jours": [
 "2026-12-31"
 ],
@@ -3222,7 +3222,7 @@
 "connu": false
 },
 "ecran pc 27 tcl": {
-"max": 157,
+"max": 168,
 "jours": [
 "2026-12-31"
 ],
@@ -3231,12 +3231,21 @@
 "connu": false
 },
 "bureau gaming mars gaming": {
-"max": 161,
+"max": 171,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Bureau gaming Mars Gaming 100 cm fibre de carbone, acier, accessoires",
 "url": "https://www.dealabs.com/bons-plans/bureau-gaming-mars-gaming-100-cm-fibre-de-carbone-acier-accessoires-3495194",
+"connu": false
+},
+"table pliante multi usage": {
+"max": 154,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Table Pliante Multi-Usage (Via Retrait Magasin)",
+"url": "https://www.dealabs.com/bons-plans/table-pliante-3496008",
 "connu": false
 }
 },
