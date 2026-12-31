@@ -83,3 +83,12 @@ jobs:
       - name: Mémoriser les offres déjà envoyées
         if: always()
         run: bash sauver_etat.sh
+  suite:                       # le passage suivant part tout seul : plus besoin du Mac, et GitHub oublie souvent son horaire
+    needs: veille
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: { actions: write }
+    steps:
+      - run: gh workflow run veille.yml -R "$GITHUB_REPOSITORY" --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }
