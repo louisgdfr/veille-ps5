@@ -1,5 +1,5 @@
 {
-"dernier": 1798710262.7076535,
+"dernier": 1798712135.5240543,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -104,7 +104,7 @@
 "connu": true
 },
 "ps4": {
-"max": 1834,
+"max": 1837,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -284,7 +284,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 960,
+"max": 963,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -780,7 +780,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1272,
+"max": 1274,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1864,7 +1864,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1334,
+"max": 1335,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2214,7 +2214,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1482,
+"max": 1485,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2670,7 +2670,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2318,
+"max": 2321,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2690,7 +2690,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2996,
+"max": 2998,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2947,7 +2947,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1902,
+"max": 1915,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3030,7 +3030,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 687,
+"max": 694,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3049,7 +3049,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 1699,
+"max": 1802,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3086,7 +3086,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 723,
+"max": 725,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3114,7 +3114,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3075,
+"max": 3101,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3214,7 +3214,7 @@
 "connu": false
 },
 "blu ray 4k dune": {
-"max": 192,
+"max": 195,
 "jours": [
 "2026-12-31"
 ],
@@ -3223,7 +3223,7 @@
 "connu": false
 },
 "ecran pc 27 tcl": {
-"max": 186,
+"max": 193,
 "jours": [
 "2026-12-31"
 ],
@@ -3241,7 +3241,7 @@
 "connu": false
 },
 "table pliante multi usage": {
-"max": 175,
+"max": 181,
 "jours": [
 "2026-12-31"
 ],
@@ -3250,12 +3250,21 @@
 "connu": false
 },
 "etagere charges lourdes": {
-"max": 160,
+"max": 192,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Etagère Charges Lourdes - 5 Plateaux, 180x90x40cm",
 "url": "https://www.dealabs.com/bons-plans/etagere-charges-lourdes-5-plateaux-180x90x40cm-3496143",
+"connu": false
+},
+"montre zeppelin atlantic automatique": {
+"max": 152,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Montre Zeppelin Atlantic Automatique Homme 40mm 8470-5",
+"url": "https://www.dealabs.com/bons-plans/montre-zeppelin-atlantic-automatique-homme-40mm-8470-5-3495879",
 "connu": false
 }
 },
