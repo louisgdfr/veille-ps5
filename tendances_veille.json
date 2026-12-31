@@ -1,5 +1,5 @@
 {
-"dernier": 1798751322.7778435,
+"dernier": 1798753187.534053,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -146,7 +146,7 @@
 "connu": true
 },
 "sweatshirt zippe capuche north": {
-"max": 2411,
+"max": 2414,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -284,7 +284,7 @@
 "connu": true
 },
 "lego 11512": {
-"max": 968,
+"max": 970,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2023,7 +2023,7 @@
 "connu": true
 },
 "adidas chaussures": {
-"max": 1583,
+"max": 1586,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2671,7 +2671,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2391,
+"max": 2393,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2949,7 +2949,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 2474,
+"max": 2501,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3051,7 +3051,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3750,
+"max": 3765,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3088,7 +3088,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 957,
+"max": 965,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3116,7 +3116,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3621,
+"max": 3633,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3450,7 +3450,7 @@
 "connu": false
 },
 "processeur amd ryzen 5": {
-"max": 169,
+"max": 181,
 "jours": [
 "2026-12-31"
 ],
@@ -3459,7 +3459,7 @@
 "connu": false
 },
 "kit voiture rc electrique": {
-"max": 158,
+"max": 161,
 "jours": [
 "2026-12-31"
 ],
@@ -3477,7 +3477,7 @@
 "connu": false
 },
 "smartphone motorola signature 27": {
-"max": 157,
+"max": 159,
 "jours": [
 "2026-12-31"
 ],
@@ -3486,13 +3486,22 @@
 "connu": false
 },
 "ryzen 7 9800x3d": {
-"max": 167,
+"max": 179,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Processeur AMD Ryzen 7 9800X3D - 8 cœurs / 16 threads, 96 Mo 3D V-Cache 2e gen, socket AM5, version ",
 "url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-7-9800x3d-8-coeurs-16-threads-96-mo-3d-v-cache-2e-gen-socket-am5-version-tray-sans-ventirad-3496282",
 "connu": true
+},
+"enceinte portable tronsmart bang": {
+"max": 150,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Enceinte portable Tronsmart Bang 2 - 90 W, canaux 2.1, IPX6, Bluetooth 5.3, Batterie 18000 mAh, LED ",
+"url": "https://www.dealabs.com/bons-plans/enceinte-portable-tronsmart-bang-2-90-w-canaux-21-ipx6-bluetooth-53-batterie-18000-mah-led-rgb-entrepot-eu-3495837",
+"connu": false
 }
 },
 "trends": {
