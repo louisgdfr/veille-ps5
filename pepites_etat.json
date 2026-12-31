@@ -417,7 +417,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798720087.4227993,
+"decouverte_t": 1798727311.8531523,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1329,6 +1329,23 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S9aa28546f8e14c29b48c7fe529431bc56.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005012675649514.html",
 "t": 1798698470.9062908
+},
+{
+"q": "pese personne rowenta classic 2 0",
+"nom": "Pèse-personne Rowenta - Classic 2.0 Écran LED invisible, 180",
+"categorie": "hot",
+"prix_achat": 12.99,
+"prix_revente": 38.97,
+"score": 6.7,
+"pourquoi": "117° sur Dealabs : les gens se l'arrachent à 12.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Pèse-personne Rowenta - Classic 2.0 Écran LED invisible"
+],
+"recherche_amazon": "pese personne rowenta classic 2 0",
+"image": "https://static-pepper.dealabs.com/threads/raw/WtIWu/3495137_1/re/1024x1024/qt/80/3495137_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/rowenta-classic-20-pese-personne-ecran-led-invisible-180kg-blanc-plateau-large-en-verre-trempe-3495137",
+"t": 1798727333.399145
 }
 ],
 "serie_non": 0,
@@ -1592,17 +1609,17 @@
 "t": 1798698470.9062924
 }
 },
-"theme_ali": 19,
-"dm_t": 1798726771.6335328,
+"theme_ali": 21,
+"dm_t": 1798727311.8535461,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798723237.0507305,
+"dm_compte_t": 1798726908.707145,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-30",
 "auto_jour": "2026-12-30",
 "bilan_jour": "2026-12-30",
-"com_t": 1798726554.8944588,
+"com_t": 1798727221.9603791,
 "com_vus": {},
 "com_init": true
 }
