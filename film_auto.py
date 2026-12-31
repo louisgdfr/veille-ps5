@@ -308,7 +308,7 @@ def main():
     print("Recherches :", ", ".join(q))
     if not demande:                          # la prochaine série cherchera autre chose
         vus["recherches"] = (vus.get("recherches", []) + [x for x in q if x not in vus.get("recherches", [])])[-60:]
-    faits, vides, lues = [], 0, 0
+    faits, vides, lues, ferme = [], 0, 0, False
     with tempfile.TemporaryDirectory() as t:
         for c in candidats(q, vus):
             if len(faits) >= voulu or time.time() - debut > 35 * 60:      # garde le temps d'enregistrer
@@ -326,6 +326,7 @@ def main():
                 continue
             except Bloque as e:
                 print("  ", e)
+                ferme = True
                 break
             except Exception as e:
                 nom, raison = None, f"{type(e).__name__} : {str(e)[:160]}"
@@ -334,7 +335,7 @@ def main():
             VUS.write_text(json.dumps(vus, ensure_ascii=False, indent=1))
             faits += [nom] if nom else []
             time.sleep(4)
-    if demande and vides and not lues:       # AliExpress fermé ce coup-ci : cet essai ne compte pas
+    if demande and (vides or ferme) and not lues:       # AliExpress fermé ce coup-ci : cet essai ne compte pas
         vus[f"demande {demande}"] -= 1
     VUS.write_text(json.dumps(vus, ensure_ascii=False, indent=1))
     print(f"{len(faits)} film(s) prêt(s) : {', '.join(faits) or 'aucun'}")
