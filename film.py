@@ -158,16 +158,39 @@ def monter(spec, sortie, police=ICI / "polices" / "Montserrat-Black.ttf"):
     return duree
 
 
-VOIX = ("Jeune homme français de 22 ans, accent parisien naturel, parle à un ami en face de lui. Voix chaude, un peu éraillée, "
-        "débit irrégulier, vraies respirations, sourire dans la voix. Conversation, jamais publicité ni lecture.")
+VOIX = ("Jeune homme français de 22 ans, voix claire et franche, timbre médium, bien projetée, ton enjoué et direct comme un créateur "
+        "de vidéos courtes qui montre un truc cool à ses potes. Débit rapide et naturel. Jamais chuchoté, jamais suave, sans souffle dans la voix.")
+HAUTEUR = 142          # Hz : la hauteur validée ; plus bas = suave, plus haut = enfantin
 
 
-def dire(texte, wav):
-    """Une prise de voix d'un seul souffle, silences de début et de fin coupés."""
+def hauteur(a, sr):
+    """Hauteur médiane de la voix, en Hz."""
+    n, h = int(.04 * sr), int(.02 * sr)
+    blocs = [a[i:i + n] - a[i:i + n].mean() for i in range(0, len(a) - n, h)]
+    fort = max(np.sqrt((x ** 2).mean()) for x in blocs) * .12
+    lo, hi, out = sr // 350, sr // 75, []
+    for x in blocs:
+        if np.sqrt((x ** 2).mean()) >= fort:
+            r = np.correlate(x, x, "full")[n - 1:]
+            k = lo + int(r[lo:hi].argmax())
+            if r[k] > .5 * r[0]:
+                out.append(sr / k)
+    return float(np.median(out))
+
+
+def dire(texte, wav, prises=4):
+    """Plusieurs prises d'un seul souffle ; on garde celle dont la hauteur est la plus proche de la voix validée."""
     import soundfile as sf
     from mlx_audio.tts.utils import load
     m = load("mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit")
-    a = np.concatenate([np.array(r.audio) for r in m.generate(text=texte, instruct=VOIX, lang_code="french", temperature=0.85)])
+    essais = []
+    for _ in range(prises):
+        a = np.concatenate([np.array(r.audio) for r in m.generate(text=texte, instruct=VOIX, lang_code="french", temperature=0.8)])
+        essais.append((abs(hauteur(a, m.sample_rate) - HAUTEUR), a))
+        print(f"  prise : {hauteur(a, m.sample_rate):.0f} Hz, {len(a) / m.sample_rate:.1f} s", flush=True)
+        if essais[-1][0] < 10:
+            break
+    a = min(essais, key=lambda e: e[0])[1]
     fort = np.flatnonzero(np.abs(a) > 0.006)
     sf.write(str(wav), a[max(0, fort[0] - 1200):fort[-1] + 2400], m.sample_rate, subtype="PCM_16")
 
