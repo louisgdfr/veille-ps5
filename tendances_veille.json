@@ -1,5 +1,5 @@
 {
-"dernier": 1798708437.1992643,
+"dernier": 1798710262.7076535,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -485,7 +485,7 @@
 "connu": true
 },
 "lego 10316": {
-"max": 901,
+"max": 903,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1266,7 +1266,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1165,
+"max": 1167,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -2416,7 +2416,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1247,
+"max": 1249,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2670,7 +2670,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2316,
+"max": 2318,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2947,7 +2947,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1895,
+"max": 1902,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3030,7 +3030,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 675,
+"max": 687,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3049,7 +3049,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 1611,
+"max": 1699,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3086,7 +3086,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 718,
+"max": 723,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3114,7 +3114,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 2982,
+"max": 3075,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3214,7 +3214,7 @@
 "connu": false
 },
 "blu ray 4k dune": {
-"max": 187,
+"max": 192,
 "jours": [
 "2026-12-31"
 ],
@@ -3223,7 +3223,7 @@
 "connu": false
 },
 "ecran pc 27 tcl": {
-"max": 179,
+"max": 186,
 "jours": [
 "2026-12-31"
 ],
@@ -3241,12 +3241,21 @@
 "connu": false
 },
 "table pliante multi usage": {
-"max": 158,
+"max": 175,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Table Pliante Multi-Usage (Via Retrait Magasin)",
 "url": "https://www.dealabs.com/bons-plans/table-pliante-3496008",
+"connu": false
+},
+"etagere charges lourdes": {
+"max": 160,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Etagère Charges Lourdes - 5 Plateaux, 180x90x40cm",
+"url": "https://www.dealabs.com/bons-plans/etagere-charges-lourdes-5-plateaux-180x90x40cm-3496143",
 "connu": false
 }
 },
@@ -3261,6 +3270,9 @@
 ],
 "2026-12-29": [
 "xbox game pass"
+],
+"2026-12-31": [
+"jordan bardella"
 ]
 }
 }
