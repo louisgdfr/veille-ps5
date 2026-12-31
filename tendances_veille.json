@@ -1,5 +1,5 @@
 {
-"dernier": 1798717691.440496,
+"dernier": 1798719535.3865175,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -780,7 +780,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1277,
+"max": 1279,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1713,7 +1713,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 1224,
+"max": 1226,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -2670,7 +2670,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2343,
+"max": 2349,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2690,7 +2690,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3004,
+"max": 3007,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2947,7 +2947,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1928,
+"max": 1945,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3030,7 +3030,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 756,
+"max": 771,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3049,7 +3049,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 2514,
+"max": 2774,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3086,7 +3086,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 792,
+"max": 797,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3114,7 +3114,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3192,
+"max": 3225,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3250,7 +3250,7 @@
 "connu": false
 },
 "etagere charges lourdes": {
-"max": 290,
+"max": 326,
 "jours": [
 "2026-12-31"
 ],
@@ -3259,7 +3259,7 @@
 "connu": false
 },
 "montre zeppelin atlantic automatique": {
-"max": 177,
+"max": 185,
 "jours": [
 "2026-12-31"
 ],
@@ -3268,12 +3268,30 @@
 "connu": false
 },
 "wc poser sans bride": {
-"max": 159,
+"max": 167,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "[Via app] Pack WC à poser sans bride blanc Hansgrohe Moventa S (via 30€ d'ODR)",
 "url": "https://www.dealabs.com/bons-plans/via-app-pack-wc-a-poser-sans-bride-blanc-hansgrohe-moventa-s-via-30eur-dodr-3495313",
+"connu": false
+},
+"refroidissement pc watercooling 360mm": {
+"max": 163,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Refroidissement PC Watercooling 360mm PCCooler DS360Pro Digital - avec Moniteur Numérique, TDP 315W ",
+"url": "https://www.dealabs.com/bons-plans/watercooling-360mm-pccooler-ds360pro-digital-refroidissement-avec-moniteur-numeriquetdp-315w-3496214",
+"connu": false
+},
+"blu ray 4k +": {
+"max": 152,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Blu-ray 4K + Blu-ray - La Planète des Singes : Le Nouveau Royaume",
+"url": "https://www.dealabs.com/bons-plans/blu-ray-4k-blu-ray-la-planete-des-singes-le-nouveau-royaume-3495861",
 "connu": false
 }
 },
