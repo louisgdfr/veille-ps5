@@ -58,5 +58,23 @@
  "1005009675596459": "La vidéo montre un nébuliseur médical (« Mesh Nebulizer » sur la boîte, « Portable Nebulizers » à l'écran), alors que la fiche le présente comme un vaporisateur de beauté pour le visage : on ne peut pas le présenter honnêtement, et c'est un appareil de santé. En plus, un texte du vendeur (« Batteries type », « Usb recharge type ») est incrusté sur tous les plans où la vapeur sort, à hauteur du jet, donc impossible à couper proprement. Il reste moins de 5 plans propres, sur un fond noir, avec un effet peu spectaculaire.",
  "1005013696419948": "Même objet qu'un film déjà fait : la « Lampe cube aurore » (cube lumineux, 16 couleurs, télécommande, reflets d'eau aux murs). En plus, la source est un diaporama de 6 images fixes qui ressemblent à des images de synthèse ou des montages, sans vrai mouvement d'eau. Quatre portent du texte vendeur ou des étiquettes, et il ne reste que 2 plans propres (5.0-7.4 s et 7.8-9.8 s), loin des 5 demandés.",
  "1005010383857621": "déjà en film",
- "demande lampe méduse aquarium": 1
+ "demande lampe méduse aquarium": 1,
+ "recherches": [
+  "lampe méduse aquarium",
+  "sablier magnétique limaille",
+  "lampe tulipes miroir",
+  "fontaine encens cascade",
+  "projecteur vagues d'eau",
+  "humidificateur goutte antigravité",
+  "sculpture cinétique éolienne",
+  "ferrofluide bouteille dansant",
+  "pendule Newton boules acier",
+  "mobile cinétique bois hélice",
+  "bougeoir carrousel rotatif",
+  "pendule vagues perles acier",
+  "lampe coucher de soleil",
+  "lampe boule plasma",
+  "lampe lave",
+  "horloge à eau gouttes lévitation"
+ ]
 }

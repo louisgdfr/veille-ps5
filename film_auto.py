@@ -143,7 +143,8 @@ def idees(n_vues):
     r = claude(f"""Donne 8 recherches AliExpress en français (2 à 4 mots chacune) pour trouver de petits objets à moins de 20 €, dont le MOUVEMENT ou l'effet
 visuel surprend en deux secondes de vidéo, sans explication. Des objets précis, pas des catégories. Pas de marque, personnage, produit pour bébé, cosmétique, santé,
 arme, kit électronique. Ce qui a donné les meilleurs films : objets d'ambiance et de décoration bien filmés (lampes, sabliers, maquettes, petits objets à toucher).
-Les jouets scientifiques ont souvent du texte chinois sur la vidéo : deux recherches de ce genre au plus. Déjà faits : {', '.join(cat)}. Varie : c'est la série numéro {n_vues}.{gouts()}""", objet(recherches={"type": "array", "items": TXT}))
+Les jouets scientifiques ont souvent du texte chinois sur la vidéo : deux recherches de ce genre au plus. Déjà faits : {', '.join(cat)}.
+Déjà cherché, propose d'autres objets : {', '.join(lire(VUS, {}).get("recherches", [])[-60:]) or "rien"}. Varie : c'est la série numéro {n_vues}.{gouts()}""", objet(recherches={"type": "array", "items": TXT}))
     return r["recherches"][:8]
 
 
@@ -305,6 +306,8 @@ def main():
         vus[f"demande {demande}"] = vus.get(f"demande {demande}", 0) + 1
     q = [demande] if demande else idees(len(vus))
     print("Recherches :", ", ".join(q))
+    if not demande:                          # la prochaine série cherchera autre chose
+        vus["recherches"] = (vus.get("recherches", []) + [x for x in q if x not in vus.get("recherches", [])])[-60:]
     faits, vides = [], 0
     with tempfile.TemporaryDirectory() as t:
         for c in candidats(q, vus):
