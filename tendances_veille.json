@@ -1,6 +1,6 @@
 {
-"dernier": 1798738222.6161478,
-"resume": "2026-12-30",
+"dernier": 1798740120.003899,
+"resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
 "max": 183,
@@ -780,7 +780,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1286,
+"max": 1289,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1491,7 +1491,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14428,
+"max": 14429,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -2671,7 +2671,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2372,
+"max": 2375,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2691,7 +2691,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3021,
+"max": 3023,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2786,7 +2786,7 @@
 "connu": false
 },
 "entree gratuite au chateau": {
-"max": 264,
+"max": 284,
 "jours": [
 "2026-12-29",
 "2026-12-31"
@@ -2949,7 +2949,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 2280,
+"max": 2308,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3032,7 +3032,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 895,
+"max": 903,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3051,7 +3051,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3574,
+"max": 3618,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3088,7 +3088,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 888,
+"max": 898,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3116,7 +3116,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3525,
+"max": 3539,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3333,7 +3333,7 @@
 "connu": false
 },
 "plaque bacacier gris anthracite": {
-"max": 211,
+"max": 220,
 "jours": [
 "2026-12-31"
 ],
@@ -3342,7 +3342,7 @@
 "connu": false
 },
 "50 prises legrand dooxie": {
-"max": 232,
+"max": 246,
 "jours": [
 "2026-12-31"
 ],
@@ -3360,7 +3360,7 @@
 "connu": true
 },
 "ryzen 7 5700x": {
-"max": 204,
+"max": 214,
 "jours": [
 "2026-12-31"
 ],
@@ -3369,7 +3369,7 @@
 "connu": true
 },
 "paquet 1 kg cafe": {
-"max": 213,
+"max": 232,
 "jours": [
 "2026-12-31"
 ],
@@ -3387,7 +3387,7 @@
 "connu": false
 },
 "machine cafe automatique ninja": {
-"max": 215,
+"max": 233,
 "jours": [
 "2026-12-31"
 ],
@@ -3405,12 +3405,39 @@
 "connu": false
 },
 "etabli pliable stanley fatmax": {
-"max": 179,
+"max": 187,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Établi pliable Stanley FatMax FMST1-75672 max 450 kg",
 "url": "https://www.dealabs.com/bons-plans/etabli-pliant-stanley-fatmax-express-fmst1-75672-charge-450-kg-3496371",
+"connu": false
+},
+"bache transparente impermeable 0": {
+"max": 152,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Bâche transparente imperméable 0,35mm avec œillets et corde - 1.5 x 2.5M (Vendeur Tiers)",
+"url": "https://www.dealabs.com/bons-plans/bache-transparente-impermeable-035mm-avec-oeillets-et-corde-terrassebalcon-3496047",
+"connu": false
+},
+"degustation gratuite tire d": {
+"max": 158,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Dégustation gratuite de tire d'érable - La Giettaz (73)",
+"url": "https://www.dealabs.com/bons-plans/degustation-gratuite-de-tire-derable-a-la-giettaz-la-giettaz-73-3496222",
+"connu": false
+},
+"ecran pc 27 gigabyte": {
+"max": 154,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Écran PC 27\" Gigabyte GS27FA - LED SS-IPS, Full-HD, 180 Hz, FreeSync",
+"url": "https://www.dealabs.com/bons-plans/ecran-pc-gigabyte-gs27fa-27-led-ss-ips-fullhd-180-hz-freesync-3495195",
 "connu": false
 }
 },
