@@ -1,5 +1,5 @@
 {
-"dernier": 1798679017.334865,
+"dernier": 1798681048.6101503,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -132,7 +132,7 @@
 "connu": true
 },
 "veste polaire chaude voile": {
-"max": 3299,
+"max": 3300,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1712,7 +1712,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 1214,
+"max": 1216,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -2669,7 +2669,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2261,
+"max": 2264,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2689,7 +2689,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2942,
+"max": 2945,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2746,7 +2746,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1920,
+"max": 1922,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2946,7 +2946,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1739,
+"max": 1761,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3019,7 +3019,7 @@
 "connu": false
 },
 "casio vintage": {
-"max": 435,
+"max": 437,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3047,14 +3047,14 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 1155,
+"max": 1162,
 "jours": [
 "2026-12-30",
 "2026-12-31"
 ],
 "dernier": "Ecran PC 32\" Samsung Odyssey G5 (S32CG554EU) - QHD (2560x1440), 165Hz, Dalle VA, Incurvé, HDR10, 1ms",
 "url": "https://www.dealabs.com/bons-plans/ecran-pc-32-samsung-odyssey-g5-s32cg554eu-qhd-2560x1440-165hz-dalle-va-incurve-hdr10-1ms-freesync-3495769",
-"connu": false
+"connu": true
 },
 "4 cadenas burg wachter": {
 "max": 198,
@@ -3084,7 +3084,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 597,
+"max": 607,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3112,7 +3112,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 2371,
+"max": 2396,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3122,7 +3122,7 @@
 "connu": true
 },
 "caisson basses sans fil": {
-"max": 154,
+"max": 157,
 "jours": [
 "2026-12-31"
 ],
@@ -3140,7 +3140,7 @@
 "connu": false
 },
 "baskets puma caven iii": {
-"max": 168,
+"max": 174,
 "jours": [
 "2026-12-31"
 ],
@@ -3149,13 +3149,22 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 158,
+"max": 164,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Pull col roulé 100% coton Lacoste - tailles XS à XXL",
 "url": "https://www.dealabs.com/bons-plans/via-app-pull-col-roule-100-coton-lacoste-tailles-xs-a-xxl-3479112",
 "connu": true
+},
+"2 boites 42": {
+"max": 166,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Lot de 2 boîtes de 42 pièces de Ferrero Rocher (via bon d'achat de 10€)",
+"url": "https://www.dealabs.com/bons-plans/lot-de-2-boites-de-40-pieces-de-ferrero-rocher-chocolat-enrobees-de-chocolat-au-lait-et-noisette-via-bon-dachat-de-20eur-3496021",
+"connu": false
 }
 },
 "trends": {
