@@ -1,5 +1,5 @@
 {
-"dernier": 1798747575.7796621,
+"dernier": 1798749512.4050817,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -2417,7 +2417,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1268,
+"max": 1271,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2671,7 +2671,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2388,
+"max": 2391,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2949,7 +2949,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 2441,
+"max": 2451,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3032,7 +3032,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 911,
+"max": 913,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3051,7 +3051,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3718,
+"max": 3735,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3088,7 +3088,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 941,
+"max": 947,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3116,7 +3116,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3593,
+"max": 3614,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3414,7 +3414,7 @@
 "connu": false
 },
 "bache transparente impermeable 0": {
-"max": 166,
+"max": 173,
 "jours": [
 "2026-12-31"
 ],
@@ -3450,12 +3450,30 @@
 "connu": false
 },
 "processeur amd ryzen 5": {
-"max": 155,
+"max": 163,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Processeur AMD Ryzen 5 7500F – 6 cœurs / 12 threads, 3,7 GHz à 5 GHz, 32 Mo de cache L3, DDR5, 65 W,",
 "url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-5-7500f-6-coeurs-12-threads-37-ghz-a-5-ghz-32-mo-de-cache-l3-ddr5-65-w-socket-am5-3496307",
+"connu": false
+},
+"kit voiture rc electrique": {
+"max": 150,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Kit Voiture RC électrique classique à monter Tamiya VW Coccinelle RC 1/10 M-06 - vendu sans batterie",
+"url": "https://www.dealabs.com/bons-plans/kit-voiture-rc-electrique-classique-a-monter-tamiya-vw-coccinelle-voiture-rc-110-m-06-3495936",
+"connu": false
+},
+"velo route carbone giant": {
+"max": 151,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Vélo Route Carbone Giant TCR Advanced 1 Purple Haze - Shimano 105 Di2 12v, pneus tubeless 28 mm, tig",
+"url": "https://www.dealabs.com/bons-plans/velo-route-carbone-giant-tcr-advanced-1-purple-haze-shimano-105-di2-12v-pneus-tubeless-28-mm-tige-carbone-82-kg-3496242",
 "connu": false
 }
 },
