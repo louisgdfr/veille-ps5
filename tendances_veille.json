@@ -1,5 +1,5 @@
 {
-"dernier": 1798726942.4007502,
+"dernier": 1798728806.1488342,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -406,7 +406,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 979,
+"max": 981,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -780,7 +780,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1279,
+"max": 1281,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1491,7 +1491,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14421,
+"max": 14423,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -1714,7 +1714,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 1228,
+"max": 1231,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -1865,7 +1865,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1335,
+"max": 1337,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2023,7 +2023,7 @@
 "connu": true
 },
 "adidas chaussures": {
-"max": 1572,
+"max": 1578,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2215,7 +2215,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1485,
+"max": 1487,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2417,7 +2417,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1259,
+"max": 1261,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2671,7 +2671,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2365,
+"max": 2367,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2691,7 +2691,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3014,
+"max": 3016,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2948,7 +2948,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1987,
+"max": 1991,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3031,7 +3031,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 845,
+"max": 857,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3050,7 +3050,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3161,
+"max": 3195,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3087,7 +3087,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 832,
+"max": 836,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3115,7 +3115,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3334,
+"max": 3377,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3296,7 +3296,7 @@
 "connu": false
 },
 "ryzen 7 9700x": {
-"max": 199,
+"max": 219,
 "jours": [
 "2026-12-31"
 ],
@@ -3305,7 +3305,7 @@
 "connu": true
 },
 "the north face veste": {
-"max": 166,
+"max": 189,
 "jours": [
 "2026-12-31"
 ],
@@ -3314,12 +3314,21 @@
 "connu": true
 },
 "4 capteurs porte fenetre": {
-"max": 160,
+"max": 170,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Lot de 4 capteurs de porte/fenêtre SONOFF SNZB-04PR2 SenseGuard DW Gen2 - Zigbee, alertes sabotage, ",
 "url": "https://www.dealabs.com/bons-plans/lot-de-4-capteurs-de-portefenetre-sonoff-snzb-04pr2-senseguard-dw-gen2-zigbee-alertes-sabotage-piles-aaa-home-assistant-3496308",
+"connu": false
+},
+"10 steaks haches pur": {
+"max": 159,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Lot de 10 Steaks Hachés Pur Bœuf 15%MG CHARAL de 100g (via 7.79€ en 2 Bons d'Achats)",
+"url": "https://www.dealabs.com/bons-plans/lot-de-10-steaks-haches-pur-boeuf-15mg-charal-de-100g-via-779eur-en-bons-dachats-3496011",
 "connu": false
 }
 },
@@ -3336,7 +3345,8 @@
 "xbox game pass"
 ],
 "2026-12-31": [
-"jordan bardella"
+"jordan bardella",
+"rupture conventionnelle"
 ]
 }
 }
