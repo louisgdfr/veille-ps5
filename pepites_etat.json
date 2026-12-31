@@ -417,7 +417,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798727311.8531523,
+"decouverte_t": 1798734523.3308403,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1346,6 +1346,21 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/WtIWu/3495137_1/re/1024x1024/qt/80/3495137_1.jpg",
 "url": "https://www.dealabs.com/bons-plans/rowenta-classic-20-pese-personne-ecran-led-invisible-180kg-blanc-plateau-large-en-verre-trempe-3495137",
 "t": 1798727333.399145
+},
+{
+"q": "tapis bain relief 3d antiderapant",
+"nom": "Tapis bain relief 3d antiderapant",
+"categorie": "gadget salle de bain",
+"prix_achat": 5.99,
+"prix_revente": 19.168000000000003,
+"score": 7.1,
+"pourquoi": "30 000 ventes sur AliExpress à 5.99 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "tapis bain relief 3d antiderapant",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S1027660567ca4336a6f375ee898cdc92I.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005006862248805.html",
+"t": 1798734553.4877555
 }
 ],
 "serie_non": 0,
@@ -1607,19 +1622,25 @@
 "vendus": 3000,
 "url": "https://fr.aliexpress.com/item/1005012675649514.html",
 "t": 1798698470.9062924
+},
+"6a506755": {
+"prix": 5.99,
+"vendus": 30000,
+"url": "https://fr.aliexpress.com/item/1005006862248805.html",
+"t": 1798734553.487758
 }
 },
-"theme_ali": 21,
-"dm_t": 1798734239.958146,
+"theme_ali": 23,
+"dm_t": 1798734462.9280877,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798730701.8083649,
+"dm_compte_t": 1798734463.4494128,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-30",
 "auto_jour": "2026-12-30",
 "bilan_jour": "2026-12-30",
-"com_t": 1798734129.4153285,
+"com_t": 1798734463.8512769,
 "com_vus": {},
 "com_init": true
 }
