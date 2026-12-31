@@ -1,5 +1,5 @@
 {
-"dernier": 1798730734.218355,
+"dernier": 1798732588.1214733,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -90,7 +90,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2644,
+"max": 2646,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -406,7 +406,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 981,
+"max": 984,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1093,7 +1093,7 @@
 "connu": false
 },
 "lego 71052": {
-"max": 380,
+"max": 382,
 "jours": [
 "2026-12-26",
 "2026-12-31"
@@ -2691,7 +2691,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3016,
+"max": 3017,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2788,7 +2788,8 @@
 "entree gratuite au chateau": {
 "max": 219,
 "jours": [
-"2026-12-29"
+"2026-12-29",
+"2026-12-31"
 ],
 "dernier": "Entrée gratuite au Chateau d’Angers - Maine-et-Loire (49)",
 "url": "https://www.dealabs.com/bons-plans/entree-gratuite-chateau-dangers-49-maine-et-loire-3495049",
@@ -2948,7 +2949,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1992,
+"max": 1998,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3031,7 +3032,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 869,
+"max": 871,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3050,7 +3051,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3227,
+"max": 3255,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3087,7 +3088,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 838,
+"max": 840,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3115,7 +3116,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3405,
+"max": 3435,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3305,7 +3306,7 @@
 "connu": true
 },
 "the north face veste": {
-"max": 201,
+"max": 212,
 "jours": [
 "2026-12-31"
 ],
@@ -3323,7 +3324,7 @@
 "connu": false
 },
 "10 steaks haches pur": {
-"max": 177,
+"max": 190,
 "jours": [
 "2026-12-31"
 ],
@@ -3332,7 +3333,7 @@
 "connu": false
 },
 "plaque bacacier gris anthracite": {
-"max": 156,
+"max": 168,
 "jours": [
 "2026-12-31"
 ],
@@ -3341,7 +3342,7 @@
 "connu": false
 },
 "50 prises legrand dooxie": {
-"max": 159,
+"max": 166,
 "jours": [
 "2026-12-31"
 ],
@@ -3350,13 +3351,40 @@
 "connu": false
 },
 "fairphone 6": {
-"max": 153,
+"max": 158,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Smartphone Fairphone 6+ bleu cobalt 256 Go",
 "url": "https://www.dealabs.com/bons-plans/smartphone-fairphone-6-bleu-cobalt-256-go-3496253",
 "connu": true
+},
+"ryzen 7 5700x": {
+"max": 154,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Processeur AMD Ryzen 7 5700X – 8 cœurs / 16 threads, 3,4 GHz à 4,6 GHz, 32 Mo de cache L3, 65 W, soc",
+"url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-7-5700x-8-coeurs-16-threads-34-ghz-a-46-ghz-32-mo-de-cache-l3-65-w-socket-am4-3496297",
+"connu": true
+},
+"paquet 1 kg cafe": {
+"max": 168,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Paquet de 1 kg de Café Méo en Grains Espresso Torréfaction à l'italienne Corsé (via 7.56€ en bons d'",
+"url": "https://www.dealabs.com/bons-plans/paquet-de-1-kg-de-cafe-meo-en-grains-espresso-torrefaction-a-litalienne-corse-via-756eur-en-bons-dachats-3496402",
+"connu": false
+},
+"chaussure running nike vomero": {
+"max": 151,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Chaussure de running Nike Vomero Plus - Racer Blue-chalk , Tailles : du 41 au 46",
+"url": "https://www.dealabs.com/bons-plans/chaussure-de-running-nike-vomero-plus-racer-blue-chalk-tailles-du-41-au-46-3496229",
+"connu": false
 }
 },
 "trends": {
