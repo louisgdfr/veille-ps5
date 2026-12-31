@@ -178,7 +178,7 @@ def hauteur(a, sr):
     return float(np.median(out))
 
 
-def dire(texte, wav, prises=4):
+def dire(texte, wav, prises=8):
     """Plusieurs prises d'un seul souffle ; on garde celle dont la hauteur est la plus proche de la voix validée."""
     import soundfile as sf
     from mlx_audio.tts.utils import load

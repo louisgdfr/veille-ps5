@@ -1,0 +1,57 @@
+{
+ "source": "https://video.aliexpress-media.com/play/u/ae_sg_item/3000004200160/p/1/e/6/t/10301/5000613318129.mp4",
+ "style": "lofi",
+ "graine": 9,
+ "texte": "C'est une cerise, une tomate, une pastèque ? Franchement, on s'en fiche. Regarde… tu l'écrases. Et elle revient, tout doucement. Ça sert à rien. Mais tu la poses sur ton bureau, et ta main y retourne toute seule. Écris « fruit » en commentaire, je t'envoie le lien.",
+ "plans": [
+  {
+   "mot": "C'est",
+   "t": 0.6,
+   "x": 0.5,
+   "vitesse": 1
+  },
+  {
+   "mot": "Franchement",
+   "t": 4.4,
+   "x": 0.5,
+   "vitesse": 1
+  },
+  {
+   "mot": "Regarde",
+   "t": 7.4,
+   "x": 0.5,
+   "vitesse": 1
+  },
+  {
+   "mot": "Et",
+   "t": 10.5,
+   "x": 0.5,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Ça",
+   "t": 13.0,
+   "x": 0.5,
+   "vitesse": 1
+  },
+  {
+   "mot": "Mais",
+   "t": 5.6,
+   "x": 0.5,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "et",
+   "t": 15.0,
+   "x": 0.5,
+   "vitesse": 1
+  },
+  {
+   "mot": "Écris",
+   "t": 18.5,
+   "x": 0.5,
+   "vitesse": 0.9
+  }
+ ],
+ "voix": "fruit.wav"
+}

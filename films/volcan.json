@@ -1,0 +1,75 @@
+{
+ "source": "https://video.aliexpress-media.com/play/u/ae_sg_item/3000001155656/p/1/e/6/t/10301/5000477704520.mp4",
+ "voix": "volcan.wav",
+ "style": "lofi",
+ "graine": 13,
+ "texte": "Regarde ce qui se passe dedans. On dirait un petit volcan qui se réveille. C'est du sable, dans un liquide. Tu le retournes, et ça recommence. Y'en a un rouge, un bleu, un blanc. Tu le poses sur ton bureau… et tu décroches deux minutes. Écris « volcan » en commentaire, je t'envoie le lien.",
+ "plans": [
+  {
+   "mot": "Regarde",
+   "t": 6.2,
+   "x": 0.53,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "On",
+   "t": 3.4,
+   "x": 0.66,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "C'est",
+   "t": 10.6,
+   "x": 0.5,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Tu",
+   "t": 17.6,
+   "x": 0.4,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "et",
+   "t": 6.2,
+   "x": 0.5,
+   "vitesse": 0.4
+  },
+  {
+   "mot": "un",
+   "t": 4.6,
+   "x": 0.6,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "un",
+   "t": 8.3,
+   "x": 0.58,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "un",
+   "t": 20.9,
+   "x": 0.8,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Tu",
+   "t": 0.4,
+   "x": 0.6,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "et",
+   "t": 11.3,
+   "x": 0.5,
+   "vitesse": 0.3
+  },
+  {
+   "mot": "Écris",
+   "t": 21.0,
+   "x": 0.55,
+   "vitesse": 0.6
+  }
+ ]
+}

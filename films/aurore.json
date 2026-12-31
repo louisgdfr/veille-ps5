@@ -1,0 +1,75 @@
+{
+ "source": "https://video.aliexpress-media.com/play/u/ae_sg_item/3000903531023/p/1/e/6/t/10301/5000205194700.mp4",
+ "style": "lofi",
+ "graine": 11,
+ "texte": "T'éteins la lumière… et regarde ton plafond. On dirait que t'es sous l'eau. C'est juste ce petit cube, posé à côté du lit. Tu changes la couleur : bleu, orange, rouge… et t'as plus la même chambre. Écris « cube » en commentaire, je t'envoie le lien.",
+ "plans": [
+  {
+   "mot": "T'éteins",
+   "t": 0.2,
+   "x": 0.42,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "et",
+   "t": 2.2,
+   "x": 0.45,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "On",
+   "t": 3.4,
+   "x": 0.5,
+   "vitesse": 0.6
+  },
+  {
+   "mot": "C'est",
+   "t": 14.1,
+   "x": 0.5,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "posé",
+   "t": 4.95,
+   "x": 0.5,
+   "vitesse": 0.7
+  },
+  {
+   "mot": "Tu",
+   "t": 0.6,
+   "x": 0.42,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "bleu",
+   "t": 6.5,
+   "x": 0.6,
+   "vitesse": 1
+  },
+  {
+   "mot": "orange",
+   "t": 8.6,
+   "x": 0.55,
+   "vitesse": 1
+  },
+  {
+   "mot": "rouge",
+   "t": 12.4,
+   "x": 0.5,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "et",
+   "t": 9.6,
+   "x": 0.55,
+   "vitesse": 0.6
+  },
+  {
+   "mot": "Écris",
+   "t": 7.0,
+   "x": 0.55,
+   "vitesse": 0.35
+  }
+ ],
+ "voix": "aurore.wav"
+}

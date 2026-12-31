@@ -1,0 +1,87 @@
+{
+ "source": "https://video.aliexpress-media.com/play/u/ae_sg_item/2255627035/p/1/e/6/t/10301/5000123932522.mp4",
+ "style": "lofi",
+ "graine": 5,
+ "texte": "Regarde bien cette librairie. La porte s'ouvre. Y'a des livres, une horloge, une petite lampe allumée. Sauf que… elle tient dans ta bibliothèque. C'est une maquette en bois, tu la montes toi-même, pièce par pièce. Et quand c'est fini, tu la glisses entre tes livres. Écris « librairie » en commentaire, je t'envoie le lien.",
+ "plans": [
+  {
+   "mot": "Regarde",
+   "t": 6.35,
+   "x": 0.52,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "La",
+   "t": 2.0,
+   "x": 0.45,
+   "vitesse": 1
+  },
+  {
+   "mot": "Y'a",
+   "t": 18.2,
+   "x": 0.4,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "une",
+   "t": 18.6,
+   "x": 0.88,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "une",
+   "t": 14.2,
+   "x": 0.24,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Sauf",
+   "t": 30.0,
+   "x": 0.5,
+   "vitesse": 1
+  },
+  {
+   "mot": "elle",
+   "t": 25.2,
+   "x": 0.52,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "C'est",
+   "t": 11.15,
+   "x": 0.5,
+   "vitesse": 0.3
+  },
+  {
+   "mot": "tu",
+   "t": 20.3,
+   "x": 0.5,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "pièce",
+   "t": 21.6,
+   "x": 0.5,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Et",
+   "t": 23.2,
+   "x": 0.42,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "tu",
+   "t": 16.6,
+   "x": 0.62,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Écris",
+   "t": 26.2,
+   "x": 0.52,
+   "vitesse": 0.8
+  }
+ ],
+ "voix": "librairie.wav"
+}
