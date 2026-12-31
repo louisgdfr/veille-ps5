@@ -1,5 +1,5 @@
 {
-"dernier": 1798743877.0852096,
+"dernier": 1798745765.6053202,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -2417,7 +2417,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1266,
+"max": 1268,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2671,7 +2671,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2386,
+"max": 2388,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2748,7 +2748,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1976,
+"max": 1979,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2949,7 +2949,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 2371,
+"max": 2415,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3032,7 +3032,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 905,
+"max": 906,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3051,7 +3051,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3682,
+"max": 3704,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3088,7 +3088,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 918,
+"max": 933,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3116,7 +3116,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3579,
+"max": 3589,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3414,7 +3414,7 @@
 "connu": false
 },
 "bache transparente impermeable 0": {
-"max": 155,
+"max": 159,
 "jours": [
 "2026-12-31"
 ],
@@ -3423,7 +3423,7 @@
 "connu": false
 },
 "degustation gratuite tire d": {
-"max": 167,
+"max": 174,
 "jours": [
 "2026-12-31"
 ],
@@ -3441,12 +3441,21 @@
 "connu": false
 },
 "flacon 760ml gel douche": {
-"max": 157,
+"max": 162,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Flacon de 760ml Gel Douche Sanex Pure - Comfort, Nourishing ou Respect",
 "url": "https://www.dealabs.com/bons-plans/gel-douche-sanex-760ml-pure-comfort-nourishing-ou-respect-3495635",
+"connu": false
+},
+"processeur amd ryzen 5": {
+"max": 152,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Processeur AMD Ryzen 5 7500F – 6 cœurs / 12 threads, 3,7 GHz à 5 GHz, 32 Mo de cache L3, DDR5, 65 W,",
+"url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-5-7500f-6-coeurs-12-threads-37-ghz-a-5-ghz-32-mo-de-cache-l3-ddr5-65-w-socket-am5-3496307",
 "connu": false
 }
 },
