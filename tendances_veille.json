@@ -1,5 +1,5 @@
 {
-"dernier": 1798677148.1091828,
+"dernier": 1798679017.334865,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -406,7 +406,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 964,
+"max": 967,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2669,7 +2669,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2259,
+"max": 2261,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2746,7 +2746,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1913,
+"max": 1920,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2946,7 +2946,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1715,
+"max": 1739,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3019,7 +3019,7 @@
 "connu": false
 },
 "casio vintage": {
-"max": 430,
+"max": 435,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3047,9 +3047,10 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 370,
+"max": 1155,
 "jours": [
-"2026-12-30"
+"2026-12-30",
+"2026-12-31"
 ],
 "dernier": "Ecran PC 32\" Samsung Odyssey G5 (S32CG554EU) - QHD (2560x1440), 165Hz, Dalle VA, Incurvé, HDR10, 1ms",
 "url": "https://www.dealabs.com/bons-plans/ecran-pc-32-samsung-odyssey-g5-s32cg554eu-qhd-2560x1440-165hz-dalle-va-incurve-hdr10-1ms-freesync-3495769",
@@ -3083,7 +3084,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 588,
+"max": 597,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3111,7 +3112,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 2353,
+"max": 2371,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3139,13 +3140,22 @@
 "connu": false
 },
 "baskets puma caven iii": {
-"max": 166,
+"max": 168,
 "jours": [
 "2026-12-31"
 ],
 "dernier": "Baskets Puma Caven III - White Silver, Plusieurs tailles dispos",
 "url": "https://www.dealabs.com/bons-plans/puma-caven-iii-3482085",
 "connu": false
+},
+"lacoste pull": {
+"max": 158,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Pull col roulé 100% coton Lacoste - tailles XS à XXL",
+"url": "https://www.dealabs.com/bons-plans/via-app-pull-col-roule-100-coton-lacoste-tailles-xs-a-xxl-3479112",
+"connu": true
 }
 },
 "trends": {
