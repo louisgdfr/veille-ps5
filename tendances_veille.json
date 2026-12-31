@@ -1,5 +1,5 @@
 {
-"dernier": 1798682879.6257908,
+"dernier": 1798684972.564148,
 "resume": "2026-12-30",
 "buzz": {
 "matelas ressorts jena": {
@@ -2689,7 +2689,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 2947,
+"max": 2955,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2746,7 +2746,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1922,
+"max": 1925,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2946,7 +2946,7 @@
 "connu": false
 },
 "jbl go 4": {
-"max": 1768,
+"max": 1778,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3019,7 +3019,7 @@
 "connu": false
 },
 "casio vintage": {
-"max": 440,
+"max": 445,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3047,7 +3047,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 1170,
+"max": 1192,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3084,7 +3084,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 609,
+"max": 617,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3112,7 +3112,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 2412,
+"max": 2436,
 "jours": [
 "2026-12-30",
 "2026-12-31"
@@ -3149,7 +3149,7 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 178,
+"max": 185,
 "jours": [
 "2026-12-31"
 ],
@@ -3158,7 +3158,7 @@
 "connu": true
 },
 "2 boites 42": {
-"max": 173,
+"max": 199,
 "jours": [
 "2026-12-31"
 ],
@@ -3173,6 +3173,15 @@
 ],
 "dernier": "Souris Verticale Ugreen Sans Fil 2,4 GHz - Ergonomique 57°, Silencieuse, 4 000 DPI (Vendeur tiers)",
 "url": "https://www.dealabs.com/bons-plans/souris-verticale-ugreen-sans-fil-24-ghz-ergonomique-57-silencieuse-4-000-dpi-vendeur-tiers-3495106",
+"connu": false
+},
+"chariot transport pliable songmics": {
+"max": 153,
+"jours": [
+"2026-12-31"
+],
+"dernier": "Chariot de transport pliable Songmics avec poignée, charge 120 kg, 4 roues renforcées - 2 roues univ",
+"url": "https://www.dealabs.com/bons-plans/chariot-de-transport-pliable-songmics-avec-poignee-charge-120-kg-4-roues-renforcees-2-roues-universelles-42x67x905-cm-coloris-varies-3495653",
 "connu": false
 }
 },
