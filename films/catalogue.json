@@ -121,5 +121,18 @@
   "pourquoi": "On comprend l'effet dès la première seconde : le doigt touche le verre et l'éclair vient dessous, en rose et violet sur fond noir. Noté 4.9/5.",
   "auto": "2026-12-31",
   "demande": "lampe boule plasma"
+ },
+ {
+  "q": "film pagode",
+  "nom": "Humidificateur lanterne pagode",
+  "mot": "PAGODE",
+  "film": "pagode.mp4",
+  "prix_achat": 20.79,
+  "prix_revente": 49.9,
+  "vendus": 785,
+  "ali_url": "https://fr.aliexpress.com/item/1005010383857621.html",
+  "accroche": "Le toit de cette lanterne fume",
+  "pourquoi": "La brume qui sort du toit dans un décor de jardin de nuit donne une image très belle, comprise dès la première seconde. Noté 4.8/5.",
+  "auto": "2026-12-31"
  }
 ]

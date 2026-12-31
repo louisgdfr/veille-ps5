@@ -200,7 +200,7 @@ def _moteur_voix():
         return lambda t: np.asarray(m.generate_voice_design(text=t, language="French", instruct=VOIX, temperature=0.8)[0][0], dtype=np.float32), 24000
 
 
-def dire(texte, wav, prises=8):
+def dire(texte, wav, prises=14):
     """Plusieurs prises d'un seul souffle ; on garde celle dont la hauteur est la plus proche de la voix validée."""
     import soundfile as sf
     generer, sr = _moteur_voix()
