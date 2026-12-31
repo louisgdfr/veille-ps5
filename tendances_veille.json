@@ -1,5 +1,5 @@
 {
-"dernier": 1798758763.8259375,
+"dernier": 1798760593.1091952,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -1090,7 +1090,7 @@
 ],
 "dernier": "Kit de Ram 32 Go DDR4 3200 MHz KingBank",
 "url": "https://www.dealabs.com/bons-plans/kit-ram-32-go-ddr4-3200-mhz-kingbank-faute-de-mieux-3493363",
-"connu": false
+"connu": true
 },
 "camera eufy c31 full": {
 "max": 208,
@@ -1257,7 +1257,7 @@
 "connu": false
 },
 "2 cables iniu 240w": {
-"max": 1141,
+"max": 1143,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -2798,7 +2798,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1979,
+"max": 1980,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3104,7 +3104,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3796,
+"max": 3813,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3142,7 +3142,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 979,
+"max": 993,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3171,7 +3171,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3671,
+"max": 3673,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3533,7 +3533,7 @@
 "connu": false
 },
 "smartphone motorola signature 27": {
-"max": 186,
+"max": 197,
 "jours": [
 "2026-12-31",
 "2027-01-01"
@@ -3594,6 +3594,15 @@
 ],
 "dernier": "Jouet Lego Creator 3 en 1- L'appareil photo rétro, 3 modèles à construire (31147)",
 "url": "https://www.dealabs.com/bons-plans/jouet-lego-creator-3-en-1-31147-lappareil-photo-retro-3-modeles-a-construire-3490334",
+"connu": true
+},
+"apple watch 12": {
+"max": 156,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Montre Connectée Apple Watch Series 12 - GPS, 42mm, Boîtier en Aluminium, Noir (Via 79€ cagnottés)",
+"url": "https://www.dealabs.com/bons-plans/montre-connectee-apple-watch-series-12-gps-42mm-boitier-en-aluminium-noir-via-79eur-cagnottes-3496508",
 "connu": true
 }
 },
