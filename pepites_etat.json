@@ -413,6 +413,29 @@
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
 "instagram": "https://www.instagram.com/reel/Dhl1td2zxaj/"
+},
+"7ec54b1b": {
+"q": "film flamme",
+"statut": "attente",
+"prix": "54,90 €",
+"photos": [],
+"t": 1798743620.0983417,
+"c": {
+"q": "film flamme",
+"nom": "Cheminée à vapeur",
+"mot": "FLAMME",
+"film": "flamme.mp4",
+"prix_achat": 30.61,
+"prix_revente": 54.9,
+"vendus": 261,
+"ali_url": "https://fr.aliexpress.com/item/1005013010231099.html",
+"accroche": "C'est pas du feu, c'est de l'eau",
+"pourquoi": "Fausse cheminée qui fait diffuseur : de vraies « flammes » de vapeur, couleurs à la télécommande, très filmable.",
+"categorie": "deco",
+"score": 10,
+"textes_ok": true
+},
+"msg": 131
 }
 },
 "jour": "2026-12-26",
@@ -1411,7 +1434,7 @@
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798669571.8637798,
+"dernier_lot": 1798743620.9042082,
 "jeton_t": 1798706997.1656528,
 "ali": {
 "a68567cb": {
@@ -1687,19 +1710,26 @@
 "vendus": 8000,
 "url": "https://fr.aliexpress.com/item/1005007736915169.html",
 "t": 1798741771.6473293
+},
+"7ec54b1b": {
+"prix": 30.61,
+"vendus": 261,
+"url": "https://fr.aliexpress.com/item/1005013010231099.html",
+"titre": "Cheminée à vapeur",
+"t": 1798743620.0983396
 }
 },
 "theme_ali": 25,
-"dm_t": 1798741789.1891713,
+"dm_t": 1798743542.3920517,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798738189.759377,
+"dm_compte_t": 1798741971.5358274,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
-"lot_jour": "2026-12-30",
+"lot_jour": "2026-12-31",
 "auto_jour": "2026-12-30",
 "bilan_jour": "2026-12-30",
-"com_t": 1798741757.6205552,
+"com_t": 1798743329.4014747,
 "com_vus": {},
 "com_init": true
 }
