@@ -1,5 +1,5 @@
 {
-"dernier": 1798818022.9900353,
+"dernier": 1798819902.3180299,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -1534,7 +1534,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14458,
+"max": 14460,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -2722,7 +2722,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2425,
+"max": 2427,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3107,7 +3107,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4023,
+"max": 4033,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3174,7 +3174,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3916,
+"max": 3921,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3745,7 +3745,7 @@
 "connu": false
 },
 "memoire pc ram 64": {
-"max": 1279,
+"max": 1363,
 "jours": [
 "2027-01-01"
 ],
@@ -3968,6 +3968,24 @@
 "dernier": "Jouet Lego 40820 Minifigurine du Père Noël grand format",
 "url": "https://www.dealabs.com/bons-plans/jouet-lego-40820-minifigurine-du-pere-noel-grand-format-3479239",
 "connu": true
+},
+"ninja creami": {
+"max": 158,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Machine à glace Ninja Creami 1,4 L 800 W",
+"url": "https://www.dealabs.com/bons-plans/machine-a-glace-ninja-creami-14-l-800-w-catalogue-soldes-2027-en-magasin-3497048",
+"connu": true
+},
+"descentes snake gliss gratuites": {
+"max": 158,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Descentes en Snake Gliss gratuites avec matériel Inclus dès 4 ans, sans réservation, jusqu’au 5 avri",
+"url": "https://www.dealabs.com/bons-plans/val-disere-73-descentes-en-snake-gliss-gratuites-avec-materiel-inclus-des-4-ans-sans-reservation-jusquau-5-avril-2027-3496980",
+"connu": false
 }
 },
 "trends": {
