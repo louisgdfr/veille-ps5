@@ -453,7 +453,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798764267.7196617,
+"decouverte_t": 1798771469.666549,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1555,6 +1555,21 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb81652ef8c504c02af4b4bd215feb654R.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005013195097437.html",
 "t": 1798764306.324877
+},
+{
+"q": "fidget stress jouets soulage spinner",
+"nom": "Fidget stress jouets soulage spinner",
+"categorie": "fidget anti stress",
+"prix_achat": 4.34,
+"prix_revente": 14.9,
+"score": 6.9,
+"pourquoi": "4 000 ventes sur AliExpress à 4.34 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "fidget stress jouets soulage spinner",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S31def1f591f7492285d9ccedd8e5e197n.png",
+"ali_url": "https://fr.aliexpress.com/item/1005006778353473.html",
+"t": 1798771499.1359859
 }
 ],
 "serie_non": 0,
@@ -1865,19 +1880,25 @@
 "vendus": 1000,
 "url": "https://fr.aliexpress.com/item/1005013195097437.html",
 "t": 1798764306.3248796
+},
+"7d137214": {
+"prix": 4.34,
+"vendus": 4000,
+"url": "https://fr.aliexpress.com/item/1005006778353473.html",
+"t": 1798771499.1359885
 }
 },
-"theme_ali": 4,
-"dm_t": 1798767797.1039448,
+"theme_ali": 6,
+"dm_t": 1798771504.3430848,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798764268.0789087,
+"dm_compte_t": 1798767977.4995067,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798767704.127435,
+"com_t": 1798771469.666872,
 "com_vus": {},
 "com_init": true
 }
