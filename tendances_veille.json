@@ -1,5 +1,5 @@
 {
-"dernier": 1798760593.1091952,
+"dernier": 1798762424.4733593,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -2719,7 +2719,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2394,
+"max": 2396,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3104,7 +3104,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3813,
+"max": 3816,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3142,7 +3142,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 993,
+"max": 996,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3171,7 +3171,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3673,
+"max": 3685,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3597,13 +3597,31 @@
 "connu": true
 },
 "apple watch 12": {
-"max": 156,
+"max": 159,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "Montre Connectée Apple Watch Series 12 - GPS, 42mm, Boîtier en Aluminium, Noir (Via 79€ cagnottés)",
 "url": "https://www.dealabs.com/bons-plans/montre-connectee-apple-watch-series-12-gps-42mm-boitier-en-aluminium-noir-via-79eur-cagnottes-3496508",
 "connu": true
+},
+"degustation gratuite parts galettes": {
+"max": 159,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Degustation Gratuite de parts de Galettes des Rois - Saint-Cyr-l'École (78)",
+"url": "https://www.dealabs.com/bons-plans/degustation-gratuite-de-galettes-des-rois-saint-cyr-lecole-78-3496655",
+"connu": false
+},
+"vinyle lp stupeflip": {
+"max": 155,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Vinyle LP Stupeflip - The Hypnoflip Invasion",
+"url": "https://www.dealabs.com/bons-plans/vinyle-lp-stupeflip-the-hypnoflip-invasion-3496598",
+"connu": false
 }
 },
 "trends": {
