@@ -1,5 +1,5 @@
 {
-"dernier": 1798788407.2923355,
+"dernier": 1798790233.284051,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -1532,7 +1532,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14434,
+"max": 14436,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -3105,7 +3105,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3888,
+"max": 3894,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3143,7 +3143,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1046,
+"max": 1058,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3172,7 +3172,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3760,
+"max": 3769,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3635,7 +3635,7 @@
 "connu": false
 },
 "galaxy s26": {
-"max": 896,
+"max": 1021,
 "jours": [
 "2027-01-01"
 ],
@@ -3653,7 +3653,7 @@
 "connu": true
 },
 "collier pandora pendentif halo": {
-"max": 187,
+"max": 202,
 "jours": [
 "2027-01-01"
 ],
@@ -3662,7 +3662,7 @@
 "connu": false
 },
 "jbl flip 7": {
-"max": 161,
+"max": 166,
 "jours": [
 "2027-01-01"
 ],
@@ -3680,13 +3680,22 @@
 "connu": false
 },
 "coffret blu ray 4k": {
-"max": 194,
+"max": 217,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "Coffret Blu-Ray 4K The Dark Knight - La Trilogie (4K Ultra-HD + Blu-Ray)",
 "url": "https://www.dealabs.com/bons-plans/the-dark-knight-la-trilogie-4k-ultra-hd-blu-ray-3496741",
 "connu": false
+},
+"ryzen 7 9850x3d": {
+"max": 155,
+"jours": [
+"2027-01-01"
+],
+"dernier": "[Via PayPal] Processeur AMD Ryzen 7 9850X3D – 8 cœurs / 16 threads, 4,7 à 5,6 GHz, 96 Mo de cache L3",
+"url": "https://www.dealabs.com/bons-plans/via-paypal-processeur-amd-ryzen-7-9850x3d-8-coeurs-16-threads-47-a-56-ghz-96-mo-de-cache-l3-120-w-am5-3496336",
+"connu": true
 }
 },
 "trends": {
