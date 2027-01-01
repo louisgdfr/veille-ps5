@@ -288,6 +288,15 @@
 "score": 4,
 "emergent": true,
 "ajoute": "2027-01-01"
+},
+{
+"q": "memoire pc ram 64",
+"vet": false,
+"cat": "auto",
+"src": "dealabs",
+"score": 4,
+"emergent": true,
+"ajoute": "2027-01-01"
 }
 ]
 }
