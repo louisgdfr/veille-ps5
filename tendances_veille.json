@@ -1,5 +1,5 @@
 {
-"dernier": 1798792050.404717,
+"dernier": 1798793921.7622938,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -813,7 +813,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1293,
+"max": 1296,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2068,7 +2068,7 @@
 "connu": true
 },
 "adidas chaussures": {
-"max": 1589,
+"max": 1591,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2720,7 +2720,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2404,
+"max": 2406,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2741,7 +2741,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3036,
+"max": 3038,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3085,7 +3085,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 927,
+"max": 930,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3105,7 +3105,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3894,
+"max": 3905,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3143,7 +3143,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1060,
+"max": 1067,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3172,7 +3172,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3787,
+"max": 3819,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3680,7 +3680,7 @@
 "connu": false
 },
 "coffret blu ray 4k": {
-"max": 244,
+"max": 267,
 "jours": [
 "2027-01-01"
 ],
@@ -3698,7 +3698,7 @@
 "connu": true
 },
 "cle mixte cliquet courte": {
-"max": 156,
+"max": 173,
 "jours": [
 "2027-01-01"
 ],
@@ -3707,13 +3707,40 @@
 "connu": false
 },
 "sonos era 300": {
-"max": 159,
+"max": 170,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "Enceinte sans fil Sonos Era 300",
 "url": "https://www.dealabs.com/bons-plans/sonos-era-300-3496529",
 "connu": true
+},
+"montre connectee huawei watch": {
+"max": 157,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Montre connectée Huawei Watch GT Runner 2 - 43 mm, Dawn Orange",
+"url": "https://www.dealabs.com/bons-plans/montre-connectee-huawei-watch-gt-runner-2-43-mm-dawn-orange-3496629",
+"connu": false
+},
+"4 prises connectees sonoff": {
+"max": 150,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Lot de 4 prises connectées SONOFF S60ZBTPF – Zigbee 3.0, 16 A, suivi de consommation, répéteur Zigbe",
+"url": "https://www.dealabs.com/bons-plans/lot-de-4-prises-connectees-sonoff-s60zbtpf-zigbee-30-16-a-suivi-de-consommation-repeteur-zigbee-3496350",
+"connu": false
+},
+"2 lampes frontale rechargeable": {
+"max": 153,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Lot de 2 Lampes Frontale Rechargeable Blukar - 2000L, IPX5 Étanche (Vendeur tiers)",
+"url": "https://www.dealabs.com/bons-plans/2-pack-blukar-lampe-frontale-rechargeable-2000l-super-lumineux-ipx5-etanche-classe-energetique-a-3495439",
+"connu": false
 }
 },
 "trends": {
