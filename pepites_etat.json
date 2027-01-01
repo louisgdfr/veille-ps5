@@ -453,7 +453,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798793537.9502757,
+"decouverte_t": 1798800744.7157993,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1587,6 +1587,23 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/vcS7b/3496680_1/re/1024x1024/qt/80/3496680_1.raw",
 "url": "https://www.dealabs.com/bons-plans/numskull-lampe-murale-3d-retour-vers-le-futur-en-plastique-3496680",
 "t": 1798779105.9151819
+},
+{
+"q": "ecran portable 15 6 amoudo ips",
+"nom": "Écran portable 15.6\" Amoudo - IPS Full HD 1920 x 1080 mat, U",
+"categorie": "hot",
+"prix_achat": 44.13,
+"prix_revente": 132.39000000000001,
+"score": 6.8,
+"pourquoi": "132° sur Dealabs : les gens se l'arrachent à 44.13 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Écran portable 15.6\" Amoudo - IPS Full HD 1920 x 1080 m"
+],
+"recherche_amazon": "ecran portable 15 6 amoudo ips",
+"image": "https://static-pepper.dealabs.com/threads/raw/9LCly/3496317_1/re/1024x1024/qt/80/3496317_1.raw",
+"url": "https://www.dealabs.com/bons-plans/ecran-portable-156-amoudo-ips-full-hd-1920-x-1080-mat-usb-c-mini-hdmi-haut-parleurs-integres-compatible-vesa-3496317",
+"t": 1798800767.1818304
 }
 ],
 "serie_non": 0,
@@ -1905,17 +1922,17 @@
 "t": 1798771499.1359885
 }
 },
-"theme_ali": 12,
-"dm_t": 1798797458.501789,
+"theme_ali": 14,
+"dm_t": 1798800693.1811235,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798793888.8775868,
+"dm_compte_t": 1798797626.4911416,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798797398.85381,
+"com_t": 1798800581.7557216,
 "com_vus": {},
 "com_init": true
 }
