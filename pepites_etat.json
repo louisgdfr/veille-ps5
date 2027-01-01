@@ -554,7 +554,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798836823.7135265,
+"decouverte_t": 1798844047.7973065,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1773,6 +1773,21 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/55yZd/3497119_1/re/1024x1024/qt/80/3497119_1.jpg",
 "url": "https://www.dealabs.com/bons-plans/ventilateur-de-plafond-kviflon-137-cm-led-controle-par-application-et-telecommande-vendeur-tiers-3497119",
 "t": 1798836845.242258
+},
+{
+"q": "mangeoire chat distributeur automatiques eau",
+"nom": "Mangeoire chat distributeur automatiques eau",
+"categorie": "gadget animaux chat",
+"prix_achat": 12.72,
+"prix_revente": 40.70400000000001,
+"score": 6.8,
+"pourquoi": "2 000 ventes sur AliExpress à 12.72 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "mangeoire chat distributeur automatiques eau",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S01afbef20f044d6ca81498e3cb649b02P.png",
+"ali_url": "https://fr.aliexpress.com/item/1005008904709518.html",
+"t": 1798844076.1467907
 }
 ],
 "serie_non": 0,
@@ -2110,19 +2125,25 @@
 "url": "https://fr.aliexpress.com/item/1005013550983141.html",
 "titre": "Lampe à méduses LED 7 couleurs",
 "t": 1798837664.6436362
+},
+"22a2389e": {
+"prix": 12.72,
+"vendus": 2000,
+"url": "https://fr.aliexpress.com/item/1005008904709518.html",
+"t": 1798844076.1467927
 }
 },
-"theme_ali": 24,
-"dm_t": 1798841808.3185747,
+"theme_ali": 26,
+"dm_t": 1798844047.7976813,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798838233.1425664,
+"dm_compte_t": 1798841945.3425083,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2027-01-01",
 "auto_jour": "2027-01-01",
 "bilan_jour": "2027-01-01",
-"com_t": 1798841722.9912577,
+"com_t": 1798843928.4552329,
 "com_vus": {},
 "com_init": true,
 "idees": []
