@@ -1,0 +1,79 @@
+{
+ "source": "https://video.aliexpress-media.com/play/u/ae_sg_item/3000004200160/p/1/e/6/t/10301/5000632328449.mp4",
+ "texte": "Ces méduses sont pas vivantes. Tu les glisses toi-même dans l'eau, tu refermes, et on dirait qu'elles nagent. Rien à nourrir. Ça se branche en USB, et la lumière prend sept couleurs. Un mini aquarium pour ta chambre. Écris « aquarium » en commentaire, je t'envoie le lien.",
+ "voix": "aquarium.wav",
+ "style": "lofi",
+ "graine": 44,
+ "plans": [
+  {
+   "mot": "Ces",
+   "t": 46.2,
+   "x": 0.5,
+   "h": 1,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "Tu",
+   "t": 2.2,
+   "x": 0.64,
+   "h": 1,
+   "vitesse": 1.0
+  },
+  {
+   "mot": "tu",
+   "t": 6.5,
+   "x": 0.62,
+   "h": 1,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "et",
+   "t": 16.3,
+   "x": 0.5,
+   "h": 1,
+   "vitesse": 1.0
+  },
+  {
+   "mot": "Rien",
+   "t": 44.6,
+   "x": 0.5,
+   "h": 1,
+   "vitesse": 0.6
+  },
+  {
+   "mot": "Ça",
+   "t": 11.2,
+   "x": 0.5,
+   "h": 1,
+   "vitesse": 0.8
+  },
+  {
+   "mot": "et",
+   "t": 27.7,
+   "x": 0.5,
+   "h": 1,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "sept",
+   "t": 37.2,
+   "x": 0.5,
+   "h": 1,
+   "vitesse": 1.0
+  },
+  {
+   "mot": "Un",
+   "t": 31.8,
+   "x": 0.5,
+   "h": 1,
+   "vitesse": 0.9
+  },
+  {
+   "mot": "Écris",
+   "t": 41.0,
+   "x": 0.45,
+   "h": 1,
+   "vitesse": 0.6
+  }
+ ]
+}
