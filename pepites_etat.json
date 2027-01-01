@@ -453,7 +453,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798807961.7379897,
+"decouverte_t": 1798815168.2131996,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1604,6 +1604,23 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/9LCly/3496317_1/re/1024x1024/qt/80/3496317_1.raw",
 "url": "https://www.dealabs.com/bons-plans/ecran-portable-156-amoudo-ips-full-hd-1920-x-1080-mat-usb-c-mini-hdmi-haut-parleurs-integres-compatible-vesa-3496317",
 "t": 1798800767.1818304
+},
+{
+"q": "enceinte jbl go 5",
+"nom": "Enceinte JBL Go 5",
+"categorie": "hot",
+"prix_achat": 35.68,
+"prix_revente": 107.03999999999999,
+"score": 6.8,
+"pourquoi": "139° sur Dealabs : les gens se l'arrachent à 35.68 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Enceinte JBL Go 5"
+],
+"recherche_amazon": "enceinte jbl go 5",
+"image": "https://static-pepper.dealabs.com/threads/raw/Ff2ep/3496510_1/re/1024x1024/qt/80/3496510_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/jbl-go-5-3496510",
+"t": 1798815190.6553705
 }
 ],
 "serie_non": 0,
@@ -1922,17 +1939,17 @@
 "t": 1798771499.1359885
 }
 },
-"theme_ali": 16,
-"dm_t": 1798812245.2310648,
+"theme_ali": 18,
+"dm_t": 1798815116.887287,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798808672.272557,
+"dm_compte_t": 1798812367.8041968,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798811977.184084,
+"com_t": 1798815193.6178696,
 "com_vus": {},
 "com_init": true
 }
