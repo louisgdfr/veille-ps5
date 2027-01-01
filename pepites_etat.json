@@ -453,7 +453,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798815168.2131996,
+"decouverte_t": 1798822388.7246902,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1621,6 +1621,23 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/Ff2ep/3496510_1/re/1024x1024/qt/80/3496510_1.jpg",
 "url": "https://www.dealabs.com/bons-plans/jbl-go-5-3496510",
 "t": 1798815190.6553705
+},
+{
+"q": "enceinte bluetooth xxl fresh n rebel",
+"nom": "Enceinte Bluetooth XXL Fresh ’n Rebel - 120 Watts",
+"categorie": "hot",
+"prix_achat": 39.95,
+"prix_revente": 119.85000000000001,
+"score": 6.7,
+"pourquoi": "117° sur Dealabs : les gens se l'arrachent à 39.95 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Enceinte Bluetooth XXL Fresh ’n Rebel - 120 Watts"
+],
+"recherche_amazon": "enceinte bluetooth xxl fresh n rebel",
+"image": "https://static-pepper.dealabs.com/threads/raw/DJM9j/3491850_1/re/1024x1024/qt/80/3491850_1.raw",
+"url": "https://www.dealabs.com/bons-plans/enceinte-bluetooth-xxl-fresh-n-rebel-120-watts-3491850",
+"t": 1798822410.4746616
 }
 ],
 "serie_non": 0,
@@ -1939,17 +1956,17 @@
 "t": 1798771499.1359885
 }
 },
-"theme_ali": 18,
-"dm_t": 1798819659.870111,
+"theme_ali": 20,
+"dm_t": 1798822414.0501497,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798816077.2317102,
+"dm_compte_t": 1798819800.9558296,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798819626.1408358,
+"com_t": 1798822126.7743552,
 "com_vus": {},
 "com_init": true
 }
