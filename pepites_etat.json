@@ -455,7 +455,7 @@
 },
 "d1eaa081": {
 "q": "film toupie",
-"statut": "fabrication",
+"statut": "reel",
 "prix": "49,90 €",
 "photos": [],
 "t": 1798829864.5609252,
@@ -485,8 +485,33 @@
 "vendus": 372
 },
 "liens": {
-"Instagram": "https://www.instagram.com/reel/Dhqf9Lii9Ge/"
-}
+"Instagram": "https://www.instagram.com/reel/Dhqf9Lii9Ge/",
+"TikTok": "https://www.tiktok.com/@pepites.drop"
+},
+"instagram": "https://www.instagram.com/reel/Dhqf9Lii9Ge/"
+},
+"f0a465ad": {
+"q": "film librairie",
+"statut": "attente",
+"prix": "39,90 €",
+"photos": [],
+"t": 1798830013.6502624,
+"c": {
+"q": "film librairie",
+"nom": "Librairie miniature à monter",
+"mot": "LIBRAIRIE",
+"film": "librairie.mp4",
+"prix_achat": 20.79,
+"prix_revente": 39.9,
+"vendus": 600,
+"ali_url": "https://fr.aliexpress.com/item/1005007308149356.html",
+"accroche": "Elle tient dans ta bibliothèque",
+"pourquoi": "Très belle à l'image, noté 4,9/5. Kit de marque CUTEBEE : vérifie le prix du modèle « Owl Bookstore » avant de commander.",
+"categorie": "deco",
+"score": 10,
+"textes_ok": true
+},
+"msg": 149
 }
 },
 "jour": "2026-12-26",
@@ -1679,7 +1704,7 @@
 }
 ],
 "serie_non": 0,
-"dernier_lot": 1798743620.9042082,
+"dernier_lot": 1798830014.1222675,
 "jeton_t": 1798793411.2434502,
 "ali": {
 "a68567cb": {
@@ -1999,16 +2024,23 @@
 "url": "https://fr.aliexpress.com/item/1005010487481062.html",
 "titre": "Toupie magnétique en lévitation",
 "t": 1798829864.5609236
+},
+"f0a465ad": {
+"prix": 20.79,
+"vendus": 600,
+"url": "https://fr.aliexpress.com/item/1005007308149356.html",
+"titre": "Librairie miniature à monter",
+"t": 1798830013.6502602
 }
 },
 "theme_ali": 22,
-"dm_t": 1798829791.6044521,
+"dm_t": 1798829936.5464277,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798827144.1996968,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
-"lot_jour": "2026-12-31",
+"lot_jour": "2027-01-01",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
 "com_t": 1798829757.2674382,
