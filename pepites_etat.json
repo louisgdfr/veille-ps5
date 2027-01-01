@@ -515,7 +515,7 @@
 },
 "a129ec22": {
 "q": "film aquarium",
-"statut": "attente",
+"statut": "fabrication",
 "prix": "39,90 €",
 "photos": [],
 "t": 1798837664.6436381,
@@ -536,7 +536,9 @@
 "score": 10,
 "textes_ok": true
 },
-"msg": 152
+"msg": 152,
+"t_oui": 1798837966.0058084,
+"msg_suivi": 153
 }
 },
 "jour": "2026-12-26",
@@ -2100,7 +2102,7 @@
 }
 },
 "theme_ali": 24,
-"dm_t": 1798837628.6108036,
+"dm_t": 1798837893.0966122,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798834517.2329547,
 "dm_vus": {},
@@ -2109,7 +2111,7 @@
 "lot_jour": "2027-01-01",
 "auto_jour": "2027-01-01",
 "bilan_jour": "2027-01-01",
-"com_t": 1798837629.0046842,
+"com_t": 1798837929.0512083,
 "com_vus": {},
 "com_init": true,
 "idees": []
