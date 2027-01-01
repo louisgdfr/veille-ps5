@@ -1,5 +1,5 @@
 {
-"dernier": 1798771699.2120357,
+"dernier": 1798773537.314403,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -2740,7 +2740,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3031,
+"max": 3033,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2798,7 +2798,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1984,
+"max": 1987,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3104,7 +3104,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3862,
+"max": 3867,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3142,7 +3142,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1032,
+"max": 1034,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3171,7 +3171,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3742,
+"max": 3743,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3545,7 +3545,8 @@
 "ryzen 7 9800x3d": {
 "max": 197,
 "jours": [
-"2026-12-31"
+"2026-12-31",
+"2027-01-01"
 ],
 "dernier": "Processeur AMD Ryzen 7 9800X3D - 8 cœurs / 16 threads, 96 Mo 3D V-Cache 2e gen, socket AM5, version ",
 "url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-7-9800x3d-8-coeurs-16-threads-96-mo-3d-v-cache-2e-gen-socket-am5-version-tray-sans-ventirad-3496282",
@@ -3633,7 +3634,7 @@
 "connu": false
 },
 "galaxy s26": {
-"max": 546,
+"max": 589,
 "jours": [
 "2027-01-01"
 ],
@@ -3642,7 +3643,7 @@
 "connu": true
 },
 "ryzen 9 9900x": {
-"max": 166,
+"max": 169,
 "jours": [
 "2027-01-01"
 ],
