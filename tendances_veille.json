@@ -1,5 +1,5 @@
 {
-"dernier": 1798773537.314403,
+"dernier": 1798775456.635828,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -845,7 +845,7 @@
 "connu": false
 },
 "lego 31401": {
-"max": 409,
+"max": 412,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2457,7 +2457,8 @@
 "sonos era 100": {
 "max": 271,
 "jours": [
-"2026-12-28"
+"2026-12-28",
+"2027-01-01"
 ],
 "dernier": "Enceinte Sonos Era 100 SL - Wi-Fi/Bluetooth, AirPlay 2, multiroom Sonos, USB-C, stéréo élargie, blan",
 "url": "https://www.dealabs.com/bons-plans/enceinte-sonos-era-100-sl-wi-fibluetooth-airplay-2-multiroom-sonos-usb-c-stereo-elargie-blanc-ou-noir-3494523",
@@ -3104,7 +3105,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3867,
+"max": 3879,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3142,7 +3143,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1034,
+"max": 1035,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3171,7 +3172,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3743,
+"max": 3748,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3598,7 +3599,7 @@
 "connu": true
 },
 "degustation gratuite parts galettes": {
-"max": 197,
+"max": 203,
 "jours": [
 "2027-01-01"
 ],
@@ -3634,7 +3635,7 @@
 "connu": false
 },
 "galaxy s26": {
-"max": 589,
+"max": 622,
 "jours": [
 "2027-01-01"
 ],
@@ -3643,13 +3644,40 @@
 "connu": true
 },
 "ryzen 9 9900x": {
-"max": 169,
+"max": 171,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "Processeur AMD Ryzen 9 9900X - 12 cœurs, 24 threads, boost 5.6GHz, 64Mo L3, AM5, 120W, sans ventirad",
 "url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-9-9900x-12-coeurs-24-threads-boost-56ghz-64mo-l3-am5-120w-sans-ventirad-3496300",
 "connu": true
+},
+"collier pandora pendentif halo": {
+"max": 155,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Collier Pandora Pendentif Halo Scintillant Argent Massif - 45 cm",
+"url": "https://www.dealabs.com/bons-plans/collier-pandora-3496696",
+"connu": false
+},
+"jbl flip 7": {
+"max": 153,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Enceinte Jbl flip 7",
+"url": "https://www.dealabs.com/bons-plans/jbl-flip-7-3496518",
+"connu": true
+},
+"tv 55 philips 55mled920": {
+"max": 152,
+"jours": [
+"2027-01-01"
+],
+"dernier": "TV 55\" Philips 55MLED920 - 4K Ultra HD, QD MiniLED, 120Hz, 144Hz VRR, Smart TV Titan OS, Dolby Visio",
+"url": "https://www.dealabs.com/bons-plans/tv-philips-qd-miniled-55mled920-55-4k-ultrahd-120hz-smart-tv-dolby-vision-ambilight-3496602",
+"connu": false
 }
 },
 "trends": {
