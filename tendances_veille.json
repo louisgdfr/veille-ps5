@@ -1,5 +1,5 @@
 {
-"dernier": 1798810674.088722,
+"dernier": 1798812500.2375095,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1570,
+"max": 1573,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -123,7 +123,7 @@
 "connu": true
 },
 "doudoune trek synthetique homme": {
-"max": 4870,
+"max": 4872,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1759,7 +1759,7 @@
 "connu": false
 },
 "air force 1": {
-"max": 1231,
+"max": 1233,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -2070,7 +2070,7 @@
 "connu": true
 },
 "adidas chaussures": {
-"max": 1594,
+"max": 1596,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2263,7 +2263,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1492,
+"max": 1494,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -3087,7 +3087,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 984,
+"max": 987,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3107,7 +3107,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3992,
+"max": 3998,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3145,7 +3145,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1071,
+"max": 1072,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3174,7 +3174,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3906,
+"max": 3911,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3637,7 +3637,7 @@
 "connu": false
 },
 "galaxy s26": {
-"max": 1198,
+"max": 1364,
 "jours": [
 "2027-01-01"
 ],
@@ -3835,7 +3835,7 @@
 "connu": false
 },
 "logitech mx master 4": {
-"max": 153,
+"max": 154,
 "jours": [
 "2027-01-01"
 ],
@@ -3844,7 +3844,7 @@
 "connu": true
 },
 "etendoir linge tour w5": {
-"max": 160,
+"max": 186,
 "jours": [
 "2027-01-01"
 ],
@@ -3859,6 +3859,42 @@
 ],
 "dernier": "Maillet à Embout Plastique KS Tools 140.5202 - 340g, Manche Frêne Galbé",
 "url": "https://www.dealabs.com/bons-plans/maillet-a-embout-plastique-ks-tools-1405202-manche-frene-galbe-3496082",
+"connu": false
+},
+"ecran oled tandem": {
+"max": 173,
+"jours": [
+"2027-01-01"
+],
+"dernier": "[Macif] Ecran PC Incurvée 34\" Alienware AW3426DW - QD-OLED Penta Tandem, 280Hz, 0.03ms, True Black 5",
+"url": "https://www.dealabs.com/bons-plans/macif-avantage-ecran-pc-incurvee-34-alienware-aw3426dw-qd-oled-penta-tandem-280hz-003ms-true-black-500-1300-nits-dolby-atmos-3497023",
+"connu": true
+},
+"tv 65 xiaomi tv": {
+"max": 153,
+"jours": [
+"2027-01-01"
+],
+"dernier": "TV 65\" Xiaomi TV F 65 2026",
+"url": "https://www.dealabs.com/bons-plans/xiaomi-tv-f-65-2026-3496458",
+"connu": false
+},
+"coffret 4k game of": {
+"max": 150,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Coffret 4K Game of Thrones (Le Trône de Fer) - L'Intégrale des Saisons 1 à 8",
+"url": "https://www.dealabs.com/bons-plans/coffret-4k-game-of-thrones-le-trone-de-fer-lintegrale-des-saisons-1-a-8-3496746",
+"connu": false
+},
+"entree gratuite aux tours": {
+"max": 151,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Entrée gratuite aux tours et remparts d’Aigues-Mortes les 3 janvier, 7 février et 7 mars 2027 – Aigu",
+"url": "https://www.dealabs.com/bons-plans/entree-gratuite-aux-tours-et-remparts-daigues-mortes-les-3-janvier-7-fevrier-et-7-mars-2027-aigues-mortes-30-3496957",
 "connu": false
 }
 },
