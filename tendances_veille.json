@@ -1,5 +1,5 @@
 {
-"dernier": 1798799499.250391,
+"dernier": 1798801332.1450775,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -1533,7 +1533,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14440,
+"max": 14442,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -2721,7 +2721,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2416,
+"max": 2418,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2742,7 +2742,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3038,
+"max": 3040,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3086,7 +3086,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 937,
+"max": 942,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3106,7 +3106,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3932,
+"max": 3942,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3173,7 +3173,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3882,
+"max": 3887,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3744,7 +3744,7 @@
 "connu": false
 },
 "memoire pc ram 64": {
-"max": 321,
+"max": 385,
 "jours": [
 "2027-01-01"
 ],
@@ -3762,7 +3762,7 @@
 "connu": true
 },
 "manette sans fil sony": {
-"max": 218,
+"max": 245,
 "jours": [
 "2027-01-01"
 ],
@@ -3771,7 +3771,7 @@
 "connu": false
 },
 "delonghi magnifica": {
-"max": 178,
+"max": 200,
 "jours": [
 "2027-01-01"
 ],
@@ -3786,6 +3786,15 @@
 ],
 "dernier": "TV 65\" Hisense 65E8S - Mini LED, UHD 4K, 164cm",
 "url": "https://www.dealabs.com/bons-plans/televiseur-mini-led-hisense-65e8s-uhd-4k-65-pouces-164-cm-3496121",
+"connu": false
+},
+"kit solaire plug play": {
+"max": 159,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Kit Solaire Plug&Play 500W - 1 Panneau Solaire Dualsun + 1 micro-onduleur Sossen",
+"url": "https://www.dealabs.com/bons-plans/kit-solaire-plugplay-500w-1-panneau-solaire-dualsun-1-micro-onduleur-sossen-3496706",
 "connu": false
 }
 },
