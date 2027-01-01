@@ -1,5 +1,5 @@
 {
-"dernier": 1798795755.58798,
+"dernier": 1798797661.098013,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -1306,7 +1306,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1172,
+"max": 1175,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -2721,7 +2721,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2411,
+"max": 2413,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2800,7 +2800,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1989,
+"max": 1992,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3086,7 +3086,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 932,
+"max": 937,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3106,7 +3106,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3912,
+"max": 3922,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3144,7 +3144,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1067,
+"max": 1070,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3173,7 +3173,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3838,
+"max": 3879,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3681,7 +3681,7 @@
 "connu": false
 },
 "coffret blu ray 4k": {
-"max": 285,
+"max": 314,
 "jours": [
 "2027-01-01"
 ],
@@ -3717,7 +3717,7 @@
 "connu": true
 },
 "montre connectee huawei watch": {
-"max": 162,
+"max": 176,
 "jours": [
 "2027-01-01"
 ],
@@ -3744,7 +3744,7 @@
 "connu": false
 },
 "memoire pc ram 64": {
-"max": 152,
+"max": 251,
 "jours": [
 "2027-01-01"
 ],
@@ -3753,13 +3753,40 @@
 "connu": false
 },
 "lego 75421": {
-"max": 152,
+"max": 160,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "Lego Star Wars 75421 Smart Play : Le TIE Fighter de Dark Vador (Via 9.60€ de fidélité)",
 "url": "https://www.dealabs.com/bons-plans/lego-smart-play-tie-fighter-star-wars-920eur-de-cagnottage-sur-carte-carrefour-3496585",
 "connu": true
+},
+"manette sans fil sony": {
+"max": 171,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Manette Sans Fil Sony DualSense V2",
+"url": "https://www.dealabs.com/bons-plans/manette-sans-fil-sony-dualsense-v2-3496790",
+"connu": false
+},
+"delonghi magnifica": {
+"max": 162,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Machine à expresso automatique Delonghi Magnifica Start ECAM220.30.SB - 1450W, Réservoir 1,8L",
+"url": "https://www.dealabs.com/bons-plans/machine-a-expresso-automatique-delonghi-magnifica-start-ecam22030sb-1450w-reservoir-18l-3496377",
+"connu": true
+},
+"tv 65 hisense 65e8s": {
+"max": 151,
+"jours": [
+"2027-01-01"
+],
+"dernier": "TV 65\" Hisense 65E8S - Mini LED, UHD 4K, 164cm",
+"url": "https://www.dealabs.com/bons-plans/televiseur-mini-led-hisense-65e8s-uhd-4k-65-pouces-164-cm-3496121",
+"connu": false
 }
 },
 "trends": {
