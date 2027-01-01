@@ -1,5 +1,5 @@
 {
-"dernier": 1798764299.8712833,
+"dernier": 1798766108.1674514,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -2261,7 +2261,7 @@
 "connu": false
 },
 "pantalon straight parfait jules": {
-"max": 1490,
+"max": 1492,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2719,7 +2719,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2396,
+"max": 2399,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3084,7 +3084,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 917,
+"max": 919,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3104,7 +3104,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3823,
+"max": 3832,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3142,7 +3142,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1013,
+"max": 1017,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3171,7 +3171,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3704,
+"max": 3705,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3597,7 +3597,7 @@
 "connu": true
 },
 "degustation gratuite parts galettes": {
-"max": 167,
+"max": 179,
 "jours": [
 "2027-01-01"
 ],
@@ -3606,7 +3606,7 @@
 "connu": false
 },
 "apple watch 12": {
-"max": 166,
+"max": 171,
 "jours": [
 "2027-01-01"
 ],
@@ -3615,7 +3615,7 @@
 "connu": true
 },
 "dji mic mini": {
-"max": 152,
+"max": 157,
 "jours": [
 "2027-01-01"
 ],
@@ -3631,6 +3631,24 @@
 "dernier": "Vinyle LP Stupeflip - The Hypnoflip Invasion",
 "url": "https://www.dealabs.com/bons-plans/vinyle-lp-stupeflip-the-hypnoflip-invasion-3496598",
 "connu": false
+},
+"galaxy s26": {
+"max": 262,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Smartphone Samsung Galaxy S26 Ultra - 256 Go, Noir (779€ en Blanc ou Bleu Ciel)",
+"url": "https://www.dealabs.com/bons-plans/smartphone-samsung-galaxy-s26-ultra-256-go-noir-3496764",
+"connu": true
+},
+"ryzen 9 9900x": {
+"max": 156,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Processeur AMD Ryzen 9 9900X - 12 cœurs, 24 threads, boost 5.6GHz, 64Mo L3, AM5, 120W, sans ventirad",
+"url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-9-9900x-12-coeurs-24-threads-boost-56ghz-64mo-l3-am5-120w-sans-ventirad-3496300",
+"connu": true
 }
 },
 "trends": {
