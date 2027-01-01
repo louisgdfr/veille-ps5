@@ -1,5 +1,5 @@
 {
-"dernier": 1798780998.4897962,
+"dernier": 1798782820.1906197,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -3085,7 +3085,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 926,
+"max": 927,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3635,7 +3635,7 @@
 "connu": false
 },
 "galaxy s26": {
-"max": 703,
+"max": 738,
 "jours": [
 "2027-01-01"
 ],
@@ -3653,7 +3653,7 @@
 "connu": true
 },
 "collier pandora pendentif halo": {
-"max": 167,
+"max": 172,
 "jours": [
 "2027-01-01"
 ],
@@ -3671,12 +3671,21 @@
 "connu": true
 },
 "tv 55 philips 55mled920": {
-"max": 156,
+"max": 159,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "TV 55\" Philips 55MLED920 - 4K Ultra HD, QD MiniLED, 120Hz, 144Hz VRR, Smart TV Titan OS, Dolby Visio",
 "url": "https://www.dealabs.com/bons-plans/tv-philips-qd-miniled-55mled920-55-4k-ultrahd-120hz-smart-tv-dolby-vision-ambilight-3496602",
+"connu": false
+},
+"coffret blu ray 4k": {
+"max": 155,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Coffret Blu-Ray 4K The Dark Knight - La Trilogie (4K Ultra-HD + Blu-Ray)",
+"url": "https://www.dealabs.com/bons-plans/the-dark-knight-la-trilogie-4k-ultra-hd-blu-ray-3496741",
 "connu": false
 }
 },
