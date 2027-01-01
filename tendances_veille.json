@@ -1,5 +1,5 @@
 {
-"dernier": 1798801332.1450775,
+"dernier": 1798803222.675607,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -93,7 +93,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2646,
+"max": 2650,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1533,7 +1533,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14442,
+"max": 14445,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -1910,7 +1910,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1338,
+"max": 1341,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2742,7 +2742,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3040,
+"max": 3043,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2800,7 +2800,7 @@
 "connu": true
 },
 "memoire pc ram 8": {
-"max": 1992,
+"max": 1996,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3086,7 +3086,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 942,
+"max": 952,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3106,7 +3106,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3942,
+"max": 3952,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3173,7 +3173,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3887,
+"max": 3892,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3744,7 +3744,7 @@
 "connu": false
 },
 "memoire pc ram 64": {
-"max": 385,
+"max": 460,
 "jours": [
 "2027-01-01"
 ],
@@ -3762,7 +3762,7 @@
 "connu": true
 },
 "manette sans fil sony": {
-"max": 245,
+"max": 294,
 "jours": [
 "2027-01-01"
 ],
@@ -3789,13 +3789,40 @@
 "connu": false
 },
 "kit solaire plug play": {
-"max": 159,
+"max": 165,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "Kit Solaire Plug&Play 500W - 1 Panneau Solaire Dualsun + 1 micro-onduleur Sossen",
 "url": "https://www.dealabs.com/bons-plans/kit-solaire-plugplay-500w-1-panneau-solaire-dualsun-1-micro-onduleur-sossen-3496706",
 "connu": false
+},
+"ryzen 9 9950x3d": {
+"max": 162,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Processeur AMD Ryzen 9 9950x3d - Sans Ventirad (Via Paypal)",
+"url": "https://www.dealabs.com/bons-plans/paypal-amd-ryzen-9-9950x3d-3496753",
+"connu": true
+},
+"ecran portable usb c": {
+"max": 152,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Écran portable 15.6\" Amoudo - IPS Full HD 1920 x 1080 mat, USB-C, mini HDMI, haut-parleurs intégrés,",
+"url": "https://www.dealabs.com/bons-plans/ecran-portable-156-amoudo-ips-full-hd-1920-x-1080-mat-usb-c-mini-hdmi-haut-parleurs-integres-compatible-vesa-3496317",
+"connu": true
+},
+"dji osmo pocket 4": {
+"max": 156,
+"jours": [
+"2027-01-01"
+],
+"dernier": "DJI Osmo Pocket 4P Standard Combo",
+"url": "https://www.dealabs.com/bons-plans/dji-osmo-pocket-4p-standard-combo-3496259",
+"connu": true
 }
 },
 "trends": {
