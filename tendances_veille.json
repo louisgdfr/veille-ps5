@@ -1,5 +1,5 @@
 {
-"dernier": 1798793921.7622938,
+"dernier": 1798795755.58798,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -1417,7 +1417,8 @@
 "max": 207,
 "jours": [
 "2026-12-27",
-"2026-12-31"
+"2026-12-31",
+"2027-01-01"
 ],
 "dernier": "Blu-Ray & 4K Ultra HD - Léon de Luc Besson (1994) - Version longue",
 "url": "https://www.dealabs.com/bons-plans/blu-ray-4k-ultra-hd-leon-de-luc-besson-1994-version-longue-3493721",
@@ -1532,7 +1533,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14436,
+"max": 14437,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -2465,7 +2466,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1278,
+"max": 1280,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2720,7 +2721,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2406,
+"max": 2411,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3085,7 +3086,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 930,
+"max": 932,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3105,7 +3106,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3905,
+"max": 3912,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3172,7 +3173,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3819,
+"max": 3838,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3680,7 +3681,7 @@
 "connu": false
 },
 "coffret blu ray 4k": {
-"max": 267,
+"max": 285,
 "jours": [
 "2027-01-01"
 ],
@@ -3716,7 +3717,7 @@
 "connu": true
 },
 "montre connectee huawei watch": {
-"max": 157,
+"max": 162,
 "jours": [
 "2027-01-01"
 ],
@@ -3725,7 +3726,7 @@
 "connu": false
 },
 "4 prises connectees sonoff": {
-"max": 150,
+"max": 159,
 "jours": [
 "2027-01-01"
 ],
@@ -3741,6 +3742,24 @@
 "dernier": "Lot de 2 Lampes Frontale Rechargeable Blukar - 2000L, IPX5 Étanche (Vendeur tiers)",
 "url": "https://www.dealabs.com/bons-plans/2-pack-blukar-lampe-frontale-rechargeable-2000l-super-lumineux-ipx5-etanche-classe-energetique-a-3495439",
 "connu": false
+},
+"memoire pc ram 64": {
+"max": 152,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Mémoire PC RAM 64 Go (4x16Go) Kingston Fury Beast - 3200Mhz, DDR4, CL16, DIMM (Vendeur Tiers)",
+"url": "https://www.dealabs.com/bons-plans/memoire-kingston-fury-beast-64gb-3200mts-ddr4-cl16-dimm-kits-de-4-vendeur-tiers-3496876",
+"connu": false
+},
+"lego 75421": {
+"max": 152,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Lego Star Wars 75421 Smart Play : Le TIE Fighter de Dark Vador (Via 9.60€ de fidélité)",
+"url": "https://www.dealabs.com/bons-plans/lego-smart-play-tie-fighter-star-wars-920eur-de-cagnottage-sur-carte-carrefour-3496585",
+"connu": true
 }
 },
 "trends": {
