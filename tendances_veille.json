@@ -1,5 +1,5 @@
 {
-"dernier": 1798832935.6840525,
+"dernier": 1798834793.871155,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -3107,7 +3107,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4085,
+"max": 4097,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3145,7 +3145,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1081,
+"max": 1084,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3212,7 +3212,7 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 1371,
+"max": 1378,
 "jours": [
 "2026-12-31",
 "2027-01-01"
@@ -3756,7 +3756,7 @@
 "connu": true
 },
 "lego 75421": {
-"max": 350,
+"max": 361,
 "jours": [
 "2027-01-01"
 ],
@@ -4071,7 +4071,7 @@
 "connu": true
 },
 "smartphone 6": {
-"max": 159,
+"max": 165,
 "jours": [
 "2027-01-01"
 ],
@@ -4086,6 +4086,33 @@
 ],
 "dernier": "Électrovanne et programmateur d'arrosage Saswell - Connecté Zigbee + Mesure de Consommation",
 "url": "https://www.dealabs.com/bons-plans/saswell-electrovanne-et-programmateur-darrosage-connecte-zigbee-mesure-de-consommation-3496514",
+"connu": false
+},
+"ventilateur plafond kviflon": {
+"max": 150,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Ventilateur de plafond Kviflon - 137 cm, LED, contrôle par application et télécommande (vendeur tier",
+"url": "https://www.dealabs.com/bons-plans/ventilateur-de-plafond-kviflon-137-cm-led-controle-par-application-et-telecommande-vendeur-tiers-3497119",
+"connu": false
+},
+"6 boules graisse": {
+"max": 152,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Lot de 6 Boules de graisse pour oiseaux Bites for Birds",
+"url": "https://www.dealabs.com/bons-plans/6-boules-de-graisse-pour-oiseaux-bites-for-birds-3497186",
+"connu": false
+},
+"moto husqvarna vitpilen 801": {
+"max": 155,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Moto Husqvarna Vitpilen 801 2025 - Bridable Permis A2, Jaune",
+"url": "https://www.dealabs.com/bons-plans/moto-husqvarna-vitpilen-801-2025-bridable-permis-a2-jaune-3496584",
 "connu": false
 }
 },
