@@ -1,5 +1,5 @@
 {
-"dernier": 1798829159.8363373,
+"dernier": 1798831044.6807148,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -422,7 +422,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 991,
+"max": 993,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1534,7 +1534,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14463,
+"max": 14467,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -1911,7 +1911,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1350,
+"max": 1353,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -2722,7 +2722,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2428,
+"max": 2434,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -2743,7 +2743,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3057,
+"max": 3060,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3087,7 +3087,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 1008,
+"max": 1013,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3107,7 +3107,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4064,
+"max": 4080,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3174,7 +3174,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3934,
+"max": 3939,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3212,7 +3212,7 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 1319,
+"max": 1356,
 "jours": [
 "2026-12-31",
 "2027-01-01"
@@ -3440,7 +3440,8 @@
 "chaussure running nike vomero": {
 "max": 166,
 "jours": [
-"2026-12-31"
+"2026-12-31",
+"2027-01-01"
 ],
 "dernier": "Chaussure de running Nike Vomero Plus - Racer Blue-chalk , Tailles : du 41 au 46",
 "url": "https://www.dealabs.com/bons-plans/chaussure-de-running-nike-vomero-plus-racer-blue-chalk-tailles-du-41-au-46-3496229",
@@ -3755,7 +3756,7 @@
 "connu": true
 },
 "lego 75421": {
-"max": 344,
+"max": 345,
 "jours": [
 "2027-01-01"
 ],
@@ -4043,7 +4044,7 @@
 "connu": true
 },
 "velo electrique urbain 26": {
-"max": 161,
+"max": 173,
 "jours": [
 "2027-01-01"
 ],
@@ -4059,6 +4060,15 @@
 "dernier": "Chaussure de running femme Mizuno Wave rider 29 taille 36, 37, 38, 38.5 et 40",
 "url": "https://www.dealabs.com/bons-plans/chaussure-de-running-femme-mizuno-wave-rider-29-taille-36-37-38-385-et-40-3497093",
 "connu": false
+},
+"apple airtag 2": {
+"max": 158,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Lot de 4 Traceurs Bluetooth Apple AirTag 2e Génération - Puce Ultra Wideband",
+"url": "https://www.dealabs.com/bons-plans/apple-airtag-2e-generation-lot-de-4-3496677",
+"connu": true
 }
 },
 "trends": {
