@@ -1,5 +1,5 @@
 {
-"dernier": 1798775456.635828,
+"dernier": 1798777285.1346843,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -2465,7 +2465,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1273,
+"max": 1275,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -3143,7 +3143,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1035,
+"max": 1038,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3172,7 +3172,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3748,
+"max": 3754,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3599,7 +3599,7 @@
 "connu": true
 },
 "degustation gratuite parts galettes": {
-"max": 203,
+"max": 208,
 "jours": [
 "2027-01-01"
 ],
@@ -3635,7 +3635,7 @@
 "connu": false
 },
 "galaxy s26": {
-"max": 622,
+"max": 652,
 "jours": [
 "2027-01-01"
 ],
@@ -3644,7 +3644,7 @@
 "connu": true
 },
 "ryzen 9 9900x": {
-"max": 171,
+"max": 173,
 "jours": [
 "2027-01-01"
 ],
@@ -3653,7 +3653,7 @@
 "connu": true
 },
 "collier pandora pendentif halo": {
-"max": 155,
+"max": 158,
 "jours": [
 "2027-01-01"
 ],
@@ -3677,6 +3677,15 @@
 ],
 "dernier": "TV 55\" Philips 55MLED920 - 4K Ultra HD, QD MiniLED, 120Hz, 144Hz VRR, Smart TV Titan OS, Dolby Visio",
 "url": "https://www.dealabs.com/bons-plans/tv-philips-qd-miniled-55mled920-55-4k-ultrahd-120hz-smart-tv-dolby-vision-ambilight-3496602",
+"connu": false
+},
+"foie gras canard entier": {
+"max": 152,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Foie gras de canard entier Diamant Noir 180g - Romainville (93)",
+"url": "https://www.dealabs.com/bons-plans/foie-gras-de-canard-entier-diamant-noir-180g-3496573",
 "connu": false
 }
 },
