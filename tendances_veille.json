@@ -1,5 +1,5 @@
 {
-"dernier": 1798827340.9094322,
+"dernier": 1798829159.8363373,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -422,7 +422,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 990,
+"max": 991,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -813,7 +813,7 @@
 "connu": false
 },
 "casque sans fil conduction": {
-"max": 1301,
+"max": 1303,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2743,7 +2743,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3056,
+"max": 3057,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3107,7 +3107,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4053,
+"max": 4064,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3174,7 +3174,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3930,
+"max": 3934,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3212,7 +3212,7 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 1294,
+"max": 1319,
 "jours": [
 "2026-12-31",
 "2027-01-01"
@@ -3746,7 +3746,7 @@
 "connu": false
 },
 "memoire pc ram 64": {
-"max": 1974,
+"max": 2279,
 "jours": [
 "2027-01-01"
 ],
@@ -3755,7 +3755,7 @@
 "connu": true
 },
 "lego 75421": {
-"max": 335,
+"max": 344,
 "jours": [
 "2027-01-01"
 ],
@@ -3989,7 +3989,7 @@
 "connu": false
 },
 "collier pandora lune etoile": {
-"max": 250,
+"max": 282,
 "jours": [
 "2027-01-01"
 ],
@@ -4007,7 +4007,7 @@
 "connu": true
 },
 "veste decontractee doublee sherpa": {
-"max": 187,
+"max": 207,
 "jours": [
 "2027-01-01"
 ],
@@ -4025,7 +4025,7 @@
 "connu": false
 },
 "cle molette ajustement rapide": {
-"max": 156,
+"max": 161,
 "jours": [
 "2027-01-01"
 ],
@@ -4041,6 +4041,24 @@
 "dernier": "Casque VR Oculus Meta Quest 3 512 Go (via paiement PayPal)",
 "url": "https://www.dealabs.com/bons-plans/oculus-meta-quest-3-512-go-via-paiement-paypal-3496910",
 "connu": true
+},
+"velo electrique urbain 26": {
+"max": 161,
+"jours": [
+"2027-01-01"
+],
+"dernier": "[Via PayPal] Vélo électrique urbain 26\" HillMiles MileCity 1 – 250 W, batterie 468 Wh, 7 vitesses, f",
+"url": "https://www.dealabs.com/bons-plans/via-paypal-velo-electrique-urbain-26-hillmiles-milecity-1-250-w-batterie-468-wh-7-vitesses-freins-a-disque-3496327",
+"connu": false
+},
+"chaussure running femme mizuno": {
+"max": 164,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Chaussure de running femme Mizuno Wave rider 29 taille 36, 37, 38, 38.5 et 40",
+"url": "https://www.dealabs.com/bons-plans/chaussure-de-running-femme-mizuno-wave-rider-29-taille-36-37-38-385-et-40-3497093",
+"connu": false
 }
 },
 "trends": {
