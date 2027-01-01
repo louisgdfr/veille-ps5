@@ -20,7 +20,8 @@
 "Lampe cristal qui projette des reflets diamant au plafond"
 ],
 "recherche_amazon": "lampe cristal led tactile vase rose"
-}
+},
+"sans_auto": true
 },
 "fef43803": {
 "q": "lampe sablier projection",
@@ -65,7 +66,8 @@
 "Bag charms +1640 %"
 ],
 "recherche_amazon": "porte cle peluche sac charm"
-}
+},
+"sans_auto": true
 },
 "9873fae0": {
 "q": "plaque musique code personnalisee",
@@ -376,7 +378,8 @@
 "ali_url": "https://fr.aliexpress.com/item/1005013265734976.html",
 "t": 1798472458.5659873
 },
-"msg": 92
+"msg": 92,
+"sans_auto": true
 },
 "f3cf7e03": {
 "q": "meetoo usb coucher soleil humeur",
@@ -449,6 +452,41 @@
 "TikTok": "https://www.tiktok.com/@pepites.drop"
 },
 "instagram": "https://www.instagram.com/reel/DhoJNOAMTSF/"
+},
+"d1eaa081": {
+"q": "film toupie",
+"statut": "fabrication",
+"prix": "49,90 €",
+"photos": [],
+"t": 1798829864.5609252,
+"c": {
+"q": "film toupie",
+"nom": "Toupie magnétique en lévitation",
+"mot": "TOUPIE",
+"film": "toupie.mp4",
+"prix_achat": 21.51,
+"prix_revente": 49.9,
+"vendus": 372,
+"ali_url": "https://fr.aliexpress.com/item/1005010487481062.html",
+"accroche": "Cette toupie ne touche rien",
+"pourquoi": "On comprend en une seconde que la toupie flotte, et la plaque qui passe autour montre qu'il n'y a pas de fil. Noté 4.9/5.",
+"auto": "2026-12-31",
+"categorie": "deco",
+"score": 10,
+"textes_ok": true
+},
+"msg": 138,
+"t_oui": 1798829868.6135683,
+"msg_suivi": 139,
+"ali": {
+"titre": "Toupie magnétique en lévitation",
+"prix": 21.51,
+"url": "https://fr.aliexpress.com/item/1005010487481062.html",
+"vendus": 372
+},
+"liens": {
+"Instagram": "https://www.instagram.com/reel/Dhqf9Lii9Ge/"
+}
 }
 },
 "jour": "2026-12-26",
@@ -1954,10 +1992,17 @@
 "vendus": 4000,
 "url": "https://fr.aliexpress.com/item/1005006778353473.html",
 "t": 1798771499.1359885
+},
+"d1eaa081": {
+"prix": 21.51,
+"vendus": 372,
+"url": "https://fr.aliexpress.com/item/1005010487481062.html",
+"titre": "Toupie magnétique en lévitation",
+"t": 1798829864.5609236
 }
 },
 "theme_ali": 22,
-"dm_t": 1798829527.8327842,
+"dm_t": 1798829791.6044521,
 "dm_compte": "6b2fd47db08faabad051e020",
 "dm_compte_t": 1798827144.1996968,
 "dm_vus": {},
@@ -1966,7 +2011,10 @@
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798829439.9476857,
+"com_t": 1798829757.2674382,
 "com_vus": {},
-"com_init": true
+"com_init": true,
+"idees": [
+"aquarium méduses lumineux"
+]
 }
