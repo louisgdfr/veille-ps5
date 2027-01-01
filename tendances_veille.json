@@ -1,5 +1,5 @@
 {
-"dernier": 1798819902.3180299,
+"dernier": 1798821703.2688468,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -93,7 +93,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2684,
+"max": 2686,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1911,7 +1911,7 @@
 "connu": false
 },
 "veste technique gore tex": {
-"max": 1343,
+"max": 1346,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -3107,7 +3107,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4033,
+"max": 4038,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3212,9 +3212,10 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 314,
+"max": 1221,
 "jours": [
-"2026-12-31"
+"2026-12-31",
+"2027-01-01"
 ],
 "dernier": "Pull col roulé 100% coton Lacoste - tailles XS à XXL",
 "url": "https://www.dealabs.com/bons-plans/via-app-pull-col-roule-100-coton-lacoste-tailles-xs-a-xxl-3479112",
@@ -3745,7 +3746,7 @@
 "connu": false
 },
 "memoire pc ram 64": {
-"max": 1363,
+"max": 1523,
 "jours": [
 "2027-01-01"
 ],
