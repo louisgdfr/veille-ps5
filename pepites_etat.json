@@ -453,7 +453,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798756167.2435348,
+"decouverte_t": 1798763380.3632524,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1506,6 +1506,40 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sfa894fa2224c42a6b7b8e133c9e3f0488.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005009627622084.html",
 "t": 1798756207.3645082
+},
+{
+"q": "peluche ma loutre calins bonne nuit",
+"nom": "Peluche Ma Loutre Câlins Bonne Nuit Fisher-Price",
+"categorie": "jeux-jouets",
+"prix_achat": 19.99,
+"prix_revente": 59.97,
+"score": 7.6,
+"pourquoi": "559° sur Dealabs : les gens se l'arrachent à 19.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Peluche Ma Loutre Câlins Bonne Nuit Fisher-Price"
+],
+"recherche_amazon": "peluche ma loutre calins bonne nuit",
+"image": "https://static-pepper.dealabs.com/threads/raw/KuMQU/3491603_1/re/1024x1024/qt/80/3491603_1.raw",
+"url": "https://www.dealabs.com/bons-plans/ma-loutre-calins-bonne-nuit-fisher-price-3491603",
+"t": 1798763395.359088
+},
+{
+"q": "foie gras de canard entier diamant",
+"nom": "Foie gras de canard entier Diamant Noir 180g - Romainville (",
+"categorie": "hot",
+"prix_achat": 6.24,
+"prix_revente": 18.72,
+"score": 6.8,
+"pourquoi": "128° sur Dealabs : les gens se l'arrachent à 6.24 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Foie gras de canard entier Diamant Noir 180g - Romainvi"
+],
+"recherche_amazon": "foie gras de canard entier diamant",
+"image": "https://static-pepper.dealabs.com/threads/raw/OYDBM/3496573_1/re/1024x1024/qt/80/3496573_1.webp",
+"url": "https://www.dealabs.com/bons-plans/foie-gras-de-canard-entier-diamant-noir-180g-3496573",
+"t": 1798763402.4052455
 }
 ],
 "serie_non": 0,
@@ -1812,17 +1846,17 @@
 "t": 1798756207.364511
 }
 },
-"theme_ali": 2,
-"dm_t": 1798760463.6884773,
+"theme_ali": 4,
+"dm_t": 1798763354.600445,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798756882.6019268,
+"dm_compte_t": 1798760584.8227668,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798760378.1840622,
+"com_t": 1798763216.4765627,
 "com_vus": {},
 "com_init": true
 }
