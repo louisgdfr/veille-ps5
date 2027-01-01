@@ -1,5 +1,5 @@
 {
-"dernier": 1798812500.2375095,
+"dernier": 1798814370.6591291,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -93,7 +93,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2674,
+"max": 2679,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -2467,7 +2467,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1287,
+"max": 1290,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -3087,7 +3087,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 987,
+"max": 996,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3107,7 +3107,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 3998,
+"max": 4001,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3145,7 +3145,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1072,
+"max": 1074,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3174,7 +3174,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3911,
+"max": 3915,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3862,7 +3862,7 @@
 "connu": false
 },
 "ecran oled tandem": {
-"max": 173,
+"max": 207,
 "jours": [
 "2027-01-01"
 ],
@@ -3871,7 +3871,7 @@
 "connu": true
 },
 "tv 65 xiaomi tv": {
-"max": 153,
+"max": 162,
 "jours": [
 "2027-01-01"
 ],
@@ -3895,6 +3895,24 @@
 ],
 "dernier": "Entrée gratuite aux tours et remparts d’Aigues-Mortes les 3 janvier, 7 février et 7 mars 2027 – Aigu",
 "url": "https://www.dealabs.com/bons-plans/entree-gratuite-aux-tours-et-remparts-daigues-mortes-les-3-janvier-7-fevrier-et-7-mars-2027-aigues-mortes-30-3496957",
+"connu": false
+},
+"galette rois gratuite janvier": {
+"max": 161,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Galette des rois gratuite en Janvier - Sarcelles (95)",
+"url": "https://www.dealabs.com/bons-plans/galette-des-rois-gratuite-en-janvier-sarcelles-95-3496945",
+"connu": false
+},
+"gel douche bioderma": {
+"max": 152,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Gel douche Bioderma - 1L (via 2,39€ en Ticket E.Leclerc)",
+"url": "https://www.dealabs.com/bons-plans/gel-douche-bioderma-1l-via-239eur-en-ticket-eleclerc-3495762",
 "connu": false
 }
 },
