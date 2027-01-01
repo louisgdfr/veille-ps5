@@ -453,7 +453,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798771469.666549,
+"decouverte_t": 1798778672.7203035,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1570,6 +1570,23 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S31def1f591f7492285d9ccedd8e5e197n.png",
 "ali_url": "https://fr.aliexpress.com/item/1005006778353473.html",
 "t": 1798771499.1359859
+},
+{
+"q": "lampe murale 3d numskull retour vers",
+"nom": "Lampe murale 3D Numskull - Retour vers le Futur, en plastiqu",
+"categorie": "luminaires",
+"prix_achat": 24.99,
+"prix_revente": 74.97,
+"score": 6.6,
+"pourquoi": "64° sur Dealabs : les gens se l'arrachent à 24.99 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Lampe murale 3D Numskull - Retour vers le Futur, en pla"
+],
+"recherche_amazon": "lampe murale 3d numskull retour vers",
+"image": "https://static-pepper.dealabs.com/threads/raw/vcS7b/3496680_1/re/1024x1024/qt/80/3496680_1.raw",
+"url": "https://www.dealabs.com/bons-plans/numskull-lampe-murale-3d-retour-vers-le-futur-en-plastique-3496680",
+"t": 1798778677.5798297
 }
 ],
 "serie_non": 0,
@@ -1888,17 +1905,17 @@
 "t": 1798771499.1359885
 }
 },
-"theme_ali": 6,
-"dm_t": 1798775217.224026,
+"theme_ali": 8,
+"dm_t": 1798778698.079419,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798771663.7106082,
+"dm_compte_t": 1798775423.5892217,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798774952.6680696,
+"com_t": 1798778560.1770675,
 "com_vus": {},
 "com_init": true
 }
