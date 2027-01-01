@@ -453,7 +453,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798763380.3632524,
+"decouverte_t": 1798764267.7196617,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1522,7 +1522,7 @@
 "recherche_amazon": "peluche ma loutre calins bonne nuit",
 "image": "https://static-pepper.dealabs.com/threads/raw/KuMQU/3491603_1/re/1024x1024/qt/80/3491603_1.raw",
 "url": "https://www.dealabs.com/bons-plans/ma-loutre-calins-bonne-nuit-fisher-price-3491603",
-"t": 1798763395.359088
+"t": 1798764282.4099276
 },
 {
 "q": "foie gras de canard entier diamant",
@@ -1531,7 +1531,7 @@
 "prix_achat": 6.24,
 "prix_revente": 18.72,
 "score": 6.8,
-"pourquoi": "128° sur Dealabs : les gens se l'arrachent à 6.24 €.",
+"pourquoi": "130° sur Dealabs : les gens se l'arrachent à 6.24 €.",
 "accroche": "Le gadget que tout le monde s'arrache",
 "atouts": [
 "Foie gras de canard entier Diamant Noir 180g - Romainvi"
@@ -1539,7 +1539,22 @@
 "recherche_amazon": "foie gras de canard entier diamant",
 "image": "https://static-pepper.dealabs.com/threads/raw/OYDBM/3496573_1/re/1024x1024/qt/80/3496573_1.webp",
 "url": "https://www.dealabs.com/bons-plans/foie-gras-de-canard-entier-diamant-noir-180g-3496573",
-"t": 1798763402.4052455
+"t": 1798764289.1624095
+},
+{
+"q": "lampe projecteur ciel etoile voiture",
+"nom": "Lampe projecteur ciel etoile voiture",
+"categorie": "projecteur galaxie",
+"prix_achat": 6.19,
+"prix_revente": 19.808000000000003,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 6.19 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "lampe projecteur ciel etoile voiture",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb81652ef8c504c02af4b4bd215feb654R.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005013195097437.html",
+"t": 1798764306.324877
 }
 ],
 "serie_non": 0,
@@ -1844,19 +1859,25 @@
 "vendus": 4000,
 "url": "https://fr.aliexpress.com/item/1005009627622084.html",
 "t": 1798756207.364511
+},
+"5c0a2e43": {
+"prix": 6.19,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005013195097437.html",
+"t": 1798764306.3248796
 }
 },
 "theme_ali": 4,
-"dm_t": 1798764140.5790963,
+"dm_t": 1798764267.7199347,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798760584.8227668,
+"dm_compte_t": 1798764268.0789087,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2026-12-31",
 "auto_jour": "2026-12-31",
 "bilan_jour": "2026-12-31",
-"com_t": 1798763848.7477007,
+"com_t": 1798764268.3429515,
 "com_vus": {},
 "com_init": true
 }
