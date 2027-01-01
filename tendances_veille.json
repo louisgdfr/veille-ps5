@@ -1,5 +1,5 @@
 {
-"dernier": 1798816208.5607643,
+"dernier": 1798818022.9900353,
 "resume": "2026-12-31",
 "buzz": {
 "matelas ressorts jena": {
@@ -422,7 +422,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 989,
+"max": 990,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1534,7 +1534,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14455,
+"max": 14458,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -3087,7 +3087,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 1001,
+"max": 1008,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3107,7 +3107,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4010,
+"max": 4023,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3174,7 +3174,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3915,
+"max": 3916,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3745,13 +3745,13 @@
 "connu": false
 },
 "memoire pc ram 64": {
-"max": 1182,
+"max": 1279,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "Mémoire PC RAM 64 Go (4x16Go) Kingston Fury Beast - 3200Mhz, DDR4, CL16, DIMM (Vendeur Tiers)",
 "url": "https://www.dealabs.com/bons-plans/memoire-kingston-fury-beast-64gb-3200mts-ddr4-cl16-dimm-kits-de-4-vendeur-tiers-3496876",
-"connu": false
+"connu": true
 },
 "lego 75421": {
 "max": 160,
@@ -3898,7 +3898,7 @@
 "connu": false
 },
 "galette rois gratuite janvier": {
-"max": 173,
+"max": 193,
 "jours": [
 "2027-01-01"
 ],
@@ -3916,7 +3916,7 @@
 "connu": false
 },
 "distribution gratuite couscous solidaire": {
-"max": 174,
+"max": 207,
 "jours": [
 "2027-01-01"
 ],
@@ -3925,13 +3925,49 @@
 "connu": false
 },
 "sac dos vtt ski": {
-"max": 155,
+"max": 178,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "Sac à Dos VTT et Ski Freeride Simond FR/AM 100 - 23L, Recco, PC 16\" Étanche, 900g",
 "url": "https://www.dealabs.com/bons-plans/sac-a-dos-vtt-et-ski-freeride-simond-fram-100-23l-recco-pc-16-etanche-900g-3496975",
 "connu": false
+},
+"chaussure running nike pegasus": {
+"max": 168,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Chaussure de running Nike Pegasus 42 - du 38.5 au 49.5",
+"url": "https://www.dealabs.com/bons-plans/chaussure-de-running-nike-pegasus-42-du-385-au-495-3497074",
+"connu": false
+},
+"lampe murale 3d numskull": {
+"max": 164,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Lampe murale 3D Numskull - Retour vers le Futur, en plastique",
+"url": "https://www.dealabs.com/bons-plans/numskull-lampe-murale-3d-retour-vers-le-futur-en-plastique-3496680",
+"connu": false
+},
+"jbl go 5": {
+"max": 150,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Enceinte JBL Go 5",
+"url": "https://www.dealabs.com/bons-plans/jbl-go-5-3496510",
+"connu": true
+},
+"lego 40820": {
+"max": 324,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Jouet Lego 40820 Minifigurine du Père Noël grand format",
+"url": "https://www.dealabs.com/bons-plans/jouet-lego-40820-minifigurine-du-pere-noel-grand-format-3479239",
+"connu": true
 }
 },
 "trends": {
