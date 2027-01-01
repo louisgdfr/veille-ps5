@@ -1,5 +1,5 @@
 {
-"dernier": 1798834793.871155,
+"dernier": 1798836684.2083387,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -48,7 +48,7 @@
 "connu": true
 },
 "videoprojecteur ultra courte focale": {
-"max": 1575,
+"max": 1577,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -93,7 +93,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2689,
+"max": 2692,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1105,7 +1105,8 @@
 "levis jean": {
 "max": 218,
 "jours": [
-"2026-12-26"
+"2026-12-26",
+"2027-01-01"
 ],
 "dernier": "Jean Levi's 511 Slim Fit - Coloris À la cool (bleu clair), taille 30W L",
 "url": "https://www.dealabs.com/bons-plans/jean-levis-511-slim-fit-coloris-a-la-cool-bleu-clair-taille-30w-l-3493328",
@@ -1534,7 +1535,7 @@
 "connu": false
 },
 "quotas d utilisation doubles": {
-"max": 14467,
+"max": 14469,
 "jours": [
 "2026-12-27",
 "2026-12-29",
@@ -2070,7 +2071,7 @@
 "connu": true
 },
 "adidas chaussures": {
-"max": 1606,
+"max": 1608,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -3107,7 +3108,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4097,
+"max": 4100,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3145,7 +3146,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1084,
+"max": 1089,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3174,7 +3175,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3943,
+"max": 3946,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3756,7 +3757,7 @@
 "connu": true
 },
 "lego 75421": {
-"max": 361,
+"max": 370,
 "jours": [
 "2027-01-01"
 ],
@@ -4089,7 +4090,7 @@
 "connu": false
 },
 "ventilateur plafond kviflon": {
-"max": 150,
+"max": 185,
 "jours": [
 "2027-01-01"
 ],
@@ -4113,6 +4114,24 @@
 ],
 "dernier": "Moto Husqvarna Vitpilen 801 2025 - Bridable Permis A2, Jaune",
 "url": "https://www.dealabs.com/bons-plans/moto-husqvarna-vitpilen-801-2025-bridable-permis-a2-jaune-3496584",
+"connu": false
+},
+"5 cables ethernet rj45": {
+"max": 188,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Lot de 5 Câbles Ethernet RJ45 Amazon Basics - 3m, Cat 6",
+"url": "https://www.dealabs.com/bons-plans/lot-de-5-cables-ethernet-rj45-3-m-cat-6-3497332",
+"connu": false
+},
+"ensemble thermique bennies": {
+"max": 160,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Ensemble Thermique Bennies - Noir, Tailles du S au XXL (Vendeur Tiers)",
+"url": "https://www.dealabs.com/bons-plans/ensemble-thermique-pour-ski-et-sports-dhiver-3496146",
 "connu": false
 }
 },
