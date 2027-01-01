@@ -1,5 +1,5 @@
 {
-"dernier": 1798831044.6807148,
+"dernier": 1798832935.6840525,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -93,7 +93,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2687,
+"max": 2689,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1084,7 +1084,7 @@
 "connu": false
 },
 "kit ram 32 go": {
-"max": 1139,
+"max": 1147,
 "jours": [
 "2026-12-26",
 "2027-01-01"
@@ -3107,7 +3107,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4080,
+"max": 4085,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3145,7 +3145,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1079,
+"max": 1081,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3174,7 +3174,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3939,
+"max": 3943,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3212,7 +3212,7 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 1356,
+"max": 1371,
 "jours": [
 "2026-12-31",
 "2027-01-01"
@@ -3756,7 +3756,7 @@
 "connu": true
 },
 "lego 75421": {
-"max": 345,
+"max": 350,
 "jours": [
 "2027-01-01"
 ],
@@ -4062,13 +4062,31 @@
 "connu": false
 },
 "apple airtag 2": {
-"max": 158,
+"max": 175,
 "jours": [
 "2027-01-01"
 ],
 "dernier": "Lot de 4 Traceurs Bluetooth Apple AirTag 2e Génération - Puce Ultra Wideband",
 "url": "https://www.dealabs.com/bons-plans/apple-airtag-2e-generation-lot-de-4-3496677",
 "connu": true
+},
+"smartphone 6": {
+"max": 159,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Smartphone 6,59\" POCO F9 Pro - 12 Go / 256 Go, Snapdragon 8 Elite Gen 5, 1,5K, 185 Hz, IP68, Charge ",
+"url": "https://www.dealabs.com/bons-plans/smartphone-659-poco-f9-pro-12-go-256-go-snapdragon-8-elite-gen-5-15k-185-hz-ip68-charge-10050w-noir-via-paiement-paypal-3497073",
+"connu": false
+},
+"electrovanne programmateur d arrosage": {
+"max": 151,
+"jours": [
+"2027-01-01"
+],
+"dernier": "Électrovanne et programmateur d'arrosage Saswell - Connecté Zigbee + Mesure de Consommation",
+"url": "https://www.dealabs.com/bons-plans/saswell-electrovanne-et-programmateur-darrosage-connecte-zigbee-mesure-de-consommation-3496514",
+"connu": false
 }
 },
 "trends": {
