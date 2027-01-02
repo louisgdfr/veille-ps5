@@ -1,5 +1,5 @@
 {
-"dernier": 1798856995.4019754,
+"dernier": 1798858882.4380698,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -4274,7 +4274,7 @@
 "connu": false
 },
 "veste dragon ball z": {
-"max": 196,
+"max": 206,
 "jours": [
 "2027-01-02"
 ],
@@ -4283,7 +4283,7 @@
 "connu": false
 },
 "vinyle alpha blondy jerusalem": {
-"max": 165,
+"max": 168,
 "jours": [
 "2027-01-02"
 ],
@@ -4292,7 +4292,7 @@
 "connu": false
 },
 "5 pantalons jogging": {
-"max": 193,
+"max": 194,
 "jours": [
 "2027-01-02"
 ],
@@ -4301,13 +4301,22 @@
 "connu": false
 },
 "lacoste doudoune": {
-"max": 153,
+"max": 157,
 "jours": [
 "2027-01-02"
 ],
 "dernier": "Doudoune à capuche Lacoste BH5154 - Garnissage duvet 80/20, déperlante et coupe-vent, bleu marine",
 "url": "https://www.dealabs.com/bons-plans/doudoune-a-capuche-lacoste-bh5154-homme-garnissage-duvet-8020-deperlante-et-coupe-vent-bleu-marine-tailles-50-a-58-3497336",
 "connu": true
+},
+"voiture radiocommandee 16102 pro": {
+"max": 154,
+"jours": [
+"2027-01-02"
+],
+"dernier": "Voiture radiocommandée 16102 Pro Brushless 1:16 - 70km/h",
+"url": "https://www.dealabs.com/bons-plans/voiture-radiocommandee-16102-pro-brushless-116-70kmh-3497159",
+"connu": false
 }
 },
 "trends": {
