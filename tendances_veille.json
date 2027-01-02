@@ -1,5 +1,5 @@
 {
-"dernier": 1798860741.7152476,
+"dernier": 1798862545.4288967,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -3153,7 +3153,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4149,
+"max": 4151,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -4274,7 +4274,7 @@
 "connu": false
 },
 "veste dragon ball z": {
-"max": 211,
+"max": 212,
 "jours": [
 "2027-01-02"
 ],
@@ -4292,7 +4292,7 @@
 "connu": false
 },
 "5 pantalons jogging": {
-"max": 199,
+"max": 204,
 "jours": [
 "2027-01-02"
 ],
@@ -4301,7 +4301,7 @@
 "connu": false
 },
 "lacoste doudoune": {
-"max": 160,
+"max": 165,
 "jours": [
 "2027-01-02"
 ],
@@ -4310,13 +4310,22 @@
 "connu": true
 },
 "voiture radiocommandee 16102 pro": {
-"max": 154,
+"max": 157,
 "jours": [
 "2027-01-02"
 ],
 "dernier": "Voiture radiocommandée 16102 Pro Brushless 1:16 - 70km/h",
 "url": "https://www.dealabs.com/bons-plans/voiture-radiocommandee-16102-pro-brushless-116-70kmh-3497159",
 "connu": false
+},
+"game boy": {
+"max": 326,
+"jours": [
+"2027-01-02"
+],
+"dernier": "LEGO Super Mario Game Boy 72046",
+"url": "https://www.dealabs.com/bons-plans/lego-super-mario-game-boy-72046-3476502",
+"connu": true
 }
 },
 "trends": {
