@@ -1,5 +1,5 @@
 {
-"dernier": 1798847815.2350886,
+"dernier": 1798849636.128233,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -2509,7 +2509,7 @@
 "connu": true
 },
 "ecran pc 27 alienware": {
-"max": 1297,
+"max": 1299,
 "jours": [
 "2026-12-28",
 "2026-12-29",
@@ -3132,7 +3132,7 @@
 "connu": true
 },
 "peluche mattel star wars": {
-"max": 1016,
+"max": 1017,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3153,7 +3153,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4137,
+"max": 4139,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3192,7 +3192,7 @@
 "connu": true
 },
 "galette rois frangipane pokemon": {
-"max": 1098,
+"max": 1101,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3222,7 +3222,7 @@
 "connu": false
 },
 "levis pantalon": {
-"max": 3955,
+"max": 3958,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3261,7 +3261,7 @@
 "connu": false
 },
 "lacoste pull": {
-"max": 1383,
+"max": 1385,
 "jours": [
 "2026-12-31",
 "2027-01-01",
@@ -4217,7 +4217,7 @@
 "connu": false
 },
 "parapluie naruto shippuden": {
-"max": 259,
+"max": 279,
 "jours": [
 "2027-01-01",
 "2027-01-02"
@@ -4245,7 +4245,7 @@
 "connu": false
 },
 "boitier pc gaming msi": {
-"max": 198,
+"max": 208,
 "jours": [
 "2027-01-01",
 "2027-01-02"
@@ -4283,7 +4283,7 @@
 "connu": false
 },
 "vinyle alpha blondy jerusalem": {
-"max": 159,
+"max": 160,
 "jours": [
 "2027-01-02"
 ],
@@ -4292,7 +4292,7 @@
 "connu": false
 },
 "5 pantalons jogging": {
-"max": 181,
+"max": 185,
 "jours": [
 "2027-01-02"
 ],
@@ -4319,6 +4319,9 @@
 ],
 "2027-01-01": [
 "ps5 pro"
+],
+"2027-01-02": [
+"jordan mclaughlin"
 ]
 }
 }
