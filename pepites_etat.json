@@ -554,7 +554,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798858455.5602453,
+"decouverte_t": 1798865669.3968601,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1835,6 +1835,23 @@
 "image": "https://ae-pic-a1.aliexpress-media.com/kf/S0ed82f410a5f4be88f5360cec205c77cE.jpg",
 "ali_url": "https://fr.aliexpress.com/item/1005012833199302.html",
 "t": 1798858494.1825519
+},
+{
+"q": "grande bougie parfumee yankee candle cannelle",
+"nom": "Grande Bougie Parfumée Yankee Candle - Cannelle Épicée 623g",
+"categorie": "decoration",
+"prix_achat": 17.49,
+"prix_revente": 52.47,
+"score": 6.7,
+"pourquoi": "87° sur Dealabs : les gens se l'arrachent à 17.49 €.",
+"accroche": "Le gadget que tout le monde s'arrache",
+"atouts": [
+"Grande Bougie Parfumée Yankee Candle - Cannelle Épicée "
+],
+"recherche_amazon": "grande bougie parfumee yankee candle cannelle",
+"image": "https://static-pepper.dealabs.com/threads/raw/YeUwx/3496958_1/re/1024x1024/qt/80/3496958_1.jpg",
+"url": "https://www.dealabs.com/bons-plans/grande-bougie-parfumee-yankee-candle-cannelle-epicee-623g-3496958",
+"t": 1798865670.2462065
 }
 ],
 "serie_non": 0,
@@ -2192,17 +2209,17 @@
 "t": 1798858494.182554
 }
 },
-"theme_ali": 3,
-"dm_t": 1798864018.3316169,
+"theme_ali": 5,
+"dm_t": 1798865643.781309,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798860521.4305813,
+"dm_compte_t": 1798864195.7729409,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2027-01-01",
 "auto_jour": "2027-01-01",
 "bilan_jour": "2027-01-01",
-"com_t": 1798864018.7289221,
+"com_t": 1798865587.5889456,
 "com_vus": {},
 "com_init": true,
 "idees": []
