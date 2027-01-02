@@ -554,7 +554,7 @@
 },
 "jour": "2026-12-26",
 "creneaux": [],
-"decouverte_t": 1798851252.4700656,
+"decouverte_t": 1798858455.5602453,
 "decouvertes": [
 {
 "q": "lampe de lecture hionxmga rechargeable a",
@@ -1805,6 +1805,36 @@
 "image": "https://static-pepper.dealabs.com/threads/raw/4vzyI/3496967_1/re/1024x1024/qt/80/3496967_1.raw",
 "url": "https://www.dealabs.com/bons-plans/clavier-mecanique-60-ducky-channel-one-2-mini-rgb-noir-azerty-cherry-mx-rgb-bleu-keycaps-pbt-usb-c-detachable-3496967",
 "t": 1798851274.9700327
+},
+{
+"q": "lampe ambiance chambre projecteur lumiere",
+"nom": "Lampe ambiance chambre projecteur lumiere",
+"categorie": "lampe ambiance chambre",
+"prix_achat": 14.76,
+"prix_revente": 47.232,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 14.76 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "lampe ambiance chambre projecteur lumiere",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S0ed82f410a5f4be88f5360cec205c77cE.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005012833199302.html",
+"t": 1798858485.0887344
+},
+{
+"q": "projecteur lumiere nocturne ondulations eau",
+"nom": "Projecteur lumiere nocturne ondulations eau",
+"categorie": "veilleuse originale",
+"prix_achat": 14.76,
+"prix_revente": 47.232,
+"score": 6.8,
+"pourquoi": "1 000 ventes sur AliExpress à 14.76 € : la demande est prouvée  et peu de gens le connaissent en France.",
+"accroche": "Le gadget que personne ne connaît encore",
+"atouts": [],
+"recherche_amazon": "projecteur lumiere nocturne ondulations eau",
+"image": "https://ae-pic-a1.aliexpress-media.com/kf/S0ed82f410a5f4be88f5360cec205c77cE.jpg",
+"ali_url": "https://fr.aliexpress.com/item/1005012833199302.html",
+"t": 1798858494.1825519
 }
 ],
 "serie_non": 0,
@@ -2148,19 +2178,31 @@
 "vendus": 2000,
 "url": "https://fr.aliexpress.com/item/1005008904709518.html",
 "t": 1798844076.1467927
+},
+"a041c54d": {
+"prix": 14.76,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005012833199302.html",
+"t": 1798858485.0887368
+},
+"d32ac595": {
+"prix": 14.76,
+"vendus": 1000,
+"url": "https://fr.aliexpress.com/item/1005012833199302.html",
+"t": 1798858494.182554
 }
 },
-"theme_ali": 1,
-"dm_t": 1798856581.7541182,
+"theme_ali": 3,
+"dm_t": 1798858480.8742235,
 "dm_compte": "6b2fd47db08faabad051e020",
-"dm_compte_t": 1798853047.398006,
+"dm_compte_t": 1798856776.3770702,
 "dm_vus": {},
 "dm_repondus": {},
 "dm_init": true,
 "lot_jour": "2027-01-01",
 "auto_jour": "2027-01-01",
 "bilan_jour": "2027-01-01",
-"com_t": 1798856537.3427718,
+"com_t": 1798858415.4223938,
 "com_vus": {},
 "com_init": true,
 "idees": []
