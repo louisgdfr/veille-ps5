@@ -1,5 +1,5 @@
 {
-"dernier": 1798866230.5636854,
+"dernier": 1798868110.2134893,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -3153,7 +3153,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4151,
+"max": 4154,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -4283,7 +4283,7 @@
 "connu": false
 },
 "vinyle alpha blondy jerusalem": {
-"max": 168,
+"max": 175,
 "jours": [
 "2027-01-02"
 ],
@@ -4326,6 +4326,15 @@
 "dernier": "LEGO Super Mario Game Boy 72046",
 "url": "https://www.dealabs.com/bons-plans/lego-super-mario-game-boy-72046-3476502",
 "connu": true
+},
+"sejour tokyo deux personnes": {
+"max": 150,
+"jours": [
+"2027-01-02"
+],
+"dernier": "Séjour à Tokyo pour deux personnes 1 semaine du 24 au 31 (d'autres dates disponibles)",
+"url": "https://www.dealabs.com/bons-plans/sejour-a-tokyo-pour-deux-1-semaine-du-24-au-31-dautres-dates-disponibles-3497085",
+"connu": false
 }
 },
 "trends": {
