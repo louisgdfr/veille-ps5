@@ -1,5 +1,5 @@
 {
-"dernier": 1798868110.2134893,
+"dernier": 1798869911.1562057,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -2765,7 +2765,7 @@
 "connu": false
 },
 "instax mini evo": {
-"max": 2443,
+"max": 2444,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -4274,7 +4274,7 @@
 "connu": false
 },
 "veste dragon ball z": {
-"max": 217,
+"max": 218,
 "jours": [
 "2027-01-02"
 ],
@@ -4328,12 +4328,21 @@
 "connu": true
 },
 "sejour tokyo deux personnes": {
-"max": 150,
+"max": 154,
 "jours": [
 "2027-01-02"
 ],
 "dernier": "Séjour à Tokyo pour deux personnes 1 semaine du 24 au 31 (d'autres dates disponibles)",
 "url": "https://www.dealabs.com/bons-plans/sejour-a-tokyo-pour-deux-1-semaine-du-24-au-31-dautres-dates-disponibles-3497085",
+"connu": false
+},
+"clavier mecanique 60 ducky": {
+"max": 151,
+"jours": [
+"2027-01-02"
+],
+"dernier": "Clavier Mécanique 60% Ducky Channel One 2 Mini RGB - AZERTY, Cherry MX RGB Bleu, Keycaps PBT, USB-C ",
+"url": "https://www.dealabs.com/bons-plans/clavier-mecanique-60-ducky-channel-one-2-mini-rgb-noir-azerty-cherry-mx-rgb-bleu-keycaps-pbt-usb-c-detachable-3496967",
 "connu": false
 }
 },
