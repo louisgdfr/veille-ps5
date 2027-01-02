@@ -1,5 +1,5 @@
 {
-"dernier": 1798851495.2334912,
+"dernier": 1798853339.141493,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -96,7 +96,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2699,
+"max": 2701,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -4217,7 +4217,7 @@
 "connu": false
 },
 "parapluie naruto shippuden": {
-"max": 281,
+"max": 289,
 "jours": [
 "2027-01-01",
 "2027-01-02"
@@ -4245,7 +4245,7 @@
 "connu": false
 },
 "boitier pc gaming msi": {
-"max": 208,
+"max": 210,
 "jours": [
 "2027-01-01",
 "2027-01-02"
@@ -4274,7 +4274,7 @@
 "connu": false
 },
 "veste dragon ball z": {
-"max": 169,
+"max": 178,
 "jours": [
 "2027-01-02"
 ],
@@ -4283,7 +4283,7 @@
 "connu": false
 },
 "vinyle alpha blondy jerusalem": {
-"max": 161,
+"max": 162,
 "jours": [
 "2027-01-02"
 ],
@@ -4299,6 +4299,15 @@
 "dernier": "Lot de 5 Pantalons de jogging Garçons NEXT - Coupe slim, Taille mi-haute, Cordon de serrage, Jambe (",
 "url": "https://www.dealabs.com/bons-plans/next-garcon-pantalon-de-jogging-slim-lot-de-5-coupe-slim-taille-mi-haute-cordon-de-serrage-jambe-3497219",
 "connu": false
+},
+"lacoste doudoune": {
+"max": 151,
+"jours": [
+"2027-01-02"
+],
+"dernier": "Doudoune à capuche Lacoste BH5154 - Garnissage duvet 80/20, déperlante et coupe-vent, bleu marine",
+"url": "https://www.dealabs.com/bons-plans/doudoune-a-capuche-lacoste-bh5154-homme-garnissage-duvet-8020-deperlante-et-coupe-vent-bleu-marine-tailles-50-a-58-3497336",
+"connu": true
 }
 },
 "trends": {
