@@ -1,5 +1,5 @@
 {
-"dernier": 1798879169.24873,
+"dernier": 1798880970.4024494,
 "resume": "2027-01-01",
 "buzz": {
 "matelas ressorts jena": {
@@ -96,7 +96,7 @@
 "connu": true
 },
 "ps5": {
-"max": 2706,
+"max": 2709,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -436,7 +436,7 @@
 "connu": true
 },
 "lego 72153": {
-"max": 995,
+"max": 1000,
 "jours": [
 "2026-12-26",
 "2026-12-27",
@@ -1342,7 +1342,7 @@
 "connu": false
 },
 "pull noel homme pokemon": {
-"max": 1182,
+"max": 1187,
 "jours": [
 "2026-12-27",
 "2026-12-28",
@@ -2787,7 +2787,7 @@
 "connu": false
 },
 "lego 75419": {
-"max": 3070,
+"max": 3072,
 "jours": [
 "2026-12-29",
 "2026-12-30",
@@ -3153,7 +3153,7 @@
 "connu": false
 },
 "ecran pc 32 samsung": {
-"max": 4168,
+"max": 4173,
 "jours": [
 "2026-12-30",
 "2026-12-31",
@@ -3739,7 +3739,8 @@
 "coffret blu ray 4k": {
 "max": 314,
 "jours": [
-"2027-01-01"
+"2027-01-01",
+"2027-01-02"
 ],
 "dernier": "Coffret Blu-Ray 4K The Dark Knight - La Trilogie (4K Ultra-HD + Blu-Ray)",
 "url": "https://www.dealabs.com/bons-plans/the-dark-knight-la-trilogie-4k-ultra-hd-blu-ray-3496741",
@@ -3809,7 +3810,7 @@
 "connu": true
 },
 "lego 75421": {
-"max": 405,
+"max": 406,
 "jours": [
 "2027-01-01",
 "2027-01-02"
@@ -4364,7 +4365,7 @@
 "connu": false
 },
 "chaussures running adistar 4": {
-"max": 173,
+"max": 176,
 "jours": [
 "2027-01-02"
 ],
@@ -4406,6 +4407,42 @@
 ],
 "dernier": "Masque de ski Smith Frontier (SMIT01774) - Black Green Sol-X Mirror, antifog, taille M",
 "url": "https://www.dealabs.com/bons-plans/en-ligne-masque-de-ski-smith-frontier-smit01774-black-green-sol-x-mirror-antifog-taille-m-snowleader-direct-3497247",
+"connu": false
+},
+"entree gratuite au musee": {
+"max": 165,
+"jours": [
+"2027-01-02"
+],
+"dernier": "Entrée Gratuite au Musée Archéologique Henri Prades le dimanche 3 janvier - Lattes (34)",
+"url": "https://www.dealabs.com/bons-plans/entree-gratuite-au-musee-archeologique-henri-prades-le-dimanche-3-janvier-lattes-34-3497489",
+"connu": false
+},
+"coffret blu ray retour": {
+"max": 202,
+"jours": [
+"2027-01-02"
+],
+"dernier": "Coffret Blu-Ray Retour vers le Futur - L'Intégrale Trilogie, 3 Films",
+"url": "https://www.dealabs.com/bons-plans/coffret-blu-ray-retour-vers-le-futur-lintegrale-trilogie-3-films-3497522",
+"connu": false
+},
+"ryzen 7 9800": {
+"max": 153,
+"jours": [
+"2027-01-02"
+],
+"dernier": "Processeur AMD Ryzen 7 9800 X3D",
+"url": "https://www.dealabs.com/bons-plans/processeur-amd-ryzen-7-9800-x3d-3496814",
+"connu": true
+},
+"coffret blu ray true": {
+"max": 152,
+"jours": [
+"2027-01-02"
+],
+"dernier": "Coffret Blu-Ray True Detective - Saisons 1 à 4, Intégrale des 4 saisons",
+"url": "https://www.dealabs.com/bons-plans/coffret-blu-ray-true-detective-saisons-1-a-4-integrale-des-4-saisons-3496777",
 "connu": false
 }
 },
